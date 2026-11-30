@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-11-23",
+  "updated": "2026-11-30",
   "products": [
     {
       "id": "yesform",
@@ -1188,6 +1188,37 @@
         }
       ],
       "id": "racfe8205"
+    },
+    {
+      "date": "2026-11-30",
+      "product": "yesform",
+      "title": "웹서식 검색 유입 키워드 (webformat_search_*)",
+      "change": "추가",
+      "method": "GTM",
+      "events": [
+        "webformat_search_naver",
+        "webformat_search_google",
+        "webformat_search_daum",
+        "webformat_search_bing",
+        "webformat_search_naver_ad",
+        "webformat_search_google_ad"
+      ],
+      "requester": "오동성",
+      "worker": "유영경",
+      "note": "웹서식 40종 상세(excel.yesform.com/xls/)에 네이버·구글·다음·빙 검색 결과에서 바로 들어온 진입을 서식·세션당 1회 기록(리퍼러 기준, 광고는 n_media·NaPm·gclid). 매개변수 webformat_id·webformat_name·search_term. 네이버·구글은 검색어를 넘기지 않아 자연 검색 키워드는 구글 서치콘솔(웹서식 페이지별 검색어)·네이버 서치어드바이저(페이지별 클릭·노출)로 보완해 성과 측정 「웹서식 유입 키워드」에 매일 쌓음.",
+      "basis": "GTM 게시",
+      "gtm": {
+        "container": "GTM-5GQJFRS",
+        "version": 49
+      },
+      "log": [
+        {
+          "date": "2026-11-30",
+          "by": "유영경",
+          "text": "기록 추가"
+        }
+      ],
+      "id": "re487cae"
     }
   ],
   "gtmNotes": {
@@ -1300,6 +1331,13 @@
       "note": "v41 보완: 대상 서식 40건 실제 반영",
       "by": "유영경",
       "date": "2026-11-23"
+    },
+    "GTM-5GQJFRS:49": {
+      "requester": "오동성",
+      "worker": "유영경",
+      "note": "",
+      "by": "유영경",
+      "date": "2026-11-30"
     }
   }
 }

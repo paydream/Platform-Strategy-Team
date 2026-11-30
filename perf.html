@@ -183,6 +183,7 @@ function headline(it, d) {
   if (!d) return '';
   const pick = (rows, k) => { const r = (rows || []).find(x => x[0] === k); return r ? r[1] : 0; };
   if (it.kind === 'myresource') { const m = d.myresource || {}; const pc = (k, i) => { const r = (m.events || []).find(x => x[0] === k); return r ? r[i] : 0; }; return `샘플 조회 <b>${fmt(pc('sample_view', 1))}</b>명 · 본 서식 <b>${fmt((m.rank || []).length)}</b>종 · 조회 후 결제 <b>${fmt(pc('sample_purchase', 2))}</b>건`; }
+  if (it.kind === 'wfkw') { const A = kwAgg(d.wfkw), g = d.wfkw && d.wfkw.google; return `검색 유입 <b>${fmt(A.se)}</b>명 · 네이버 <b>${fmt(A.G('nv').view + A.G('nva').view)}</b> · 구글 <b>${fmt(A.G('gg').view + A.G('gga').view)}</b> · 구글 검색어 <b>${g ? fmt((g.queries || []).length) : '-'}</b>개`; }
   if (it.kind === 'detail') { const k = dtPick(d.detail), n = k.exits; return `상세 진입 <b>${fmt(k.view.u)}</b>명 · 다운로드로 끝남 <b>${n ? pc1(k.oc('download'), n) : '-'}</b> · 헛클릭 <b>${fmt(k.dead.u)}</b>명`; }
   if (it.kind === 'autopay') { const a = d.autopay || {}; const pc = k => { const r = (a.events || []).find(x => x[0] === k); return r ? r[2] : 0; }; return `해지요청 <b>${fmt(pc('autopay_session_request'))}</b>세션 · 해지하기 <b>${fmt(pc('autopay_session_confirm'))}</b>세션`; }
   return `노출 <b>${fmt(pick(d.events, 'brief_modal_view'))}</b>명 · 서식 클릭 <b>${fmt(pick(d.events, 'brief_modal_form_click'))}</b>명 · 블로그 <b>${fmt(pick(d.events, 'brief_modal_blog_click'))}</b>명`;
@@ -212,7 +213,7 @@ async function select(id) {
   const d = await getData(it.dash);
   window.__series = null;
   await loadNotes();
-  $('#dash').innerHTML = head + weekly(it, d) + `<div class="db">${it.kind === 'autopay' ? dashAutopay(d && d.autopay, it) : it.kind === 'myresource' ? dashMyres(d && d.myresource, it) : it.kind === 'detail' ? dashDetail(d && d.detail, it) : dashBody(d, it)}</div>`;
+  $('#dash').innerHTML = head + weekly(it, d) + `<div class="db">${it.kind === 'autopay' ? dashAutopay(d && d.autopay, it) : it.kind === 'myresource' ? dashMyres(d && d.myresource, it) : it.kind === 'detail' ? dashDetail(d && d.detail, it) : it.kind === 'wfkw' ? dashWfkw(d && d.wfkw, it) : dashBody(d, it)}</div>`;
   setUpd(d);
   drawLine();
 }
@@ -229,9 +230,9 @@ const mdLine = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const toText = h => String(h).replace(/<b>(.*?)<\/b>/g, '**$1**').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 function weekly(it, d) {
   try {
-    const W = it.kind === 'autopay' ? wkAutopay(d && d.autopay) : it.kind === 'myresource' ? wkMyres(d && d.myresource) : it.kind === 'detail' ? wkDetail(d && d.detail) : (it.dash === 'perf' && !it.kind) ? wkBrief(d) : null;
+    const W = it.kind === 'autopay' ? wkAutopay(d && d.autopay) : it.kind === 'myresource' ? wkMyres(d && d.myresource) : it.kind === 'detail' ? wkDetail(d && d.detail) : it.kind === 'wfkw' ? wkWfkw(d && d.wfkw) : (it.dash === 'perf' && !it.kind) ? wkBrief(d) : null;
     if (!W) return '';
-    const end = it.kind === 'autopay' ? d.autopay.range.end : it.kind === 'myresource' ? d.myresource.range.end : it.kind === 'detail' ? d.detail.range.end : d.range.end;
+    const end = it.kind === 'autopay' ? d.autopay.range.end : it.kind === 'myresource' ? d.myresource.range.end : it.kind === 'detail' ? d.detail.range.end : it.kind === 'wfkw' ? d.wfkw.range.end : d.range.end;
     const key = it.id + '|' + monOf(end), N = (NOTES || {})[key] || {};
     if (!W.act.length) W.act = ['지금 수치로는 바로 바꿀 것이 없어요. 다음 주 데이터로 다시 봐요.'];
     WK = { key, W, N };
@@ -476,6 +477,107 @@ function dashMyres(m, it) {
     <div class="grid2">
       <div class="box"><h3>카테고리별 조회</h3>${top(cateRows, ['카테고리', '사용자', '조회', '비율'], 12)}</div>
       <div class="box"><h3>기기별 조회</h3>${top(devRows, ['기기', '사용자', '조회'])}</div>
+    </div>`;
+}
+// 웹서식 유입 키워드 (2026-11-30): GA4 세션 소스·매체(11/19~) · webformat_search_* (GTM v49, 11/30~) · 구글 서치콘솔 · 네이버 서치어드바이저
+const KW_CH = [['nv', '네이버 검색', '#03c75a'], ['nva', '네이버 광고', '#7bd99f'], ['gg', '구글 검색', '#2f6bff'], ['gga', '구글 광고', '#9db8ff'], ['dm', '다음 검색', '#f59e0b'], ['bg', '빙 검색', '#0ea5e9'], ['dr', '직접 유입', '#98a1ad'], ['et', '기타', '#cbd2da']];
+const kwCh = sm => { const [s, m] = String(sm || '').split(' / ');
+  if (/^naverbs/.test(s) || (/naver/.test(s) && /cpc|da|ad/.test(m))) return 'nva';
+  if (s === 'naver' && m === 'organic' || /^(m\.)?search\.naver\.com$/.test(s)) return 'nv';
+  if (s === 'google' && /cpc|paid/.test(m)) return 'gga';
+  if (s === 'google' && m === 'organic' || /^www\.google\./.test(s)) return 'gg';
+  if (/daum/.test(s) && (m === 'organic' || /search\.daum/.test(s))) return 'dm';
+  if (s === 'bing' && m === 'organic') return 'bg';
+  if (s === '(direct)') return 'dr';
+  return 'et'; };
+const KW_SE = ['nv', 'nva', 'gg', 'gga', 'dm', 'bg'];
+const KW_EVN = { webformat_search_naver: '네이버 검색', webformat_search_naver_ad: '네이버 광고', webformat_search_google: '구글 검색', webformat_search_google_ad: '구글 광고', webformat_search_daum: '다음 검색', webformat_search_bing: '빙 검색' };
+const kwName = n => String(n || '').replace(/^\[\d{4}년\]\s*/, '');
+function kwAgg(k) {
+  const src = (k && k.ga && k.ga.src) || [], ch = {};
+  src.forEach(r => { const c = kwCh(r[0]), e = r[1].replace('webformat_', ''); ch[c] = ch[c] || { view: 0, select: 0, download: 0, purchase: 0 }; ch[c][e] = (ch[c][e] || 0) + (e === 'purchase' ? r[3] : r[2]); });
+  const G = c => ch[c] || { view: 0, select: 0, download: 0, purchase: 0 };
+  const se = KW_SE.reduce((a, c) => a + G(c).view, 0), all = Object.values(ch).reduce((a, v) => a + v.view, 0);
+  return { ch, G, se, all };
+}
+function wkWfkw(k) {
+  if (!k || !k.range || !((k.ga && k.ga.daily) || []).length) return null;
+  const R = wkRange(k.range.end, k.range.start), rows = k.ga.daily;
+  const S = (cs, p) => rows.filter(r => r[0] >= (p ? R.ps : R.s) && r[0] <= (p ? R.pe : R.e) && cs.includes(kwCh(r[1]))).reduce((a, r) => a + r[2], 0);
+  const nv = S(['nv']), nvp = S(['nv'], 1), na = S(['nva']), gg = S(['gg']), ggp = S(['gg'], 1), ga = S(['gga']), all = S(KW_CH.map(x => x[0])), se = S(KW_SE);
+  const P = x => R.hasPrev ? x : '';
+  const g = k.google || {}, q = (g.queries || []).slice().sort((a, b) => b[1] - a[1] || b[2] - a[2]);
+  const nvP = ((k.naver && k.naver.p30) || []).slice().sort((a, b) => b[2] - a[2]);
+  const ins = ['검색으로 들어와 웹서식을 본 사용자 <b>' + fmt(se) + '명</b> (전체 ' + pc1(se, all) + ') · 네이버 검색 ' + fmt(nv) + P(chg(nv, nvp)) + ' · 네이버 광고 ' + fmt(na) + ' · 구글 검색 ' + fmt(gg) + P(chg(gg, ggp)) + ' · 구글 광고 ' + fmt(ga)];
+  if (q.length) ins.push('구글 검색어 <b>' + fmt(q.length) + '개</b> · 노출 많은 검색어 <b>' + esc(q.slice().sort((a, b) => b[2] - a[2])[0][0]) + '</b>' + (q[0][1] ? ' · 클릭 1위 <b>' + esc(q[0][0]) + '</b> ' + fmt(q[0][1]) + '회' : ' · 아직 클릭으로 이어진 검색어 없음'));
+  if (k.naver) ins.push('네이버 검색 결과에서 웹서식 페이지 클릭 (30일) <b>' + fmt(nvP.reduce((a, r) => a + r[2], 0)) + '회</b>' + (nvP[0] ? ' · ' + esc(kwName(nvP[0][1])) + ' ' + fmt(nvP[0][2]) + '회' : '') + ' · 40종 중 ' + nvP.length + '종');
+  const act = [];
+  const hi = (g.byPage || []).filter(r => r[4] >= 5 && r[6] > 10).sort((a, b) => b[4] - a[4])[0];
+  if (hi) act.push('구글 「' + esc(hi[2]) + '」 노출 ' + fmt(hi[4]) + '회인데 순위 ' + hi[6] + '위 → ' + esc(kwName(hi[1])) + ' 제목·설명에 이 검색어를 넣기');
+  const miss = ((k.naver && k.naver.serp && k.naver.serp.rows) || []).filter(r => r[1] === 'name' && !r[5].includes(r[2]));
+  if (miss.length) act.push('네이버에서 웹서식 이름으로 검색해도 안 보이는 서식 ' + miss.length + '종 → 서치어드바이저 웹 페이지 수집 요청');
+  if (na > nv * 2) act.push('네이버 유입이 광고 위주 (광고 ' + fmt(na) + ' vs 검색 ' + fmt(nv) + ') → 자연 검색용 제목·본문 키워드 보강');
+  return { label: R.label + (R.hasPrev ? ' · 지난주 대비' : ''), ins, act: act.slice(0, 4) };
+}
+function dashWfkw(k, it) {
+  const range = k && k.range ? `${D0(k.range.start)} ~ ${D0(k.range.end)}` : '2026.11.19 ~';
+  if (!k || !k.ga) return `<p class="upd" style="margin-bottom:10px">기간 ${range}</p><div class="empty">아직 데이터가 없어요. 매일 오후 5시에 들어와요.</div>`;
+  const A = kwAgg(k), g = k.google || null, n = k.naver || null;
+  const gq = ((g && g.queries) || []).slice().sort((a, b) => b[1] - a[1] || b[2] - a[2]);
+  const gClick = ((g && g.pages) || []).reduce((a, r) => a + r[2], 0), gImp = ((g && g.pages) || []).reduce((a, r) => a + r[3], 0);
+  const nP = ((n && n.p30) || []).slice().sort((a, b) => b[2] - a[2]), nClick = nP.reduce((a, r) => a + r[2], 0);
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="l">검색으로 들어온 사용자</div><div class="v">${fmt(A.se)}<small>명</small></div><div class="s">웹서식 조회 사용자의 ${pct(A.se, A.all)}</div></div>
+    <div class="kpi hl"><div class="l">네이버</div><div class="v">${fmt(A.G('nv').view)}<small>명</small></div><div class="s">검색 · 광고 ${fmt(A.G('nva').view)}명</div></div>
+    <div class="kpi hl"><div class="l">구글</div><div class="v">${fmt(A.G('gg').view)}<small>명</small></div><div class="s">검색 · 광고 ${fmt(A.G('gga').view)}명</div></div>
+    <div class="kpi hl"><div class="l">구글 검색어 (서치콘솔)</div><div class="v">${g ? fmt(gq.length) : '-'}<small>개</small></div><div class="s">${g ? `클릭 ${fmt(gClick)} · 노출 ${fmt(gImp)} · ~${D0(g.range.end)}` : '서치콘솔 미수집'}</div></div>
+    <div class="kpi"><div class="l">네이버 검색 클릭 (30일)</div><div class="v">${n ? fmt(nClick) : '-'}<small>회</small></div><div class="s">${n ? `서치어드바이저 · ${nP.length}종 · ~${D0(n.latest)}` : '서치어드바이저 미수집'}</div></div></div>`;
+  const top = (rows, cols, n = 10) => rows.length ? `<table><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.slice(0, n).map(r => `<tr>${r.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '<p class="nod">아직 데이터 없음</p>';
+  const scroll = h => `<div style="max-height:372px;overflow:auto">${h}</div>`;
+  const barTd = (v, mx) => `<span class="bar" style="width:${mx ? Math.max(4, Math.round(v / mx * 70)) : 0}px"></span>${fmt(v)}`;
+  // 구글 검색어 × 웹서식
+  const bp = ((g && g.byPage) || []).slice().sort((a, b) => b[3] - a[3] || b[4] - a[4]);
+  const bmx = Math.max(0, ...bp.map(r => r[4]));
+  const gRows = bp.map(r => [`${esc(r[2])}<small>${esc(kwName(r[1]))}</small>`, fmt(r[3]), barTd(r[4], bmx), r[5] ? r[5].toFixed(1) + '%' : '-', r[6] ? r[6].toFixed(1) : '-']);
+  // 광고·주소 키워드 (utm_term)
+  const tm = {}; ((k.ga.term) || []).forEach(r => { if (!r[0] || /^\((not set|not provided)\)$/.test(r[0])) return; const key = r[0] + '|' + r[1]; tm[key] = (tm[key] || 0) + r[2]; });
+  const tRows = Object.entries(tm).sort((a, b) => b[1] - a[1]).map(([kk, v]) => { const [t, s] = kk.split('|'); return [`${esc(t)}<small>${esc(s)}</small>`, fmt(v)]; });
+  // 검색엔진별 흐름
+  const flow = KW_CH.filter(([c]) => A.ch[c]).map(([c, l]) => { const x = A.G(c); return [`<i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${KW_CH.find(y => y[0] === c)[2]};margin-right:6px"></i>${esc(l)}`, fmt(x.view), fmt(x.select), fmt(x.download), fmt(x.purchase)]; });
+  // 웹서식별 검색 유입
+  const fm = {}; ((k.ga.form) || []).forEach(r => { const c = kwCh(r[2]); if (!KW_SE.includes(c)) return; const id = r[0]; fm[id] = fm[id] || { n: r[1], nv: 0, nva: 0, gg: 0, gga: 0, et: 0 }; fm[id][['nv', 'nva', 'gg', 'gga'].includes(c) ? c : 'et'] += r[3]; });
+  const fRows = Object.entries(fm).map(([id, v]) => [v, v.nv + v.nva + v.gg + v.gga + v.et]).sort((a, b) => b[1] - a[1]).map(([v, t]) => [esc(kwName(v.n)), fmt(v.nv), fmt(v.nva), fmt(v.gg), fmt(v.gga), fmt(v.et), `<b>${fmt(t)}</b>`]);
+  // 네이버: 페이지별 클릭 + 이름 검색 노출
+  const nRows = nP.map(r => [esc(kwName(r[1])), fmt(r[2]), fmt(r[3]), r[4] + '%', r[5]]);
+  const sr = ((n && n.serp && n.serp.rows) || []);
+  const nameRows = sr.filter(r => r[1] === 'name').map(r => [esc(r[0]), r[5].includes(r[2]) ? '<b style="color:#12a150">보임</b>' : '<span style="color:#98a1ad">안 보임</span>', r[5].filter(x => x !== r[2]).length ? fmt(r[5].filter(x => x !== r[2]).length) + '종' : '-']);
+  const seen = nameRows.filter(r => /보임<\/b>/.test(r[1])).length;
+  const siteRows = sr.filter(r => r[1] === 'site').sort((a, b) => b[3] - a[3]).map(r => [esc(r[0]), fmt(r[3]), fmt(r[4]), r[5].length ? '<b style="color:#12a150">' + r[5].length + '종 보임</b>' : '<span style="color:#98a1ad">안 보임</span>']);
+  // GTM v49 검색 결과에서 바로 들어온 진입
+  const em = {}; ((k.ga.ev) || []).forEach(r => { const l = KW_EVN[r[0]] || r[0]; em[l] = em[l] || [0, 0]; em[l][0] += r[3]; em[l][1] += r[4]; });
+  const eRows = Object.entries(em).sort((a, b) => b[1][0] - a[1][0]).map(([l, v]) => [esc(l), fmt(v[0]), fmt(v[1])]);
+  const efRows = ((k.ga.ev) || []).slice().sort((a, b) => b[3] - a[3]).map(r => [`${esc(kwName(r[2]))}<small>${esc(KW_EVN[r[0]] || r[0])}</small>`, fmt(r[3]), fmt(r[4])]);
+  window.__line = ((k.ga.daily) || []).map(r => [r[0], kwCh(r[1]), r[2]]);
+  window.__series = [[/^nv$/, '#03c75a', 2], [/^gg$/, '#2f6bff', 2], [/^nva$/, '#7bd99f', 2], [/^gga$/, '#9db8ff', 2]];
+  return `<p class="upd" style="margin-bottom:10px">기간 ${range} · 사용자는 기간 안 순 사용자 · 검색엔진은 GA4 세션 소스 기준(검색으로 시작한 방문 중 웹서식을 본 사용자, 다른 페이지로 들어와 이동한 경우 포함)</p>` + kpis +
+    `<div class="grid2">
+      <div class="box key"><h3>구글에서 어떤 검색어로 들어왔나 <span>서치콘솔 · 웹서식 페이지별</span></h3>${g ? scroll(top(gRows, ['검색어 · 웹서식', '클릭', '노출', 'CTR', '평균 순위'], 200)) : '<p class="nod">서치콘솔 데이터를 아직 못 받았어요</p>'}</div>
+      <div class="box key"><h3>네이버 검색 결과에서 클릭한 웹서식 <span>서치어드바이저 · 최근 30일</span></h3>${n ? top(nRows, ['웹서식', '클릭', '노출', 'CTR', '평균 순위'], 40) : '<p class="nod">서치어드바이저 데이터를 아직 못 받았어요</p>'}
+        <p class="bnote">네이버는 페이지별 검색어를 주지 않아요. 아래 「네이버 검색 노출 확인」에서 웹서식 이름·관련 검색어로 검색했을 때 웹서식이 보이는지 매일 확인해요.</p></div>
+    </div>
+    <div class="chart"><h3>일별 추이 <span>검색으로 들어와 웹서식을 본 사용자</span></h3><div class="lg">${[['#03c75a', '네이버 검색'], ['#2f6bff', '구글 검색'], ['#7bd99f', '네이버 광고'], ['#9db8ff', '구글 광고']].map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}</div><svg class="ln" id="ln"></svg></div>
+    <div class="grid2">
+      <div class="box key"><h3>검색엔진별 웹서식 이용 <span>사용자 · 결제는 건수</span></h3>${top(flow, ['유입', '조회', '웹서식 클릭', '내려받기', '결제'], 10)}</div>
+      <div class="box"><h3>광고 키워드 <span>주소에 키워드가 있는 유입 (utm_term)</span></h3>${scroll(top(tRows, ['키워드 · 소스', '사용자'], 100))}</div>
+    </div>
+    <div class="grid2" style="grid-template-columns:1fr"><div class="box"><h3>웹서식별 검색 유입 <span>사용자 · GA4 세션 소스</span></h3>${scroll(top(fRows, ['웹서식', '네이버 검색', '네이버 광고', '구글 검색', '구글 광고', '다음·빙', '합계'], 40))}</div></div>
+    <div class="grid2">
+      <div class="box"><h3>네이버 검색 노출 확인 · 웹서식 이름 <span>${n && n.serp ? D0(n.serp.date) + ' · ' + seen + '/' + nameRows.length + '종 보임' : ''}</span></h3>${scroll(top(nameRows, ['검색어', '그 웹서식', '다른 웹서식'], 40))}</div>
+      <div class="box"><h3>네이버 검색 노출 확인 · 관련 검색어 <span>excel.yesform.com 30일 검색어 중 웹서식 이름 단어 포함</span></h3>${scroll(top(siteRows, ['검색어', '사이트 클릭', '사이트 노출', '웹서식'], 30))}</div>
+    </div>
+    <div class="grid2">
+      <div class="box"><h3>검색 결과에서 바로 들어온 진입 <span>GTM 버전 49 · ${D0((k.evRange || {}).start || '2026-11-30')}~</span></h3>${eRows.length ? top(eRows, ['검색엔진', '사용자', '진입']) : '<p class="nod">11/30 측정 시작 · 다음 갱신부터 쌓여요</p>'}</div>
+      <div class="box"><h3>바로 들어온 웹서식 <span>웹서식 · 검색엔진</span></h3>${efRows.length ? scroll(top(efRows, ['웹서식', '사용자', '진입'], 80)) : '<p class="nod">아직 없어요</p>'}</div>
     </div>`;
 }
 function dashBody(d, it) {
