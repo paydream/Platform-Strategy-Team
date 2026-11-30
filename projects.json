@@ -59,6 +59,22 @@
               "href": "archive/20261130-110114-membership/멤버십개편_한눈에보기.html"
             }
           ]
+        },
+        {
+          "id": "20261130-171347-membership",
+          "label": "v4",
+          "title": "멤버십 개편 페이지",
+          "desc": "",
+          "created": "2026.11.30",
+          "folder": "archive/20261130-171347-membership",
+          "preview": "archive/20261130-171347-membership/멤버십개편_한눈에보기.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "멤버십개편_한눈에보기",
+              "href": "archive/20261130-171347-membership/멤버십개편_한눈에보기.html"
+            }
+          ]
         }
       ]
     },
