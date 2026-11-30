@@ -983,7 +983,7 @@
     {
       "date": "2026-11-19",
       "product": "yesform",
-      "title": "HTML서비스 웹서식 상세 조회 → 결제 연결 (등록링크 20건)",
+      "title": "HTML서비스 워크툴 상세 조회 → 결제 연결 (등록링크 20건)",
       "change": "추가",
       "method": "GTM",
       "events": [
@@ -992,7 +992,7 @@
       ],
       "requester": "오동성",
       "worker": "유영경",
-      "note": "콘텐츠 사업팀 트래커 「HTML서비스 제작리스트」 등록링크 20건(excel.yesform.com/xls/100421323~100421347) 상세 조회 시 webformat_view(webformat_id·webformat_name) + 30일 쿠키 yf_webformat_ref, 사용자 속성 webformat_viewer=Y. 쿠키 보유자 결제 시 webformat_purchase(거래ID·금액·상품·조회 후 경과일). 대상 목록은 GTM 변수 「CJS - webformat 대상 서식 목록」. GA4 맞춤 정의 8개 같은 날 등록, 탐색 분석 「웹서식(HTML서비스) 조회 → 결제」 생성.",
+      "note": "콘텐츠 사업팀 트래커 「HTML서비스 제작리스트」 등록링크 20건(excel.yesform.com/xls/100421323~100421347) 상세 조회 시 webformat_view(webformat_id·webformat_name) + 30일 쿠키 yf_webformat_ref, 사용자 속성 webformat_viewer=Y. 쿠키 보유자 결제 시 webformat_purchase(거래ID·금액·상품·조회 후 경과일). 대상 목록은 GTM 변수 「CJS - webformat 대상 서식 목록」. GA4 맞춤 정의 8개 같은 날 등록, 탐색 분석 「워크툴(HTML서비스) 조회 → 결제」 생성.",
       "basis": "GTM 게시",
       "gtm": {
         "container": "GTM-5GQJFRS",
@@ -1015,7 +1015,7 @@
     {
       "date": "2026-11-19",
       "product": "yesform",
-      "title": "웹서식 선택·내려받기 (상세 「바로 사용 > 웹서식」)",
+      "title": "워크툴 선택·내려받기 (상세 「바로 사용 > 워크툴」)",
       "change": "추가",
       "method": "GTM",
       "events": [
@@ -1024,7 +1024,7 @@
       ],
       "requester": "오동성",
       "worker": "유영경",
-      "note": "대상 20건 상세의 웹서식 버튼 클릭 시 webformat_select(webformat_result: download/login_required/limit), 내려받기 링크(dw_form.php)로 연결되면 webformat_download + 사용자 속성 webformat_downloader=Y + 30일 쿠키 yf_webformat_dl. webformat_purchase에 webformat_downloaded(Y/N) 추가. GA4 맞춤 정의 3개 같은 날 등록.",
+      "note": "대상 20건 상세의 워크툴 버튼 클릭 시 webformat_select(webformat_result: download/login_required/limit), 내려받기 링크(dw_form.php)로 연결되면 webformat_download + 사용자 속성 webformat_downloader=Y + 30일 쿠키 yf_webformat_dl. webformat_purchase에 webformat_downloaded(Y/N) 추가. GA4 맞춤 정의 3개 같은 날 등록.",
       "basis": "GTM 게시",
       "gtm": {
         "container": "GTM-5GQJFRS",
@@ -1047,7 +1047,7 @@
     {
       "date": "2026-11-19",
       "product": "yesform",
-      "title": "웹서식 경유 결제 기준 정교화 (막힘 → 결제 → 내려받기)",
+      "title": "워크툴 경유 결제 기준 정교화 (막힘 → 결제 → 내려받기)",
       "change": "수정",
       "method": "GTM",
       "events": [
@@ -1056,7 +1056,7 @@
       ],
       "requester": "오동성",
       "worker": "유영경",
-      "note": "v36·v37. 웹서식 경유 결제 = 웹서식 클릭이 막힌(비로그인/권한 부족) 뒤 결제(webformat_path=blocked_then_paid). 조회만 하고 결제는 viewed_only. webformat_block_result·webformat_block_days 추가. 내려받기는 webformat_download_type(direct 기존 권한 / after_payment 막힘→결제 후 / after_login / after_block) + webformat_paid_tx_id. 첫 결제 여부는 거래ID로 관리자 결제내역 대조 필요. v37은 login_required 판정 수정. GA4 맞춤 정의 5개 같은 날 등록.",
+      "note": "v36·v37. 워크툴 경유 결제 = 워크툴 클릭이 막힌(비로그인/권한 부족) 뒤 결제(webformat_path=blocked_then_paid). 조회만 하고 결제는 viewed_only. webformat_block_result·webformat_block_days 추가. 내려받기는 webformat_download_type(direct 기존 권한 / after_payment 막힘→결제 후 / after_login / after_block) + webformat_paid_tx_id. 첫 결제 여부는 거래ID로 관리자 결제내역 대조 필요. v37은 login_required 판정 수정. GA4 맞춤 정의 5개 같은 날 등록.",
       "basis": "GTM 게시",
       "gtm": {
         "container": "GTM-5GQJFRS",
@@ -1079,7 +1079,7 @@
     {
       "date": "2026-11-19",
       "product": "yesform",
-      "title": "웹서식 내려받기 클릭 확인 (페이지 유지·되돌아옴)",
+      "title": "워크툴 내려받기 클릭 확인 (페이지 유지·되돌아옴)",
       "change": "추가",
       "method": "GTM",
       "events": [
@@ -1087,7 +1087,7 @@
       ],
       "requester": "오동성",
       "worker": "유영경",
-      "note": "서버 다운로드 완료 신호가 없어 근사치. 내려받기 링크 클릭 후 4초간 상세 유지 = stayed(내려받기로 판단), 서버 안내 후 상세로 되돌아옴 = returned. 정확한 다운로드 수는 관리자 다운로드 통계와 대조. GA4 맞춤 정의 「웹서식 내려받기 확인」 같은 날 등록.",
+      "note": "서버 다운로드 완료 신호가 없어 근사치. 내려받기 링크 클릭 후 4초간 상세 유지 = stayed(내려받기로 판단), 서버 안내 후 상세로 되돌아옴 = returned. 정확한 다운로드 수는 관리자 다운로드 통계와 대조. GA4 맞춤 정의 「워크툴 내려받기 확인」 같은 날 등록.",
       "basis": "GTM 게시",
       "gtm": {
         "container": "GTM-5GQJFRS",
@@ -1105,7 +1105,7 @@
     {
       "date": "2026-11-20",
       "product": "yesform",
-      "title": "웹서식 경유 결제 확정 (결제 후 웹서식 내려받기)",
+      "title": "워크툴 경유 결제 확정 (결제 후 워크툴 내려받기)",
       "change": "추가",
       "method": "GTM",
       "events": [
@@ -1113,7 +1113,7 @@
       ],
       "requester": "오동성",
       "worker": "유영경",
-      "note": "웹서식 경유 결제 기준 확장: 대상 서식 상세를 본(또는 웹서식이 막힌) 사용자가 결제 후 돌아와 웹서식을 내려받으면 1건. webformat_conv_path(blocked: 막힘→결제→내려받기 / viewed: 조회→결제→내려받기), webformat_tx_id, webformat_paid_form_id, webformat_pay_to_download_min. 내려받기 유형에 after_view_payment 추가. 첫 결제 여부는 거래ID로 관리자 대조. GA4 맞춤 정의 3개 같은 날 등록.",
+      "note": "워크툴 경유 결제 기준 확장: 대상 서식 상세를 본(또는 워크툴이 막힌) 사용자가 결제 후 돌아와 워크툴을 내려받으면 1건. webformat_conv_path(blocked: 막힘→결제→내려받기 / viewed: 조회→결제→내려받기), webformat_tx_id, webformat_paid_form_id, webformat_pay_to_download_min. 내려받기 유형에 after_view_payment 추가. 첫 결제 여부는 거래ID로 관리자 대조. GA4 맞춤 정의 3개 같은 날 등록.",
       "basis": "GTM 게시",
       "gtm": {
         "container": "GTM-5GQJFRS",
@@ -1162,7 +1162,7 @@
     {
       "date": "2026-11-23",
       "product": "yesform",
-      "title": "웹서식 측정 대상 서식 추가 (No.21~40, 총 40건)",
+      "title": "워크툴 측정 대상 서식 추가 (No.21~40, 총 40건)",
       "change": "수정",
       "method": "GTM",
       "events": [
@@ -1192,7 +1192,7 @@
     {
       "date": "2026-11-30",
       "product": "yesform",
-      "title": "웹서식 검색 유입 키워드 (webformat_search_*)",
+      "title": "워크툴 검색 유입 키워드 (webformat_search_*)",
       "change": "추가",
       "method": "GTM",
       "events": [
@@ -1205,7 +1205,7 @@
       ],
       "requester": "오동성",
       "worker": "유영경",
-      "note": "웹서식 40종 상세(excel.yesform.com/xls/)에 네이버·구글·다음·빙 검색 결과에서 바로 들어온 진입을 서식·세션당 1회 기록(리퍼러 기준, 광고는 n_media·NaPm·gclid). 매개변수 webformat_id·webformat_name·search_term. 네이버·구글은 검색어를 넘기지 않아 자연 검색 키워드는 구글 서치콘솔(웹서식 페이지별 검색어)·네이버 서치어드바이저(페이지별 클릭·노출)로 보완해 성과 측정 「웹서식 유입 키워드」에 매일 쌓음.",
+      "note": "워크툴 40종 상세(excel.yesform.com/xls/)에 네이버·구글·다음·빙 검색 결과에서 바로 들어온 진입을 서식·세션당 1회 기록(리퍼러 기준, 광고는 n_media·NaPm·gclid). 매개변수 webformat_id·webformat_name·search_term. 네이버·구글은 검색어를 넘기지 않아 자연 검색 키워드는 구글 서치콘솔(워크툴 페이지별 검색어)·네이버 서치어드바이저(페이지별 클릭·노출)로 보완해 성과 측정 「워크툴 유입 키워드」에 매일 쌓음.",
       "basis": "GTM 게시",
       "gtm": {
         "container": "GTM-5GQJFRS",
@@ -1219,6 +1219,30 @@
         }
       ],
       "id": "re487cae"
+    },
+    {
+      "date": "2026-11-30",
+      "product": "yesform",
+      "title": "웹서식 → 워크툴 명칭 변경",
+      "change": "수정",
+      "method": "GTM",
+      "events": [],
+      "requester": "유영경",
+      "worker": "유영경",
+      "note": "서비스 명칭 변경에 맞춰 GTM 태그 11개·트리거 10개·폴더 1개 이름, GA4 맞춤 측정기준 20개 이름·설명, GA4 탐색 「워크툴(HTML서비스) 조회 → 결제」 이름·탭 2개를 「워크툴」로 변경. 이벤트 이름(webformat_*)과 매개변수는 그대로라 기존 데이터와 이어짐.",
+      "basis": "GTM 게시",
+      "gtm": {
+        "container": "GTM-5GQJFRS",
+        "version": 50
+      },
+      "log": [
+        {
+          "date": "2026-11-30",
+          "by": "유영경",
+          "text": "기록 추가"
+        }
+      ],
+      "id": "r1191e03"
     }
   ],
   "gtmNotes": {
@@ -1334,6 +1358,13 @@
     },
     "GTM-5GQJFRS:49": {
       "requester": "오동성",
+      "worker": "유영경",
+      "note": "",
+      "by": "유영경",
+      "date": "2026-11-30"
+    },
+    "GTM-5GQJFRS:50": {
+      "requester": "유영경",
       "worker": "유영경",
       "note": "",
       "by": "유영경",
