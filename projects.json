@@ -8,7 +8,7 @@
       "category": "멤버십 개편",
       "desc": "",
       "created": "2026.11.26",
-      "updated": "2026.11.27",
+      "updated": "2026.11.30",
       "hidden": false,
       "final": null,
       "versions": [
@@ -41,6 +41,22 @@
             {
               "label": "멤버십개편_한눈에보기",
               "href": "archive/20261127-164621-membership/멤버십개편_한눈에보기.html"
+            }
+          ]
+        },
+        {
+          "id": "20261130-110114-membership",
+          "label": "v3",
+          "title": "멤버십 개편 페이지",
+          "desc": "",
+          "created": "2026.11.30",
+          "folder": "archive/20261130-110114-membership",
+          "preview": "archive/20261130-110114-membership/멤버십개편_한눈에보기.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "멤버십개편_한눈에보기",
+              "href": "archive/20261130-110114-membership/멤버십개편_한눈에보기.html"
             }
           ]
         }
