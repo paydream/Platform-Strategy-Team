@@ -725,7 +725,7 @@ const PM_COL = { '신용카드': '#2f6bff', '카카오페이': '#f5c400', 'Npay'
 const pmName = m => m === 'Npay' ? '네이버페이' : m === '기타' ? '기타 (관리자 수동)' : (m || '확인 안 됨');
 function payMethodSection(pm) {
   if (!D.payments || !D.payments.some(p => p[6] != null)) return '';
-  const list = paysIn(SEL.s, SEL.e), prev = pm ? paysIn(pm.s, pm.e) : [];
+  const list = paysIn(SEL.s, SEL.e), prev = pm ? paysIn(pm.s || mStart(pm), pm.e || pm.end) : [];
   const grp = l => { const o = {}; l.forEach(p => { const k = p[6] || ''; const x = (o[k] = o[k] || [0, 0]); x[0]++; x[1] += p[2]; }); return o; };
   const G = grp(list), GP = grp(prev), tot = list.length, amt = list.reduce((a, p) => a + p[2], 0);
   const keys = [...new Set([...Object.keys(G), ...Object.keys(GP)])].sort((a, b) => ((G[b] || [0])[0] - (G[a] || [0])[0]) || ((GP[b] || [0])[0] - (GP[a] || [0])[0]));
@@ -735,8 +735,8 @@ function payMethodSection(pm) {
     return `<div class="pmr"><b>${esc(pmName(k))}</b>
       <div class="pmb"><i style="width:${(n / mx * 100).toFixed(1)}%;background:${c}"></i></div>
       <span class="pmv"><b>${fmt(n)}건</b> · ${tot ? pctTxt(n / tot * 100) : '-'} · ${won(a)}</span>
-      <span class="pmp">${pm ? `이전 7일 ${fmt(pn)}건` : ''}</span></div>`; };
-  return `<section class="blk"><h2>결제수단별 결제 <small>관리자 결제 목록 · ${dRange(SEL.s, SEL.e)}</small></h2>
+      <span class="pmp">${pm ? `${CMP.short} ${fmt(pn)}건` : ''}</span></div>`; };
+  return `<section class="blk"><h2>결제수단별 결제 <small>관리자 결제 목록 · ${view === 'month' ? (month === 'q3' ? q3Label(Q3()) : mLabel(D.months.find(x => x.m === month))) : dRange(SEL.s, SEL.e)}</small></h2>
     <div class="card"><div class="hd"><b>결제수단별 건수</b><span>${fmt(tot)}건 · ${won(amt)}</span></div>
       <div class="pmc">${keys.map(row).join('')}</div></div></section>`;
 }
@@ -816,7 +816,7 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
 
   ${REP ? '' : trendTables('sign')}
 
-  ${view === 'week' ? payMethodSection(pm) : ''}`;
+  ${view === 'week' || REP ? payMethodSection(pm) : ''}`; // 결제수단별: 주간·월간(최근 3개월 포함) 맨 아래 (2026-12-01)
 }
 
 // 월보고서 「월간 인사이트」·「액션 플랜」 직접 수정 — 저장: /api/stats?notes=sign (api/_signnotes.js, 암호화 파일) — 2026-11-26
