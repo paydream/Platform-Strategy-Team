@@ -218,6 +218,11 @@
   .scroll.vlim{max-height:646px;overflow-y:auto} /* 표 10줄 정도만 보이고 나머지는 스크롤 */
   .scroll.vlim thead th{position:sticky;top:0;z-index:1}
   /* 싸인 월보고서 그래프·접기 (2026-11-27) */
+  .pmc{padding:16px 18px;display:flex;flex-direction:column;gap:12px} /* 결제수단별 막대 (주간) */
+  .pmr{display:grid;grid-template-columns:150px minmax(0,1fr) 220px 110px;gap:14px;align-items:center;font-size:14px}
+  .pmr > b{font-weight:600}.pmb{height:16px;background:#f2f4f6;border-radius:5px;overflow:hidden}.pmb i{display:block;height:100%;border-radius:5px;min-width:2px}
+  .pmv{color:var(--sub);white-space:nowrap}.pmv b{color:var(--text)}.pmp{font-size:12px;color:var(--faint);text-align:right;white-space:nowrap}
+  @media (max-width:720px){.pmr{grid-template-columns:100px 1fr}.pmv,.pmp{grid-column:2}}
   .scroll.vlim5{max-height:274px;overflow-y:auto} /* 유입 채널: 상위 5줄만 보이고 나머지는 스크롤 */
   .scroll.vlim5 thead th{position:sticky;top:0;z-index:1}
   .hbc{padding:14px 18px 16px;display:flex;flex-direction:column;gap:16px}
@@ -715,6 +720,26 @@ function paySection(pay, rep) {
         <tbody>${g.map(([k, [n, a]]) => { const tn = trialN(list.filter(p => p[3] === k)); return `<tr><td class="name">${esc(k)}${srcTi('pay', k)}</td><td>${fmt(n)}건</td><td>${shareCell(n, tot, max)}</td><td>${won(a)}</td>${PAY_TRIAL && D.trial && D.trial.tp ? `<td class="${tn ? '' : 'muted'}">${fmt(tn)}건</td>` : ''}</tr>`; }).join('')}</tbody></table></div></div>
     </div>${note}</section>`;
 }
+// 결제수단별 그래프 (싸인 주간 보기 맨 아래, 2026-12-01 사용자 요청): 관리자 결제 성공 목록의 결제수단(D.payments[6])
+const PM_COL = { '신용카드': '#2f6bff', '카카오페이': '#f5c400', 'Npay': '#03c75a', '네이버페이': '#03c75a', '기타': '#c9ced6' };
+const pmName = m => m === 'Npay' ? '네이버페이' : m === '기타' ? '기타 (관리자 수동)' : (m || '확인 안 됨');
+function payMethodSection(pm) {
+  if (!D.payments || !D.payments.some(p => p[6] != null)) return '';
+  const list = paysIn(SEL.s, SEL.e), prev = pm ? paysIn(pm.s, pm.e) : [];
+  const grp = l => { const o = {}; l.forEach(p => { const k = p[6] || ''; const x = (o[k] = o[k] || [0, 0]); x[0]++; x[1] += p[2]; }); return o; };
+  const G = grp(list), GP = grp(prev), tot = list.length, amt = list.reduce((a, p) => a + p[2], 0);
+  const keys = [...new Set([...Object.keys(G), ...Object.keys(GP)])].sort((a, b) => ((G[b] || [0])[0] - (G[a] || [0])[0]) || ((GP[b] || [0])[0] - (GP[a] || [0])[0]));
+  if (!keys.length) return `<section class="blk"><h2>결제수단별 결제</h2><div class="card"><p class="pempty">이 기간에는 결제가 없어요.</p></div></section>`;
+  const mx = Math.max(1, ...keys.map(k => Math.max((G[k] || [0])[0], (GP[k] || [0])[0])));
+  const row = k => { const [n, a] = G[k] || [0, 0], pn = (GP[k] || [0])[0], c = PM_COL[k] || '#8b95a1';
+    return `<div class="pmr"><b>${esc(pmName(k))}</b>
+      <div class="pmb"><i style="width:${(n / mx * 100).toFixed(1)}%;background:${c}"></i></div>
+      <span class="pmv"><b>${fmt(n)}건</b> · ${tot ? pctTxt(n / tot * 100) : '-'} · ${won(a)}</span>
+      <span class="pmp">${pm ? `이전 7일 ${fmt(pn)}건` : ''}</span></div>`; };
+  return `<section class="blk"><h2>결제수단별 결제 <small>관리자 결제 목록 · ${dRange(SEL.s, SEL.e)}</small></h2>
+    <div class="card"><div class="hd"><b>결제수단별 건수</b><span>${fmt(tot)}건 · ${won(amt)}</span></div>
+      <div class="pmc">${keys.map(row).join('')}</div></div></section>`;
+}
 // 결제 출처 도넛 그래프 (싸인 월보고서, 2026-11-27): 상위 6개 + 나머지 「그 외」
 function payDonut() {
   const list = paysIn(SEL.s, SEL.e), g = srcGroup(list), tot = list.length, amt = list.reduce((a, p) => a + p[2], 0);
@@ -789,7 +814,9 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
 
   ${REP ? '' : chartBlk()}
 
-  ${REP ? '' : trendTables('sign')}`;
+  ${REP ? '' : trendTables('sign')}
+
+  ${view === 'week' ? payMethodSection(pm) : ''}`;
 }
 
 // 월보고서 「월간 인사이트」·「액션 플랜」 직접 수정 — 저장: /api/stats?notes=sign (api/_signnotes.js, 암호화 파일) — 2026-11-26
