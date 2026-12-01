@@ -1,0 +1,60 @@
+/* ==========================================================================
+   3D 그래픽 편집기 (2026-12-01) — 흰 바탕(라이트 모드) · 여백 4 의 배수
+   위: 도구 줄(높이 56, 화면 위에 고정 · 재생/멈춤 버튼 포함) · 가운데: 무대 + 오른쪽 조절 패널(폭 320) · 아래: 안내 줄(높이 32)
+   ========================================================================== */
+:root{color-scheme:light;--line:#EBEDEF;--text:#1D1F20;--sub:#888F95;--blue:#1B52ED;--stage:#F4F5F7}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#fff;color:var(--text);font-family:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif}
+body{display:flex;flex-direction:column;overflow:hidden}
+
+/* ---------- 도구 줄 ---------- */
+.bar{position:sticky;top:0;z-index:10;flex:0 0 56px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px;border-bottom:1px solid var(--line);background:#fff}
+.bar__left{display:flex;align-items:center;gap:12px;min-width:0}
+.bar__title{margin:0;font-size:16px;line-height:24px;font-weight:700;white-space:nowrap}
+.bar__title small{margin-left:8px;font-size:12px;line-height:16px;font-weight:500;color:var(--sub)}
+.bar__group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.bar__sep{width:1px;height:16px;margin:0 4px;background:#D0D4D7}
+.btn{height:32px;padding:0 12px;border:1px solid #D0D4D7;border-radius:8px;background:#fff;font:inherit;font-size:13px;line-height:30px;font-weight:600;color:var(--text);white-space:nowrap;cursor:pointer}
+.btn--icon{display:inline-flex;align-items:center;justify-content:center;width:32px;padding:0}
+.btn--icon img{display:block}
+.btn--dir{max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.btn:disabled{cursor:default;opacity:.6}
+.btn--primary{border-color:var(--blue);background:var(--blue);color:#fff}
+.btn.is-rec{border-color:#F04438;background:#F04438;color:#fff}
+.btn:focus-visible{outline:2px solid #7DA2FF;outline-offset:2px}
+
+/* ---------- 무대 + 패널 ---------- */
+.work{flex:1 1 auto;display:flex;min-height:0}
+.stage{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-width:0;background:var(--stage)}
+.stage__view{display:block;border-radius:16px;box-shadow:0 0 0 1px var(--line);touch-action:none;cursor:grab}
+.stage__view.is-drag{cursor:grabbing}
+.stage__drop{position:absolute;inset:16px;display:flex;align-items:center;justify-content:center;margin:0;border:2px dashed var(--blue);border-radius:16px;background:rgba(235,244,255,.85);font-size:16px;line-height:24px;font-weight:600;color:var(--blue);pointer-events:none}
+.stage__drop[hidden]{display:none}
+.stage__msg{margin:0;padding:24px;font-size:15px;line-height:24px;color:var(--text)}
+.panel{flex:0 0 320px;min-height:0;overflow-y:auto;border-left:1px solid var(--line);background:#fff}
+
+/* ---------- 아래 안내 줄 ---------- */
+.status{flex:0 0 32px;margin:0;padding:0 20px;border-top:1px solid var(--line);font-size:12px;line-height:31px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status__warn{color:#DC6803}
+
+/* ---------- 조절 패널 (lil-gui) 흰 바탕으로 ---------- */
+.panel .lil-gui{
+  --background-color:#FFFFFF; --text-color:#1D1F20; --title-background-color:#F4F5F7; --title-text-color:#1D1F20;
+  --widget-color:#EEF0F2; --hover-color:#E3E6EA; --focus-color:#DCE4FF; --number-color:#1B52ED; --string-color:#1B52ED;
+  --font-size:12px; --input-font-size:12px; --font-family:inherit; --font-family-mono:inherit;
+  --padding:4px; --spacing:4px; --widget-height:24px; --title-height:32px; --name-width:44%; --folder-indent:8px;
+  --scrollbar-width:4px;
+}
+.panel .lil-gui.root{width:100%;--width:100%;border:0}
+.panel .lil-gui .title{font-weight:700}
+.panel .lil-gui .controller.color .display{box-shadow:inset 0 0 0 1px #D0D4D7}   /* 흰색도 보이게 테두리 */
+.panel .lil-gui .controller.disabled{opacity:.4}
+.panel .lil-gui.root > .children > .lil-gui > .title{border-top:1px solid var(--line)}
+
+@media (max-width:860px){
+  body{overflow:auto}
+  .work{flex-direction:column}
+  .stage{flex:0 0 auto;min-height:360px;padding:16px 0}
+  .panel{flex:none;border-left:0;border-top:1px solid var(--line);overflow:visible}
+  .bar{flex:none;height:auto;min-height:56px;padding:8px 16px;flex-wrap:wrap}
+}

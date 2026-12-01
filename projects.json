@@ -2,6 +2,35 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261201-162711-3d",
+      "title": "3D 오브젝트 생성기",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.01",
+      "updated": "2026.12.01",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261201-162711-3d",
+          "label": "v1",
+          "title": "3D 오브젝트 생성기",
+          "desc": "",
+          "created": "2026.12.01",
+          "folder": "archive/20261201-162711-3d",
+          "preview": "archive/20261201-162711-3d/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261201-162711-3d/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261123-173640-design",
       "title": "[예스폼] 이용요금 디자인 시안",
       "team": "design",

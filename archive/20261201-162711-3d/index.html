@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>3D 그래픽 편집기</title>
+<!--
+  3D 그래픽 편집기 (2026-12-01)
+  · Figma 에서 그린 SVG 를 두께 있는 입체로 바꾸고, 색감 · 질감 · 각도 · 움직임을 슬라이더로 다듬는 작업 도구
+  · SVG 넣기: [SVG 열기] · 무대에 끌어다 놓기 · Figma 에서 Copy as SVG 후 Ctrl+V
+  · 위 도구 줄의 재생 · 멈춤 버튼: 멈추면 그 순간 그대로 멈춤 (끌어서 각도 바꾸기 · PNG 저장은 됨)
+  · 결과: [PNG 저장] · [APNG 저장] (움직이는 PNG) · [영상 저장] · [설정 저장] (설정 파일을 다시 불러오면 같은 모양)
+  · [저장 위치]: 폴더를 한 번 고르면 모든 저장이 그 폴더로 (안 고르면 다운로드 폴더)
+  · three.js r170 을 js/vendor 에 넣어 둠 — 인터넷에서 불러오는 것은 Pretendard 글꼴 하나뿐
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar__left">
+    <h1 class="bar__title">3D 그래픽 편집기<small>SVG → 입체</small></h1>
+    <button class="btn btn--icon" type="button" data-act="play" aria-label="멈춤" aria-pressed="false"><img src="images/ic-pause-16.svg" alt="" width="16" height="16" data-play-ic></button>
+  </div>
+  <div class="bar__group">
+    <button class="btn" type="button" data-act="open">SVG 열기</button>
+    <span class="bar__sep" aria-hidden="true"></span>
+    <button class="btn btn--primary" type="button" data-act="png">PNG 저장</button>
+    <button class="btn" type="button" data-act="apng">APNG 저장</button>
+    <button class="btn" type="button" data-act="rec">영상 저장</button>
+    <span class="bar__sep" aria-hidden="true"></span>
+    <button class="btn" type="button" data-act="save">설정 저장</button>
+    <button class="btn" type="button" data-act="load">설정 불러오기</button>
+    <button class="btn" type="button" data-act="reset">값 초기화</button>
+    <span class="bar__sep" aria-hidden="true"></span>
+    <button class="btn btn--dir" type="button" data-act="dir"><span data-dir-name>저장 위치: 다운로드</span></button>
+  </div>
+  <input type="file" accept=".svg,image/svg+xml" data-file-svg hidden>
+  <input type="file" accept=".json,application/json" data-file-json hidden>
+</header>
+
+<main class="work">
+  <section class="stage" data-stage aria-label="무대">
+    <canvas class="stage__view" data-view aria-label="3D 미리보기 — 끌면 각도가 바뀜"></canvas>
+    <p class="stage__drop" data-drop hidden>여기에 놓으면 불러와요 (SVG · 설정 파일)</p>
+    <p class="stage__msg" data-msg hidden></p>
+  </section>
+  <aside class="panel" data-panel aria-label="조절 패널"></aside>
+</main>
+
+<p class="status" data-status></p>
+
+<script src="js/vendor/three-lab.min.js"></script>
+<script src="js/vendor/upng.min.js"></script>
+<script src="js/vendor/polygon-clipping.min.js"></script>
+<script src="js/default-svg.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>
