@@ -720,6 +720,20 @@ function paySection(pay, rep) {
         <tbody>${g.map(([k, [n, a]]) => { const tn = trialN(list.filter(p => p[3] === k)); return `<tr><td class="name">${esc(k)}${srcTi('pay', k)}</td><td>${fmt(n)}건</td><td>${shareCell(n, tot, max)}</td><td>${won(a)}</td>${PAY_TRIAL && D.trial && D.trial.tp ? `<td class="${tn ? '' : 'muted'}">${fmt(tn)}건</td>` : ''}</tr>`; }).join('')}</tbody></table></div></div>
     </div>${note}</section>`;
 }
+// 서명 만들기 이용 (관리자 Dashboard 원그래프와 같은 값: 싸인·일반 도장·법인 도장 건수, D.sigMake.d 일별 합) — 주간·월간, 2026-12-01
+function sigMakeSection(pm) {
+  const S = D.sigMake; if (!S || !S.d) return '';
+  const sum = (s, e) => { const t = [0, 0, 0]; let n = 0; for (const [d, v] of Object.entries(S.d)) if (d >= s && d <= e) { v.forEach((x, i) => { t[i] += x; }); n++; } return n ? t : null; };
+  const cur = sum(SEL.s, SEL.e); if (!cur) return '';
+  const prev = pm ? sum(pm.s || mStart(pm), pm.e || pm.end) : null, tot = cur.reduce((a, b) => a + b, 0);
+  const COL = ['#6c3ce9', '#2f5be6', '#3f8f63'], R = 80, C = 2 * Math.PI * R; let off = 0;
+  const arcs = tot ? cur.map((n, k) => { const len = n / tot * C; const el = `<circle r="${R}" cx="100" cy="100" fill="none" stroke="${COL[k]}" stroke-width="34" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 100 100)"></circle>`; off += len; return el; }).join('') : '';
+  const lbl = view === 'month' ? (month === 'q3' ? q3Label(Q3()) : mLabel(D.months.find(x => x.m === month))) : dRange(SEL.s, SEL.e);
+  return `<section class="blk"><h2>서명 만들기 이용 <small>관리자 Dashboard · ${lbl}</small></h2>
+    <div class="card"><div class="hd"><b>종류별 만들기 건수</b><span>${fmt(tot)}건</span></div>
+      <div class="donut"><svg viewBox="0 0 200 200" role="img" aria-label="서명 만들기 이용 비중">${arcs}<text x="100" y="96" text-anchor="middle" font-size="26" font-weight="700" fill="#191f28">${fmt(tot)}건</text><text x="100" y="120" text-anchor="middle" font-size="12" fill="#6b7684">서명 만들기</text></svg>
+        <ul class="lgd">${S.labels.map((l, i) => `<li><i style="background:${COL[i]}"></i><span>${esc(l)}</span><b>${fmt(cur[i])}건 · ${tot ? pctTxt(cur[i] / tot * 100) : '-'}</b><em>${prev ? `${CMP.short} ${fmt(prev[i])}건` : ''}</em></li>`).join('')}</ul></div></div></section>`;
+}
 // 결제수단별 그래프 (싸인 주간 보기 맨 아래, 2026-12-01 사용자 요청): 관리자 결제 성공 목록의 결제수단(D.payments[6])
 const PM_COL = { '신용카드': '#2f6bff', '카카오페이': '#f5c400', 'Npay': '#03c75a', '네이버페이': '#03c75a', '기타': '#c9ced6' };
 const pmName = m => m === 'Npay' ? '네이버페이' : m === '기타' ? '기타 (관리자 수동)' : (m || '확인 안 됨');
@@ -815,6 +829,8 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
   ${REP ? '' : chartBlk()}
 
   ${REP ? '' : trendTables('sign')}
+
+  ${view === 'week' || REP ? sigMakeSection(pm) : ''}
 
   ${view === 'week' || REP ? payMethodSection(pm) : ''}`; // 결제수단별: 주간·월간(최근 3개월 포함) 맨 아래 (2026-12-01)
 }
