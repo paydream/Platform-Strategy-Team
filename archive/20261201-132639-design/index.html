@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>예스폼 · 개인화 모달 (연말연초 일정)</title>
+<!--
+  예스폼 개인화 모달 — 브리핑 모달 · 2단 · 월 탭형 (2026-12-01 · 오늘 12월 1일)
+  Figma: 싸인_디자인시스템 › 261201 55003:46331 (1905 × 904) — 처음 시안 261130 54994:52657 을 월 탭형으로 바꿈
+  · 왼쪽 머리(업무 일정 · N건 · 오늘 버튼 · 분야 칩) 55003:48542 로 업데이트 · 지난달 탭 뺌
+  · 탭 아래 '이번 달 꼭 챙길 일' 박스 — 261202 55008:48589 (주요 일정 55008:48620)
+  · 뒤 화면은 Figma 에 있는 예스폼 메인 화면 그림(images/bg-page.png) + 검정 40% 덮개
+  · 스타일 css/style.css · 동작 js/main.js · 일정별 오른쪽 내용 js/schedule-data.js · 그림 images/
+  · 인터넷에서 불러오는 것은 Pretendard 글꼴 하나뿐
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-modal">
+
+<!-- 뒤 화면 (예스폼 메인 · 그림) -->
+<div class="page" aria-hidden="true"></div>
+
+<!-- 개인화 모달 — 덮개 검정 40% · 모달 880 × 600 가운데 -->
+<div class="dim" data-modal>
+  <div class="modal-wrap">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <!-- 머리 56 — 파랑 그러데이션 -->
+      <header class="modal__head">
+        <h1 class="modal__title" id="modal-title">심현지님, 연말연초 일정을 미리 챙겨보세요</h1>
+        <button class="modal__close" type="button" aria-label="닫기" data-close><img src="images/ic-close-20.svg" width="20" height="20" alt=""></button>
+      </header>
+
+      <div class="modal__body">
+        <!-- 왼쪽 360 — 업무 일정 타임라인 -->
+        <div class="tl-panel">
+          <div class="tl-head">
+            <p class="tl-head__sum"><span class="tl-panel__title" role="heading" aria-level="2">업무 일정</span><i class="ic-dot" aria-hidden="true"></i><span class="tl-count" data-count>12건</span></p>
+            <button class="tl-go-today" type="button" data-go-today>오늘</button>
+          </div>
+          <div class="chips" role="group" aria-label="분야" data-chips>
+            <button class="chip is-on" type="button" aria-pressed="true" data-cat="all">전체</button>
+            <button class="chip" type="button" aria-pressed="false" data-cat="pay">급여·4대보험</button>
+            <button class="chip" type="button" aria-pressed="false" data-cat="hr">인사·노무</button>
+            <button class="chip" type="button" aria-pressed="false" data-cat="tax">세금 신고</button>
+            <button class="chip" type="button" aria-pressed="false" data-cat="ops">회사 운영</button>
+          </div>
+          <!-- 달 탭 312 × 46 — 이번 달부터 (지난달 없음) · 아래 목록을 스크롤하면 보이는 달로 탭이 바뀜 -->
+          <div class="tabs" data-tabs>
+            <div class="tabs__track" role="tablist" aria-label="달" data-tab-track>
+              <button class="tab is-on" type="button" role="tab" id="tab-12" aria-controls="tl-panel" aria-selected="true" tabindex="0" data-sec="sec-12">12월</button>
+              <button class="tab" type="button" role="tab" id="tab-1" aria-controls="tl-panel" aria-selected="false" tabindex="-1" data-sec="sec-1">2027년 1월</button>
+              <button class="tab" type="button" role="tab" id="tab-2" aria-controls="tl-panel" aria-selected="false" tabindex="-1" data-sec="sec-2">2월</button>
+              <button class="tab" type="button" role="tab" id="tab-3" aria-controls="tl-panel" aria-selected="false" tabindex="-1" data-sec="sec-3">3월</button>
+            </div>
+          </div>
+          <!-- 이번 달 꼭 챙길 일 (Figma "주요 일정" 55008:48620) — 탭 아래 · 켜진 탭 달마다 글이 바뀜 (js/schedule-data.js MONTH_ALERT) · 누르면 그 일정으로 이동 (새로 정함) -->
+          <div class="tl-alert-wrap" data-alert-wrap>
+            <button class="tl-alert" type="button" data-alert="m12-2"><span class="tl-alert__ic"><img src="images/ic-info-16.svg" width="16" height="16" alt=""></span><span class="tl-alert__text" data-alert-text>원천세 신고·납부 마감이 9일 남았어요</span></button>
+          </div>
+          <!-- 날짜 타임라인 — 12월 ~ 2027년 3월을 세로로 이어서 · 12월은 오늘 줄부터, 다음 달부터 머리 줄 -->
+          <div class="tl-scroll">
+            <ul class="tl" id="tl-panel" role="tabpanel" aria-label="업무 일정 타임라인" data-tl>
+              <li class="tl-anchor" id="sec-12" data-month="12" data-now aria-hidden="true"></li>
+              <li class="tl-row tl-row--today" data-month="12" data-cat="all"><span class="tl-date"><span class="tl-today">오늘</span></span><span class="tl-axis"><i class="tl-pulse"></i><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">12월 1일 (화)</span><i class="tl-dash"></i></span></li>
+              <li class="tl-row is-on" data-id="m12-1" data-month="12" data-cat="ops" aria-current="true" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">첫째 주</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">2027 달력 준비</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row" data-id="m12-2" data-month="12" data-cat="tax" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">10</b><span class="tl-date__w">목</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">원천세 신고</span><span class="badge badge--danger">D-9</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row" data-id="m12-3" data-month="12" data-cat="pay" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">10</b><span class="tl-date__w">목</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">4대보험료 납부</span><span class="badge badge--danger">D-9</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row" data-id="m12-4" data-month="12" data-cat="hr" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">10</b><span class="tl-date__w">목</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">4시간 근무 휴게 생략</span><span class="badge badge--info">법 개정</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row" data-id="m12-5" data-month="12" data-cat="ops" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">셋째 주</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">연말 카드·인사말 준비</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row" data-id="m12-6" data-month="12" data-cat="ops" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">셋째 주</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">종무식·성과 보고</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row" data-id="m12-7" data-month="12" data-cat="tax" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">15</b><span class="tl-date__w">화</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">종합부동산세 납부</span><span class="badge badge--danger">D-14</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row" data-id="m12-8" data-month="12" data-cat="pay" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">말</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">미사용 연차수당 정산</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row" data-id="m12-9" data-month="12" data-cat="hr" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">말</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">조직개편·인사발령</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row" data-id="m12-10" data-month="12" data-cat="pay" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">말</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">연말정산 일정 안내</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row" data-id="m12-11" data-month="12" data-cat="pay" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">말</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">새해 급여 요율 반영</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row" data-id="m12-12" data-month="12" data-cat="tax" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">31</b><span class="tl-date__w">목</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">지급명세서 제출</span><span class="badge badge--danger">D-30</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-month" id="sec-1" data-month="1"><span class="tl-month__name">1월</span><span class="tl-month__year">2027</span><i class="tl-month__line"></i></li>
+              <li class="tl-row is-later" data-id="m01-1" data-month="1" data-cat="pay" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">1</b><span class="tl-date__w">금</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">최저임금 10,700원</span><span class="badge badge--info">법 개정</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m01-2" data-month="1" data-cat="pay" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">1</b><span class="tl-date__w">금</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">국민연금 보험료 인상</span><span class="badge badge--info">법 개정</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m01-3" data-month="1" data-cat="pay" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">고시 후</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">2027 산재보험료율</span><span class="badge badge--gray">고시 대기</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m01-4" data-month="1" data-cat="hr" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">첫째 주</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">연봉계약 갱신</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m01-5" data-month="1" data-cat="ops" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">첫째 주</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">세무·마케팅 일정 정리</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m01-6" data-month="1" data-cat="hr" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">첫째 주</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">새해 연차 사용 계획</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m01-7" data-month="1" data-cat="tax" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">11</b><span class="tl-date__w">월</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">급여·상여 원천세 신고</span><span class="badge badge--blue">마감</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m01-8" data-month="1" data-cat="pay" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">11</b><span class="tl-date__w">월</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">4대보험료 납부</span><span class="badge badge--blue">마감</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m01-9" data-month="1" data-cat="pay" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">15</b><span class="tl-date__w">금</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">연말정산 자료 조회</span><span class="badge badge--blue">시작</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m01-10" data-month="1" data-cat="tax" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">16</b><span class="tl-date__w">토</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">자동차세 연납 신청</span><span class="badge badge--blue">시작</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m01-11" data-month="1" data-cat="ops" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">셋째 주</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">설 선물 준비</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m01-12" data-month="1" data-cat="tax" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">25</b><span class="tl-date__w">월</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">부가가치세 확정신고</span><span class="badge badge--blue">마감</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m01-13" data-month="1" data-cat="hr" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">28</b><span class="tl-date__w">목</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">산업안전보건법 개정</span><span class="badge badge--info">법 개정</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-month" id="sec-2" data-month="2"><span class="tl-month__name">2월</span><span class="tl-month__year">2027</span><i class="tl-month__line"></i></li>
+              <li class="tl-row is-later" data-id="m02-1" data-month="2" data-cat="tax" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">1</b><span class="tl-date__w">월</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">지급명세서 제출</span><span class="badge badge--blue">마감</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m02-2" data-month="2" data-cat="pay" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">둘째 주</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">연말정산 2월 급여 반영</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m02-3" data-month="2" data-cat="tax" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">10</b><span class="tl-date__w">수</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">원천세 신고</span><span class="badge badge--blue">마감</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m02-4" data-month="2" data-cat="pay" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">10</b><span class="tl-date__w">수</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">4대보험료 납부</span><span class="badge badge--blue">마감</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m02-5" data-month="2" data-cat="tax" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">10</b><span class="tl-date__w">수</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">사업장현황신고</span><span class="badge badge--blue">마감</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m02-6" data-month="2" data-cat="ops" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">중</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">연간 결산</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m02-7" data-month="2" data-cat="hr" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">중</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">상반기 채용 준비</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m02-8" data-month="2" data-cat="ops" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">말</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">정기주주총회 준비</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-month" id="sec-3" data-month="3"><span class="tl-month__name">3월</span><span class="tl-month__year">2027</span><i class="tl-month__line"></i></li>
+              <li class="tl-row is-later" data-id="m03-1" data-month="3" data-cat="tax" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">2</b><span class="tl-date__w">화</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">지급명세서 제출</span><span class="badge badge--blue">마감</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m03-2" data-month="3" data-cat="tax" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">10</b><span class="tl-date__w">수</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">원천세 신고</span><span class="badge badge--blue">마감</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m03-3" data-month="3" data-cat="pay" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">10</b><span class="tl-date__w">수</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">4대보험료 납부</span><span class="badge badge--blue">마감</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m03-4" data-month="3" data-cat="pay" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">10</b><span class="tl-date__w">수</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">건강보험 보수총액 신고</span><span class="badge badge--blue">마감</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m03-5" data-month="3" data-cat="pay" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">15</b><span class="tl-date__w">월</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">고용·산재 보수총액 신고</span><span class="badge badge--blue">마감</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m03-6" data-month="3" data-cat="ops" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">중</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">정기주주총회 개최</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m03-7" data-month="3" data-cat="hr" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__t">말</b></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">법정의무교육 계획</span><span class="badge badge--gray">권장</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+              <li class="tl-row is-later" data-id="m03-8" data-month="3" data-cat="tax" tabindex="0" role="button"><span class="tl-date"><b class="tl-date__d">31</b><span class="tl-date__w">수</span></span><span class="tl-axis"><i class="tl-dot"></i></span><span class="tl-kw"><span class="tl-kw__text">법인세 신고</span><span class="badge badge--blue">마감</span><span class="tl-arrow" aria-hidden="true">›</span></span></li>
+            </ul>
+            <i class="tl-fade tl-fade--top" data-fade-top hidden></i>
+            <i class="tl-fade tl-fade--bottom" data-fade-bottom></i>
+          </div>
+        </div>
+
+        <!-- 오른쪽 520 — 고른 일정 (처음엔 12월 첫 일정 · 3.2초마다 다음 일정으로 · 다른 줄을 누르면 js/schedule-data.js 내용으로 바뀜) -->
+        <div class="detail" data-detail-panel>
+          <div class="detail__sum">
+          <div class="detail__head">
+            <h2 class="detail__title" data-d-title>2027 달력 준비</h2>
+            <p class="detail__meta"><span data-d-cat>회사 운영</span><span class="badge badge--gray" data-d-badge>권장</span></p>
+          </div>
+          <dl class="info" data-d-info>
+            <div class="info__row"><dt>대상</dt><dd data-d-who>새해 일정을 나누는 모든 회사</dd></div>
+            <div class="info__row"><dt>일정</dt><dd data-d-when>12월 첫째 주</dd></div>
+            <div class="info__row"><dt>주요 내용</dt><dd data-d-what>공휴일 넣은 2027 달력 만들어 나누기</dd></div>
+          </dl>
+          </div>
+          <a class="blog" href="#" data-d-blog>
+            <span class="blog__label">블로그</span>
+            <span class="blog__text" data-d-blog-text>2027 달력 무료 서식, 팀 일정에 바로 쓰기</span>
+            <img class="blog__arrow" src="images/ic-arrow-short.svg" width="6" height="8" alt="">
+          </a>
+          <div class="rec">
+            <h3 class="rec__title">예스폼 추천 서식<span class="badge badge--blue">3</span></h3>
+            <ul class="rec__list" data-d-forms>
+              <li><a class="form-card" href="#"><span class="form-card__thumb"><span class="mock mock--xls"><b class="mock__title">2027 달력</b><i class="mock__body"></i></span></span><span class="form-card__name">2027 달력</span></a></li>
+              <li><a class="form-card" href="#"><span class="form-card__thumb"><span class="mock mock--doc"><b class="mock__title">2027 탁상 달력</b><i class="mock__body"></i></span></span><span class="form-card__name">2027 탁상 달력</span></a></li>
+              <li><a class="form-card" href="#"><span class="form-card__thumb"><span class="mock mock--xls"><b class="mock__title">연간 업무 일정표</b><i class="mock__body"></i></span></span><span class="form-card__name">연간 업무 일정표</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 모달 아래 8 — 오늘 다시 보지 않기 -->
+    <button class="modal-skip" type="button" data-close>오늘 다시 보지 않기<img src="images/ic-close-18.svg" width="18" height="18" alt=""></button>
+  </div>
+</div>
+
+<script src="js/schedule-data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
