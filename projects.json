@@ -40,6 +40,35 @@
             }
           ],
           "figma": "https://www.figma.com/design/79OJBydhmjvPkazTLdHVyX/%EC%9B%8C%ED%81%AC%ED%88%B4-%EC%8D%B8%EB%84%A4%EC%9D%BC-%EC%A0%9C%EC%9E%91-%EA%B0%80%EC%9D%B4%EB%93%9C?node-id=0-1"
+        },
+        {
+          "id": "20261201-133626-yesform-worktool-thumb-v2",
+          "label": "v2 · 메인 노출 목업 정리",
+          "title": "[예스폼] 워크툴 썸네일 제작 가이드",
+          "desc": "메인 목업을 탭 줄부터 첫 줄 카드까지로 다시 자르고, 실제 카드 크기(176px) 미리보기 정리",
+          "created": "2026.12.01",
+          "folder": "archive/20261201-133626-yesform-worktool-thumb-v2",
+          "preview": "archive/20261201-133626-yesform-worktool-thumb-v2/01-original/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "원본",
+              "href": "archive/20261201-133626-yesform-worktool-thumb-v2/01-original/index.html"
+            },
+            {
+              "label": "시안 1 · 타이틀 강조형",
+              "href": "archive/20261201-133626-yesform-worktool-thumb-v2/02-draft1/index.html"
+            },
+            {
+              "label": "시안 2 · 기능 체크 리스트",
+              "href": "archive/20261201-133626-yesform-worktool-thumb-v2/03-draft2/index.html"
+            },
+            {
+              "label": "시안 3 · 다크 배경",
+              "href": "archive/20261201-133626-yesform-worktool-thumb-v2/04-draft3/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/79OJBydhmjvPkazTLdHVyX/%EC%9B%8C%ED%81%AC%ED%88%B4-%EC%8D%B8%EB%84%A4%EC%9D%BC-%EC%A0%9C%EC%9E%91-%EA%B0%80%EC%9D%B4%EB%93%9C?node-id=0-1"
         }
       ]
     },
