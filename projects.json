@@ -69,6 +69,35 @@
             }
           ],
           "figma": "https://www.figma.com/design/79OJBydhmjvPkazTLdHVyX/%EC%9B%8C%ED%81%AC%ED%88%B4-%EC%8D%B8%EB%84%A4%EC%9D%BC-%EC%A0%9C%EC%9E%91-%EA%B0%80%EC%9D%B4%EB%93%9C?node-id=0-1"
+        },
+        {
+          "id": "20261201-134858-yesform-worktool-thumb-v3",
+          "label": "v3 · 하단 텍스트 배치 · 시안 1·2 네이비, 시안 3 퍼블리 스타일",
+          "title": "[예스폼] 워크툴 썸네일 제작 가이드",
+          "desc": "Update 배지·찜 아이콘에 가리지 않도록 세 시안 모두 텍스트를 하단으로 이동. 시안 1·2는 청록·주황 → 네이비·하늘색, 시안 3은 퍼블리 스타일(다크·보라)",
+          "created": "2026.12.01",
+          "folder": "archive/20261201-134858-yesform-worktool-thumb-v3",
+          "preview": "archive/20261201-134858-yesform-worktool-thumb-v3/01-original/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "원본",
+              "href": "archive/20261201-134858-yesform-worktool-thumb-v3/01-original/index.html"
+            },
+            {
+              "label": "시안 1 · 하단 텍스트 + 기능 칩",
+              "href": "archive/20261201-134858-yesform-worktool-thumb-v3/02-draft1/index.html"
+            },
+            {
+              "label": "시안 2 · 하단 텍스트 + 기능 리스트",
+              "href": "archive/20261201-134858-yesform-worktool-thumb-v3/03-draft2/index.html"
+            },
+            {
+              "label": "시안 3 · 퍼블리 스타일",
+              "href": "archive/20261201-134858-yesform-worktool-thumb-v3/04-draft3/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/79OJBydhmjvPkazTLdHVyX/%EC%9B%8C%ED%81%AC%ED%88%B4-%EC%8D%B8%EB%84%A4%EC%9D%BC-%EC%A0%9C%EC%9E%91-%EA%B0%80%EC%9D%B4%EB%93%9C?node-id=0-1"
         }
       ]
     },
