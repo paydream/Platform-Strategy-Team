@@ -495,8 +495,8 @@ function dashWfkw(k, it) {
       <div class="kpi hl"><div class="l">구글 검색어</div><div class="v">${g ? fmt(C.g) : '-'}<small>개</small></div><div class="s">${g ? `${D0(g.range.start)} ~ ${D0(g.range.end)} · 구글 서치콘솔` : '아직 수집 전'}</div></div>
       <div class="kpi hl"><div class="l">네이버 검색어</div><div class="v">${n ? fmt(C.n) : '-'}<small>개</small></div><div class="s">${n ? `최근 30일 (~${D0(n.latest)}) · 네이버 서치어드바이저` : '아직 수집 전'}</div></div></div>
     <div class="grid2">
-      <div class="box key"><h3>구글 <span>검색어 · 워크툴</span></h3>${top(gRows, ['검색어', '클릭', '노출', '평균 순위'])}</div>
-      <div class="box key"><h3>네이버 <span>검색어 · 워크툴</span></h3>${top(nRows, ['검색어', '클릭', '노출', '평균 순위'])}</div>
+      <div class="box key"><h3>구글</h3>${top(gRows, ['검색어', '클릭', '노출', '평균 순위'])}</div>
+      <div class="box key"><h3>네이버</h3>${top(nRows, ['검색어', '클릭', '노출', '평균 순위'])}</div>
     </div>`;
 }
 function dashBody(d, it) {
