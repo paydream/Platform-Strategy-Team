@@ -1,0 +1,24 @@
+/* ==========================================================================
+   시안02 전용 — Figma 싸인_디자인시스템 › 261202 55008:48589 (2026-12-02)
+   · 시안01(css/style.css)과 다른 부분만 적음 — 앞에 [data-sian-on="2"] 를 붙여 시안01 에는 영향 없음
+     (js/sian-bar.js 가 html 에 data-sian-on="1" / "2" 를 붙임)
+   · 머리(제목 · 닫기)와 모달 아래 '오늘 다시 보지 않기'는 없음 → 모달 맨 아래 버튼 두 개 (HTML data-sian="2")
+   ========================================================================== */
+
+/* 달 탭 (tab/resource 높이 40) — 312 × 40 · 첫 탭(12월)만 좌우 8 · 15 / 15 SemiBold */
+[data-sian-on="2"] .tabs,
+[data-sian-on="2"] .tabs__track{height:40px}
+[data-sian-on="2"] .tab{height:40px;font-size:15px;line-height:15px}
+[data-sian-on="2"] .tab:first-child{padding:10px 8px}
+
+/* 이번 달 꼭 챙길 일 (Figma "주요 일정" 55008:48620) — 가운데 정렬 · 바탕 #E7F8ED 80% · icon/info 16 */
+[data-sian-on="2"] .tl-alert{justify-content:center;background:rgba(231,248,237,.8)}
+
+/* 아래 버튼 (Figma Modal/bottom 55025:50260) — 880 × 50 · 두 버튼 440 씩 · 좌우 16 · 16 / 22 Medium
+   · 왼쪽 '오늘 다시 보지 않기' #EBEDEF + #888F95 · 오른쪽 '확인' #1B52ED + 흰 글자 · 두 버튼 모두 모달을 닫음
+   · 아래 모서리 10 은 모달이 잘라 줌 · 부품(btn h56 r0)에 hover 변형이 없어 마우스 올림 모양 없음 */
+.modal-foot{flex:none;display:flex;height:50px}
+.modal-foot__btn{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-width:0;height:50px;margin:0;padding:0 16px;border:0;border-radius:0;
+  font-size:16px;line-height:22px;font-weight:500;white-space:nowrap;cursor:pointer}
+.modal-foot__btn--cancel{background:#EBEDEF;color:#888F95}
+.modal-foot__btn--ok{background:#1B52ED;color:#fff}

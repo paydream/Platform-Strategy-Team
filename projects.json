@@ -2,373 +2,13 @@
   "version": 2,
   "projects": [
     {
-      "id": "20261201-173625-12",
-      "title": "예스폼싸인 공지사항",
-      "team": "planning",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.01",
-      "updated": "2026.12.01",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261201-173625-12",
-          "label": "v1",
-          "title": "예스폼싸인 공지사항",
-          "desc": "",
-          "created": "2026.12.01",
-          "folder": "archive/20261201-173625-12",
-          "preview": "archive/20261201-173625-12/yesformsign_notice_2026-12 (3).html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "yesformsign_notice_2026-12 (3)",
-              "href": "archive/20261201-173625-12/yesformsign_notice_2026-12 (3).html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261126-170559-membership",
-      "title": "멤버십 개편 페이지",
-      "team": "planning",
-      "category": "멤버십 개편",
-      "desc": "",
-      "created": "2026.11.26",
-      "updated": "2026.12.01",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261126-171628-membership",
-          "label": "v3",
-          "title": "멤버십 개편 페이지",
-          "desc": "",
-          "created": "2026.11.26",
-          "folder": "archive/20261126-171628-membership",
-          "preview": "archive/20261126-171628-membership/멤버십개편_한눈에보기.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "멤버십개편_한눈에보기",
-              "href": "archive/20261126-171628-membership/멤버십개편_한눈에보기.html"
-            }
-          ]
-        },
-        {
-          "id": "20261127-164621-membership",
-          "label": "v2",
-          "title": "멤버십 개편 페이지",
-          "desc": "",
-          "created": "2026.11.27",
-          "folder": "archive/20261127-164621-membership",
-          "preview": "archive/20261127-164621-membership/멤버십개편_한눈에보기.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "멤버십개편_한눈에보기",
-              "href": "archive/20261127-164621-membership/멤버십개편_한눈에보기.html"
-            }
-          ]
-        },
-        {
-          "id": "20261130-110114-membership",
-          "label": "v3",
-          "title": "멤버십 개편 페이지",
-          "desc": "",
-          "created": "2026.11.30",
-          "folder": "archive/20261130-110114-membership",
-          "preview": "archive/20261130-110114-membership/멤버십개편_한눈에보기.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "멤버십개편_한눈에보기",
-              "href": "archive/20261130-110114-membership/멤버십개편_한눈에보기.html"
-            }
-          ]
-        },
-        {
-          "id": "20261130-171347-membership",
-          "label": "v4",
-          "title": "멤버십 개편 페이지",
-          "desc": "",
-          "created": "2026.11.30",
-          "folder": "archive/20261130-171347-membership",
-          "preview": "archive/20261130-171347-membership/멤버십개편_한눈에보기.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "멤버십개편_한눈에보기",
-              "href": "archive/20261130-171347-membership/멤버십개편_한눈에보기.html"
-            }
-          ]
-        },
-        {
-          "id": "20261201-172758-1201",
-          "label": "v5",
-          "title": "멤버십 개편 페이지",
-          "desc": "",
-          "created": "2026.12.01",
-          "folder": "archive/20261201-172758-1201",
-          "preview": "archive/20261201-172758-1201/멤버십개편_한눈에보기.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "멤버십개편_한눈에보기",
-              "href": "archive/20261201-172758-1201/멤버십개편_한눈에보기.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261123-173640-design",
-      "title": "[예스폼] 이용요금 디자인 시안",
-      "team": "design",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.11.23",
-      "updated": "2026.12.01",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261123-173640-design",
-          "label": "v1",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "",
-          "created": "2026.11.23",
-          "folder": "archive/20261123-173640-design",
-          "preview": "archive/20261123-173640-design/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261123-173640-design/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261123-174316-design",
-          "label": "v2",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "",
-          "created": "2026.11.23",
-          "folder": "archive/20261123-174316-design",
-          "preview": "archive/20261123-174316-design/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261123-174316-design/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261126-163752-design",
-          "label": "v3",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "",
-          "created": "2026.11.26",
-          "folder": "archive/20261126-163752-design",
-          "preview": "archive/20261126-163752-design/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261126-163752-design/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261130-173742-261130",
-          "label": "v4",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "",
-          "created": "2026.11.30",
-          "folder": "archive/20261130-173742-261130",
-          "preview": "archive/20261130-173742-261130/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261130-173742-261130/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261201-162436-261130",
-          "label": "v5",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "",
-          "created": "2026.12.01",
-          "folder": "archive/20261201-162436-261130",
-          "preview": "archive/20261201-162436-261130/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261201-162436-261130/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261201-163106-261130",
-          "label": "v6",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "",
-          "created": "2026.12.01",
-          "folder": "archive/20261201-163106-261130",
-          "preview": "archive/20261201-163106-261130/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261201-163106-261130/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261201-162711-3d",
-      "title": "3D 오브젝트 생성기",
-      "team": "design",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.01",
-      "updated": "2026.12.01",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261201-162711-3d",
-          "label": "v1",
-          "title": "3D 오브젝트 생성기",
-          "desc": "",
-          "created": "2026.12.01",
-          "folder": "archive/20261201-162711-3d",
-          "preview": "archive/20261201-162711-3d/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261201-162711-3d/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261201-133234-yesform-worktool-thumb",
-      "title": "[예스폼] 워크툴 썸네일 제작 가이드",
-      "team": "design",
-      "category": "웹 메인",
-      "desc": "워크툴 서식 썸네일(세금계산서 관리) 원본 재현과 시안 3종, 예스폼 메인 「바로쓰는 워크툴」 목록 노출 목업",
-      "created": "2026.12.01",
-      "updated": "2026.12.01",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261201-133234-yesform-worktool-thumb",
-          "label": "v1 · 원본 + 시안 3종 + 메인 노출 목업",
-          "title": "[예스폼] 워크툴 썸네일 제작 가이드",
-          "desc": "피그마 원본·시안 1~3을 710×1000으로 내보내고, 시안마다 예스폼 메인 워크툴 탭 첫 카드에 넣은 목업 추가",
-          "created": "2026.12.01",
-          "folder": "archive/20261201-133234-yesform-worktool-thumb",
-          "preview": "archive/20261201-133234-yesform-worktool-thumb/01-original/index.html",
-          "hidden": true,
-          "items": [
-            {
-              "label": "원본",
-              "href": "archive/20261201-133234-yesform-worktool-thumb/01-original/index.html"
-            },
-            {
-              "label": "시안 1 · 타이틀 강조형",
-              "href": "archive/20261201-133234-yesform-worktool-thumb/02-draft1/index.html"
-            },
-            {
-              "label": "시안 2 · 기능 체크 리스트",
-              "href": "archive/20261201-133234-yesform-worktool-thumb/03-draft2/index.html"
-            },
-            {
-              "label": "시안 3 · 다크 배경",
-              "href": "archive/20261201-133234-yesform-worktool-thumb/04-draft3/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/79OJBydhmjvPkazTLdHVyX/%EC%9B%8C%ED%81%AC%ED%88%B4-%EC%8D%B8%EB%84%A4%EC%9D%BC-%EC%A0%9C%EC%9E%91-%EA%B0%80%EC%9D%B4%EB%93%9C?node-id=0-1"
-        },
-        {
-          "id": "20261201-133626-yesform-worktool-thumb-v2",
-          "label": "v2 · 메인 노출 목업 정리",
-          "title": "[예스폼] 워크툴 썸네일 제작 가이드",
-          "desc": "메인 목업을 탭 줄부터 첫 줄 카드까지로 다시 자르고, 실제 카드 크기(176px) 미리보기 정리",
-          "created": "2026.12.01",
-          "folder": "archive/20261201-133626-yesform-worktool-thumb-v2",
-          "preview": "archive/20261201-133626-yesform-worktool-thumb-v2/01-original/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "원본",
-              "href": "archive/20261201-133626-yesform-worktool-thumb-v2/01-original/index.html"
-            },
-            {
-              "label": "시안 1 · 타이틀 강조형",
-              "href": "archive/20261201-133626-yesform-worktool-thumb-v2/02-draft1/index.html"
-            },
-            {
-              "label": "시안 2 · 기능 체크 리스트",
-              "href": "archive/20261201-133626-yesform-worktool-thumb-v2/03-draft2/index.html"
-            },
-            {
-              "label": "시안 3 · 다크 배경",
-              "href": "archive/20261201-133626-yesform-worktool-thumb-v2/04-draft3/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/79OJBydhmjvPkazTLdHVyX/%EC%9B%8C%ED%81%AC%ED%88%B4-%EC%8D%B8%EB%84%A4%EC%9D%BC-%EC%A0%9C%EC%9E%91-%EA%B0%80%EC%9D%B4%EB%93%9C?node-id=0-1"
-        },
-        {
-          "id": "20261201-134858-yesform-worktool-thumb-v3",
-          "label": "v3 · 하단 텍스트 배치 · 시안 1·2 네이비, 시안 3 퍼블리 스타일",
-          "title": "[예스폼] 워크툴 썸네일 제작 가이드",
-          "desc": "Update 배지·찜 아이콘에 가리지 않도록 세 시안 모두 텍스트를 하단으로 이동. 시안 1·2는 청록·주황 → 네이비·하늘색, 시안 3은 퍼블리 스타일(다크·보라)",
-          "created": "2026.12.01",
-          "folder": "archive/20261201-134858-yesform-worktool-thumb-v3",
-          "preview": "archive/20261201-134858-yesform-worktool-thumb-v3/01-original/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "원본",
-              "href": "archive/20261201-134858-yesform-worktool-thumb-v3/01-original/index.html"
-            },
-            {
-              "label": "시안 1 · 하단 텍스트 + 기능 칩",
-              "href": "archive/20261201-134858-yesform-worktool-thumb-v3/02-draft1/index.html"
-            },
-            {
-              "label": "시안 2 · 하단 텍스트 + 기능 리스트",
-              "href": "archive/20261201-134858-yesform-worktool-thumb-v3/03-draft2/index.html"
-            },
-            {
-              "label": "시안 3 · 퍼블리 스타일",
-              "href": "archive/20261201-134858-yesform-worktool-thumb-v3/04-draft3/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/79OJBydhmjvPkazTLdHVyX/%EC%9B%8C%ED%81%AC%ED%88%B4-%EC%8D%B8%EB%84%A4%EC%9D%BC-%EC%A0%9C%EC%9E%91-%EA%B0%80%EC%9D%B4%EB%93%9C?node-id=0-1"
-        }
-      ]
-    },
-    {
       "id": "20261116-125722-yesform-brief-timeline-v1",
       "title": "예스폼 메인 로그인 모달 (연말연초 타임라인)",
       "team": "design",
       "category": "웹 메인",
       "desc": "기존 「업무 브리핑」 모달(필수 업무/27년 법령 탭)을 하나의 시기별 타임라인으로 재구성. 신고·납부 기한, 법령 개정 일정, 연말연초 주요 업무를 날짜순으로 배치.",
       "created": "2026.11.16",
-      "updated": "2026.12.01",
+      "updated": "2026.12.02",
       "hidden": false,
       "final": {
         "version": "20261120-141045-yesform-brief-timeline-v21-final",
@@ -763,6 +403,383 @@
             }
           ],
           "figma": "https://www.figma.com/design/qH9puRCOmTRfDDyMGqubIX/?node-id=200-591"
+        },
+        {
+          "id": "20261202-101849-design",
+          "label": "v24",
+          "title": "예스폼 메인 로그인 모달 (연말연초 타임라인)",
+          "desc": "",
+          "created": "2026.12.02",
+          "folder": "archive/20261202-101849-design",
+          "preview": "archive/20261202-101849-design/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261202-101849-design/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/qH9puRCOmTRfDDyMGqubIX/?node-id=200-591"
+        }
+      ]
+    },
+    {
+      "id": "20261201-173625-12",
+      "title": "예스폼싸인 공지사항",
+      "team": "planning",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.01",
+      "updated": "2026.12.01",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261201-173625-12",
+          "label": "v1",
+          "title": "예스폼싸인 공지사항",
+          "desc": "",
+          "created": "2026.12.01",
+          "folder": "archive/20261201-173625-12",
+          "preview": "archive/20261201-173625-12/yesformsign_notice_2026-12 (3).html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "yesformsign_notice_2026-12 (3)",
+              "href": "archive/20261201-173625-12/yesformsign_notice_2026-12 (3).html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20261126-170559-membership",
+      "title": "멤버십 개편 페이지",
+      "team": "planning",
+      "category": "멤버십 개편",
+      "desc": "",
+      "created": "2026.11.26",
+      "updated": "2026.12.01",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261126-171628-membership",
+          "label": "v3",
+          "title": "멤버십 개편 페이지",
+          "desc": "",
+          "created": "2026.11.26",
+          "folder": "archive/20261126-171628-membership",
+          "preview": "archive/20261126-171628-membership/멤버십개편_한눈에보기.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "멤버십개편_한눈에보기",
+              "href": "archive/20261126-171628-membership/멤버십개편_한눈에보기.html"
+            }
+          ]
+        },
+        {
+          "id": "20261127-164621-membership",
+          "label": "v2",
+          "title": "멤버십 개편 페이지",
+          "desc": "",
+          "created": "2026.11.27",
+          "folder": "archive/20261127-164621-membership",
+          "preview": "archive/20261127-164621-membership/멤버십개편_한눈에보기.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "멤버십개편_한눈에보기",
+              "href": "archive/20261127-164621-membership/멤버십개편_한눈에보기.html"
+            }
+          ]
+        },
+        {
+          "id": "20261130-110114-membership",
+          "label": "v3",
+          "title": "멤버십 개편 페이지",
+          "desc": "",
+          "created": "2026.11.30",
+          "folder": "archive/20261130-110114-membership",
+          "preview": "archive/20261130-110114-membership/멤버십개편_한눈에보기.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "멤버십개편_한눈에보기",
+              "href": "archive/20261130-110114-membership/멤버십개편_한눈에보기.html"
+            }
+          ]
+        },
+        {
+          "id": "20261130-171347-membership",
+          "label": "v4",
+          "title": "멤버십 개편 페이지",
+          "desc": "",
+          "created": "2026.11.30",
+          "folder": "archive/20261130-171347-membership",
+          "preview": "archive/20261130-171347-membership/멤버십개편_한눈에보기.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "멤버십개편_한눈에보기",
+              "href": "archive/20261130-171347-membership/멤버십개편_한눈에보기.html"
+            }
+          ]
+        },
+        {
+          "id": "20261201-172758-1201",
+          "label": "v5",
+          "title": "멤버십 개편 페이지",
+          "desc": "",
+          "created": "2026.12.01",
+          "folder": "archive/20261201-172758-1201",
+          "preview": "archive/20261201-172758-1201/멤버십개편_한눈에보기.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "멤버십개편_한눈에보기",
+              "href": "archive/20261201-172758-1201/멤버십개편_한눈에보기.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20261123-173640-design",
+      "title": "[예스폼] 이용요금 디자인 시안",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.11.23",
+      "updated": "2026.12.01",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261123-173640-design",
+          "label": "v1",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.11.23",
+          "folder": "archive/20261123-173640-design",
+          "preview": "archive/20261123-173640-design/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261123-173640-design/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261123-174316-design",
+          "label": "v2",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.11.23",
+          "folder": "archive/20261123-174316-design",
+          "preview": "archive/20261123-174316-design/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261123-174316-design/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261126-163752-design",
+          "label": "v3",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.11.26",
+          "folder": "archive/20261126-163752-design",
+          "preview": "archive/20261126-163752-design/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261126-163752-design/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261130-173742-261130",
+          "label": "v4",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.11.30",
+          "folder": "archive/20261130-173742-261130",
+          "preview": "archive/20261130-173742-261130/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261130-173742-261130/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261201-162436-261130",
+          "label": "v5",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.12.01",
+          "folder": "archive/20261201-162436-261130",
+          "preview": "archive/20261201-162436-261130/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261201-162436-261130/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261201-163106-261130",
+          "label": "v6",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.12.01",
+          "folder": "archive/20261201-163106-261130",
+          "preview": "archive/20261201-163106-261130/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261201-163106-261130/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20261201-162711-3d",
+      "title": "3D 오브젝트 생성기",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.01",
+      "updated": "2026.12.01",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261201-162711-3d",
+          "label": "v1",
+          "title": "3D 오브젝트 생성기",
+          "desc": "",
+          "created": "2026.12.01",
+          "folder": "archive/20261201-162711-3d",
+          "preview": "archive/20261201-162711-3d/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261201-162711-3d/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20261201-133234-yesform-worktool-thumb",
+      "title": "[예스폼] 워크툴 썸네일 제작 가이드",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "워크툴 서식 썸네일(세금계산서 관리) 원본 재현과 시안 3종, 예스폼 메인 「바로쓰는 워크툴」 목록 노출 목업",
+      "created": "2026.12.01",
+      "updated": "2026.12.01",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261201-133234-yesform-worktool-thumb",
+          "label": "v1 · 원본 + 시안 3종 + 메인 노출 목업",
+          "title": "[예스폼] 워크툴 썸네일 제작 가이드",
+          "desc": "피그마 원본·시안 1~3을 710×1000으로 내보내고, 시안마다 예스폼 메인 워크툴 탭 첫 카드에 넣은 목업 추가",
+          "created": "2026.12.01",
+          "folder": "archive/20261201-133234-yesform-worktool-thumb",
+          "preview": "archive/20261201-133234-yesform-worktool-thumb/01-original/index.html",
+          "hidden": true,
+          "items": [
+            {
+              "label": "원본",
+              "href": "archive/20261201-133234-yesform-worktool-thumb/01-original/index.html"
+            },
+            {
+              "label": "시안 1 · 타이틀 강조형",
+              "href": "archive/20261201-133234-yesform-worktool-thumb/02-draft1/index.html"
+            },
+            {
+              "label": "시안 2 · 기능 체크 리스트",
+              "href": "archive/20261201-133234-yesform-worktool-thumb/03-draft2/index.html"
+            },
+            {
+              "label": "시안 3 · 다크 배경",
+              "href": "archive/20261201-133234-yesform-worktool-thumb/04-draft3/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/79OJBydhmjvPkazTLdHVyX/%EC%9B%8C%ED%81%AC%ED%88%B4-%EC%8D%B8%EB%84%A4%EC%9D%BC-%EC%A0%9C%EC%9E%91-%EA%B0%80%EC%9D%B4%EB%93%9C?node-id=0-1"
+        },
+        {
+          "id": "20261201-133626-yesform-worktool-thumb-v2",
+          "label": "v2 · 메인 노출 목업 정리",
+          "title": "[예스폼] 워크툴 썸네일 제작 가이드",
+          "desc": "메인 목업을 탭 줄부터 첫 줄 카드까지로 다시 자르고, 실제 카드 크기(176px) 미리보기 정리",
+          "created": "2026.12.01",
+          "folder": "archive/20261201-133626-yesform-worktool-thumb-v2",
+          "preview": "archive/20261201-133626-yesform-worktool-thumb-v2/01-original/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "원본",
+              "href": "archive/20261201-133626-yesform-worktool-thumb-v2/01-original/index.html"
+            },
+            {
+              "label": "시안 1 · 타이틀 강조형",
+              "href": "archive/20261201-133626-yesform-worktool-thumb-v2/02-draft1/index.html"
+            },
+            {
+              "label": "시안 2 · 기능 체크 리스트",
+              "href": "archive/20261201-133626-yesform-worktool-thumb-v2/03-draft2/index.html"
+            },
+            {
+              "label": "시안 3 · 다크 배경",
+              "href": "archive/20261201-133626-yesform-worktool-thumb-v2/04-draft3/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/79OJBydhmjvPkazTLdHVyX/%EC%9B%8C%ED%81%AC%ED%88%B4-%EC%8D%B8%EB%84%A4%EC%9D%BC-%EC%A0%9C%EC%9E%91-%EA%B0%80%EC%9D%B4%EB%93%9C?node-id=0-1"
+        },
+        {
+          "id": "20261201-134858-yesform-worktool-thumb-v3",
+          "label": "v3 · 하단 텍스트 배치 · 시안 1·2 네이비, 시안 3 퍼블리 스타일",
+          "title": "[예스폼] 워크툴 썸네일 제작 가이드",
+          "desc": "Update 배지·찜 아이콘에 가리지 않도록 세 시안 모두 텍스트를 하단으로 이동. 시안 1·2는 청록·주황 → 네이비·하늘색, 시안 3은 퍼블리 스타일(다크·보라)",
+          "created": "2026.12.01",
+          "folder": "archive/20261201-134858-yesform-worktool-thumb-v3",
+          "preview": "archive/20261201-134858-yesform-worktool-thumb-v3/01-original/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "원본",
+              "href": "archive/20261201-134858-yesform-worktool-thumb-v3/01-original/index.html"
+            },
+            {
+              "label": "시안 1 · 하단 텍스트 + 기능 칩",
+              "href": "archive/20261201-134858-yesform-worktool-thumb-v3/02-draft1/index.html"
+            },
+            {
+              "label": "시안 2 · 하단 텍스트 + 기능 리스트",
+              "href": "archive/20261201-134858-yesform-worktool-thumb-v3/03-draft2/index.html"
+            },
+            {
+              "label": "시안 3 · 퍼블리 스타일",
+              "href": "archive/20261201-134858-yesform-worktool-thumb-v3/04-draft3/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/79OJBydhmjvPkazTLdHVyX/%EC%9B%8C%ED%81%AC%ED%88%B4-%EC%8D%B8%EB%84%A4%EC%9D%BC-%EC%A0%9C%EC%9E%91-%EA%B0%80%EC%9D%B4%EB%93%9C?node-id=0-1"
         }
       ]
     },
