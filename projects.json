@@ -420,6 +420,23 @@
             }
           ],
           "figma": "https://www.figma.com/design/qH9puRCOmTRfDDyMGqubIX/?node-id=200-591"
+        },
+        {
+          "id": "20261202-112950-design",
+          "label": "v25",
+          "title": "예스폼 메인 로그인 모달 (연말연초 타임라인)",
+          "desc": "",
+          "created": "2026.12.02",
+          "folder": "archive/20261202-112950-design",
+          "preview": "archive/20261202-112950-design/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261202-112950-design/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/qH9puRCOmTRfDDyMGqubIX/?node-id=200-591"
         }
       ]
     },
