@@ -2,6 +2,115 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261126-170559-membership",
+      "title": "멤버십 개편 페이지",
+      "team": "planning",
+      "category": "멤버십 개편",
+      "desc": "",
+      "created": "2026.11.26",
+      "updated": "2026.12.02",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261126-171628-membership",
+          "label": "v3",
+          "title": "멤버십 개편 페이지",
+          "desc": "",
+          "created": "2026.11.26",
+          "folder": "archive/20261126-171628-membership",
+          "preview": "archive/20261126-171628-membership/멤버십개편_한눈에보기.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "멤버십개편_한눈에보기",
+              "href": "archive/20261126-171628-membership/멤버십개편_한눈에보기.html"
+            }
+          ]
+        },
+        {
+          "id": "20261127-164621-membership",
+          "label": "v2",
+          "title": "멤버십 개편 페이지",
+          "desc": "",
+          "created": "2026.11.27",
+          "folder": "archive/20261127-164621-membership",
+          "preview": "archive/20261127-164621-membership/멤버십개편_한눈에보기.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "멤버십개편_한눈에보기",
+              "href": "archive/20261127-164621-membership/멤버십개편_한눈에보기.html"
+            }
+          ]
+        },
+        {
+          "id": "20261130-110114-membership",
+          "label": "v3",
+          "title": "멤버십 개편 페이지",
+          "desc": "",
+          "created": "2026.11.30",
+          "folder": "archive/20261130-110114-membership",
+          "preview": "archive/20261130-110114-membership/멤버십개편_한눈에보기.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "멤버십개편_한눈에보기",
+              "href": "archive/20261130-110114-membership/멤버십개편_한눈에보기.html"
+            }
+          ]
+        },
+        {
+          "id": "20261130-171347-membership",
+          "label": "v4",
+          "title": "멤버십 개편 페이지",
+          "desc": "",
+          "created": "2026.11.30",
+          "folder": "archive/20261130-171347-membership",
+          "preview": "archive/20261130-171347-membership/멤버십개편_한눈에보기.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "멤버십개편_한눈에보기",
+              "href": "archive/20261130-171347-membership/멤버십개편_한눈에보기.html"
+            }
+          ]
+        },
+        {
+          "id": "20261201-172758-1201",
+          "label": "v5",
+          "title": "멤버십 개편 페이지",
+          "desc": "",
+          "created": "2026.12.01",
+          "folder": "archive/20261201-172758-1201",
+          "preview": "archive/20261201-172758-1201/멤버십개편_한눈에보기.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "멤버십개편_한눈에보기",
+              "href": "archive/20261201-172758-1201/멤버십개편_한눈에보기.html"
+            }
+          ]
+        },
+        {
+          "id": "20261202-151906-1202",
+          "label": "v6",
+          "title": "멤버십 개편 페이지",
+          "desc": "",
+          "created": "2026.12.02",
+          "folder": "archive/20261202-151906-1202",
+          "preview": "archive/20261202-151906-1202/멤버십개편_한눈에보기.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "멤버십개편_한눈에보기",
+              "href": "archive/20261202-151906-1202/멤버십개편_한눈에보기.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261116-125722-yesform-brief-timeline-v1",
       "title": "예스폼 메인 로그인 모달 (연말연초 타임라인)",
       "team": "design",
@@ -464,99 +573,6 @@
             {
               "label": "yesformsign_notice_2026-12 (3)",
               "href": "archive/20261201-173625-12/yesformsign_notice_2026-12 (3).html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261126-170559-membership",
-      "title": "멤버십 개편 페이지",
-      "team": "planning",
-      "category": "멤버십 개편",
-      "desc": "",
-      "created": "2026.11.26",
-      "updated": "2026.12.01",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261126-171628-membership",
-          "label": "v3",
-          "title": "멤버십 개편 페이지",
-          "desc": "",
-          "created": "2026.11.26",
-          "folder": "archive/20261126-171628-membership",
-          "preview": "archive/20261126-171628-membership/멤버십개편_한눈에보기.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "멤버십개편_한눈에보기",
-              "href": "archive/20261126-171628-membership/멤버십개편_한눈에보기.html"
-            }
-          ]
-        },
-        {
-          "id": "20261127-164621-membership",
-          "label": "v2",
-          "title": "멤버십 개편 페이지",
-          "desc": "",
-          "created": "2026.11.27",
-          "folder": "archive/20261127-164621-membership",
-          "preview": "archive/20261127-164621-membership/멤버십개편_한눈에보기.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "멤버십개편_한눈에보기",
-              "href": "archive/20261127-164621-membership/멤버십개편_한눈에보기.html"
-            }
-          ]
-        },
-        {
-          "id": "20261130-110114-membership",
-          "label": "v3",
-          "title": "멤버십 개편 페이지",
-          "desc": "",
-          "created": "2026.11.30",
-          "folder": "archive/20261130-110114-membership",
-          "preview": "archive/20261130-110114-membership/멤버십개편_한눈에보기.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "멤버십개편_한눈에보기",
-              "href": "archive/20261130-110114-membership/멤버십개편_한눈에보기.html"
-            }
-          ]
-        },
-        {
-          "id": "20261130-171347-membership",
-          "label": "v4",
-          "title": "멤버십 개편 페이지",
-          "desc": "",
-          "created": "2026.11.30",
-          "folder": "archive/20261130-171347-membership",
-          "preview": "archive/20261130-171347-membership/멤버십개편_한눈에보기.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "멤버십개편_한눈에보기",
-              "href": "archive/20261130-171347-membership/멤버십개편_한눈에보기.html"
-            }
-          ]
-        },
-        {
-          "id": "20261201-172758-1201",
-          "label": "v5",
-          "title": "멤버십 개편 페이지",
-          "desc": "",
-          "created": "2026.12.01",
-          "folder": "archive/20261201-172758-1201",
-          "preview": "archive/20261201-172758-1201/멤버십개편_한눈에보기.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "멤버십개편_한눈에보기",
-              "href": "archive/20261201-172758-1201/멤버십개편_한눈에보기.html"
             }
           ]
         }
