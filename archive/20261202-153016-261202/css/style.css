@@ -1,0 +1,183 @@
+/* ==========================================================================
+   예스폼 · 이용요금 (2026-12-02)
+   Figma: 디자인가이드_2025 › picing 6427:17685 (1920 × 4142) · 요금 카드 1260 · 비교 표 · 넛지 · 파트너사 1080 · 자주 묻는 질문 880
+   흰 바탕(라이트 모드) · 여백은 Figma 값 그대로
+   ========================================================================== */
+*{box-sizing:border-box}
+html{scroll-padding-top:110px}                     /* 고정 헤더 높이만큼 */
+html,body{margin:0;background:#fff;color:#000}
+body{min-width:1300px;padding-top:110px;font-family:Pretendard,'Pretendard Variable','Noto Sans KR',-apple-system,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,li{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+button,input,output{font:inherit;color:inherit}
+img{display:block}
+em{font-style:normal}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid #7DB5F2;outline-offset:2px}
+.inner{width:1260px;margin:0 auto}
+
+/* ---------- 헤더 (header-main) — 110 · 흰색 · 아래 선 1 #EAEAEA · 안쪽 1600 ---------- */
+.hd{position:fixed;top:0;left:0;right:0;z-index:50;height:110px;padding:0 20px;background:#fff;box-shadow:inset 0 -1px 0 #EAEAEA}
+.hd__inner{display:flex;align-items:center;gap:100px;max-width:1600px;height:110px;margin:0 auto}
+.hd__left{flex:1 1 auto;display:flex;align-items:center;min-width:0}
+.hd__h1{display:flex;align-items:center;gap:15px;padding-right:30px;min-width:0}
+.hd__logo{flex:none;font-size:0}
+.hd__logo img{width:78px;height:34px}
+.hd__cat{flex:none;font-size:20px;line-height:28px;font-weight:600;white-space:nowrap}
+/* 검색칸 400 × 46 · 위아래 8 · 좌우 10 · 아래 선 2 #0472E3 */
+.hd__search{flex:0 1 400px;display:flex;align-items:center;gap:10px;width:400px;min-width:200px;height:46px;padding:8px 10px;box-shadow:inset 0 -2px 0 #0472E3}
+.hd__search input{flex:1 1 auto;min-width:0;height:26px;padding:0;border:0;background:none;font-size:16px;line-height:26px;font-weight:500;color:#000;outline:none}
+.hd__search input::-webkit-search-cancel-button{display:none}
+.hd__search button{flex:none;width:30px;height:30px;margin:0;padding:0;border:0;background:none;cursor:pointer}
+/* 전체 검색 — 체크 박스 24 (부품 상태: 기본 · hovered · selected) */
+.hd__all{position:relative;flex:none;display:flex;align-items:center;gap:5px;padding-left:30px;font-size:15px;line-height:24px;font-weight:500;white-space:nowrap;cursor:pointer}
+.hd__all input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.cbox{flex:none;width:24px;height:24px;background:url(../images/ic-checkbox-24.svg) center/24px 24px no-repeat}
+.hd__all:hover .cbox{background-image:url(../images/ic-checkbox-hover-24.svg)}
+.hd__all input:checked + .cbox{background-image:url(../images/ic-checkbox-on-24.svg)}
+.hd__all input:focus-visible + .cbox{outline:2px solid #7DB5F2;outline-offset:1px;border-radius:5px}
+/* 오른쪽 메뉴 — 아이콘 24 + 5 + 13 / 18 · 사이 25 */
+.hd__right{flex:none;display:flex;align-items:center;gap:25px}
+.hd__right a{display:flex;flex-direction:column;align-items:center;gap:5px;width:45px;font-size:13px;line-height:18px;font-weight:500;white-space:nowrap}
+.hd__right a:nth-child(2){width:46px}               /* Figma 칸 폭 45 · 46 · 45 · 45 */
+.hd__right img{width:24px;height:24px}
+
+/* ---------- 버튼 (button) — large 50 · medium 40 · 모서리 5 · 좌우 20 · 15 / 22 SemiBold ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 20px;border:1px solid transparent;border-radius:5px;background:transparent;
+  font-size:15px;line-height:22px;font-weight:600;white-space:nowrap;cursor:pointer}
+.btn--l{height:50px}
+.btn--m{height:40px}
+.btn img{width:20px;height:20px}
+.btn--tertiary{border-color:#C2C2C2;color:#666}
+.btn--tertiary:hover{background:#EAEAEA}            /* State=hover */
+.btn--secondary{border-color:#0472E3;color:#0472E3}
+.btn--secondary:hover{background:#F3F3F3}           /* State=hover */
+.btn--primary{border:0;background:#0472E3;color:#fff}
+.btn--primary:hover{background:#005CBF}             /* State=hover */
+.btn--yesform{border:0;background:linear-gradient(90deg,#3893F1 0%,#0472E3 100%);color:#fff;box-shadow:5px 5px 10px rgba(4,114,227,.25)}   /* hover 변형 없음 */
+
+/* 구역 제목 — 30 / 42 SemiBold 가운데 */
+.sec-title{font-size:30px;line-height:42px;font-weight:600;text-align:center}
+.sec-desc{margin-top:8px;font-size:16px;line-height:24px;font-weight:500;color:#666;text-align:center}
+
+/* ---------- 요금 카드 1000 — 위아래 60 · 배경 그림 1920 × 1000 (Figma 질감 그림 + 흰 타원 흐림을 한 장으로) ---------- */
+.plans{padding:60px 0;background:#fff url(../images/hero-bg.jpg) center top/1920px 1000px no-repeat}
+/* 3D 그래픽 칸 80 — 그림 110 × 80 (비율 그대로 맞춤) · 그림자 없음 */
+.plans__mark{display:flex;justify-content:center;height:80px}
+.plans__apng{width:110px;height:80px;object-fit:contain}
+/* 16 → 제목 두 줄 36 / 50 → 40 → 카드 줄 */
+.plans__title{margin-top:16px;font-size:36px;line-height:50px;font-weight:600;text-align:center}
+.cards{display:flex;align-items:flex-end;gap:12px;margin-top:40px}
+/* 카드 306 × 494 (프리미엄 306 × 518 · 아래 맞춤) · 선 1 #F3F3F3 · 모서리 10 */
+.card{flex:1 1 0;min-width:0;display:flex;flex-direction:column;border:1px solid #F3F3F3;border-radius:10px;background:#fff;overflow:hidden}
+.card--pick{border-color:#0472E3}
+/* 프리미엄 위 띠 28 — #0472E3 · 위아래 2 · 14 / 24 SemiBold 흰 */
+.card__band{display:flex;align-items:center;justify-content:center;height:28px;padding:2px 24px;background:#0472E3;font-size:14px;line-height:24px;font-weight:600;color:#fff;white-space:nowrap}
+/* 위 칸 208 · 안쪽 24 · 위아래로 벌림 (아래 34 칸: 비즈니스 인원 줄 · 무료 · 베이직은 빈 칸) */
+.card__top{display:flex;flex-direction:column;justify-content:space-between;height:208px;padding:24px}
+.card__slot{height:34px}
+/* 프리미엄 위 칸 204 — 위 20 · 아래 24 · 사이 24 · 바탕 #EFF6FE → 투명 */
+.card--pick .card__top{justify-content:flex-start;gap:24px;height:auto;padding:20px 24px 24px;background:linear-gradient(180deg,#EFF6FE 0%,rgba(255,255,255,0) 100%)}
+.card__head{display:flex;flex-direction:column;gap:8px}
+.card__name-row{display:flex;align-items:center;justify-content:space-between;gap:8px;height:26px}
+.card__name{font-size:16px;line-height:26px;font-weight:600}
+.card--pick .card__name{color:#0472E3}
+.badge{flex:none;padding:2px 7px;border-radius:100px;background:#E7F8ED;font-size:12px;line-height:12px;font-weight:600;color:#1D7A16;white-space:nowrap}
+.card__price{display:flex;flex-direction:column;gap:2px}
+/* 금액 줄 56 — 숫자 40 + 2 + 원 34 + 4 + 기간 14 (아래 10) */
+.price{display:flex;align-items:flex-end;gap:4px;height:56px;white-space:nowrap}
+.price__amt{display:flex;align-items:center;gap:2px;font-weight:600}
+.price__num{font-size:40px;line-height:56px}
+.price__unit{font-size:34px;line-height:56px}
+.price__per{padding-bottom:10px;font-size:14px;line-height:20px;font-weight:500;color:#929292}
+.card__note{display:flex;align-items:center;gap:2px;height:20px;font-size:14px;line-height:20px;font-weight:500;color:#929292;white-space:nowrap}
+.card__note .save{color:#05B113}                       /* 절약 금액 초록 */
+.dot{flex:none;width:9px;height:9px;background:url(../images/ic-dot-9.svg) center/9px 9px no-repeat}
+/* 프리미엄 결제 줄 — 연 결제 + 토글 44 × 24 + 할인 칩 (사이 6) */
+.card__bill{display:flex;align-items:center;gap:6px;height:24px;font-size:15px;line-height:24px;font-weight:500}
+.toggle{position:relative;flex:none;width:44px;height:24px;margin:0;padding:0;border:0;border-radius:20px;background:#E0E0E0;cursor:pointer}   /* States=off */
+.toggle i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff}
+.toggle[aria-checked="true"]{background:#0472E3}                                   /* States=on */
+.toggle[aria-checked="true"] i{left:22px}
+.chip{flex:none;padding:1px 6px;border-radius:5px;background:#E2F2FF;font-size:13px;line-height:18px;font-weight:500;color:#0472E3;white-space:nowrap}
+/* 비즈니스 인원 줄 34 — 이용 인원 + 스테퍼 116 × 34 */
+.card__seats{display:flex;align-items:center;justify-content:space-between;gap:6px;height:34px;font-size:15px;line-height:24px;font-weight:500}
+.stepper{flex:none;display:flex;align-items:center;width:116px;height:34px;padding:0 2px;border-radius:6px;background:#F3F3F3}
+.stepper button{flex:none;width:30px;height:30px;margin:0;padding:0;border:0;border-radius:5px;background:#fff;font-size:14px;line-height:24px;font-weight:500;color:#666;cursor:pointer}
+.stepper button:disabled{color:#C2C2C2;cursor:default}      /* 시안에 없어 새로 정함 — 더 못 뺄 때 흐리게 */
+.stepper output{flex:1 1 auto;font-size:14px;line-height:24px;font-weight:600;color:#000;text-align:center}
+/* 아래 칸 · 좌우 24 · 아래 24 · 혜택 186 → 24 → 버튼 50 */
+.card__bot{display:flex;flex-direction:column;gap:24px;padding:0 24px 24px}
+.card__bot .btn{width:100%}
+.perks{display:flex;flex-direction:column;gap:8px;height:186px}
+.perks__title{font-size:16px;line-height:26px;font-weight:600}
+.perks__title em{color:#0472E3}
+.perks ul{display:flex;flex-direction:column;gap:8px}
+/* 항목 — 초록 체크 20 + 6 + 15 / 24 Medium #444 · 굵은 글은 SemiBold 검정 */
+.perks li{display:flex;align-items:center;gap:6px;font-size:15px;line-height:24px;font-weight:500;color:#444}
+.perks li b{font-weight:600;color:#000}
+.perks li.is-key{color:#0472E3;white-space:nowrap}    /* 프리미엄 첫 항목은 파랑 */
+.perks li.is-key b{color:#0472E3}
+.perks li::before{content:"";flex:none;width:20px;height:20px;background:url(../images/ic-check-circle-20.svg) center/20px 20px no-repeat}
+/* 카드 줄 → 16 → 안내 3줄 (사이 2) · 점 9 + 2 + 13 / 18 #929292 → 12 → 견적서 다운로드 */
+.plans__notes{display:flex;flex-direction:column;gap:2px;margin-top:16px}
+.plans__notes li{display:flex;align-items:center;gap:2px;font-size:13px;line-height:18px;font-weight:500;color:#929292;white-space:nowrap}   /* 한 줄 그대로 (폭 400 일 때도 Figma 처럼 넘침) */
+.plans__notes li::before{content:"";flex:none;width:9px;height:9px;background:url(../images/ic-dot-9.svg) center/9px 9px no-repeat}
+.btn--quote{width:160px;margin-top:12px;border-color:#F6F6F6;background:#fff}      /* Figma: 선 #F6F6F6 · 바탕 흰색 */
+.btn--quote:hover{background:#EAEAEA}
+
+/* ---------- 요금제별 혜택 비교 — 위 60 · 제목 30 / 42 → 8 → 설명 16 / 24 → 40 → 표 1080 (아래 60 은 프리미엄 줄 바탕이 이어지게 표 안에 둠) ---------- */
+.cmp{padding:60px 10px 0}
+.cmp__table{width:1080px;margin:40px auto 0;background:#fff}
+.cmp-head,.cmp-row{display:grid;grid-template-columns:320px repeat(4,190px)}
+/* 머리 줄 99 (아래 선 1) · 칸 안쪽 12 · 이름 18 / 28 → 6 → 버튼 166 × 40 */
+.cmp-head{height:99px;box-shadow:inset 0 -1px 0 #EAEAEA}
+.cmp-head__cell{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px}
+.cmp-head__cell .btn{width:166px}
+.cmp-head__name{display:flex;align-items:center;gap:4px;font-size:18px;line-height:28px;font-weight:600}
+.rec{padding:4px 8px;border-radius:99px;background:rgba(4,114,227,.06);font-size:12px;line-height:12px;font-weight:600;color:#0472E3}
+/* 본문 — 묶음 사이 24 · 구분선 1 #EAEAEA · 첫 묶음 위 20 */
+.cmp-body{display:flex;flex-direction:column;gap:24px;padding-bottom:60px;background:linear-gradient(#F5F9FF,#F5F9FF) 700px 0/190px 100% no-repeat}   /* 프리미엄 줄 바탕 190 × 1331 #F5F9FF (머리 줄 아래 ~ 구역 끝) */
+.cmp-group{display:block}
+.cmp-group--first{padding-top:20px}
+.cmp-line{height:1px;margin:0;border:0;background:#EAEAEA}
+.cmp-group__title{display:flex;align-items:center;gap:4px;height:28px;margin-bottom:8px;font-size:20px;line-height:28px;font-weight:600}
+.cmp-group__title img{width:24px;height:24px}
+.cmp-group__link{display:flex}
+.cmp-group__link img{width:18px;height:18px}
+/* 줄 60 — 왼쪽 320 (16 / 26 #666) · 값 칸 235 가운데 (16 / 26 #000) */
+.cmp-row{align-items:center;min-height:60px;font-size:16px;line-height:26px;font-weight:500;color:#000}
+.cmp-row > div{display:flex;align-items:center;justify-content:center;padding:8px 12px;text-align:center}
+.cmp-row > .cmp-row__label{justify-content:flex-start;padding:8px 0;color:#666;text-align:left}
+.ok{display:block;width:24px;height:24px;background:url(../images/ic-check-24.svg) center/24px 24px no-repeat}
+.no{font-style:normal;font-weight:600;color:#B4B4B4}
+
+/* ---------- 넛지 — 120 · #E2F2FF · 안쪽 1080 ---------- */
+.nudge{display:flex;align-items:center;height:120px;padding:24px 40px;background:#E2F2FF}
+.nudge__inner{display:flex;align-items:center;justify-content:space-between;width:1080px;margin:0 auto}
+.nudge__text{display:flex;flex-direction:column;gap:6px}
+.nudge__title{font-size:18px;line-height:28px;font-weight:600}
+.nudge__desc{font-size:15px;line-height:24px;font-weight:500;color:#666}
+.nudge__btn{width:240px}
+
+/* ---------- 파트너사 — 410 · #FCFCFC · 로고 칸 180 × 60 (6열) ---------- */
+.partners{padding:60px 0;background:#FCFCFC}
+.partners__grid{display:grid;grid-template-columns:repeat(6,180px);grid-auto-rows:60px;width:1080px;margin:36px auto 0}
+.partners__grid li{display:flex;align-items:center;justify-content:center}
+
+/* ---------- 자주 묻는 질문 — 위아래 60 · 목록 880 ---------- */
+.faq{padding:60px 20px}
+.faq__list{width:880px;margin:36px auto 0}
+.faq__item{padding:24px 0;border-bottom:1px solid #EAEAEA}
+.faq__q{display:flex;align-items:center;gap:16px;width:100%;margin:0;padding:0;border:0;background:none;text-align:left;font-size:16px;line-height:26px;font-weight:600;color:#000;cursor:pointer}
+.faq__q img{flex:none;width:24px;height:24px;margin-left:auto}
+.faq__a{margin-top:16px;padding:20px;border-radius:5px;background:#F8F8F8}
+.faq__a p{font-size:15px;line-height:24px;font-weight:500;color:#666;word-break:keep-all}
+
+/* ---------- 푸터 (footer · pc) — 138 · 위 선 1 #EAEAEA ---------- */
+.ft{display:flex;align-items:center;justify-content:center;height:138px;border-top:1px solid #EAEAEA;font-size:15px;line-height:22px;font-weight:500;color:#666}
+.ft__copy{padding-right:46px;white-space:nowrap}
+.ft__links{display:flex;align-items:center}
+.ft__links a{display:inline-flex;align-items:center;white-space:nowrap}
+.ft__links a + a::before{content:"";flex:none;width:1px;height:15px;margin:0 9px;background:#C2C2C2}   /* 구분 1 × 15 #C2C2C2 · 좌우 9 */
