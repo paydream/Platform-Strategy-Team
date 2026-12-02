@@ -8,6 +8,9 @@ export const config = { runtime: 'nodejs' };
 
 const COOKIE = 'pst_site';
 const PCOOKIE = 'pst_perf';
+// 싸인 1분기 목표(sign-q1.html)는 별도 비밀번호(환경변수 Q1_PASSWORD, 없으면 토큰 Q1_TOKEN 고정값) — 2026-12-02
+const QCOOKIE = 'pst_q1';
+const Q1_TOKEN = 'de52e72ec79add0a759786fad6d34f7d53c2cb10ff0c05f6e30bd12d70aec56d';
 const MAX_AGE = 60 * 60 * 24 * 30;
 const enc = new TextEncoder();
 
@@ -30,7 +33,7 @@ const next = () => new Response(null, { headers: { 'x-middleware-next': '1' } })
 const safeTo = t => (typeof t === 'string' && t.startsWith('/') && !t.startsWith('//') && !t.startsWith('/__')) ? t : '/';
 const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function page(to, err, status, perf) {
+function page(to, err, status, perf, q1) {
   const html = `<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>플랫폼전략팀 업무 아카이브</title>
@@ -47,10 +50,10 @@ input:focus{outline:none;border-color:#2f6bff;box-shadow:0 0 0 3px rgba(47,107,2
 button{margin-top:10px;width:100%;height:46px;border:0;border-radius:10px;background:#2f6bff;color:#fff;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 .err{color:#e5484d;font-size:13px;margin-top:10px;min-height:20px}
 </style></head><body>
-${perf ? '<form method="post" action="/__perf_login" autocomplete="off">' : `<form method="post" action="/__login" autocomplete="off" onsubmit="try{sessionStorage.setItem('pst_stats_pw','site')}catch(e){}">`}
+${q1 ? '<form method="post" action="/__q1_login" autocomplete="off">' : perf ? '<form method="post" action="/__perf_login" autocomplete="off">' : `<form method="post" action="/__login" autocomplete="off" onsubmit="try{sessionStorage.setItem('pst_stats_pw','site')}catch(e){}">`}
   <div class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5l9 4.5 9-4.5z" fill="#fff"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></div>
-  <h1>${perf ? '성과 측정' : '플랫폼전략팀 업무 아카이브'}</h1>
-  <p>${perf ? '성과 측정 비밀번호를 입력해 주세요.' : '비밀번호를 입력해 주세요.'}</p>
+  <h1>${q1 ? '예스폼싸인 1분기 목표' : perf ? '성과 측정' : '플랫폼전략팀 업무 아카이브'}</h1>
+  <p>${q1 ? '1분기 목표 비밀번호를 입력해 주세요.' : perf ? '성과 측정 비밀번호를 입력해 주세요.' : '비밀번호를 입력해 주세요.'}</p>
   <input name="password" type="password" inputmode="numeric" maxlength="40" aria-label="비밀번호" autofocus required>
   <input type="hidden" name="to" value="${escHtml(to)}">
   <button type="submit">확인</button>
@@ -98,7 +101,25 @@ export default async function middleware(req) {
     return page(to, '비밀번호가 맞지 않습니다.', 401, true);
   }
 
+  const q1tok = async () => process.env.Q1_PASSWORD ? await token(process.env.Q1_PASSWORD, 'pst-q1-v1') : Q1_TOKEN;
+  if (p === '/__q1_login') {
+    if (req.method !== 'POST') return Response.redirect(new URL('/sign-q1.html', url), 303);
+    if (!eq(getCookie(req, COOKIE), tk)) return page('/sign-q1.html', '', 401);
+    let given = '', to = '/sign-q1.html';
+    try { const f = await req.formData(); given = String(f.get('password') || '').trim(); to = safeTo(String(f.get('to') || '/sign-q1.html')); } catch {}
+    const want = await q1tok();
+    if (given && eq(await token(given, 'pst-q1-v1'), want)) {
+      return new Response(null, { status: 303, headers: { Location: to, 'Set-Cookie': `${QCOOKIE}=${want}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`, 'cache-control': 'no-store' } });
+    }
+    await new Promise(r => setTimeout(r, 800));
+    return page(to, '비밀번호가 맞지 않습니다.', 401, false, true);
+  }
+
   if (eq(getCookie(req, COOKIE), tk)) {
+    // 싸인 1분기 목표 화면은 별도 비밀번호 쿠키가 있어야 열림
+    if (p === '/sign-q1.html' || p === '/sign-q1') {
+      if (!eq(getCookie(req, QCOOKIE), await q1tok())) return page(safeTo(p + url.search), '', 401, false, true);
+    }
     // 성과 측정 화면·데이터는 성과 측정 비밀번호 쿠키가 있어야 열림
     if (p === '/perf.html' || p === '/perf' || p.startsWith('/data/perf')) {
       const ppw = process.env.PERF_PASSWORD;
