@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>예스폼 · 이용요금</title>
+<!--
+  예스폼 이용요금 (2026-12-02)
+  Figma: 디자인가이드_2025 › picing 6427:17685 (1920 × 4094 · 3D 그래픽 칸만 요청대로 80)
+  · 261130 폴더와 따로 쓰는 새 폴더 — 이 폴더 밖 파일은 쓰지 않음 (261130 은 그대로)
+  · 맨 위 3D 그래픽: images/3d_261202_130953_rise.png (움직이는 PNG · 계속 반복)
+  · 스타일 css/style.css · 동작 js/main.js (+ js/rise.js — 들어올 때 올라오는 효과 · 261130 시안02 와 같음) · 그림 images/
+  · 인터넷에서 불러오는 것은 Pretendard 글꼴 하나뿐
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/rise.js"></script>
+</head>
+<body>
+
+<!-- 헤더 (header-main · Page=sub_mypage · PC · logout) — 높이 110 · 화면 위에 고정 · 안쪽 1280 (12-02: 검색칸 · 전체 검색 빠짐) -->
+<header class="hd">
+  <div class="hd__inner">
+    <div class="hd__left">
+      <div class="hd__h1">
+        <h1 class="hd__logo"><a href="#"><img src="images/logo-yesform.svg" width="78" height="34" alt="예스폼"></a></h1>
+        <a class="hd__cat" href="#">MEMBERSHIP</a>
+      </div>
+    </div>
+    <nav class="hd__right" aria-label="회원 메뉴">
+      <a href="#"><img src="images/ic-join-24.svg" width="24" height="24" alt="">회원가입</a>
+      <a href="#" aria-current="page"><img src="images/ic-charge-24.svg" width="24" height="24" alt="">이용요금</a>
+      <a href="#"><img src="images/ic-call-24.svg" width="24" height="24" alt="">고객센터</a>
+      <a href="#"><img src="images/ic-login-24.svg" width="24" height="24" alt="">로그인</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- 요금 카드 4개 — 배경 그림 images/hero-bg.jpg (1920 × 1032) -->
+  <section class="plans">
+    <div class="inner">
+      <!-- 3D 그래픽 (움직이는 PNG · 한 번 떠오르고 멈춤) -->
+      <div class="plans__mark">
+        <img class="plans__apng" src="images/3d_261202_130953_rise.png" width="110" height="80" alt="">
+      </div>
+      <h2 class="plans__title">필요한 만큼 골라쓰는<br>예스폼 멤버십</h2>
+
+      <div class="cards">
+        <!-- 무료 -->
+        <article class="card">
+          <div class="card__top">
+            <div class="card__head">
+              <div class="card__name-row"><h3 class="card__name">무료</h3></div>
+              <div class="card__price">
+                <p class="price"><span class="price__amt"><span class="price__num">0</span><span class="price__unit">원</span></span></p>
+                <p class="card__note">가입만 하면 이용</p>
+              </div>
+            </div>
+            <div class="card__slot"></div>
+          </div>
+          <div class="card__bot">
+            <div class="perks">
+              <p class="perks__title">주요 혜택</p>
+              <ul>
+                <li><span>무료 콘텐츠 <b>5만 건 무제한</b></span></li>
+                <li><span>온라인 도장 <b>3개</b></span></li>
+                <li><span>예스폼 에디터 <b>일 3회</b></span></li>
+                <li><span>실무 활용 비즈니스 인사이트</span></li>
+              </ul>
+            </div>
+            <a class="btn btn--l btn--tertiary" href="#">무료 시작하기</a>
+          </div>
+        </article>
+
+        <!-- 베이직 -->
+        <article class="card">
+          <div class="card__top">
+            <div class="card__head">
+              <div class="card__name-row"><h3 class="card__name">베이직</h3></div>
+              <div class="card__price">
+                <p class="price"><span class="price__amt"><span class="price__num">9,000</span><span class="price__unit">원</span></span><span class="price__per">/7일</span></p>
+                <p class="card__note">1회 결제<i class="dot"></i>자동결제 없음</p>
+              </div>
+            </div>
+            <div class="card__slot"></div>
+          </div>
+          <div class="card__bot">
+            <div class="perks">
+              <p class="perks__title"><em>무료</em>의 모든 기능 + 추가 혜택</p>
+              <ul>
+                <li><span>유료 콘텐츠 <b>75만 건 무제한</b></span></li>
+                <li><span>온라인 도장 <b>7개</b>로 확대</span></li>
+                <li><span>예스폼 에디터 <b>일 5회</b></span></li>
+              </ul>
+            </div>
+            <a class="btn btn--l btn--tertiary" href="#">7일 이용권 구매</a>
+          </div>
+        </article>
+
+        <!-- 프리미엄 (고른 카드 · 파란 선 · 위 띠) — 연 결제 토글 -->
+        <article class="card card--pick" data-premium>
+          <p class="card__band">실무자 PICK! 가장 많이 선택</p>
+          <div class="card__top">
+            <div class="card__head">
+              <div class="card__name-row"><h3 class="card__name">프리미엄</h3></div>
+              <div class="card__price">
+                <p class="price"><span class="price__amt"><span class="price__num" data-p-num>100,000</span><span class="price__unit">원</span></span><span class="price__per" data-p-per>/년</span></p>
+                <p class="card__note" data-p-note>월 약 8,300원<i class="dot"></i>월정액보다&nbsp;<em class="save">44,000원 절약!</em></p>
+              </div>
+            </div>
+            <div class="card__bill">
+              <span id="bill-label">연 결제</span>
+              <button class="toggle" type="button" role="switch" aria-checked="true" aria-labelledby="bill-label" data-p-toggle><i></i></button>
+              <span class="chip" data-p-chip>31% 할인</span>
+            </div>
+          </div>
+          <div class="card__bot">
+            <div class="perks">
+              <p class="perks__title"><em>베이직</em>의 모든 기능 + 추가 혜택</p>
+              <ul>
+                <li class="is-key"><span>프리미엄 실무 콘텐츠 <b>20만 건 무제한</b></span></li>
+                <li><span>온라인 도장 <b>15개</b>로 확대</span></li>
+                <li><span>전자계약 <b>월 10건</b></span></li>
+                <li><span>예스폼 에디터 <b>무제한</b></span></li>
+                <li><span>맞춤 콘텐츠 제작 및 엑셀 상담</span></li>
+              </ul>
+            </div>
+            <a class="btn btn--l btn--yesform" href="#">프리미엄 시작하기</a>
+          </div>
+        </article>
+
+        <!-- 비즈니스 — 이용 인원 스테퍼 -->
+        <article class="card" data-biz>
+          <div class="card__top">
+            <div class="card__head">
+              <div class="card__name-row"><h3 class="card__name">비즈니스</h3><span class="badge">12개월 약정</span></div>
+              <div class="card__price">
+                <p class="price"><span class="price__amt"><span class="price__num" data-b-num>12,000</span><span class="price__unit">원</span></span><span class="price__per">/월</span></p>
+                <p class="card__note">3인 기준<i class="dot"></i>1인 추가 시 월 4,000원</p>
+              </div>
+            </div>
+            <div class="card__seats">
+              <span id="seat-label">이용 인원</span>
+              <div class="stepper" role="group" aria-labelledby="seat-label">
+                <button type="button" aria-label="인원 빼기" data-b-minus>−</button>
+                <output data-b-count aria-live="polite">2명</output>
+                <button type="button" aria-label="인원 더하기" data-b-plus>+</button>
+              </div>
+            </div>
+          </div>
+          <div class="card__bot">
+            <div class="perks">
+              <p class="perks__title"><em>프리미엄</em>의 모든 기능 + 추가 혜택</p>
+              <ul>
+                <li><span>동시 접속 가능</span></li>
+                <li><span>전자계약 <b>월 20건</b></span></li>
+                <li><span>예스폼 에디터 <b>무제한</b></span></li>
+              </ul>
+            </div>
+            <a class="btn btn--l btn--tertiary" href="#">비즈니스 문의</a>
+          </div>
+        </article>
+      </div>
+
+      <ul class="plans__notes">
+        <li>위 금액은 부가가치세(VAT)가 포함되지 않은 금액이에요.</li>
+        <li>월정액 약정 기간은 기본 12개월이에요.</li>
+        <li>견적서가 필요하면 금액별 견적서를 내려받아 회원가입과 결제를 편하게 진행하세요.</li>
+      </ul>
+      <a class="btn btn--m btn--tertiary btn--quote" href="#"><img src="images/ic-download-20.svg" width="20" height="20" alt="">견적서 다운로드</a>
+    </div>
+  </section>
+
+  <!-- 요금제별 혜택 비교 — 표 1080 (이름 칸 320 + 요금제 190 × 4) · 프리미엄 줄 바탕 #F5F9FF -->
+  <section class="cmp">
+    <h2 class="sec-title">요금제별 혜택 비교</h2>
+    <p class="sec-desc">혜택을 서식, 업무 도구, 패밀리 사이트, 고객 지원으로 묶었어요.</p>
+    <div class="cmp__table">
+      <div class="cmp-head">
+        <div></div>
+        <div class="cmp-head__cell"><p class="cmp-head__name">무료</p><a class="btn btn--m btn--secondary" href="#">무료 시작하기</a></div>
+        <div class="cmp-head__cell"><p class="cmp-head__name">베이직</p><a class="btn btn--m btn--secondary" href="#">7일 이용하기</a></div>
+        <div class="cmp-head__cell"><p class="cmp-head__name">프리미엄 연정액<span class="rec">추천</span></p><a class="btn btn--m btn--primary" href="#">무제한 시작하기</a></div>
+        <div class="cmp-head__cell"><p class="cmp-head__name">비즈니스</p><a class="btn btn--m btn--tertiary" href="#">비즈니스 문의</a></div>
+      </div>
+
+      <div class="cmp-body">
+        <div class="cmp-group cmp-group--first">
+          <h3 class="cmp-group__title">콘텐츠</h3>
+          <div class="cmp-row"><div class="cmp-row__label">무료 서식</div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div></div>
+          <div class="cmp-row"><div class="cmp-row__label">베이직 서식</div><div><i class="no" aria-label="없음">-</i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div></div>
+          <div class="cmp-row"><div class="cmp-row__label">프리미엄 서식</div><div><i class="no" aria-label="없음">-</i></div><div><i class="no" aria-label="없음">-</i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div></div>
+          <div class="cmp-row"><div class="cmp-row__label">엑셀 콘텐츠</div><div><i class="no" aria-label="없음">-</i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div></div>
+          <div class="cmp-row"><div class="cmp-row__label">PPT 콘텐츠</div><div><i class="no" aria-label="없음">-</i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div></div>
+          <div class="cmp-row"><div class="cmp-row__label">워크툴</div><div><i class="no" aria-label="없음">-</i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div></div>
+        </div>
+        <hr class="cmp-line">
+        <div class="cmp-group">
+          <h3 class="cmp-group__title">업무 도구</h3>
+          <div class="cmp-row"><div class="cmp-row__label">예스폼 에디터</div><div>일 3회</div><div>일 5회</div><div>무제한</div><div>무제한</div></div>
+          <div class="cmp-row"><div class="cmp-row__label">온라인 도장</div><div>3개</div><div>7개</div><div>15개</div><div>15개</div></div>
+          <div class="cmp-row"><div class="cmp-row__label">예스폼 블로그</div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div></div>
+          <div class="cmp-row"><div class="cmp-row__label">정기 메일(월 2회)</div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div></div>
+          <div class="cmp-row"><div class="cmp-row__label">신설 법인 주소록</div><div><i class="no" aria-label="없음">-</i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div></div>
+          <div class="cmp-row"><div class="cmp-row__label">법률 동영상 강의</div><div><i class="no" aria-label="없음">-</i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div></div>
+        </div>
+        <hr class="cmp-line">
+        <div class="cmp-group">
+          <h3 class="cmp-group__title">패밀리 사이트<a class="cmp-group__link" href="#" aria-label="패밀리 사이트 바로가기"><img src="images/ic-alink-18.svg" width="18" height="18" alt=""></a></h3>
+          <div class="cmp-row"><div class="cmp-row__label">전자계약 예스폼싸인</div><div><i class="no" aria-label="없음">-</i></div><div><i class="no" aria-label="없음">-</i></div><div>연 100건</div><div>월 20건</div></div>
+          <div class="cmp-row"><div class="cmp-row__label">유아동 학습지 참잘했어요</div><div><i class="no" aria-label="없음">-</i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div></div>
+          <div class="cmp-row"><div class="cmp-row__label">급여관리 페이존</div><div>1개월</div><div>3개월</div><div>6개월</div><div>6개월</div></div>
+        </div>
+        <hr class="cmp-line">
+        <div class="cmp-group">
+          <h3 class="cmp-group__title">고객 지원</h3>
+          <div class="cmp-row"><div class="cmp-row__label">서식 상담실</div><div><i class="no" aria-label="없음">-</i></div><div><i class="no" aria-label="없음">-</i></div><div><i class="ok" aria-label="포함"></i></div><div><i class="ok" aria-label="포함"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 넛지 — 쇼핑몰 1건 구매 · 안쪽 1080 -->
+  <section class="nudge">
+    <div class="nudge__inner">
+      <div class="nudge__text">
+        <p class="nudge__title">정기 결제 걱정 없이, 딱 1건만!</p>
+        <p class="nudge__desc">한 번 결제로 필요한 서식만 받아보세요. 예스폼 쇼핑몰에서 간편하게 구매할 수 있습니다.</p>
+      </div>
+      <a class="btn btn--l btn--yesform nudge__btn" href="#">쇼핑몰 바로가기</a>
+    </div>
+  </section>
+
+  <!-- 파트너사 로고 6열 × 3줄 -->
+  <section class="partners">
+    <h2 class="sec-title">국내 1위 서식 플랫폼 예스폼 파트너사</h2>
+    <p class="sec-desc">대기업부터 중소기업 · 스타트업까지 예스폼과 함께하고 있습니다.</p>
+    <ul class="partners__grid">
+      <li><img src="images/partners-logo-10.png" width="98" height="16" alt=""></li>
+      <li><img src="images/partners-logo-11.png" width="79" height="16" alt=""></li>
+      <li><img src="images/partners-logo-12.png" width="85" height="23" alt=""></li>
+      <li><img src="images/partners-logo-13.png" width="135" height="28" alt=""></li>
+      <li><img src="images/partners-logo-14.png" width="53" height="16" alt=""></li>
+      <li><img src="images/partners-logo-15.png" width="88" height="30" alt=""></li>
+      <li><img src="images/partners-logo-16.png" width="122" height="21" alt=""></li>
+      <li><img src="images/partners-logo-01.png" width="123" height="30" alt=""></li>
+      <li><img src="images/partners-logo-02.png" width="121" height="18" alt=""></li>
+      <li><img src="images/partners-logo-03.png" width="66" height="20" alt=""></li>
+      <li><img src="images/partners-logo-04.png" width="85" height="20" alt=""></li>
+      <li><img src="images/partners-logo-05.png" width="90" height="29" alt=""></li>
+      <li><img src="images/partners-logo-06.png" width="102" height="18" alt=""></li>
+      <li><img src="images/partners-logo-07.png" width="102" height="20" alt=""></li>
+      <li><img src="images/partners-logo-08.png" width="108" height="13" alt=""></li>
+      <li><img src="images/partners-logo-09.png" width="78" height="13" alt=""></li>
+    </ul>
+  </section>
+
+  <!-- 자주 묻는 질문 — 처음엔 첫 질문이 열려 있음 -->
+  <section class="faq">
+    <h2 class="sec-title">자주 묻는 질문</h2>
+    <ul class="faq__list" data-faq>
+      <li class="faq__item is-open">
+        <button class="faq__q" type="button" aria-expanded="true" aria-controls="faq1">지금 쓰고 있는 월정액 요금도 바로 오르나요?<img src="images/ic-arrow-up-24.svg" width="24" height="24" alt=""></button>
+        <div class="faq__a" id="faq1"><p>아니요. 지금 약정이 끝날 때까지는 기존 가격 그대로예요. 새 가격은 신규 가입과 갱신 때부터 적용돼요.</p></div>
+      </li>
+      <li class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq2">갱신할 때 연 결제로 바꾸면 혜택이 있나요?<img src="images/ic-arrow-down-24.svg" width="24" height="24" alt=""></button>
+        <div class="faq__a" id="faq2" hidden><p>갱신하면서 연 결제로 바꾸시면 첫해는 108,000원(지금 가격 × 12개월)에 이용하실 수 있어요.</p></div>
+      </li>
+      <li class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq3">12개월권 · 24개월권 · 유료회원권은 어떻게 되나요?<img src="images/ic-arrow-down-24.svg" width="24" height="24" alt=""></button>
+        <div class="faq__a" id="faq3" hidden><p>만료일까지 그대로 쓰시고, 만료되면 프리미엄 구독이나 베이직 7일 이용권으로 안내해 드려요.</p></div>
+      </li>
+      <li class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq4">베이직 7일 이용권은 자동으로 결제되나요?<img src="images/ic-arrow-down-24.svg" width="24" height="24" alt=""></button>
+        <div class="faq__a" id="faq4" hidden><p>아니요. 한 번만 결제되고, 7일이 지나면 자동으로 끝나요. 계속 쓰시려면 프리미엄 구독을 고르시면 돼요.</p></div>
+      </li>
+      <li class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq5">프리미엄을 며칠만 쓸 수는 없나요?<img src="images/ic-arrow-down-24.svg" width="24" height="24" alt=""></button>
+        <div class="faq__a" id="faq5" hidden><p>프리미엄은 월 결제 또는 연 결제 구독으로만 이용할 수 있어요. 짧게 쓰실 때는 베이직 7일 이용권으로 유료 서식을 받으실 수 있어요.</p></div>
+      </li>
+      <li class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq6">기업회원은 어떻게 바뀌나요?<img src="images/ic-arrow-down-24.svg" width="24" height="24" alt=""></button>
+        <div class="faq__a" id="faq6" hidden><p>갱신할 때 비즈니스 요금제로 바뀌어요. 첫해 요금 감면은 따로 안내해 드려요.</p></div>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<!-- 푸터 (footer · pc · sub) -->
+<footer class="ft">
+  <p class="ft__copy">&nbsp;&nbsp;© yesform All rights reserved.</p>
+  <nav class="ft__links" aria-label="약관">
+    <a href="#">이용약관</a>
+    <a href="#">개인정보 처리방침</a>
+    <a href="#">고객센터</a>
+  </nav>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

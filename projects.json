@@ -123,6 +123,22 @@
               "href": "archive/20261202-153016-261202/index.html"
             }
           ]
+        },
+        {
+          "id": "20261202-162750-css",
+          "label": "v8",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.12.02",
+          "folder": "archive/20261202-162750-css",
+          "preview": "archive/20261202-162750-css/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261202-162750-css/index.html"
+            }
+          ]
         }
       ]
     },
