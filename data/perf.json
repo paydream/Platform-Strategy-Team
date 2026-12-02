@@ -35,7 +35,7 @@
       "start": "2026-12-03",
       "events": 6,
       "gtm": "GTM 버전 52",
-      "thumb": "assets/perf/autopay-cancel.jpg",
+      "thumb": "assets/perf/autopay-cancel-v2.jpg",
       "explore": "https://analytics.google.com/analytics/web/?authuser=0#/analysis/a55667387p255821535/edit/TsHxbghVT1KIyzWSvRStPA",
       "dash": "perf",
       "kind": "autopay"
