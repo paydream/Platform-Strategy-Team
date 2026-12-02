@@ -190,7 +190,7 @@ function headline(it, d) {
 }
 function renderAlbum(d) {
   $('#cnt').textContent = ITEMS.length ? `${ITEMS.length}건` : '';
-  $('#album').innerHTML = ITEMS.length ? ITEMS.map(it => `<a class="card" href="perf.html?id=${encodeURIComponent(it.id)}">
+  $('#album').innerHTML = ITEMS.length ? ITEMS.map(it => `<a class="card" href="${it.page ? esc(it.page) : `perf.html?id=${encodeURIComponent(it.id)}`}">
       <div class="th">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy">` : ''}<em class="${it.status === '측정 중' ? '' : 'ready'}">${esc(it.status || '')}</em></div>
       <div class="cb"><span class="pd">${esc(it.product || '')}</span><b>${esc(it.title)}</b><p>${esc(it.desc || '')}</p>
         ${d && it.dash ? `<div class="hl2">${headline(it, d)}</div>` : ''}

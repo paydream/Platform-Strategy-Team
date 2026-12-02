@@ -49,6 +49,7 @@
   .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
   .mktbtn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:10px;background:#0b6b35;color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;margin-top:4px}
   .mktbtn:hover{filter:brightness(1.08)}
+  .mkts{display:flex;gap:8px;flex-wrap:wrap}.mktbtn.q1{background:#1f3864} /* 1분기 성과 버튼 (2026-12-02) */
   /* 상단 정리 (2026-11-27): 제목 한 줄 + 에디터·싸인 큰 탭 + 선택한 제품 목표만 */
   .thead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:24px}
   .thead .btabs{margin-top:0}
@@ -622,7 +623,7 @@ function render() {
   </section>` : `<h1 class="sr-only">에디터/싸인 지표</h1>
   ${stale()}
   <section class="thead"><div class="btabs" role="tablist" aria-label="제품">${[['sign', '예스폼싸인', '싸'], ['editor', '예스폼 에디터', '에']].map(([p, n, ic]) => `<button class="btab" role="tab" data-p="${p}" aria-selected="${ptab === p}"><i class="bi" aria-hidden="true">${ic}</i><span class="bt2"><b>${n}</b><span>${tabSum(p)}</span></span><em class="chk">보는 중</em></button>`).join('')}</div>
-    ${prod === 'sign' ? '<a class="mktbtn" href="auto.html?id=sign-marketing">📣 싸인 마케팅 →</a>' : ''}</section>
+    ${prod === 'sign' ? '<span class="mkts"><a class="mktbtn" href="auto.html?id=sign-marketing">📣 싸인 마케팅 →</a><a class="mktbtn q1" href="sign-q1.html">🎯 1분기 성과 →</a></span>' : ''}</section>
   ${goalPanel(prod)}`}
   ${MKT ? `<div class="mctrl">${hasP() ? `<div class="seg vseg" role="tablist" aria-label="보기">${VIEWS.map(([v, l]) => `<button role="tab" data-v="${v}" aria-selected="${v === view}">${l.replace(' (직전 7일)', '')}</button>`).join('')}</div>` : ''}<div class="seg sub ${view}" role="tablist" aria-label="기간">${sub}</div></div>` : `<div class="ctrl">
     <div></div>
