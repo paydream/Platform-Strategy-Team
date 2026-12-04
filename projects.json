@@ -265,6 +265,23 @@
             }
           ],
           "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261204-140015-261204-pricing-v15",
+          "label": "v15",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "시안 05 네이버웍스형 추가(회색 히어로·분리형 카드·연/월 결제 선택·요금제 상세 비교·함께 쓰면 좋은 서비스·FAQ·파트너·비즈니스 문의 배너). 주소에 시안 번호가 없으면 항상 시안 01로 열리도록 수정. 문구 합니다체·명사형, 글자 Pretendard·예스폼싸인 디자인 시스템 기준. 기존 시안 01~04 유지. 작업: 유영경",
+          "created": "2026.12.04",
+          "folder": "archive/20261204-140015-261204-pricing-v15",
+          "preview": "archive/20261204-140015-261204-pricing-v15/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01·02·03·04·05",
+              "href": "archive/20261204-140015-261204-pricing-v15/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
         }
       ]
     },
