@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메가메뉴 시안 비교</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 업무용 시안 리뷰 화면, 조용하고 정확하게
+   IDEA: 디자인 리뷰 보드 — 탭으로 시안을 넘겨 보는 프레젠테이션
+   PICTURE: 실제 크기 메가메뉴 목업이 화면 대부분을 차지
+   COLOUR and TYPE: 흰 바탕, 먹색 글자, 예스폼 핑크 #E5306D 포인트 / Noto Sans KR
+   LAYOUT: 제목+탭 한 줄, 아래 목업이 폭에 맞춰 축소 */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f6,#15171b);--ink:light-dark(#1d1f23,#eceef2);--sub:light-dark(#5b616b,#a3a9b3);--line:light-dark(#dfe2e7,#2c3038);--card:light-dark(#fff,#1e2127);--pink:#E5306D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans KR',sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{margin:0 0 4px;font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:700;text-wrap:balance}
+.lead{margin:0;color:var(--sub);font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.tab{flex:1 1 200px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;cursor:pointer;min-height:44px}
+.tab b{display:block;font-size:16px}
+.tab span{display:block;font-size:13px;color:var(--sub)}
+.tab[aria-selected=true]{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+.tab[aria-selected=true] b{color:var(--pink)}
+.tab:focus-visible{outline:2px solid #1A73E8;outline-offset:2px}
+.stage{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.mock{width:1600px;height:820px;transform-origin:0 0;background:#fff;color:#222;font-family:'Noto Sans KR',sans-serif;display:flex;flex-direction:column}
+.mock a{color:#333;text-decoration:none}
+.hd{height:110px;flex:none;border-bottom:1px solid #ECECEC;display:flex;align-items:center;padding:0 120px;gap:64px}
+.body{flex:1;display:flex}
+.nav{flex:1;padding:52px 40px 40px 120px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:48px}
+.col{display:flex;flex-direction:column;gap:18px;padding:0 24px;border-left:1px solid #ECECEC}
+.col:nth-child(5n+1){border-left:0;padding-left:0}
+.col strong{font-size:16px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.col a{font-size:14px}
+.nbadge{background:#F26522;color:#fff;font-size:10px;font-weight:700;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;border-radius:2px}
+.side{width:400px;flex:none;background:#F5F8FC;padding:52px 40px;display:flex;flex-direction:column;gap:22px}
+.fam{display:flex;align-items:center;gap:14px}
+.ic{width:32px;height:32px;border-radius:6px;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.fam small{display:block;font-size:12px;color:#555}
+.fam em{font-style:normal;font-size:13px;font-weight:500;color:#222}
+.pm a{font-size:14px;display:flex;justify-content:space-between}
+.note{margin:14px 0 0;color:var(--sub);font-size:13px}
+@media(max-width:600px){.tab{flex-basis:100%}}
+</style>
+</head>
+<body>
+<main class="band">
+<h1>예스폼 카테고리 메가메뉴 · 시안 비교</h1>
+<p class="lead">워크툴 추가 개편안에서 오른쪽 패널 프리미엄 전용관 표시 방식만 다릅니다.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="stage" id="stage"><div class="mock" id="mock"></div></div>
+<p class="note">메뉴 구성은 모든 시안이 같습니다. 화면 폭에 맞춰 축소해 보여 줍니다(원본 1600×820).</p>
+</main>
+<script>
+{
+const crown=(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l4.5 4L12 5l4.5 6L21 7l-2 11H5L3 7z"/></svg>`;
+const cols=[
+['문서서식',['회사서식','법률서식','생활서식','교육행정 서식']],
+['엑셀',['엑셀프로그램','엑셀템플릿','차트/대시보드','엑셀강좌']],
+['워크툴',['인사/총무','회계/재무','영업/사업기획','생산/현장','개인/생활'],true],
+['파워포인트',['파워포인트 템플릿','인포그래픽']],
+['계약서',['계약서 양식','계약서 작성가이드','변호사 계약서','계약서 구성항목']],
+['사업계획서',['사업계획서 샘플','목차별 슬라이드','무료 사업계획서','사업계획서 자동작성']],
+['자기소개서',['자소서 예시','경력기술서','이력서','자소서 구성항목']],
+['인사말',['AI 인사말','AI 스피치','상황별 스피치','메일 인사말','카드 만들기','이미지 카드']],
+['영문서식',['회사서식','법률서식','생활서식','취업문서','영문레터']],
+['서비스',['에디터','블로그','맞춤 서식 큐레이션','서식상담실','온라인 도장','예스폼 쇼핑몰']]];
+const fam=[['싸','#2D6FE0','예스폼싸인','종이 없이 간편한 전자계약'],['씽','#5B7CD6','씽크존','국내 최대규모 지식거래 사이트'],['참','#E8343A','참잘했어요','No.1 고품질 프린트 학습지'],['페','#1E9E83','페이존','급여관리 자동화 사이트'],['기','#C9303A','기프트','합리적인 가격의 고품질 판촉물']];
+const items=['부서별 서식','신설법인 주소록','프리미엄 UPDATE'];
+const list=(arrow,color)=>items.map(t=>`<a href="#" style="color:${color}">${t}${arrow?`<span style="color:${arrow}">›</span>`:''}</a>`).join('');
+const V={
+a:{name:'A 시안',desc:'개편안 · 핑크 테두리 카드',pm:`<div class="pm" style="margin-top:18px;background:#fff;border:1.5px solid #E5306D;border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:8px">${crown('#E5306D',20)}<strong style="font-size:16px;color:#E5306D">프리미엄 전용관</strong><span style="margin-left:auto;background:#E5306D;color:#fff;font-size:10px;font-weight:700;letter-spacing:.5px;padding:3px 8px;border-radius:10px">PREMIUM</span></div>${list('#E5306D','#333')}</div>`},
+b:{name:'B 시안',desc:'다크 + 골드 카드',pm:`<div class="pm" style="margin-top:16px;background:#1F2433;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:8px">${crown('#E2B862',20)}<strong style="font-size:16px;color:#E2B862">프리미엄 전용관</strong><span style="margin-left:auto;border:1px solid #E2B862;color:#E2B862;font-size:10px;font-weight:700;letter-spacing:.5px;padding:2px 8px;border-radius:10px">PREMIUM</span></div>${list('#E2B862','#fff')}</div>`},
+c:{name:'C 시안',desc:'흰 카드 · 회색 테두리 + 왕관',pm:`<div class="pm" style="margin-top:16px;background:#fff;border:1px solid #E3E8EF;border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:8px">${crown('#E5306D',16)}<strong style="font-size:16px;font-weight:500">프리미엄 전용관</strong></div>${list('#999','#333')}</div>`},
+d:{name:'D 시안',desc:'구분선 + 핑크 제목 + 왕관',pm:`<div class="pm" style="margin-top:22px;padding-top:22px;border-top:1px solid #E3E8EF;display:flex;flex-direction:column;gap:16px"><div style="display:flex;align-items:center;gap:6px">${crown('#E5306D',16)}<strong style="font-size:16px;font-weight:500;color:#D0245E">프리미엄 전용관</strong></div>${list('','#333')}</div>`}};
+const keys=Object.keys(V);
+const tabs=document.getElementById('tabs'),mock=document.getElementById('mock'),stage=document.getElementById('stage');
+tabs.innerHTML=keys.map(k=>`<button class="tab" role="tab" id="tab-${k}" data-k="${k}"><b>${V[k].name}</b><span>${V[k].desc}</span></button>`).join('');
+const head=`<header class="hd"><a href="#" style="font-size:26px;font-weight:700;color:#222;letter-spacing:-1px">예스<span style="color:#E8343A">폼</span></a><a href="#" style="display:flex;align-items:center;gap:12px;font-size:20px;font-weight:500;color:#222"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>카테고리</a><div style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:10px"><div style="display:flex;align-items:center;gap:14px;font-size:14px"><span style="font-weight:500">OOO 님</span><span style="color:#E5306D;font-weight:500">프리미엄</span><span style="color:#999">D-1462</span><a href="#" style="background:#1A73E8;color:#fff;font-weight:500;padding:8px 20px;border-radius:4px">기간 연장하기</a></div><span style="font-size:12px;color:#555">기업 판촉물 고민 끝! 예스폼기프트에서 비교하세요</span></div></header>`;
+const nav=`<nav class="nav" aria-label="카테고리">${cols.map(([t,l,n])=>`<div class="col"><strong>${t}${n?'<span class="nbadge">N</span>':''}</strong>${l.map(x=>`<a href="#">${x}</a>`).join('')}</div>`).join('')}</nav>`;
+const famHtml=`<strong style="font-size:16px;font-weight:500;margin-bottom:4px">Family Site</strong>`+fam.map(([c,col,n,d])=>`<a href="#" class="fam"><span class="ic" style="background:${col}">${c}</span><span><em>${n} ›</em><small>${d}</small></span></a>`).join('');
+function show(k){
+if(!V[k])k='a';
+mock.innerHTML=head+`<div class="body">${nav}<aside class="side">${famHtml}${V[k].pm}</aside></div>`;
+for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.k===k);
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)location.hash=b.dataset.k;});
+mock.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault();});
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=keys.indexOf((location.hash||'#a').slice(1));const n=keys[(Math.max(i,0)+(e.key==='ArrowRight'?1:keys.length-1))%keys.length];location.hash=n;document.getElementById('tab-'+n).focus();});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+const fit=()=>{const s=stage.clientWidth/1600;mock.style.transform=`scale(${s})`;stage.style.height=(820*s)+'px';};
+const ro=new ResizeObserver(fit);ro.observe(stage);
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
