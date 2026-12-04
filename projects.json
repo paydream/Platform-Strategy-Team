@@ -8,7 +8,7 @@
       "category": "웹 메인",
       "desc": "",
       "created": "2026.11.23",
-      "updated": "2026.12.03",
+      "updated": "2026.12.04",
       "hidden": false,
       "final": null,
       "versions": [
@@ -186,6 +186,31 @@
             {
               "label": "시안 03 · 파스텔 배경",
               "href": "archive/20261203-172326-261203/03/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261204-111708-261204-hover-v11",
+          "label": "v11",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "시안 01·02 요금제 카드 호버 효과 추가: 6px 상승, 블루 테두리·그림자, 시작 버튼 강조. 키보드 포커스·모션 최소화 지원. 기존 문구·레이아웃 및 시안 03 유지. 작업: 유영경",
+          "created": "2026.12.04",
+          "folder": "archive/20261204-111708-261204-hover-v11",
+          "preview": "archive/20261204-111708-261204-hover-v11/01/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01 · 혜택 묶음형",
+              "href": "archive/20261204-111708-261204-hover-v11/01/index.html"
+            },
+            {
+              "label": "시안 02 · 블루 배경",
+              "href": "archive/20261204-111708-261204-hover-v11/02/index.html"
+            },
+            {
+              "label": "시안 03 · 파스텔 배경",
+              "href": "archive/20261204-111708-261204-hover-v11/03/index.html"
             }
           ],
           "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
