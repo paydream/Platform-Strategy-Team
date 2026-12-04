@@ -377,7 +377,7 @@ function dashDetail(t, it) {
     <div class="kpi hl"><div class="l">아무것도 안 누르고 이탈</div><div class="v">${n ? pc1(k.oc('no_action'), n) : '-'}</div><div class="s">${fmt(k.oc('no_action'))}건</div></div>
     <div class="kpi"><div class="l">평균 체류 · 최대 스크롤</div><div class="v">${n ? Math.round(dtAvg(k.exit, 3, n)) : '-'}<small>초</small></div><div class="s">평균 스크롤 ${n ? Math.round(dtAvg(k.exit, 5, n)) + '%' : '-'} · 미리보기 ${n ? dtAvg(k.exit, 6, n).toFixed(1) + '장' : '-'}</div></div>
     <div class="kpi"><div class="l">헛클릭 · 연타</div><div class="v">${fmt(k.dead.u)}<small>명</small></div><div class="s">연타 ${fmt(k.rage.u)}명 · 진입 대비 ${pct(k.dead.u, vu)}</div></div></div>`;
-  const note = '상세페이지(문서·엑셀·PPT·계약서 등) 전체가 대상이에요. 이탈 요약은 페이지를 떠나거나 다른 탭으로 넘어갈 때 1번 보내고, 체류 시간은 화면을 보고 움직인 시간만 셉니다. 측정은 GTM 버전 48(11/27 저녁)부터예요.';
+  const note = 'PC에서 본 상세페이지(문서·엑셀·PPT·계약서 등)만 집계해요. 이탈 요약은 페이지를 떠나거나 다른 탭으로 넘어갈 때 1번 보내고, 체류 시간은 화면을 보고 움직인 시간만 셉니다. 측정은 GTM 버전 48(11/27 저녁)부터예요.';
   if (!t || !(t.events || []).length) return `<p class="upd" style="margin-bottom:10px">기간 ${range}</p>` + kpis + `<div class="empty">아직 수집된 상세페이지 데이터가 없어요. 매일 오후 5시에 전날까지 들어와요. ${note}</div>`;
   window.__line = t.daily || [];
   window.__series = [[/^detail_view$/, '#e8590c', 2], [/^detail_click$/, '#2f6bff', 2]];
