@@ -214,6 +214,23 @@
             }
           ],
           "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261204-114438-261204-pricing",
+          "label": "v12",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "261204 이용요금 시안 3종 원본 반영. 상단 탭으로 시안 01·02·03 전환, 프리미엄 월·연 결제 토글, 비즈니스 인원 계산, FAQ 동작 포함. 글꼴·이미지 자체 포함. 작업: 유영경",
+          "created": "2026.12.04",
+          "folder": "archive/20261204-114438-261204-pricing",
+          "preview": "archive/20261204-114438-261204-pricing/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01·02·03",
+              "href": "archive/20261204-114438-261204-pricing/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
         }
       ]
     },
