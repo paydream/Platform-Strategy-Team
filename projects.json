@@ -282,6 +282,23 @@
             }
           ],
           "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261204-142357-261204-pricing-v16",
+          "label": "v16",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "시안 04·05 혜택에서 예스폼 에디터·예스폼싸인을 맨 위 핵심 혜택으로 강조(카드·상세 비교 표). 시안 05 은은한 흐르는 배경으로 디벨롭, 혜택 상속 문구 줄 삭제. 시안 04 결제 주기 라벨, 시안 05 할인 안내 문구 삭제. 기본 시안 01 유지, 시안 01~03 변경 없음. 작업: 유영경",
+          "created": "2026.12.04",
+          "folder": "archive/20261204-142357-261204-pricing-v16",
+          "preview": "archive/20261204-142357-261204-pricing-v16/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01·02·03·04·05",
+              "href": "archive/20261204-142357-261204-pricing-v16/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
         }
       ]
     },
