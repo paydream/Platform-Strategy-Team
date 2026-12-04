@@ -1,0 +1,201 @@
+/* 시안 04 · 네이버웍스 참고 화이트 비교형 · 유영경. 01~03에는 적용하지 않음. */
+html[data-sian="4"] .sv--4{display:block}
+html[data-sian="4"]{scroll-behavior:smooth;scroll-padding-top:172px}
+html[data-sian="4"] body{min-width:0}
+.nw-container{width:calc(100% - 80px);max-width:1260px;margin:0 auto}
+.nw-plans{background:#fff;padding:62px 0 68px;color:#171b23}
+.nw-hero{text-align:center}
+.nw-hero h2{font-size:48px;line-height:1.35;letter-spacing:-1.8px;font-weight:700}
+.nw-hero>p{margin-top:15px;font-size:20px;line-height:1.6;color:#707781;letter-spacing:-.4px}
+.nw-section-nav{display:flex;justify-content:center;gap:58px;border-bottom:1px solid #e5e8eb;margin-top:42px}
+.nw-section-nav a{position:relative;display:block;padding:0 0 20px;font-size:16px;line-height:26px;color:#8a929c;font-weight:600}
+.nw-section-nav a[aria-current]{color:#0472e3}.nw-section-nav a[aria-current]:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;background:#0472e3}
+.nw-service{display:flex;align-items:center;justify-content:space-between;gap:28px;margin:38px 0 32px}
+.nw-service h3{font-size:27px;line-height:38px;letter-spacing:-.7px;font-weight:700}.nw-service p{margin-top:7px;font-size:15px;line-height:24px;color:#7b838d}
+.nw-common{border-left:1px solid #e5e8eb;padding:2px 0 2px 32px}.nw-common strong{font-size:12px;font-weight:600;color:#8b929b}.nw-common ul{display:flex;gap:21px;margin-top:12px}.nw-common li{font-size:14px;color:#414a55;display:flex;align-items:center;gap:7px}.nw-common li:before{content:'';width:13px;height:13px;background:url(../images/ic-check-14.svg) center/13px no-repeat}
+.nw-billing{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:23px}.nw-billing-note{display:flex;align-items:center;gap:8px;font-size:13px;line-height:22px;color:#767f8b}.nw-billing-dot{width:5px;height:5px;border-radius:50%;background:#0472e3}.nw-billing-choice{display:flex;align-items:center;gap:14px;font-size:12px;color:#78828f}.nw-segment{display:flex;gap:4px;padding:4px;border:1px solid #e5e9ee;border-radius:8px;background:#f4f6f8}.nw-segment button{padding:8px 20px;border:0;border-radius:5px;background:none;color:#929aa6;font-size:13px;line-height:20px;font-weight:600;cursor:pointer}.nw-segment button[aria-pressed="true"]{color:#0472e3;background:#fff;box-shadow:0 1px 4px #1d426d14}
+.nw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #dfe5ec;border-radius:11px;overflow:hidden}
+.nw-card{min-width:0;display:flex;flex-direction:column;position:relative;background:#fff;border-right:1px solid #e5e9ee;transition:background-color .2s}.nw-card:last-child{border-right:0}.nw-card--pick{background:#f2f8ff}
+.nw-recommend{height:34px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:650;line-height:20px;color:transparent}.nw-card--pick .nw-recommend{background:#0472e3;color:#fff}
+.nw-card .card2__top{height:350px;padding:30px 26px 28px;background:transparent;justify-content:flex-start;position:relative}
+.nw-card .card2__head{gap:16px}.nw-card .name-row{height:auto}.nw-card .name{font-size:25px;line-height:34px;letter-spacing:-.8px;font-weight:650}.nw-card .price{height:49px;gap:2px}.nw-card .price__num{font-size:35px;line-height:49px;letter-spacing:-.9px;font-weight:700}.nw-card .price__unit{font-size:24px;line-height:49px;font-weight:600}.nw-card .price__per{font-size:13px;padding-bottom:8px;color:#969eaa}.nw-card .price-note{font-size:11px;line-height:21px;white-space:nowrap;color:#8b929c;font-weight:500}.nw-card .card2__desc{font-size:14px;line-height:24px;color:#7b838d;white-space:normal;word-break:keep-all;min-height:48px}.nw-card .card2__top>.btn{margin-top:auto;background:#0472e3;box-shadow:none;color:#fff;border:1px solid #0472e3;border-radius:6px;height:48px;font-size:14px;width:100%;font-weight:600;transition:background-color .2s}
+.nw-saving{position:absolute;left:26px;bottom:91px;font-size:11px;font-weight:650;color:#0472e3}.nw-card .seats{position:absolute;left:26px;right:26px;bottom:88px;height:24px;font-size:12px}.nw-card .stepper{height:26px;background:#f1f4f7;border:1px solid #e5eaf0;gap:4px}.nw-card .stepper output{font-size:12px}.nw-card .stepper button{width:24px;height:24px;font-size:15px}
+.nw-card .card2__bot{display:flex;flex:1;flex-direction:column;border-top:1px solid #e5e9ee;padding:25px 26px 28px;background:transparent}.nw-card .groups2{height:auto;gap:26px}.nw-card .grp2--tall{min-height:0}.nw-card .ttl2{height:auto;min-height:22px;font-size:13px;line-height:22px;white-space:normal;gap:6px}.nw-card .ttl2 em{color:#0472e3}.nw-card .list2{gap:11px;padding-top:13px}.nw-card .list2 li{height:auto;align-items:flex-start;font-size:13px;line-height:22px;gap:8px;white-space:normal;word-break:keep-all;margin:0;padding:0}.nw-card .list2 li:before{margin-top:4px;opacity:.8}.nw-card .list2 .t-v{display:block;color:#454f5b;font-weight:600}.nw-card .list2 .t-l{color:#737d89}.nw-card .badge{font-size:10px;line-height:16px;white-space:nowrap;padding:2px 5px;color:#74808d;background:#fff;border-color:#e0e5eb}
+.nw-card .tools2{margin-top:auto;padding-top:32px;height:auto}.nw-card .tools2>.ttl2{font-size:11px;color:#9ba2ad}.nw-card .tools2__grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:15px 8px;margin-top:12px}.nw-card .tools2__grid li{font-size:11px;line-height:17px;gap:5px;color:#87909c}.nw-card .tools2__grid img,.nw-card .tools2__grid img.is-word{width:25px;height:25px;object-fit:contain}
+.nw-notes{display:flex;justify-content:space-between;gap:24px;align-items:center;margin-top:24px}.nw-notes li{font-size:11px;line-height:21px;color:#949ca6}.nw-notes li:before{content:'·';padding-right:7px}.nw-notes>.btn{font-size:12px;height:38px;color:#798390;border-color:#dfe5eb;border-radius:5px}.nw-notes>.btn img{width:16px;height:16px;opacity:.65}
+.nw-compare{max-width:1280px;margin:auto;padding:72px 20px 80px;overflow-x:auto}.nw-compare .sec-title{text-align:left;font-size:30px;line-height:42px;font-weight:650;letter-spacing:-.8px}.nw-compare .sec-desc{text-align:left;color:#8a929d;font-size:15px;margin-top:11px}.nw-compare .cmp__table{width:1160px;padding:0;margin:38px auto 0}.nw-compare .cmp-head,.nw-compare .cmp-row{grid-template-columns:220px repeat(4,235px)}.nw-compare .cmp__table:before{left:690px;width:235px;border:0;background:#f2f8ff;top:0;border-radius:8px}.nw-compare .cmp-head{height:110px;border-top:1px solid #dfe5ec;border-bottom:1px solid #dfe5ec}.nw-compare .cmp-head__name{font-size:17px}.nw-compare .cmp-head__cell .btn{height:36px;width:180px;font-size:12px;border-radius:5px;box-shadow:none}.nw-compare .cmp-head__cell .btn--yesform{background:#0472e3}.nw-compare .cmp-group__title{font-size:17px;margin-bottom:4px}.nw-compare .cmp-row{font-size:14px;height:54px;color:#48515d}.nw-compare .cmp-group{padding-top:4px}.nw-compare .cmp-line{background:#edf0f3}
+html[data-sian="4"] .faq .sec-title{font-size:30px;font-weight:650;letter-spacing:-.7px}html[data-sian="4"] .faq{max-width:1280px;margin:auto;padding:70px 20px 80px}html[data-sian="4"] .faq__list{width:100%;max-width:1160px}html[data-sian="4"] .faq__q{font-size:15px}html[data-sian="4"] .nudge{background:#f2f7fd}
+@media(hover:hover) and (pointer:fine){.nw-card:hover{background:#fafcff}.nw-card--pick:hover{background:#edf5ff}.nw-card .card2__top>.btn:hover{background:#005fc5;border-color:#005fc5}.nw-section-nav a:hover{color:#0472e3}.nw-segment button:hover{color:#0472e3}.nw-card .list2 li:hover .t-l{color:#293747}.nw-card .list2 li:hover .t-v{color:#0472e3}}
+@media(max-width:1100px){.nw-container{width:calc(100% - 48px)}.nw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nw-card:nth-child(2){border-right:0}.nw-card:nth-child(-n+2){border-bottom:1px solid #e5e9ee}.nw-common{padding-left:20px}.nw-common ul{gap:12px;flex-wrap:wrap}.nw-common li{font-size:12px}.nw-service h3{font-size:24px}.nw-card .card2__top{height:340px}.nw-card .tools2__grid{grid-template-columns:repeat(6,minmax(0,1fr))}.nw-card .price__num{font-size:39px}html[data-sian="4"] .nudge__inner{width:100%;gap:24px}html[data-sian="4"] .nudge__desc{max-width:600px;font-size:13px}html[data-sian="4"] .nudge__btn{flex-shrink:0;width:180px}}
+@media(max-width:650px){html[data-sian="4"] .hd{height:82px;padding:0 18px}html[data-sian="4"] .hd__inner{height:82px;gap:0;justify-content:space-between}html[data-sian="4"] .hd__h1{gap:10px;padding-right:0}html[data-sian="4"] .hd__cat{font-size:12px}html[data-sian="4"] .hd__logo img{width:67px;height:auto}html[data-sian="4"] .hd__right{gap:0}html[data-sian="4"] .hd__right a:not(:last-child){display:none}html[data-sian="4"] .hd__right a{font-size:11px}html[data-sian="4"] body{padding-top:122px!important}html[data-sian="4"] .sian-bar__tip{display:none}html[data-sian="4"]{scroll-padding-top:140px}.nw-container{width:calc(100% - 36px)}.nw-plans{padding:38px 0 40px}.nw-hero h2{font-size:36px;letter-spacing:-1.2px}.nw-hero>p{font-size:15px;margin-top:12px}.nw-section-nav{gap:26px;margin-top:30px}.nw-section-nav a{font-size:12px;padding-bottom:15px;line-height:22px}.nw-service{align-items:flex-start;flex-direction:column;gap:22px;margin:28px 0}.nw-service h3{font-size:24px;line-height:32px}.nw-service p{font-size:13px;margin-top:5px}.nw-common{padding:0;border:0}.nw-common ul{gap:15px;margin-top:10px}.nw-common li{font-size:11px;gap:4px}.nw-common strong{font-size:11px}.nw-billing{align-items:flex-start;flex-direction:column;gap:15px;margin-bottom:20px}.nw-billing-note{font-size:12px}.nw-billing-choice{width:100%;justify-content:space-between;font-size:11px}.nw-segment button{font-size:12px;padding:7px 17px}.nw-grid{grid-template-columns:1fr}.nw-card{border-right:0;border-bottom:1px solid #e5e9ee}.nw-card:last-child{border-bottom:0}.nw-card .card2__top{height:332px;padding:24px}.nw-card .card2__desc{font-size:14px}.nw-card .price-note{font-size:12px}.nw-card .card2__bot{padding:24px}.nw-card .list2 li{font-size:14px}.nw-card .price__num{font-size:38px}.nw-card .seats{left:24px;right:24px}.nw-saving{left:24px}.nw-card .tools2__grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.nw-card .tools2__grid li{font-size:10px}.nw-notes{display:block}.nw-notes>.btn{margin-top:14px}.nw-compare{padding:45px 18px}.nw-compare .sec-title{text-align:left;font-size:25px}.nw-compare .sec-desc{font-size:13px}.nw-compare .cmp__table{margin-top:25px}html[data-sian="4"] .faq{padding:45px 18px 50px}html[data-sian="4"] .faq .sec-title{font-size:25px}html[data-sian="4"] .faq__q{font-size:13px;line-height:22px}html[data-sian="4"] .faq__a{padding:15px}html[data-sian="4"] .faq__a p{font-size:13px}html[data-sian="4"] .nudge{height:auto;padding:26px 18px}html[data-sian="4"] .nudge__inner{display:block}html[data-sian="4"] .nudge__title{font-size:16px}html[data-sian="4"] .nudge__desc{font-size:12px;line-height:20px}html[data-sian="4"] .nudge__btn{margin-top:14px;height:40px;font-size:13px}html[data-sian="4"] .ft{height:auto;min-height:130px;flex-direction:column;gap:14px;padding:24px 10px;font-size:12px}html[data-sian="4"] .ft__copy{padding:0}html[data-sian="4"] .sian-bar{gap:2px;padding:0 9px}html[data-sian="4"] .sian-bar__tab{font-size:12px;padding:0 10px}html[data-sian="4"] .sian-bar__label{font-size:10px;margin-right:4px}}
+@media(prefers-reduced-motion:reduce){html[data-sian="4"]{scroll-behavior:auto}.nw-card,.nw-card .btn{transition:none}}
+
+/* 시안 04 · 중복 소개 삭제 후 여백 정리 · 하단 파트너 영역 */
+.nw-plans .nw-billing{margin-top:34px}
+.nw-footer-partners{padding:72px 0 76px;background:#f7f9fc;border-top:1px solid #edf1f6;color:#172333}
+.nw-partner-heading{text-align:center}.nw-partner-kicker{display:inline-block;margin-bottom:12px;color:#0472e3;font-size:12px;line-height:20px;font-weight:650;letter-spacing:.2px}
+.nw-partner-heading h2{font-size:32px;line-height:44px;letter-spacing:-1px;font-weight:650;word-break:keep-all}
+.nw-partner-heading p{margin-top:12px;color:#8792a0;font-size:15px;line-height:26px;word-break:keep-all}
+.nw-partner-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:36px}
+.nw-partner-tile{height:96px;display:flex;align-items:center;justify-content:center;padding:15px 13px;border:1px solid #e5eaf1;border-radius:9px;background:#fff;transition:border-color .2s ease,box-shadow .2s ease}
+.nw-partner-tile img{display:block;max-width:100%;width:auto;height:auto;max-height:32px;object-fit:contain}
+@media(hover:hover) and (pointer:fine){.nw-partner-tile:hover{border-color:#c4d8ee;box-shadow:0 5px 15px -8px #1b4f8326}}
+@media(max-width:1100px){.nw-partner-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.nw-footer-partners{padding:60px 0}.nw-partner-tile{height:88px}}
+@media(max-width:650px){.nw-plans .nw-billing{margin-top:26px}.nw-footer-partners{padding:44px 0 48px}.nw-partner-kicker{margin-bottom:9px;font-size:11px}.nw-partner-heading h2{font-size:25px;line-height:36px;letter-spacing:-.8px}.nw-partner-heading p{font-size:13px;line-height:22px;margin-top:9px}.nw-partner-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}.nw-partner-tile{height:76px;padding:14px 18px}.nw-partner-tile img{max-height:29px;max-width:100%}}
+@media(prefers-reduced-motion:reduce){.nw-partner-tile{transition:none}}
+
+/* 시안 04 전용 쇼핑몰 안내·FAQ (합니다체) */
+html[data-sian="4"] .nudge:not(.nw-nudge),html[data-sian="4"] .faq:not(.nw-faq){display:none}
+html[data-sian="4"] .nw-nudge{display:flex}
+
+/* ===== 시안 04 글자 크기 재정렬 · 예스폼 이용요금·메인 페이지와 디자인가이드(시안 01~03) 기준 · 유영경 ===== */
+.nw-plans{padding:60px 0}
+.nw-hero h2{font-size:36px;line-height:50px;letter-spacing:-1px;font-weight:600}
+.nw-hero>p{margin-top:8px;font-size:16px;line-height:24px;color:#666;letter-spacing:0}
+.nw-section-nav{margin-top:40px}.nw-section-nav a{font-size:16px;line-height:26px;padding-bottom:16px}
+.nw-plans .nw-billing{justify-content:flex-end;margin:32px 0 16px}
+.nw-billing-choice{font-size:14px;line-height:20px;color:#666}.nw-segment button{font-size:15px;line-height:22px;padding:8px 20px}
+.nw-recommend{height:28px;font-size:14px;line-height:24px;font-weight:600}
+.nw-card .card2__top{height:360px;padding:28px 24px 24px}
+.nw-card .card2__head{gap:12px}
+.nw-card .name{font-size:24px;line-height:34px;letter-spacing:-.5px;font-weight:600}
+.nw-card .price{height:56px;gap:4px}.nw-card .price__amt{gap:2px}
+.nw-card .price__num{font-size:40px;line-height:56px;letter-spacing:-.5px;font-weight:600}
+.nw-card .price__unit{font-size:34px;line-height:56px;font-weight:600}
+.nw-card .price__per{font-size:14px;line-height:20px;padding-bottom:10px;color:#929292}
+.nw-card .price-note{font-size:14px;line-height:20px;color:#929292}
+.nw-card .card2__desc{font-size:16px;line-height:26px;color:#444;min-height:52px}
+.nw-card .card2__top>.btn{height:50px;font-size:15px;line-height:22px;font-weight:600;border-radius:5px}
+.nw-saving{bottom:88px;left:24px;font-size:13px;line-height:18px}
+.nw-card .seats{left:24px;right:24px;bottom:86px;height:34px;font-size:15px;line-height:24px}
+.nw-card .stepper{height:34px}.nw-card .stepper output{font-size:15px}.nw-card .stepper button{width:28px;height:28px;font-size:15px}
+.nw-card .card2__bot{padding:24px 24px 28px}
+.nw-card .groups2{gap:24px}
+.nw-card .ttl2{font-size:15px;line-height:24px}
+.nw-card .list2{gap:10px;padding-top:12px}
+.nw-card .list2 li{font-size:15px;line-height:24px;gap:6px}
+.nw-card .list2 li:before{margin-top:5px}
+.nw-card .badge{font-size:12px;line-height:12px;padding:3px 7px}
+.nw-card .tools2>.ttl2{font-size:13px;line-height:18px;color:#929292}
+.nw-card .tools2__grid li{font-size:13px;line-height:18px;color:#929292}
+.nw-card .tools2__grid img,.nw-card .tools2__grid img.is-word{width:28px;height:28px}
+.nw-notes{margin-top:16px}.nw-notes li{font-size:13px;line-height:18px;color:#929292}.nw-notes li+li{margin-top:2px}
+.nw-notes>.btn{height:40px;font-size:15px;line-height:22px;color:#666;border-color:#C2C2C2}.nw-notes>.btn img{width:20px;height:20px;opacity:1}
+.nw-compare{padding:60px 20px}
+.nw-compare .sec-title{font-size:30px;line-height:42px;font-weight:600;letter-spacing:-.5px}
+.nw-compare .cmp__table{margin-top:32px}
+.nw-compare .cmp-head{height:110px}
+.nw-compare .cmp-head__name{font-size:18px;line-height:28px}
+.nw-compare .cmp-head__cell .btn{height:40px;font-size:15px;line-height:22px}
+.nw-compare .cmp-group__title{font-size:20px;line-height:28px}
+.nw-compare .cmp-row{height:60px;font-size:16px;line-height:26px}
+html[data-sian="4"] .faq{padding:60px 20px}
+html[data-sian="4"] .faq .sec-title{font-size:30px;line-height:42px;font-weight:600;letter-spacing:-.5px}
+html[data-sian="4"] .faq__q{font-size:16px;line-height:26px}
+html[data-sian="4"] .faq__a p{font-size:15px;line-height:24px}
+.nw-footer-partners{padding:60px 0}
+.nw-partner-heading h2{font-size:30px;line-height:42px;font-weight:600;letter-spacing:-.5px}
+.nw-partner-heading p{margin-top:8px;font-size:16px;line-height:24px;color:#666}
+.nw-partner-grid{margin-top:36px}
+@media(max-width:1100px){.nw-card .card2__top{height:350px}.nw-card .price__num{font-size:40px}.nw-hero h2{font-size:32px;line-height:44px}}
+@media(max-width:650px){
+ .nw-plans{padding:36px 0 40px}
+ .nw-hero h2{font-size:26px;line-height:36px;letter-spacing:-.5px}.nw-hero>p{font-size:14px;line-height:22px}
+ .nw-section-nav{margin-top:28px}.nw-section-nav a{font-size:14px;line-height:22px;padding-bottom:14px}
+ .nw-plans .nw-billing{align-items:stretch;margin:24px 0 16px}.nw-billing-choice{font-size:13px}.nw-segment button{font-size:14px;padding:7px 16px}
+ .nw-card .card2__top{height:auto;padding:24px 20px}
+ .nw-saving,.nw-card .seats{position:static;margin-top:16px}.nw-card .card2__top>.btn{margin-top:20px}
+ .nw-card .name{font-size:22px;line-height:30px}
+ .nw-card .price{height:48px}.nw-card .price__num{font-size:34px;line-height:48px}.nw-card .price__unit{font-size:28px;line-height:48px}.nw-card .price__per{padding-bottom:8px;font-size:13px}
+ .nw-card .price-note{font-size:13px}.nw-card .card2__desc{font-size:15px;line-height:24px;min-height:0}
+ .nw-card .card2__bot{padding:20px}.nw-card .list2 li{font-size:15px}
+ .nw-card .tools2__grid li{font-size:12px}.nw-card .tools2__grid img,.nw-card .tools2__grid img.is-word{width:24px;height:24px}
+ .nw-notes li{font-size:12px}.nw-notes>.btn{font-size:14px}
+ .nw-compare{padding:40px 18px}.nw-compare .sec-title,html[data-sian="4"] .faq .sec-title,.nw-partner-heading h2{font-size:24px;line-height:34px}
+ html[data-sian="4"] .faq{padding:40px 18px 48px}html[data-sian="4"] .faq__q{font-size:15px;line-height:24px}html[data-sian="4"] .faq__a p{font-size:14px;line-height:22px}
+ .nw-footer-partners{padding:40px 0 48px}.nw-partner-heading p{font-size:14px;line-height:22px}
+}
+
+/* ===== 시안 04 글자 체계 · 예스폼싸인 디자인 시스템(싸인_디자인시스템) 기준 · 유영경
+   제목 32/42 SemiBold · 요금제명 24/34 Bold · 금액 40/42 + 단위 32/42 SemiBold · 소제목 20/28 SemiBold
+   항목 제목 16/22 SemiBold · 본문 16/22·15/21 · Body 14 14/20 · 보조 13/18 · 라벨 12/12 Medium
+   글자색 #1D1F20(기본) · #383B3E(보조) · #888F95(3차) ===== */
+html[data-sian="4"] body{color:#1D1F20}
+.nw-hero h2{font-size:32px;line-height:42px;font-weight:600;letter-spacing:0;color:#000}
+.nw-hero>p{margin-top:8px;font-size:16px;line-height:22px;font-weight:400;letter-spacing:-.2px;color:#383B3E}
+.nw-section-nav a{font-size:16px;line-height:22px;font-weight:400;color:#888F95}.nw-section-nav a[aria-current]{font-weight:600;color:#0472e3}
+.nw-billing-choice{font-size:14px;line-height:20px;font-weight:400;color:#888F95}
+.nw-segment button{font-size:15px;line-height:15px;font-weight:600;padding:10px 20px;color:#888F95}
+.nw-recommend{font-size:14px;line-height:20px;font-weight:600}
+.nw-card .name{font-size:24px;line-height:34px;font-weight:700;letter-spacing:0;color:#1D1F20}
+.nw-card .price{height:42px}
+.nw-card .price__num{font-size:40px;line-height:42px;font-weight:600;letter-spacing:0;color:#1D1F20}
+.nw-card .price__unit{font-size:32px;line-height:42px;font-weight:600;color:#1D1F20}
+.nw-card .price__per{font-size:15px;line-height:20px;font-weight:600;padding-bottom:4px;color:#888F95}
+.nw-card .price-note{font-size:14px;line-height:20px;font-weight:400;color:#888F95}
+.nw-card .card2__desc{font-size:15px;line-height:21px;font-weight:400;color:#383B3E;min-height:42px}
+.nw-card .card2__top{height:324px}
+.nw-card .card2__top>.btn{height:46px;font-size:16px;line-height:16px;font-weight:600;border-radius:8px}
+.nw-saving{font-size:14px;line-height:20px;font-weight:600}
+.nw-card .seats{font-size:15px;line-height:20px;font-weight:400;color:#1D1F20}.nw-card .stepper output{font-size:15px;line-height:15px;font-weight:600}
+.nw-card .ttl2{font-size:16px;line-height:22px;font-weight:600;color:#1D1F20}
+.nw-card .list2 li{font-size:14px;line-height:20px;font-weight:400}
+.nw-card .list2 .t-l{color:#888F95}.nw-card .list2 .t-v{color:#383B3E;font-weight:600}
+.nw-card .list2 li:before{margin-top:3px}
+.nw-card .badge{font-size:12px;line-height:12px;font-weight:500}
+.nw-card .tools2>.ttl2,.nw-card .tools2__grid li{font-size:13px;line-height:18px;font-weight:400;color:#888F95}
+.nw-notes li{font-size:13px;line-height:18px;font-weight:400;color:#888F95}
+.nw-notes>.btn{height:42px;font-size:15px;line-height:15px;font-weight:600;color:#383B3E;border-color:#E3E5E8;border-radius:8px}
+.nw-compare .sec-title{font-size:32px;line-height:42px;font-weight:600;letter-spacing:0;color:#000}
+.nw-compare .cmp-head__name{font-size:16px;line-height:22px;font-weight:600}
+.nw-compare .cmp-head__cell .btn{height:42px;font-size:15px;line-height:15px;font-weight:600;border-radius:8px}
+.nw-compare .cmp-group__title{font-size:20px;line-height:28px;font-weight:600;color:#1D1F20}
+.nw-compare .cmp-row{font-size:15px;line-height:21px;font-weight:400;color:#1D1F20}
+.nw-compare .cmp-row>.cmp-row__label{color:#383B3E}
+html[data-sian="4"] .nw-nudge .nudge__title{font-size:20px;line-height:28px;font-weight:600;color:#1D1F20}
+html[data-sian="4"] .nw-nudge .nudge__desc{font-size:15px;line-height:21px;font-weight:400;color:#383B3E}
+html[data-sian="4"] .nw-nudge .nudge__btn{font-size:16px;line-height:16px;font-weight:600;border-radius:8px}
+html[data-sian="4"] .faq .sec-title{font-size:32px;line-height:42px;font-weight:600;letter-spacing:0;color:#000}
+html[data-sian="4"] .faq__q{font-size:16px;line-height:22px;font-weight:600;color:#1D1F20}
+html[data-sian="4"] .faq__a p{font-size:15px;line-height:21px;font-weight:400;color:#383B3E}
+.nw-partner-heading h2{font-size:32px;line-height:42px;font-weight:600;letter-spacing:0;color:#000}
+.nw-partner-heading p{font-size:16px;line-height:22px;font-weight:400;letter-spacing:-.2px;color:#383B3E}
+@media(max-width:1100px){.nw-card .card2__top{height:324px}.nw-hero h2{font-size:28px;line-height:38px}.nw-card .price__num{font-size:40px}}
+@media(max-width:650px){
+ .nw-hero h2,.nw-compare .sec-title,html[data-sian="4"] .faq .sec-title,.nw-partner-heading h2{font-size:24px;line-height:34px}
+ .nw-hero>p,.nw-partner-heading p{font-size:15px;line-height:21px}
+ .nw-section-nav a{font-size:15px;line-height:21px}
+ .nw-card .card2__top{height:auto}
+ .nw-card .name{font-size:22px;line-height:30px}
+ .nw-card .price{height:40px}.nw-card .price__num{font-size:32px;line-height:40px}.nw-card .price__unit{font-size:26px;line-height:40px}.nw-card .price__per{font-size:14px}
+ .nw-card .card2__top>.btn{height:46px;font-size:16px}
+ .nw-card .list2 li{font-size:14px}.nw-card .tools2__grid li{font-size:12px}
+ html[data-sian="4"] .faq__q{font-size:15px;line-height:21px}html[data-sian="4"] .faq__a p{font-size:14px;line-height:20px}
+ html[data-sian="4"] .nw-nudge .nudge__title{font-size:18px;line-height:26px}html[data-sian="4"] .nw-nudge .nudge__desc{font-size:14px;line-height:20px}
+}
+
+/* ===== 핵심 혜택 · 예스폼 에디터 / 예스폼싸인 강조 (시안 04·05) · 유영경 ===== */
+.kp{margin:0 0 24px;padding:14px 16px 6px;border:1px solid #DDE7F7;border-radius:12px;background:#F4F8FF}
+.kp-title{margin-bottom:4px;font-size:13px;line-height:18px;font-weight:600;color:#0472E3}
+.kp-row{display:flex;align-items:center;gap:12px;padding:10px 0}
+.kp-row+.kp-row{border-top:1px solid #E3EAF6}
+.kp-ic{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;font-size:15px;line-height:15px;font-weight:700;color:#fff}
+.kp-ic--editor{background:linear-gradient(135deg,#2E8BFF,#0472E3)}
+.kp-ic--sign{background:linear-gradient(135deg,#4E7BFF,#1B52ED)}
+.kp-txt{flex:1;min-width:0}
+.kp-name{font-size:15px;line-height:21px;font-weight:600;color:#1D1F20;white-space:nowrap}
+.kp-desc{font-size:13px;line-height:18px;font-weight:400;color:#888F95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-val{flex:none;font-size:16px;line-height:22px;font-weight:700;color:#0472E3;white-space:nowrap}
+.kp-row.is-off .kp-ic{background:#D3D8DF}
+.kp-row.is-off .kp-name{color:#888F95}
+.kp-row.is-off .kp-val{font-size:13px;line-height:18px;font-weight:500;color:#A0A6AD}
+.nw-card--pick .kp{background:#fff;border-color:#BFD6F6;box-shadow:0 8px 20px -14px rgba(4,114,227,.45)}
+html[data-sian="5"] .kp{margin:0;border-color:#DCE6F8;background:linear-gradient(135deg,rgba(236,244,255,.95),rgba(244,240,255,.95))}
+html[data-sian="5"] .n5-card--pick .kp{background:linear-gradient(135deg,#EAF3FF,#F1ECFF);border-color:#C9D7FA}
+.cmp-key .cmp-group__title,.n5-tkey .n5-tg{color:#0472E3}
+.nw-compare .cmp-key .cmp-row>div:first-child{font-weight:600;color:#1D1F20}
+.n5-tkey .n5-tr>div:first-child{font-weight:600;color:#1D1F20}
+@media(max-width:650px){.kp{padding:12px 14px 4px}.kp-ic{width:32px;height:32px;font-size:14px}}
+
+/* 핵심 혜택 아이콘 네모 삭제 후 정렬 · 유영경 */
+.kp-row{gap:16px;padding:11px 0}
