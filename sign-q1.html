@@ -46,7 +46,7 @@ footer{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;col
 <p id="fail" hidden></p>
 <footer>
 <span>목표 = 시트 「예스폼싸인 11월 결산 › 1분기 역할별 목표」(2026-12-04 확정). 기준값은 8~11월 월 평균.</span>
-<span>유입 = GA4 싸인 활성 사용자(채널별 합계) · 신규 가입·싸인 결제 = 싸인 관리자 회원·결제통계 · 기여매출 = 관리자 기여통계(진행 중인 달은 일별 합계) · 무료체험 = 이메일 인증일 기준 체험 시작 · 요금 페이지 → 결제 = GA4 purchase ÷ view_pricing 사용자.</span>
+<span>유입 = GA4 싸인 활성 사용자(중복 없는 순 사용자, 8~11월 월 평균 10,349명). 담당별 유입은 채널별 활성 사용자라 여러 채널로 들어온 사람은 각 채널에 잡혀 합계가 전체보다 조금 큼 · 신규 가입·싸인 결제 = 싸인 관리자 회원·결제통계 · 기여매출 = 관리자 기여통계(진행 중인 달은 일별 합계) · 무료체험 = 이메일 인증일 기준 체험 시작 · 요금 페이지 → 결제 = GA4 purchase ÷ view_pricing 사용자.</span>
 <span>멤버십 건당 56,000원 = 월정액(12,000원) : 연정액(100,000원) 5:5 가정. 마케터 귀속 결제 = 관리자 결제내역 출처가 본인 채널인 싸인 결제.</span>
 <a href="https://docs.google.com/spreadsheets/d/1_F9IZXwvDRehoAVdi3f-RFKoH1wa4a836IJfb09HyNA/edit?gid=353165163#gid=353165163" target="_blank" rel="noopener">목표 시트 ↗</a>
 </footer>
@@ -56,7 +56,7 @@ footer{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;col
 const GOAL = {
   sign: 100, contrib: 3000000,                     // 달성 목표 (월)
   need: { inflow: 19400, signup: 4850, signupRate: .25, signPay: 100, signPayRate: .021, mem: 54, memRev: 3000000, memUnit: 56000 },
-  base: { inflow: 10724, signup: 2465, signPay: 37, mem: 35, memRev: 390000 },
+  base: { inflow: 10349, signup: 2465, signPay: 37, mem: 35, memRev: 390000 },
   owners: [
     { o: '양지혜', m: '싸인 유입 (예스폼 지면 · 패밀리 사이트 · 메타 광고)', k: 'mkY', avg: '4,404명', hist: ['5,465명', '4,287명', '5,177명'], goal: 11000, unit: '명' },
     { o: '이관준', m: '싸인 유입 (검색광고 · 파워콘텐츠 · 자연검색 · 블로그)', k: 'mkL', avg: '4,666명', hist: ['4,709명', '4,542명', '3,376명'], goal: 9000, unit: '명' },
@@ -128,8 +128,8 @@ function render() {
   // ② 목표 달성에 필요한 숫자
   const N = GOAL.need, B = GOAL.base;
   const rows = [
-    ['싸인 유입 (활성 사용자)', fmt(B.inflow) + '명', fmt(N.inflow) + '명', T.inflow, N.inflow, fmt(T.inflow) + '명'],
-    [`신규 가입 (유입 대비 ${pr(N.signupRate, 0)})`, fmt(B.signup) + '명', fmt(N.signup) + '명', T.signup, N.signup, `${fmt(T.signup)}명 <span class="s">유입 대비 ${pr(T.inflow ? T.signup / T.inflow : 0)}</span>`],
+    ['싸인 유입 (GA4 활성 사용자)', fmt(B.inflow) + '명', fmt(N.inflow) + '명', T.active, N.inflow, fmt(T.active) + '명'],
+    [`신규 가입 (유입 대비 ${pr(N.signupRate, 0)})`, fmt(B.signup) + '명', fmt(N.signup) + '명', T.signup, N.signup, `${fmt(T.signup)}명 <span class="s">유입 대비 ${pr(T.active ? T.signup / T.active : 0)}</span>`],
     [`싸인 단독 결제 (가입 대비 ${pr(N.signPayRate)})`, B.signPay + '건', N.signPay + '건', T.signPay, N.signPay, `${fmt(T.signPay)}건 <span class="s">가입 대비 ${pr(T.signup ? T.signPay / T.signup : 0)}</span>`],
     ['예스폼 멤버십 결제', `${B.mem}건 · ${won(B.memRev)}`, `${N.mem}건 · 300만원`, T.memN, N.mem, `${fmt(T.memN)}건 · ${won(T.memRev)}`],
   ];
