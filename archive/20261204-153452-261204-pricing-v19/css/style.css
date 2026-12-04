@@ -1,0 +1,290 @@
+/* ==========================================================================
+   예스폼 · 이용요금 (2026-12-04) — 시안 3개
+   Figma: 디자인가이드_2025 › 전체페이지
+     시안01 혜택 묶음형  picing 6501:12496 (1920 × 3654)
+     시안02 블루 배경    picing 6514:15659 (1920 × 4493 · 카드 줄 6527:27624)
+     시안03 파스텔 배경  picing 6514:25230 (1920 × 4493 · 카드 줄 6527:28239)
+   흰 바탕(라이트 모드) · 여백은 Figma 값 그대로
+   ========================================================================== */
+.inner{width:1260px;margin:0 auto}
+
+/* ---------- 시안별로 보이는 구역 — <html data-sian="1~3"> (없으면 시안01) ---------- */
+.sv{display:none}
+html:not([data-sian]) .sv--1,
+html[data-sian="1"] .sv--1,
+html[data-sian="2"] .sv--2,
+html[data-sian="3"] .sv--3{display:block}
+
+/* ---------- 버튼 (button) — large 50 · medium 40 · 모서리 5 · 좌우 20 · 15 / 22 SemiBold ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 20px;border:1px solid transparent;border-radius:5px;background:transparent;
+  font-size:15px;line-height:22px;font-weight:600;white-space:nowrap;cursor:pointer}
+.btn--l{height:50px}
+.btn--m{height:40px}
+.btn img{width:20px;height:20px}
+.btn--tertiary{border-color:#C2C2C2;background:#fff;color:#666}
+.btn--tertiary:hover{background:#EAEAEA}            /* State=hover */
+.btn--secondary{border-color:#0472E3;background:#fff;color:#0472E3}
+.btn--secondary:hover{background:#F3F3F3}           /* State=hover */
+.btn--primary{border:0;background:#0472E3;color:#fff}
+.btn--primary:hover{background:#005CBF}             /* State=hover */
+.btn--yesform{border:0;background:linear-gradient(90deg,#3893F1 0%,#0472E3 100%);color:#fff;box-shadow:5px 5px 10px rgba(4,114,227,.25)}   /* hover 변형 없음 */
+
+/* 구역 제목 — 30 / 42 SemiBold 가운데 → 8 → 설명 16 / 24 #666 */
+.sec-title{font-size:30px;line-height:42px;font-weight:600;text-align:center}
+.sec-desc{margin-top:8px;font-size:16px;line-height:24px;font-weight:500;color:#666;text-align:center}
+
+/* ---------- 카드 공통 부품 ---------- */
+.price-box{display:flex;flex-direction:column;gap:2px}
+/* 금액 줄 56 — 숫자 40 + 2 + 원 34 + 4 + 기간 14 (아래 10) */
+.price{display:flex;align-items:flex-end;gap:4px;height:56px;white-space:nowrap}
+.price__amt{display:flex;align-items:center;gap:2px;font-weight:600}
+.price__num{font-size:40px;line-height:56px}
+.price__unit{font-size:34px;line-height:56px}
+.price__per{padding-bottom:10px;font-size:14px;line-height:20px;font-weight:500;color:#929292}
+.price__per .slash{font-style:normal;color:#D9D9D9}         /* 기간 앞 / 는 연하게 (12-04 · Figma 프리미엄 "/년" 의 / #D9D9D9 · 모든 카드 공통) */
+.price-note{display:flex;align-items:center;gap:2px;height:20px;font-size:14px;line-height:20px;font-weight:500;color:#929292;white-space:nowrap}
+.dot{flex:none;width:9px;height:9px;background:url(../images/ic-dot-9.svg) center/9px 9px no-repeat}
+.name-row{display:flex;align-items:center;justify-content:space-between;gap:8px;height:26px}
+.name{font-size:16px;line-height:26px;font-weight:600}
+/* 프리미엄 위 띠 28 — #0472E3 · 위아래 2 · 14 / 24 SemiBold 흰 */
+.band{flex:none;display:flex;align-items:center;justify-content:center;height:28px;padding:2px 24px;background:#0472E3;font-size:14px;line-height:24px;font-weight:600;color:#fff;white-space:nowrap}
+.badge{flex:none;padding:2px 7px;border-radius:100px;background:#E7F8ED;font-size:12px;line-height:12px;font-weight:600;color:#1D7A16;white-space:nowrap}
+/* 연 결제 줄 — 연 결제 15 / 24 + 토글 44 × 24 + 할인 칩 (사이 6) */
+.bill{display:flex;align-items:center;gap:6px;font-size:15px;line-height:24px;font-weight:500;color:#000}
+.toggle{position:relative;flex:none;width:44px;height:24px;margin:0;padding:0;border:0;border-radius:20px;background:#E0E0E0;cursor:pointer}   /* States=off */
+.toggle i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff}
+.toggle[aria-checked="true"]{background:#0472E3}                                   /* States=on */
+.toggle[aria-checked="true"] i{left:22px}
+.chip{flex:none;padding:1px 6px;border-radius:5px;background:#E2F2FF;font-size:13px;line-height:18px;font-weight:500;color:#0472E3;white-space:nowrap}
+/* 이용 인원 줄 34 — 이용 인원 + 스테퍼 116 × 34 */
+.seats{display:flex;align-items:center;justify-content:space-between;gap:6px;height:34px;font-size:15px;line-height:24px;font-weight:500;color:#000}
+.stepper{flex:none;display:flex;align-items:center;width:116px;height:34px;padding:0 2px;border-radius:6px;background:#F3F3F3}
+.stepper button{flex:none;width:30px;height:30px;margin:0;padding:0;border:0;border-radius:5px;background:#fff;font-size:14px;line-height:24px;font-weight:500;color:#666;cursor:pointer}
+.stepper button:disabled{color:#C2C2C2;cursor:default}      /* 시안에 없어 새로 정함 — 더 못 뺄 때 흐리게 */
+.stepper output{flex:1 1 auto;font-size:14px;line-height:24px;font-weight:600;color:#000;text-align:center}
+
+/* ---------- 요금 카드 구역 공통 — 위아래 60 · 제목 36 / 50 한 줄 → 40 → 카드 줄 (아래 맞춤) → 16 → 안내 ---------- */
+.plans{padding:60px 0;background-color:#fff;background-position:center top;background-repeat:no-repeat;background-size:cover}
+.plans__title{font-size:36px;line-height:50px;font-weight:600;text-align:center;white-space:nowrap}
+.cards{display:flex;align-items:flex-end;margin-top:40px}
+/* 안내 3줄 (사이 2) · 점 9 + 2 + 13 / 18 → 12 → 견적서 다운로드 160 × 40 */
+.plans__notes{display:flex;flex-direction:column;gap:2px;margin-top:16px}
+.plans__notes li{display:flex;align-items:center;gap:2px;font-size:13px;line-height:18px;font-weight:500;color:#929292;white-space:nowrap}
+.plans__notes li::before{content:"";flex:none;width:9px;height:9px;background:url(../images/ic-dot-9.svg) center/9px 9px no-repeat}
+.btn--quote{width:160px;margin-top:12px;border-color:#F6F6F6;background:#fff}      /* Figma: 선 #F6F6F6 · 바탕 흰색 */
+.btn--quote:hover{background:#EAEAEA}
+
+/* 카드 글자 위에서 마우스 커서 모양이 바뀌지 않게 (12-04 요청 · 버튼 · 토글 · 스테퍼는 손가락 그대로) */
+.card1,.card2{cursor:default}
+
+/* ==========================================================================
+   시안01 · 혜택 묶음형 — 구역 1207 · 카드 306 (사이 12) · 843 / 프리미엄 871
+   ========================================================================== */
+.plans--s1{background-image:url(../images/bg-sian01.jpg)}       /* 질감 그림 30% + 흰 타원 흐림 (Figma 내보내기 1920 × 1207) */
+.plans--s1 .cards{gap:12px}
+/* 카드 — 선 1 #F3F3F3 · 모서리 10 · 안쪽이 모서리 밖으로 나오지 않게 자름 */
+.card1{flex:1 1 0;min-width:0;display:flex;flex-direction:column;border:1px solid #F3F3F3;border-radius:10px;background:#fff;overflow:hidden}
+/* 프리미엄 카드 라인 효과 (12-04 · 상세페이지/포맷_에디터강조 시안02 와 같은 효과)
+   · 연회색 선(#EBEDEF) 위로 파란 빛이 2.4초에 한 바퀴씩 계속 돎 · 선 1.2 · 카드 둘레 옅은 파란 빛 그림자
+   · 파란 빛 길이: 한 바퀴의 72% (12-04 요청으로 36% → 2배)
+   · 파란 고정 선 대신 씀 — 선 자리 1 은 안쪽 여백으로 바꿔서 카드 안 위치는 그대로
+   · 선은 SVG 로 그려 소수점 두께(1.2)가 보이게 함 (stroke 2.4 의 안쪽 절반) */
+@property --line-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes line-spin{to{--line-a:360deg}}
+.card1--pick{position:relative;padding:1px;border:0;filter:drop-shadow(0 0 6px rgba(16,219,255,.2)) drop-shadow(0 0 20px rgba(4,114,227,.1))}
+.card1--pick::before{content:"";position:absolute;inset:0;z-index:10;border-radius:10px;pointer-events:none;
+  background:conic-gradient(from var(--line-a),#EBEDEF 0%,#EBEDEF 14%,#8FC8FF 26%,#2D8CF0 38%,#0472E3 50%,#2D8CF0 62%,#8FC8FF 74%,#EBEDEF 86%,#EBEDEF 100%);   /* 12-04: 파란 빛 길이 2배 — 한 바퀴의 36% → 72% (14~86%) */
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='10' ry='10' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='10' ry='10' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+  animation:line-spin 2.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.card1--pick::before{animation:none}}   /* '움직임 줄이기'를 켠 사용자는 빛이 돌지 않음 */
+/* 위 칸 208 · 안쪽 24 · 위(이름 · 금액) 아래(결제 줄 · 인원 줄)로 벌림 */
+.card1__top{display:flex;flex-direction:column;justify-content:space-between;height:208px;padding:24px}
+.card1--pick .card1__top{background:linear-gradient(180deg,#EFF6FE 0%,rgba(255,255,255,0) 100%)}   /* 프리미엄 위 칸 바탕 #EFF6FE → 투명 */
+.card1--pick .name{color:#0472E3}
+.card1__head{display:flex;flex-direction:column;gap:8px}
+.card1__top .bill{height:24px}
+/* 아래 칸 632 — 선 1 #EAEAEA · 안쪽 24 · 내용 510 → 24 → 버튼 50 */
+.card1__bot{display:flex;flex-direction:column;gap:24px;padding:24px;border-top:1px solid #EAEAEA}
+.card1__bot > .btn{width:100%}
+.card1__body{display:flex;flex-direction:column;gap:24px;height:510px}
+/* 혜택 제목 줄 24 — 칩 + 혜택 모두 포함 14 / 24 SemiBold (비즈니스는 오른쪽에 약정 배지) */
+.ttl1{display:flex;align-items:center;justify-content:space-between;gap:4px;height:24px;font-size:14px;line-height:24px;font-weight:600;color:#000;white-space:nowrap}
+.ttl1__l{display:flex;align-items:center;gap:4px}
+.chip--fill{padding:1px 6px;border-radius:5px;background:#0472E3;font-size:13px;line-height:18px;font-weight:600;color:#fff}
+/* 혜택 묶음 — 묶음마다 아래 선 1 #EAEAEA · 첫 묶음 위 8 아래 16 (사이 6) · 나머지 위아래 16 */
+.blk1{display:flex;flex-direction:column;gap:6px;padding:16px 0;border-bottom:1px solid #EAEAEA}
+.ttl1 + .blk1{padding-top:8px}
+.blk1__txt{display:flex;flex-direction:column}
+.blk1__label{font-size:14px;line-height:24px;font-weight:500;color:#444}
+.blk1__value{font-size:17px;line-height:26px;font-weight:600;color:#0472E3;white-space:nowrap}
+/* 다양한 워크툴 13 / 13 #929292 → 8 → 아이콘 22 (사이 8 · 워크툴 아이콘은 20) */
+.tools1{display:flex;flex-direction:column;gap:8px}
+.tools1__label{font-size:13px;line-height:13px;font-weight:500;color:#929292}
+.tools1__icons{display:flex;align-items:center;gap:8px;height:22px}
+.tools1__icons img{width:22px;height:22px;object-fit:contain}
+.tools1__icons img.is-wt{width:20px;height:20px}
+/* 추가 혜택 — 제목 14 / 24 SemiBold → 4 → 줄 36 (초록 별 체크 20 + 6 + 15 / 24 #444) */
+.extra1{display:flex;flex-direction:column;gap:4px}
+.extra1 li{display:flex;align-items:center;gap:6px;height:36px;font-size:15px;line-height:24px;font-weight:500;color:#444;white-space:nowrap}
+.extra1 li::before{content:"";flex:none;width:20px;height:20px;background:url(../images/ic-check-circle-20.svg) center/20px 20px no-repeat}
+
+/* ==========================================================================
+   시안02 · 블루 배경 / 시안03 · 파스텔 배경 — 구역 1383 · 카드 300 (사이 20) · 1019 / 프리미엄 1047
+   (12-04 Figma 카드 줄 수정: 묶음 제목 · 업무 도구 아이콘이 네 카드에서 같은 높이에 오게 칸 높이 고정)
+   ========================================================================== */
+.plans--s2{background-image:url(../images/bg-sian02.jpg)}       /* 시안02 — 컬러 흐림 그림 + 파란 타원 흐림 (Figma 내보내기 1920 × 1383) */
+.plans--s2 .plans__title{color:#fff}
+.plans--s2 .plans__notes li{color:#666}
+html[data-sian="3"] .plans--s2{background-image:url(../images/bg-sian03.jpg)}   /* 시안03 — 파스텔 질감 + 흰 · 청록 타원 흐림 */
+html[data-sian="3"] .plans--s2 .plans__title{color:#000}
+html[data-sian="3"] .plans--s2 .plans__notes li{color:#929292}
+.plans--s2 .cards{gap:20px}
+/* 카드 — 선 1 #EAEAEA · 모서리 10 · 안쪽이 모서리 밖으로 나오지 않게 자름 */
+.card2{flex:1 1 0;min-width:0;display:flex;flex-direction:column;border:1px solid #EAEAEA;border-radius:10px;background:#fff;overflow:hidden}
+.card2--pick{border-color:#0472E3}
+/* 시안02 프리미엄 — 파란 그림자를 처음부터 보여 줌 (12-04 요청) · 옆 카드보다 위에 그려서 그림자가 가려지지 않게 (z-index 1) */
+html[data-sian="2"] .card2--pick{position:relative;z-index:1;box-shadow:0 16px 48px rgba(4,114,227,.32),0 0 48px rgba(4,114,227,.16)}
+/* 카드 호버 (12-04 · 시안02 · 03 같은 선 · 버튼 — Figma 예시 6527:28240) — 무료 · 베이직 · 비즈니스 (프리미엄은 선 · 버튼 그대로)
+   · 카드 선 #EAEAEA → #0472E3 (두께 1 그대로) · 아래 버튼 선 · 글자 #0472E3 (바탕 흰색 그대로 · 버튼 위에 올려도 바탕 색 없음)
+   · 시안02 만 위치 이동 그대로: 일반 카드 4px · 프리미엄 8px 떠오름 (0.3초) · 프리미엄 파란 그림자는 호버와 상관없이 늘 켜짐 · '움직임 줄이기'를 켠 사용자는 떠오르지 않음
+   · 시안03 은 움직임 없음 */
+@media (hover:hover){
+  html[data-sian="2"] .card2{transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s cubic-bezier(.4,0,.2,1)}
+  html[data-sian="2"] .card2:not(.card2--pick):hover{transform:translateY(-4px)}
+  html[data-sian="2"] .card2--pick:hover{transform:translateY(-8px)}   /* 그림자는 처음부터 켜져 있음 (위 규칙) */
+  html[data-sian="2"] .card2:not(.card2--pick):hover,
+  html[data-sian="3"] .card2:not(.card2--pick):hover{border-color:#0472E3}
+  html[data-sian="2"] .card2:not(.card2--pick):hover .btn--tertiary,
+  html[data-sian="3"] .card2:not(.card2--pick):hover .btn--tertiary{border-color:#0472E3;color:#0472E3}
+  html[data-sian="2"] .card2:not(.card2--pick):hover .btn--tertiary:hover,
+  html[data-sian="3"] .card2:not(.card2--pick):hover .btn--tertiary:hover{background:#fff}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-sian="2"] .card2:hover{transform:none}
+}
+/* 위 칸 352 — 바탕 #F8F8F8 · 안쪽 24 · 이름 · 금액 · 한 줄 설명(146) / 결제 · 인원 줄 34 / 버튼 50 을 위아래로 벌림 */
+.card2__top{display:flex;flex-direction:column;justify-content:space-between;height:352px;padding:24px;background:#F8F8F8}
+.card2__top > .btn{width:100%}
+.card2__head{display:flex;flex-direction:column;gap:8px}
+.card2__desc{font-size:16px;line-height:26px;font-weight:500;color:#444;white-space:nowrap}
+.card2__top .bill,.card2__top .seats{height:34px}
+.card2 .stepper{background:#EAEAEA}                 /* 회색 위 칸이라 스테퍼 바탕 #EAEAEA */
+/* 아래 칸 664 — 선 1 #EAEAEA · 안쪽 24 · 묶음 424 → 24 → 업무 도구 아이콘 168 */
+.card2__bot{padding:24px;border-top:1px solid #EAEAEA}
+.groups2{display:flex;flex-direction:column;gap:24px;height:424px}
+.grp2--tall{min-height:232px}                       /* 무료 · 베이직 첫 묶음 232 — 다음 묶음(업무 도구)이 프리미엄 · 비즈니스와 같은 높이에서 시작 */
+.ttl2{display:flex;align-items:center;justify-content:space-between;gap:4px;height:24px;font-size:15px;line-height:24px;font-weight:600;color:#000;white-space:nowrap}
+.ttl2 em{color:#0472E3}
+/* 항목 28 — 파란 체크 14 + 4 + 16 / 26 #444 · 사이 4 · 위 4 */
+.list2{display:flex;flex-direction:column;gap:4px;padding-top:4px}
+.list2 li{display:flex;align-items:center;gap:4px;height:28px;font-size:16px;line-height:26px;font-weight:500;color:#444;white-space:nowrap}
+.list2 li::before{content:"";flex:none;width:14px;height:14px;background:url(../images/ic-check-14.svg) center/14px 14px no-repeat}
+/* 같은 종류 항목 하이라이트 (12-04 · 시안03 만 · Figma 6514:25239 서식 예시를 모든 묶음에)
+   · 혜택 항목에 마우스를 올리면 네 카드에서 같은 종류(data-k) 항목 글자가 바뀜 — 앞부분(t-l) #444 → #000 · 뒷부분(t-v) #444 → #0472E3 (굵기 그대로) · 0.15초
+   · 바탕도 옅은 파랑 #EFF6FE (모서리 4 · 좌우 8 넓게) — 12-04 요청으로 다시 살림
+   · 워크툴 · 서식 상담실은 파랑 없이 전체 검정
+   · 묶음: 서식(form) · 엑셀(excel) · PPT(ppt) · 워크툴(worktool) · 전자계약(sign) · AI 에디터(ai) · 온라인 도장(stamp) · 서식 상담실(consult) */
+.list2 li{margin:0 -8px;padding:0 8px;border-radius:4px}   /* 바탕만 좌우로 8 넓혀 깔아서 글자 위치는 그대로 */
+@media (hover:hover){
+  html[data-sian="3"] .list2 li{transition:background-color .15s ease}
+  html[data-sian="3"] .list2 .t-l,html[data-sian="3"] .list2 .t-v{transition:color .15s ease}
+  html[data-sian="3"] .cards:has(.list2 li[data-k="form"]:hover) .list2 li[data-k="form"],
+  html[data-sian="3"] .cards:has(.list2 li[data-k="excel"]:hover) .list2 li[data-k="excel"],
+  html[data-sian="3"] .cards:has(.list2 li[data-k="ppt"]:hover) .list2 li[data-k="ppt"],
+  html[data-sian="3"] .cards:has(.list2 li[data-k="worktool"]:hover) .list2 li[data-k="worktool"],
+  html[data-sian="3"] .cards:has(.list2 li[data-k="sign"]:hover) .list2 li[data-k="sign"],
+  html[data-sian="3"] .cards:has(.list2 li[data-k="ai"]:hover) .list2 li[data-k="ai"],
+  html[data-sian="3"] .cards:has(.list2 li[data-k="stamp"]:hover) .list2 li[data-k="stamp"],
+  html[data-sian="3"] .cards:has(.list2 li[data-k="consult"]:hover) .list2 li[data-k="consult"]{background:#EFF6FE}
+  html[data-sian="3"] .cards:has(.list2 li[data-k="form"]:hover) .list2 li[data-k="form"] .t-l,
+  html[data-sian="3"] .cards:has(.list2 li[data-k="excel"]:hover) .list2 li[data-k="excel"] .t-l,
+  html[data-sian="3"] .cards:has(.list2 li[data-k="ppt"]:hover) .list2 li[data-k="ppt"] .t-l,
+  html[data-sian="3"] .cards:has(.list2 li[data-k="worktool"]:hover) .list2 li[data-k="worktool"] .t-l,
+  html[data-sian="3"] .cards:has(.list2 li[data-k="sign"]:hover) .list2 li[data-k="sign"] .t-l,
+  html[data-sian="3"] .cards:has(.list2 li[data-k="ai"]:hover) .list2 li[data-k="ai"] .t-l,
+  html[data-sian="3"] .cards:has(.list2 li[data-k="stamp"]:hover) .list2 li[data-k="stamp"] .t-l,
+  html[data-sian="3"] .cards:has(.list2 li[data-k="consult"]:hover) .list2 li[data-k="consult"] .t-l{color:#000}
+  html[data-sian="3"] .cards:has(.list2 li[data-k="form"]:hover) .list2 li[data-k="form"] .t-v,
+  html[data-sian="3"] .cards:has(.list2 li[data-k="excel"]:hover) .list2 li[data-k="excel"] .t-v,
+  html[data-sian="3"] .cards:has(.list2 li[data-k="ppt"]:hover) .list2 li[data-k="ppt"] .t-v,
+  html[data-sian="3"] .cards:has(.list2 li[data-k="worktool"]:hover) .list2 li[data-k="worktool"] .t-v,
+  html[data-sian="3"] .cards:has(.list2 li[data-k="sign"]:hover) .list2 li[data-k="sign"] .t-v,
+  html[data-sian="3"] .cards:has(.list2 li[data-k="ai"]:hover) .list2 li[data-k="ai"] .t-v,
+  html[data-sian="3"] .cards:has(.list2 li[data-k="stamp"]:hover) .list2 li[data-k="stamp"] .t-v,
+  html[data-sian="3"] .cards:has(.list2 li[data-k="consult"]:hover) .list2 li[data-k="consult"] .t-v{color:#0472E3}
+}
+/* 업무 도구 아이콘 — 제목 → 4 → 위 6 · 아이콘 32 + 4 + 15 / 22 #929292 · 칸 좌우 12 · 줄 사이 16 */
+.tools2{display:flex;flex-direction:column;gap:4px;height:168px;margin-top:24px}
+.tools2__grid{display:flex;flex-wrap:wrap;row-gap:16px;padding:6px 0 2px}
+.tools2__grid li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 12px;font-size:15px;line-height:22px;font-weight:500;color:#929292;white-space:nowrap}
+.tools2__grid img{width:32px;height:32px}
+.tools2__grid img.is-word{width:33px}
+
+/* ==========================================================================
+   요금제별 혜택 비교 — 위아래 60 · 제목 → 40 → 표 920
+   ========================================================================== */
+.cmp{padding:60px 10px}
+.cmp__table{position:relative;width:920px;margin:40px auto 0;background:#fff}
+
+/* 시안01 — 이름 칸 200 + 요금제 180 × 4 · 프리미엄 줄 바탕 #F5FAFF (머리 줄 포함 전체) · 초록 체크 · 빨간 X */
+.cmp1 .cmp__table::before{content:"";position:absolute;top:0;bottom:0;left:560px;width:180px;background:#F5FAFF}
+.cmp1 .cmp-head,.cmp1 .cmp-row{position:relative;display:grid;grid-template-columns:200px repeat(4,180px)}
+.cmp1 .cmp-head{height:97px;border-bottom:1px solid #000}                    /* Figma 1.2 · 검정 */
+.cmp1 .cmp-head__cell{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px}
+.cmp1 .cmp-head__cell .btn{width:156px}
+.cmp1 .cmp-head__name{font-size:16px;line-height:26px;font-weight:600;white-space:nowrap}
+.cmp1 .cmp-body{position:relative;display:flex;flex-direction:column;gap:24px}
+.cmp1 .cmp-group:first-child{padding-top:20px}
+.cmp1 .cmp-group__title{height:40px;padding:6px 0;font-size:18px;line-height:28px;font-weight:600}
+/* 줄 48 (아래 선 1 #EAEAEA) — 왼쪽 14 / 24 #666 · 값 14 / 24 검정 가운데 */
+.cmp1 .cmp-row{align-items:center;height:48px;border-bottom:1px solid #EAEAEA;font-size:14px;line-height:24px;font-weight:500;color:#000}
+.cmp1 .cmp-row > div{display:flex;align-items:center;justify-content:center;padding:8px 12px;text-align:center;white-space:nowrap}
+.cmp1 .cmp-row > .cmp-row__label{justify-content:flex-start;padding:8px 0;color:#666}
+.cmp1 .ok{display:block;width:20px;height:20px;background:url(../images/ic-ok-green-20.svg) center/20px 20px no-repeat}
+.cmp1 .no{display:block;width:20px;height:20px;background:url(../images/ic-no-red-20.svg) center/20px 20px no-repeat}
+
+/* 시안02 · 03 — 표 좌우 10 · 이름 칸 200 + 요금제 175 × 4 · 프리미엄 줄 #F5F9FF + 파란 선 1 (머리 줄 아래 ~ 끝) · 파란 체크 · 회색 - */
+.cmp2 .cmp__table{padding:0 10px}
+.cmp2 .cmp__table::before{content:"";position:absolute;top:99px;bottom:0;left:560px;width:175px;border:1px solid #0472E3;background:#F5F9FF}
+.cmp2 .cmp-head,.cmp2 .cmp-row{position:relative;display:grid;grid-template-columns:200px repeat(4,175px)}
+.cmp2 .cmp-head{height:99px;border-bottom:1px solid #EAEAEA}
+.cmp2 .cmp-head__cell{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px}
+.cmp2 .cmp-head__cell .btn{width:151px}
+.cmp2 .cmp-head__name{font-size:18px;line-height:28px;font-weight:600;white-space:nowrap}
+.cmp2 .cmp-head__name.is-pick{color:#0472E3}
+.cmp2 .cmp-body{position:relative;display:flex;flex-direction:column;gap:24px}
+.cmp2 .cmp-group{display:block}
+.cmp2 .cmp-group:first-child{padding-top:20px}
+.cmp2 .cmp-line{height:1px;margin:0;border:0;background:#EAEAEA}
+.cmp2 .cmp-group__title{display:flex;align-items:center;gap:4px;height:28px;margin-bottom:8px;font-size:20px;line-height:28px;font-weight:600}
+.cmp2 .cmp-group__link{display:flex}
+.cmp2 .cmp-group__link img{width:18px;height:18px}
+/* 줄 60 — 왼쪽 16 / 26 #666 · 값 16 / 26 검정 가운데 */
+.cmp2 .cmp-row{align-items:center;height:60px;font-size:16px;line-height:26px;font-weight:500;color:#000}
+.cmp2 .cmp-row > div{display:flex;align-items:center;justify-content:center;padding:8px 12px;text-align:center;white-space:nowrap}
+.cmp2 .cmp-row > .cmp-row__label{justify-content:flex-start;padding:8px 0;color:#666}
+.cmp2 .ok{display:block;width:24px;height:24px;background:url(../images/ic-check-24.svg) center/24px 24px no-repeat}
+.cmp2 .no{font-style:normal;font-weight:600;color:#B4B4B4}
+
+/* ---------- 넛지 — 120 · #E2F2FF · 안쪽 1080 ---------- */
+.nudge{display:flex;align-items:center;height:120px;padding:24px 40px;background:#E2F2FF}
+.nudge__inner{display:flex;align-items:center;justify-content:space-between;width:1080px;margin:0 auto}
+.nudge__text{display:flex;flex-direction:column;gap:6px}
+.nudge__title{font-size:18px;line-height:28px;font-weight:600}
+.nudge__desc{font-size:15px;line-height:24px;font-weight:500;color:#666}
+.nudge__btn{width:240px}
+
+/* ---------- 파트너사 (시안02 · 03) — 410 · #FCFCFC · 로고 칸 180 × 60 (6열) ---------- */
+.partners{padding:60px 0;background:#FCFCFC}
+.partners__grid{display:grid;grid-template-columns:repeat(6,180px);grid-auto-rows:60px;width:1080px;margin:36px auto 0}
+.partners__grid li{display:flex;align-items:center;justify-content:center}
+
+/* ---------- 자주 묻는 질문 — 위아래 60 · 목록 880 ---------- */
+.faq{padding:60px 20px}
+.faq__list{width:880px;margin:36px auto 0}
+.faq__item{padding:24px 0;border-bottom:1px solid #EAEAEA}
+.faq__q{display:flex;align-items:center;gap:16px;width:100%;margin:0;padding:0;border:0;background:none;text-align:left;font-size:16px;line-height:26px;font-weight:600;color:#000;cursor:pointer}
+.faq__q img{flex:none;width:24px;height:24px;margin-left:auto}
+.faq__a{margin-top:16px;padding:20px;border-radius:5px;background:#F8F8F8}
+.faq__a p{font-size:15px;line-height:24px;font-weight:500;color:#666;word-break:keep-all}
