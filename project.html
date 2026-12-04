@@ -57,6 +57,7 @@
   .vside.closed .vtog{flex-direction:column;gap:8px;padding:4px 0;text-align:center}
   .vside.closed .vtog .tx{writing-mode:vertical-rl;letter-spacing:.05em}
   .vside.closed .vtog .ar{margin:0}
+  .vtog .tc{display:none}.vside.closed .vtog .tc{display:inline}.vside.closed .vtog .to{display:none}
   @media (max-width:900px){.vside{display:none}}
 
   /* 본문: 시안 화면 + (코멘트가 열리면) 오른쪽 사이드바 */
@@ -179,7 +180,7 @@ function renderVersions() {
   const row = v => `<a class="vlink${v === V ? ' on' : ''}" href="project.html?id=${encodeURIComponent(P.id)}&v=${encodeURIComponent(v.id)}"${v === V ? ' aria-current="page"' : ''}>
       <span class="vl">${esc(v.label)}</span><span class="vm"><time>${esc(v.created || '')}</time>${P.final && P.final.version === v.id ? '<span class="chip final">확정안</span>' : ''}</span>
       ${(v.desc || v.title) ? `<span class="vd">${esc(v.desc || v.title)}</span>` : ''}</a>`;
-  box.innerHTML = `<button type="button" class="vtog" aria-expanded="false" title="버전 목록 펼치기"><span class="tx">버전 ${vs.length}개</span><span class="ar" aria-hidden="true">›</span></button><div class="vbody">${vs.length > 3 ? `<h3><span>최근 3개</span><span>전체 ${vs.length}개</span></h3>` : ''}${recent.map(row).join('')}${extra ? '<div class="vgap">보고 있는 버전</div>' + row(extra) : ''}</div>`;
+  box.innerHTML = `<button type="button" class="vtog" aria-expanded="false" title="버전 목록 펼치기"><span class="tx"><span class="tc">지난 시안들 히스토리</span><span class="to">버전 ${vs.length}개</span></span><span class="ar" aria-hidden="true">›</span></button><div class="vbody">${vs.length > 3 ? `<h3><span>최근 3개</span><span>전체 ${vs.length}개</span></h3>` : ''}${recent.map(row).join('')}${extra ? '<div class="vgap">보고 있는 버전</div>' + row(extra) : ''}</div>`;
   box.classList.add('closed'); // 기본 접힘 (2026-12-04)
   const tg = box.querySelector('.vtog');
   tg.onclick = () => { const open = box.classList.toggle('closed') === false; tg.setAttribute('aria-expanded', open); tg.title = open ? '버전 목록 접기' : '버전 목록 펼치기'; tg.querySelector('.ar').textContent = open ? '‹' : '›'; };
