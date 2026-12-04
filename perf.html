@@ -388,7 +388,7 @@ function dashDetail(t, it) {
   const rk = Object.entries(k.reach).sort((a, b) => {
     const ia = a[0].indexOf('content:') === 0 ? ORDER.indexOf('content') + 0.5 : ORDER.indexOf(a[0]), ib = b[0].indexOf('content:') === 0 ? ORDER.indexOf('content') + 0.5 : ORDER.indexOf(b[0]);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
-  const reachRows = rk.map(([c, v]) => [esc(dtSecName(c)), barTd(v.u, vu), pct(v.u, vu), pct(v.first, v.u)]);
+  const reachRows = rk.map(([c, v]) => [esc(dtSecName(c)), barTd(v.u, vu), pct(v.u, vu)]);
   // 영역별 클릭 (영역 합계)
   const ca = {}; (t.clicks || []).forEach(r => { ca[r[0]] = ca[r[0]] || [0, 0, []]; ca[r[0]][0] += r[2] || 0; ca[r[0]][1] += r[3] || 0; ca[r[0]][2].push([dtLabel(r[1]), r[2]]); });
   const cRows = Object.entries(ca).sort((a, b) => b[1][0] - a[1][0]);
@@ -409,7 +409,7 @@ function dashDetail(t, it) {
   return `<p class="upd" style="margin-bottom:10px">기간 ${range} · 사용자는 기간 안 순 사용자 · 평균은 이탈 1건 기준</p>` + kpis +
     `<p class="nod">${note}</p>
     <div class="grid2">
-      <div class="box key"><h3>어디까지 봤나 <span>영역 도달 · 진입 사용자 대비</span></h3>${top(reachRows, ['영역(위→아래)', '도달 사용자', '도달률', '첫 화면에서'], 40)}</div>
+      <div class="box key"><h3>어디까지 봤나 <span>영역 도달 · 진입 사용자 대비</span></h3>${top(reachRows, ['영역(위→아래)', '도달 사용자', '도달률'], 40)}</div>
       <div class="box key"><h3>무엇을 눌렀나 <span>영역별 클릭 · 많이 누른 항목</span></h3>${top(clickRows, ['영역', '사용자', '클릭', '많이 누른 항목'], 20)}</div>
     </div>
     <div class="chart"><h3>일별 추이 <span>사용자</span></h3><div class="lg"><span><i style="background:#e8590c"></i>상세 진입</span><span><i style="background:#2f6bff"></i>상세 안 클릭</span></div><svg class="ln" id="ln"></svg></div>
