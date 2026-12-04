@@ -22,7 +22,7 @@ h2{font-size:17px;font-weight:700;margin:26px 0 0;display:flex;align-items:basel
 .kpi .l{font-size:13px;color:var(--sub);font-weight:500;display:flex;justify-content:space-between}.kpi .l span{color:var(--faint)}
 .kpi .v{font-size:32px;font-weight:700;margin:4px 0 2px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.kpi .v small{font-size:14px;color:var(--sub);font-weight:500;margin-left:4px}
 .kpi .g{font-size:13px;color:var(--sub)}.kpi .q{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--sub)}.kpi .q b{color:var(--text)}
-td.g{background:#fffbea;font-weight:700}td.r .s{white-space:nowrap}th.g{background:#fff4cc;color:#8a5a00}td.past{color:var(--faint)}.kpi .g b{color:var(--text)}
+td.g{background:#fffbea;font-weight:700}td.r .s{white-space:nowrap}.own th,.own td{padding:10px 9px;font-size:13px}.own td .s{max-width:260px}.own .mb{width:50px}th.g{background:#fff4cc;color:#8a5a00}td.past{color:var(--faint)}.kpi .g b{color:var(--text)}
 .bar{height:8px;background:#eef0f3;border-radius:99px;overflow:hidden;margin:8px 0 6px;position:relative}.bar i{display:block;height:100%;background:var(--c);border-radius:99px}.bar i.low{background:var(--warn)}.bar i.bad{background:var(--up)}.bar em{position:absolute;top:-2px;bottom:-2px;width:2px;background:#191f28;opacity:.35}
 .kpi.main{background:var(--c-bg);border-color:var(--c-soft)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:auto}
@@ -79,6 +79,7 @@ const won = n => (n == null || isNaN(n)) ? '-' : (Math.abs(n) >= 10000 ? (Math.r
 const pr = (r, d = 1) => (r == null || isNaN(r)) ? '-' : (r * 100).toFixed(d) + '%';
 const cls = r => r >= 1 ? 'ok' : r >= .8 ? 'low' : 'bad';
 const bar = (r, mark) => `<div class="bar"><i class="${cls(r)}" style="width:${Math.min(100, Math.max(0, r * 100))}%"></i>${mark != null ? `<em style="left:${Math.min(100, mark * 100)}%"></em>` : ''}</div>`;
+const fc = (lbl, c) => `<b class="${c}">${lbl}</b>`;
 const mbar = r => `<span class="mb"><i class="${cls(r)}" style="width:${Math.min(100, Math.max(0, r * 100))}%"></i></span>`;
 let D = null, M = null;
 const MLBL = m => `${+m.slice(5)}월`;
@@ -120,9 +121,9 @@ function render() {
   // ① 달성 목표
   const K2 = [
     { l: '싸인 단독 결제', v: T.signPay, g: GOAL.sign, show: fmt(T.signPay) + '<small>/ ' + GOAL.sign + '건</small>', sub: `결제 금액 ${won(T.signAmt)}`, q: qTxt(qSign, 300, n => fmt(n) + '건') },
-    { l: '예스폼 기여매출', v: T.memRev, g: GOAL.contrib, show: won(T.memRev) + '<small>/ 300만원</small>', sub: `멤버십 결제 ${fmt(T.memN)}건 · 건당 ${T.memN ? fmt(T.memRev / T.memN) : '-'}원 (목표 56,000원)`, q: qTxt(qRev, 9000000, won) },
+    { l: '예스폼 기여매출', money: true, v: T.memRev, g: GOAL.contrib, show: won(T.memRev) + '<small>/ 300만원</small>', sub: `멤버십 결제 ${fmt(T.memN)}건 · 건당 ${T.memN ? fmt(T.memRev / T.memN) : '-'}원 (목표 56,000원)`, q: qTxt(qRev, 9000000, won) },
   ];
-  let h = `<h2>달성 목표 <small>월 목표 대비 · 검정 선 = 오늘까지의 일할 목표</small></h2><div class="kpis">${K2.map(k => { const r = k.v / k.g, rp = k.v / pro(k.g); return `<div class="kpi main"><div class="l">${k.l}<span>월 목표</span></div><div class="v">${k.show}</div>${bar(r, full ? null : prog)}<div class="g">달성 <b class="${cls(rp)}">${pr(r, 0)}</b>${full ? '' : ` · 일할 목표 대비 <b class="${cls(rp)}">${pr(rp, 0)}</b>`}<br>${k.sub}</div><div class="q">${k.q}</div></div>`; }).join('')}</div>`;
+  let h = `<h2>달성 목표 <small>월 목표 대비 · 검정 선 = 오늘까지의 일할 목표</small></h2><div class="kpis">${K2.map(k => { const r = k.v / k.g, rp = k.v / pro(k.g); return `<div class="kpi main"><div class="l">${k.l}<span>월 목표</span></div><div class="v">${k.show}</div>${bar(r, full ? null : prog)}<div class="g">달성 <b class="${cls(rp)}">${pr(r, 0)}</b>${full ? '' : ` · 일할 목표 대비 <b class="${cls(rp)}">${pr(rp, 0)}</b>`}<br>${k.sub}${full ? '' : `<br>지금 속도면 월말 약 <b class="${cls(k.v / prog / k.g)}">${k.money ? won(k.v / prog) : fmt(k.v / prog) + '건'}</b> (목표의 ${pr(k.v / prog / k.g, 0)})`}</div><div class="q">${k.q}</div></div>`; }).join('')}</div>`;
   if (M === '2026-12') h += `<div class="alert">12월은 준비 기간이에요. 1월부터 월 목표(싸인 100건 · 기여 300만원)가 시작돼요. 아래 숫자는 1월 목표에 얼마나 가까운지 보는 참고값이에요.${full ? '' : ' 기여매출은 달이 끝나야 관리자 월간 값으로 확정돼요.'}</div>`;
   // ② 목표 달성에 필요한 숫자
   const N = GOAL.need, B = GOAL.base;
@@ -136,16 +137,22 @@ function render() {
   for (const r of rows) { const rp = r[3] / pro(r[4]); h += `<tr><td>${r[0]}</td><td class="past">${r[1]}</td><td class="g">${r[2]}</td><td class="r">${r[5]}</td><td><span class="${cls(rp)}">${pr(r[3] / r[4], 0)}</span>${mbar(rp)}</td></tr>`; }
   h += `</tbody></table></div>`;
   // ③ 담당
-  h += `<h2>담당별 목표 <small>유입은 일할 목표, 전환율은 그대로 비교</small></h2><div class="panel"><table><thead><tr><th class="l">담당</th><th class="l">지표</th><th>8~11월 월 평균</th><th>9월</th><th>10월</th><th>11월</th><th class="g">월 목표</th><th>이번 달</th><th>달성</th></tr></thead><tbody>`;
+  h += `<h2>담당별 목표 <small>유입은 일할 목표, 전환율은 그대로 비교 · 월말 예측 = 지금 속도 그대로 갈 때(유입은 일평균 × 남은 날, 전환율은 현재 값 유지)</small></h2><div class="panel own"><table><thead><tr><th class="l">담당</th><th class="l">지표</th><th>8~11월 월 평균</th><th>9월</th><th>10월</th><th>11월</th><th class="g">월 목표</th><th>이번 달</th><th>달성</th><th>월말 예측</th></tr></thead><tbody>`;
   for (const o of GOAL.owners) {
     let cur, r, extra = '';
     if (o.unit) { const v = T.by[o.k]; cur = fmt(v) + '명'; r = v / pro(o.goal); extra = `<span class="s">귀속 싸인 결제 ${T.payBy[o.k]}건</span>`; }
     else { const v = T[o.k]; cur = pr(v, o.rate); r = v >= o.goal ? 1 : v >= o.base ? .85 : .5;
       extra = o.k === 'payRate' ? `<span class="s">${fmt(T.signPay)} / ${fmt(T.active)}</span>` : o.k === 'trialRate' ? `<span class="s">${fmt(T.trial)} / ${fmt(T.signup)}</span>` : `<span class="s">${fmt(T.pu)} / ${fmt(T.vp)}</span>`; }
+    let fcst;
+    if (o.unit) { const v = T.by[o.k], proj = full ? v : v / prog, rr = proj / o.goal;
+      fcst = `${rr >= 1 ? fc('달성 예상', 'ok') : rr >= .8 ? fc('근접', 'low') : fc('미달 예상', 'bad')}<span class="s">월말 약 ${fmt(proj)}명${rr < 1 ? ` · ${fmt(o.goal - proj)}명 부족` : ''}</span>`; }
+    else { const v = T[o.k], den = o.k === 'payRate' ? T.active : o.k === 'trialRate' ? T.signup : T.vp, small = !full && den < 300;
+      const need = o.goal - v;
+      fcst = `${v >= o.goal ? fc('달성 예상', 'ok') : v >= o.goal * .9 ? fc('근접', 'low') : fc('미달 예상', 'bad')}<span class="s">${v >= o.goal ? '지금 수준 유지 시' : `목표까지 +${(need * 100).toFixed(o.rate)}%p`}${small ? ' · 표본 적음' : ''}</span>`; }
     const lab = o.unit ? `<span class="${cls(r)}">${pr(T.by[o.k] / o.goal, 0)}</span>${mbar(r)}` : `<span class="${cls(r)}">${r >= 1 ? '달성' : r >= .8 ? '평균 이상' : '평균 미만'}</span>`;
-    h += `<tr><td>${o.o}</td><td class="l">${o.m}${o.unit ? `<span class="s">${esc(T.chs[o.k].join(' · ') || '-')}</span>` : ''}</td><td class="past">${o.avg}</td><td class="past">${o.hist[0]}</td><td class="past">${o.hist[1]}</td><td class="past">${o.hist[2]}</td><td class="g">${o.unit ? fmt(o.goal) + '명' : pr(o.goal, o.rate)}</td><td class="r">${cur}${extra}</td><td>${lab}</td></tr>`;
+    h += `<tr><td>${o.o}</td><td class="l">${o.m}${o.unit ? `<span class="s">${esc(T.chs[o.k].join(' · ') || '-')}</span>` : ''}</td><td class="past">${o.avg}</td><td class="past">${o.hist[0]}</td><td class="past">${o.hist[1]}</td><td class="past">${o.hist[2]}</td><td class="g">${o.unit ? fmt(o.goal) + '명' : pr(o.goal, o.rate)}</td><td class="r">${cur}${extra}</td><td>${lab}</td><td>${fcst}</td></tr>`;
   }
-  h += `<tr><td class="past">담당 없음</td><td class="l past">직접 · 메일 · 로그인 경유 · 기타</td><td class="past" colspan="5"></td><td class="r past">${fmt(T.by['기타'])}명<span class="s">귀속 없는 싸인 결제 ${T.payBy['기타']}건</span></td><td></td></tr>`;
+  h += `<tr><td class="past">담당 없음</td><td class="l past">직접 · 메일 · 로그인 경유 · 기타</td><td class="past" colspan="5"></td><td class="r past">${fmt(T.by['기타'])}명<span class="s">귀속 없는 싸인 결제 ${T.payBy['기타']}건</span></td><td></td><td class="past">${full ? '' : `월말 약 ${fmt(T.by['기타'] / prog)}명`}</td></tr>`;
   h += `</tbody></table></div>`;
   $('#body').innerHTML = h;
 }
