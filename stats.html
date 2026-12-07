@@ -288,7 +288,8 @@
   .kpis.k5{grid-template-columns:repeat(5,1fr)}
   .kpis.k6{grid-template-columns:repeat(6,1fr)}
   .kpis.k6{grid-template-columns:repeat(3,1fr)}
-  .kpis.k7{grid-template-columns:repeat(4,1fr)} /* 주간·월간: 무료체험 → 결제 전환 카드 추가 (2026-12-07) */ /* 싸인 핵심 지표 6개(무료 체험 추가, 2026-11-27) = 3개씩 2줄 */
+  .kpis.k7{grid-template-columns:repeat(4,1fr)}
+  .kpis.k2{grid-template-columns:repeat(2,1fr)} /* 핵심 지표 = 결제 건수 · 기여 결제 (2026-12-07) */ /* 주간·월간: 무료체험 → 결제 전환 카드 추가 (2026-12-07) */ /* 싸인 핵심 지표 6개(무료 체험 추가, 2026-11-27) = 3개씩 2줄 */
   @media (max-width:960px){.kpis.k6{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:520px){.kpis.k6{grid-template-columns:1fr}}
   @media (max-width:1240px){.kpis.k5{grid-template-columns:repeat(3,1fr)}}
@@ -823,11 +824,15 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
   ${REP ? actionPlan(NT) : ''}
 
   <section class="blk"><h2>핵심 지표 <small>${CMP.note}</small></h2>
-    <div class="kpis${TCV && TR && S.contrib ? ' k7' : S.contrib ? (TR ? ' k6' : ' k5') : (TR ? ' k5' : '')}">
+    <div class="kpis k2">
       ${kpi('결제 건수', pay[0], '건', dPay, `결제 금액 ${won(pay[1])}`, true)}
       ${S.contrib ? kpi('예스폼 기여 결제', S.contrib[1], '원', diff(S.contrib[1], P && P.contrib && P.contrib[1], cd, pd), `${fmt(S.contrib[0])}건`) : ''}
-      ${kpi('신규 가입', S.signup, '명', dSign, `활성 사용자의 ${pctTxt(pct(S.signup, S.active))}`)}
+    </div></section>
+
+  <section class="blk"><h2>유입·전환 지표 <small>결제까지 가는 흐름 · ${CMP.note}</small></h2>
+    <div class="kpis${(TR ? 1 : 0) + (TCV ? 1 : 0) + 3 >= 5 ? ' k5' : ''}">
       ${kpi('활성 사용자', S.active, '명', dAct, `GA4 순 사용자 · 관리자 방문자 ${fmt(S.visit)}명(일별 합계)`)}
+      ${kpi('신규 가입', S.signup, '명', dSign, `활성 사용자의 ${pctTxt(pct(S.signup, S.active))}`)}
       ${kpi(S.usersSum ? '전자계약 실사용자 (월별 합)' : '전자계약 실사용자', S.users, '명', diff(S.users, P && P.users, cd, pd), `에디터 경유 ${fmt(S.editorUsers)}명${view === 'week' ? ' · 일별 합계' : ''}`)}
       ${TR ? kpi('싸인 무료 체험', TR[0], '명', TRP ? diff(TR[0], TRP[0], cd, pd) : null, `${TCV ? '' : `체험 후 결제 ${fmt(TR[2])}명 (${pctTxt(pct(TR[2], TR[0]))}) · 지금까지`}${SEL.e >= D.range.end ? `${TCV ? '' : '<br>'}지금 체험 중 ${fmt(D.trial.now)}명 · 사용 ${fmt(D.trial.nowUsed)}명` : ''}`) : ''}
       ${TCV ? kpi('무료체험 → 결제 전환', TCV[0], '명', TCVP ? diff(TCV[0], TCVP[0], cd, pd) : null, `이 기간 결제 ${fmt(pay[0])}건 중 체험 회원 ${fmt(TCV[1])}건 (${pctTxt(pct(TCV[1], pay[0]))})${TR ? `<br>체험 시작 기준 ${fmt(TR[2])}/${fmt(TR[0])}명 (${pctTxt(pct(TR[2], TR[0]))}) · 지금까지` : ''}`) : ''}
