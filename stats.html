@@ -342,6 +342,14 @@
   .tipbox{position:fixed;z-index:100;max-width:300px;background:#191f28;color:#fff;font-size:12.5px;font-weight:400;line-height:1.55;padding:9px 12px;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.18);pointer-events:none;white-space:normal;text-align:left;letter-spacing:0}
   .delta{font-size:12px;font-weight:600}
   .delta.up{color:var(--up)} .delta.down{color:var(--down)} .delta.flat{color:var(--faint)}
+  /* 2026-12-07 사용자 요청: 중요한 건 건수. 숫자를 키우고 전월·전주 대비 %는 색·배경 없이 작은 회색 글자로 */
+  .kpi .v{font-size:40px;font-weight:800}
+  .kpi .v small{font-size:16px}
+  .step .v{font-size:30px;font-weight:800}
+  .pill,.pill.up,.pill.down,.pill.flat{background:none;color:var(--faint);font-size:12px;font-weight:400;padding:0;margin-top:6px;border-radius:0}
+  .pill span{color:var(--faint);margin-left:3px}
+  .delta,.delta.up,.delta.down,.delta.flat{color:var(--faint);font-weight:400}
+  @media (max-width:520px){.kpi .v{font-size:34px}}
   .two{display:grid;grid-template-columns:3fr 2fr;gap:16px}
   .two > .card{margin-top:12px}
   .toplist{list-style:none}
