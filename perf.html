@@ -572,6 +572,7 @@ function dashAutopay(a, it) {
     card('해지 모달 확인', seen, '해지요청 누른 사람') +
     card('요금 인상 보고 중단', stop, `확인 대비 ${pct(stop, seen)} · 다음 안 누름`, 1) +
     card('해지 끝까지 진행', done, `확인 대비 ${pct(done, seen)}${mid ? ` · 해지 안내에서 중단 ${fmt(mid)}명` : ''}`, 1) +
+    `<div class="kpi"><div class="l">해지 방어율</div><div class="v">${seen ? pct(seen - done, seen) : '-'}</div><div class="s">해지 안 한 사람 ${fmt(Math.max(seen - done, 0))}명</div></div>` +
     `</div>`;
 }
 function drawLine() {
