@@ -1,0 +1,191 @@
+/* ==========================================================================
+   예스폼 · 개인화 모달 — 브리핑 모달 · 2단 · 월 탭형 (2026-12-02 · 오늘 12월 1일 기준 화면)
+   시안01 기준: Figma 싸인_디자인시스템 › 261201 55003:46331 (1905 × 904) · 모달 880 × 600
+   시안02 에서 다른 부분은 css/sian02.css (앞에 [data-sian-on="2"] 를 붙여 시안01 에는 영향 없음)
+   흰 바탕(라이트 모드) · 여백은 Figma 값 그대로
+   ========================================================================== */
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#1D1F20}
+body{min-width:900px;font-family:Pretendard,'Pretendard Variable','Noto Sans KR',-apple-system,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+body.is-modal{overflow:hidden}
+h1,h2,h3,p,ul,li,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img{display:block}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid #7DA2FF;outline-offset:2px}
+
+/* 뒤 화면 — Figma 에 있는 예스폼 메인 화면 그림 (1905 × 904) */
+.page{height:904px;background:#fff url(../images/bg-page.png) center top/1905px 904px no-repeat}
+
+/* 덮개 검정 40% · 모달 묶음 가운데 (모달 600 → 8 → 오늘 다시 보지 않기 21) */
+.dim{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.4);overflow:auto}
+.modal-wrap{flex:none;display:flex;flex-direction:column;gap:8px;width:880px;margin:auto}
+
+/* 모달 880 × 600 · 모서리 10 · 그림자 0 4 13 #35364C 13% */
+.modal{display:flex;flex-direction:column;height:600px;border-radius:10px;background:#fff;box-shadow:0 4px 13px rgba(53,54,76,.13);overflow:hidden}
+/* 시안01 머리 64 (2026-12-02 · 56 → 64) — #208EFF → #0472E3 (왼→오) · 아래 선 1 #F1F2F4 · 좌우 24 · 제목 · 닫기 세로 가운데 */
+.modal__head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;height:64px;padding:10px 24px;background:linear-gradient(90deg,#208EFF 0%,#0472E3 100%);box-shadow:inset 0 -1px 0 #F1F2F4}
+.modal__title{font-size:20px;line-height:28px;font-weight:700;color:#fff;white-space:nowrap}
+.modal__close{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px;margin:0;padding:0;border:0;background:none;cursor:pointer}
+.modal__close img{width:20px;height:20px}
+/* 본문 — 왼쪽 360 + 오른쪽 520 (#F4F6F8) · 모달 600 에서 머리 64 를 뺀 536 (시안02 는 아래 버튼 50 을 뺀 550) */
+.modal__body{flex:1 1 auto;display:flex;min-height:0;background:#F4F6F8}
+
+/* ---------- 배지 (badge S) — 높이 16 · 좌우 7 · 둥근 · 12 / 12 SemiBold ---------- */
+.badge{flex:none;display:inline-flex;align-items:center;height:16px;padding:2px 7px;border-radius:100px;font-size:12px;line-height:12px;font-weight:600;white-space:nowrap}
+.badge--fill{background:#1B52ED;color:#fff}                       /* 진행중 · Fill */
+.badge--blue{background:#EBF4FF;color:#1E4BC9}                     /* 진행중 · Weak */
+.badge--gray{background:#F6F7F8;color:#888F95}                     /* 취소 · 서명대기중 · Weak */
+.badge--info{background:rgba(11,139,162,.1);color:#0A748A}         /* 정보 · Weak */
+.badge--danger{background:rgba(240,68,82,.1);color:#E42939}        /* 위험 · Weak */
+
+/* ---------- 왼쪽 — 업무 일정 (오른쪽 선 1 #EBEDEF) : 머리 98 (제목 줄 + 분야 칩) → 달 탭 312 × 40 → 이번 달 꼭 챙길 일 46 → 날짜 타임라인 352
+   (시안02: 머리 108 (제목 줄 위 10 더) → 타임라인 356) ---------- */
+.tl-panel{flex:0 0 360px;display:flex;flex-direction:column;align-items:center;min-width:0;border-right:1px solid #EBEDEF;background:#fff}
+/* 제목 줄 22 — 위 22 (2026-12-02 · 20 → 22) · 좌우 24 · 왼쪽 "업무 일정" 18 / 22 Bold (자간 -2% = -0.36) + 2 + 점 9 (가운데 3 #D0D4D7) + "N건" 14 / 17 Medium #888F95
+   · 오른쪽 "오늘" 버튼 (좌우 4 · 높이 22 · 모서리 4 · 14 / 17 SemiBold #1B52ED · 바탕 없음 · 마우스 올림 바탕 #EBF4FF) */
+.tl-head{flex:none;display:flex;align-items:center;justify-content:space-between;align-self:stretch;height:22px;margin-top:22px;padding:0 24px}
+.tl-head__sum{display:flex;align-items:center;gap:2px;white-space:nowrap}
+.tl-panel__title{font-size:18px;line-height:22px;font-weight:700;letter-spacing:-.36px;color:#1D1F20}
+.ic-dot{position:relative;flex:none;width:9px;height:9px}
+.ic-dot::before{content:"";position:absolute;left:3px;top:3px;width:3px;height:3px;border-radius:100px;background:#D0D4D7}
+.tl-count{font-size:14px;line-height:17px;font-weight:500;color:#888F95}
+.tl-go-today{flex:none;display:flex;align-items:center;height:22px;margin:0;padding:0 4px;border:0;border-radius:4px;background:none;
+  font-size:14px;line-height:17px;font-weight:600;color:#1B52ED;white-space:nowrap;cursor:pointer}
+.tl-go-today:hover{background:#EBF4FF}                          /* 마우스 올림 — 요청으로 넣음 (Figma 에 값이 없어 고른 줄 바탕과 같은 연파랑) */
+/* 분야 칩 — 위 14 · 아래 12 · 사이 4 · 칩 높이 28 · 좌우 7 · 모서리 8 · 12.5 / 18 */
+.chips{flex:none;display:flex;align-items:flex-start;gap:4px;align-self:stretch;padding:14px 24px 12px}
+.chip{flex:none;height:28px;margin:0;padding:4px 7px;border:1px solid #E3E5E8;border-radius:8px;background:#fff;
+  font-size:12.5px;line-height:18px;font-weight:500;letter-spacing:-.2px;color:#1D1F20;white-space:nowrap;cursor:pointer}
+.chip.is-on{border-color:#1B52ED;background:#1B52ED;font-weight:600;color:#fff;cursor:default}
+
+/* 달 탭 (tab/resource 높이 40 · 두 시안 같음 · 2026-12-02) — 312 × 40 · 아래 선 1 #F1F2F4 · 탭 위아래 10 · 좌우 16 (첫 탭만 8) · 15 / 15 SemiBold
+   켜짐 #1B52ED + 아래 막대 2 #1B52ED / 꺼짐 #A0A6AC · 부품에 hover 변형이 없어 마우스 올림 모양 없음
+   · 이번 달(12월)부터 4개라 한 줄에 다 들어감 · 달이 늘어 넘치면 좌우로 밀 수 있음 (마우스로 끌기 · 휠 · 터치) */
+.tabs{position:relative;flex:none;width:312px;height:40px;background:linear-gradient(#F1F2F4,#F1F2F4) 0 100%/100% 1px no-repeat}
+.tabs__track{position:relative;display:flex;height:40px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-user-select:none;user-select:none}
+.tabs__track::-webkit-scrollbar{display:none}
+.tab{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:40px;margin:0;padding:10px 16px;border:0;background:none;
+  font-size:15px;line-height:15px;font-weight:600;color:#A0A6AC;white-space:nowrap;cursor:pointer}
+.tab:first-child{padding:10px 8px}                              /* Figma 첫 탭(12월)만 좌우 8 */
+.tab.is-on{color:#1B52ED;cursor:default}
+.tab.is-on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#1B52ED}
+
+/* 이번 달 꼭 챙길 일 (Figma "주요 일정" 55008:48582) — 위 8 · 312 × 38 · 바탕 #E7F8ED 70% · 모서리 8 · 위아래 6 · 좌우 12 · 사이 8 · 왼쪽 정렬
+   · icon/calendar 17 (20 칸 · 선 #12B76A) + 14 / 20 SemiBold #12B76A · 한 줄 말줄임 · 누르면 그 일정으로 (새로 정함 · 마우스 올림 모양 없음)
+   · 시안02 는 가운데 정렬 · icon/info 16 (css/sian02.css) */
+.tl-alert-wrap{flex:none;width:312px;padding-top:8px}
+.tl-alert{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:312px;height:38px;margin:0;padding:6px 12px;border:0;border-radius:8px;background:rgba(231,248,237,.7);cursor:pointer}
+.tl-alert__ic{flex:none;display:flex;align-items:center;justify-content:center;width:20px;height:20px}
+.tl-alert__ic img{flex:none}                                   /* 크기는 HTML width · height (달력 17 · 정보 16) */
+.tl-alert__text{min-width:0;overflow:hidden;font-size:14px;line-height:20px;font-weight:600;color:#12B76A;white-space:nowrap;text-overflow:ellipsis}
+
+/* 날짜 타임라인 — 왼쪽 24 · 높이 352 (시안02 356 · 남은 높이를 다 씀) · 12월 ~ 2027년 3월을 세로로 이어서 (12월은 오늘 줄부터, 다음 달부터 머리 줄)
+   · 스크롤하면 맨 위에 보이는 달로 탭이 바뀜 · 탭을 누르면 그 달 첫 줄이 맨 위로 (js/main.js) */
+.tl-scroll{position:relative;flex:1 1 auto;align-self:stretch;min-height:0;margin-left:24px}
+/* 목록 — 위 10 · 아래 24 · 줄 폭 310 · 스크롤 막대 4 #C9CED3 (판 오른쪽 끝 · Figma x 355.5) */
+.tl{position:relative;height:100%;padding:10px 21px 24px 0;overflow-x:hidden;overflow-y:auto}
+.tl-anchor{height:0}                                           /* 12월 탭 이동 기준 자리 (높이 0 · 보이지 않음) */
+.tl::-webkit-scrollbar{width:4px}
+.tl::-webkit-scrollbar-thumb{border-radius:2px;background:#C9CED3}
+.tl::-webkit-scrollbar-track{background:transparent}
+@supports not selector(::-webkit-scrollbar){.tl{scrollbar-width:thin;scrollbar-color:#C9CED3 transparent}}   /* Firefox — 얇은 막대 (크롬은 위 4 막대) */
+.tl-fade{position:absolute;left:0;width:316px;pointer-events:none}
+.tl-fade--top{top:0;height:28px;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,0) 100%)}      /* 스크롤하면 보임 (달 첫 줄이 맨 위에 딱 맞을 때는 숨김) */
+.tl-fade--bottom{bottom:0;height:40px;background:linear-gradient(0deg,#fff 0%,rgba(255,255,255,0) 100%)}  /* 끝까지 내리면 숨김 */
+/* 달 머리 40 (Figma "월 · 12월") — 위 14 · 아래 6 · 사이 8 · 15 / 20 Bold + (연도 12 / 16 #888F95) + 선 1 #E3E5E8 */
+.tl-month{display:flex;align-items:center;gap:8px;width:310px;height:40px;padding:14px 0 6px}
+.tl-month__name{flex:none;font-size:15px;line-height:20px;font-weight:700;color:#1D1F20}
+.tl-month__year{flex:none;font-size:12px;line-height:16px;color:#888F95}
+.tl-month__line{flex:1 1 auto;height:1px;background:#E3E5E8}
+/* 일정 줄 310 × 38 · 모서리 8 — 날짜 64 (오른쪽 정렬 · 오른쪽 10) + 축 20 + 키워드 (왼쪽 6 · 사이 8) */
+.tl-row{display:flex;align-items:center;width:310px;height:38px;border-radius:8px;cursor:pointer}
+.tl-date{flex:0 0 64px;display:flex;align-items:baseline;justify-content:flex-end;gap:3px;height:20px;padding-right:10px;white-space:nowrap}
+.tl-date__d{font-size:15px;line-height:20px;font-weight:700;color:#1D1F20}
+.tl-date__t{font-size:13px;line-height:20px;font-weight:700;color:#1D1F20}
+.tl-date__w{font-size:12px;line-height:16px;color:#9AA0A6}
+.tl-axis{position:relative;flex:0 0 20px;align-self:stretch}
+.tl-axis::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:1px;background:#E3E5E8}
+.tl-row.is-first .tl-axis::before{top:19px}                 /* 달의 첫 줄은 점 가운데부터 */
+.tl-row.is-last .tl-axis::before{bottom:19px}               /* 달의 끝 줄은 점 가운데까지 */
+.tl-row.is-first.is-last .tl-axis::before{content:none}
+.tl-dot{position:absolute;left:5px;top:15px;width:9px;height:9px;border-radius:50%;background:#1B52ED}
+.tl-kw{flex:1 1 auto;display:flex;align-items:center;gap:8px;min-width:0;height:20px;padding-left:6px}
+.tl-kw__text{flex:none;font-size:15px;line-height:20px;font-weight:600;color:#1D1F20;white-space:nowrap}
+/* 고른 줄 (Figma 27 금 줄 · 하이라이트) — 바탕 #EBF4FF · 글자 #1B52ED · 오른쪽 › (18 / 20 Medium #1B52ED · 오른쪽 10)
+   · 3.2초마다 다음 줄로 넘어감 (js/main.js) · 마우스 올림 모양은 따로 없음 */
+.tl-arrow{display:none;flex:1 1 auto;padding-right:10px;font-size:18px;line-height:20px;font-weight:500;color:#1B52ED;text-align:right}
+.tl-row.is-on{background:#EBF4FF}
+.tl-row.is-on .tl-kw__text{color:#1B52ED}
+.tl-row.is-on .tl-arrow{display:block}
+/* 지난 일정(11월) · 다음 달부터(1월 ~) — 점 #D5D8DC (지난 일정은 날짜 #B9C0C7 · 글자 #9AA0A6) · 이번 달(12월) 일정은 파란 점 */
+.tl-row.is-past .tl-dot,.tl-row.is-later .tl-dot{background:#D5D8DC}
+.tl-row.is-past .tl-date__d{color:#B9C0C7}
+.tl-row.is-past:not(.is-on) .tl-kw__text{color:#9AA0A6}
+/* 오늘 줄 — 오늘 라벨 (위아래 2 · 좌우 8 · #1B52ED · 12 / 16 Bold) · 점 11 (흰 테 2) + 퍼지는 원 24 · 날짜 13 / 18 Bold #1B52ED + 점선 #9DB5F7 (4 · 3) */
+.tl-row--today{cursor:default}
+.tl-row--today .tl-date{align-items:center}
+.tl-today{padding:2px 8px;border-radius:100px;background:#1B52ED;font-size:12px;line-height:16px;font-weight:700;color:#fff}
+.tl-row--today .tl-dot{left:4px;top:14px;width:11px;height:11px;box-shadow:0 0 0 2px #fff}
+/* 퍼지는 원 — 2026-12-01 더 진하게: #1B52ED 18% → 40% · 더 크게(× 1.15 → × 1.3) · 반쯤 퍼질 때까지 진하게 남음 */
+.tl-pulse{position:absolute;left:-2px;top:7px;width:24px;height:24px;border-radius:50%;background:rgba(27,82,237,.4);animation:tl-pulse 2s ease-out infinite}
+@keyframes tl-pulse{0%{transform:scale(.45);opacity:1}50%{opacity:.75}100%{transform:scale(1.3);opacity:0}}   /* Figma 레이어 이름 "퍼지는 원 (애니메이션)" */
+@media (prefers-reduced-motion:reduce){.tl-pulse{animation:none}}
+.tl-row--today .tl-kw{height:18px}
+.tl-row--today .tl-kw__text{font-size:13px;line-height:18px;font-weight:700;color:#1B52ED}
+.tl-dash{flex:1 1 auto;height:1px;background:repeating-linear-gradient(90deg,#9DB5F7 0 4px,transparent 4px 7px)}
+
+/* ---------- 오른쪽 — 고른 일정 (#F4F6F8 · 위 22 · 좌우 24 · 묶음 사이 16) ---------- */
+.detail{flex:1 1 auto;display:flex;flex-direction:column;gap:16px;min-width:0;padding:22px 24px 0}
+.detail__sum{display:flex;flex-direction:column;gap:8px}
+.detail__head{display:flex;align-items:center;justify-content:space-between;gap:2px;height:28px}
+.detail__title{font-size:20px;line-height:28px;font-weight:700;color:#1D1F20;white-space:nowrap}
+.detail__meta{flex:none;display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;color:#888F95;white-space:nowrap}
+/* 핵심 정보 — 흰 · 선 1 #E3E5E8 · 모서리 12 · 안쪽 12 / 14 · 줄 사이 4 · 라벨 60 (13 / 17 Medium #888F95) + 16 + 값 14 / 17 SemiBold */
+.info{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid #E3E5E8;border-radius:12px;background:#fff}
+.info__row{display:flex;align-items:center;gap:16px;height:17px}
+.info dt{flex:0 0 60px;font-size:13px;line-height:17px;font-weight:500;color:#888F95}
+.info dd{min-width:0;overflow:hidden;font-size:14px;line-height:17px;font-weight:600;color:#1D1F20;white-space:nowrap;text-overflow:ellipsis}   /* 글이 길면 말줄임 */
+/* 블로그 글 줄 472 × 42 — 흰 · 선 1 #E3E5E8 · 모서리 10 · 왼쪽 14 · 오른쪽 18 · 사이 8 · 일정에 블로그 글이 없으면 줄을 숨기고 추천 서식이 위로 붙음 */
+.blog{flex:none;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 14px;border:1px solid #E3E5E8;border-radius:10px;background:#fff}
+.blog__label{flex:none;padding:2px 7px;border-radius:100px;background:#EBF4FF;font-size:12px;line-height:17px;font-weight:700;color:#1B52ED}
+.blog__text{flex:1 1 auto;min-width:0;overflow:hidden;font-size:14px;line-height:20px;font-weight:600;color:#1D1F20;white-space:nowrap;text-overflow:ellipsis}
+.blog__arrow{flex:none;width:6px;height:8px}
+/* 예스폼 AI 인사말 줄 (2026-12-07) — 블로그 줄과 같은 크기 · 배지만 청록(법 개정 배지 색) · 오른쪽 「만들기」 */
+.ai-greet{flex:none;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 14px;border:1px solid #E3E5E8;border-radius:10px;background:#fff;text-decoration:none}
+.ai-greet[hidden]{display:none}
+.ai-greet__label{flex:none;padding:2px 7px;border-radius:100px;background:rgba(11,139,162,.1);font-size:12px;line-height:17px;font-weight:700;color:#0A748A}
+.ai-greet__text{flex:1 1 auto;min-width:0;overflow:hidden;font-size:14px;line-height:20px;font-weight:600;color:#1D1F20;white-space:nowrap;text-overflow:ellipsis}
+.ai-greet__go{flex:none;font-size:13px;line-height:18px;font-weight:600;color:#0A748A}
+.ai-greet:hover{border-color:#0B8BA2}
+/* 예스폼 추천 서식 — 제목 16 / 22 Bold + 배지 (아래 4) → 8 → 카드 148 × 261 세 장 (양 끝 맞춤) */
+.rec__title{display:flex;align-items:center;gap:8px;height:26px;padding-bottom:4px;font-size:16px;line-height:22px;font-weight:700;color:#1D1F20}
+.rec__list{display:flex;justify-content:space-between;margin-top:8px}
+.form-card{display:flex;flex-direction:column;gap:8px;width:148px;height:261px}
+.form-card__thumb{position:relative;display:block;width:148px;height:209px;border-radius:10px;overflow:hidden}   /* 썸네일 모서리 10 (2026-12-02 · 6 → 10 · 공통) */
+.form-card__thumb img{width:100%;height:100%;object-fit:cover;object-position:left top}   /* 148 × 209 (A4 비율) 보다 넓은 그림은 왼쪽 위 기준으로 잘라 제목이 보이게 */
+.form-card__thumb::after{content:"";position:absolute;inset:0;border:1px solid #EBEDEF;border-radius:10px}
+.form-card:hover .form-card__name{color:#1B52ED}                     /* 마우스 올림 — 서식 이름 파랑 #1B52ED (요청 · 썸네일 선은 그대로 #EBEDEF) */
+/* 썸네일 그림이 없는 서식 — 그림 대신 그리는 모양 (시안에 없어 새로 정함) · 문서 doc · 엑셀 xls · 발표 ppt · 가이드북 book
+   · 이름은 두 줄까지 · 엑셀 머리의 아래 여백은 선(border)으로 둬서 셋째 줄이 비치지 않게 함 */
+.mock{position:absolute;inset:0;display:flex;flex-direction:column;padding:16px 12px;background:#fff}
+.mock__title{display:-webkit-box;overflow:hidden;font-size:11px;line-height:15px;font-weight:700;color:#1D1F20;text-align:center;word-break:keep-all;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mock__body{flex:1 1 auto;margin-top:12px}
+.mock--doc .mock__body{border:1px solid #C9CED3;background:linear-gradient(#F1F2F4,#F1F2F4) 0 0/100% 16px no-repeat,repeating-linear-gradient(180deg,transparent 0 15px,#E3E5E8 15px 16px)}
+.mock--xls{padding:0}
+.mock--xls .mock__title{padding:16px 12px 0;border-bottom:12px solid #1E7145;background:#1E7145;font-size:12px;line-height:16px;color:#fff;text-align:left}
+.mock--xls .mock__body{margin:8px 8px 12px;border:1px solid #CFE3D6;background:linear-gradient(#E8F3EC,#E8F3EC) 0 0/100% 14px no-repeat,linear-gradient(#CFE3D6 1px,transparent 1px) 0 0/100% 14px,linear-gradient(90deg,#CFE3D6 1px,transparent 1px) 0 0/32px 100%}
+.mock--ppt{padding-top:20px;border-top:6px solid #F26B21}
+.mock--ppt .mock__title{font-size:12px;line-height:16px;text-align:left}
+.mock--ppt .mock__body{background:linear-gradient(90deg,#FCD9C4 0 70%,transparent 0) 0 8px/100% 10px no-repeat,linear-gradient(90deg,#F8A878 0 88%,transparent 0) 0 26px/100% 10px no-repeat,linear-gradient(90deg,#F26B21 0 52%,transparent 0) 0 44px/100% 10px no-repeat,repeating-linear-gradient(180deg,#E3E5E8 0 1px,transparent 1px 12px) 0 76px/100% 60px no-repeat}
+.mock--book{padding:20px 12px 16px;background:linear-gradient(160deg,#2D62FA 0%,#1B3FB8 100%)}
+.mock--book .mock__title{font-size:15px;line-height:20px;color:#fff;text-align:left;-webkit-line-clamp:4}
+.mock--book .mock__body{flex:none;width:64%;height:34px;margin-top:auto;background:repeating-linear-gradient(180deg,rgba(255,255,255,.4) 0 2px,transparent 2px 10px)}
+/* 서식 이름 14 / 20 Regular · 가운데 정렬 · 두 줄까지 (넘치면 말줄임) — 글 폭 136 은 Figma 그대로(오른쪽 8 + 좌우 2), 썸네일 가운데에 맞추려고 좌우 6 씩 나눔 */
+.form-card__name{display:-webkit-box;padding:0 6px;overflow:hidden;font-size:14px;line-height:20px;color:#1D1F20;text-align:center;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* 시안01 — 모달 아래 오늘 다시 보지 않기 15 / 21 흰 + 닫기 18 (사이 4) */
+.modal-skip{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;margin:0;padding:0;border:0;background:none;font-size:15px;line-height:21px;color:#fff;cursor:pointer}
+.modal-skip img{width:18px;height:18px}
