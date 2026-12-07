@@ -287,7 +287,8 @@
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
   .kpis.k5{grid-template-columns:repeat(5,1fr)}
   .kpis.k6{grid-template-columns:repeat(6,1fr)}
-  .kpis.k6{grid-template-columns:repeat(3,1fr)} /* 싸인 핵심 지표 6개(무료 체험 추가, 2026-11-27) = 3개씩 2줄 */
+  .kpis.k6{grid-template-columns:repeat(3,1fr)}
+  .kpis.k7{grid-template-columns:repeat(4,1fr)} /* 주간·월간: 무료체험 → 결제 전환 카드 추가 (2026-12-07) */ /* 싸인 핵심 지표 6개(무료 체험 추가, 2026-11-27) = 3개씩 2줄 */
   @media (max-width:960px){.kpis.k6{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:520px){.kpis.k6{grid-template-columns:1fr}}
   @media (max-width:1240px){.kpis.k5{grid-template-columns:repeat(3,1fr)}}
@@ -415,6 +416,7 @@ const TIP = {
   '계약서 전송': '에디터에서 싸인으로 넘어와 실제로 계약서를 상대에게 보낸 사용자 수예요(싸인 관리자 이용통계 「에디터 경유」 실사용자, 무료체험·유료 포함). 아래 줄은 보낸 계약 건수(진행 + 완료, 취소 제외)와 그중 서명까지 끝난 건수예요. 데일리·주간은 일별 합계, 월간은 관리자 월간 값이에요. 싸인 이동은 GA4, 이 숫자는 관리자 기준이라 비율은 참고용이에요.',
   '신규 가입': '예스폼싸인 관리자 회원 통계의 신규 가입자 수예요. 내부 테스트 계정이 섞일 수 있어요.',
   '무료체험 회원 결제': '결제한 회원이 그 결제 전에 싸인 1개월 무료체험을 시작한 회원인 건수예요(결제 주문번호로 회원을 찾아 체험 기록과 맞춤). 체험 기록은 8월 이후 이메일 인증 회원만 있어서 그 전에 가입한 회원의 결제는 0건으로 잡혀요.',
+  '무료체험 → 결제 전환': '이 기간에 싸인 이용권을 결제한 사람 중, 결제 전에 싸인 1개월 무료체험을 시작했던 회원 수예요(결제 주문번호로 회원을 찾아 체험 기록과 맞춤, 수동 지급 제외). 같은 사람이 여러 번 결제해도 1명이에요. 아래 줄의 「체험 시작 기준」은 이 기간에 체험을 시작한 회원 중 지금까지 결제한 회원 수예요. 체험 기록은 8월 이후 이메일 인증 회원만 있어요.',
   '싸인 무료 체험': '싸인 이메일 인증 때 1개월 무료체험(10건)이 지급돼요. 큰 숫자는 이 기간에 체험을 시작한(인증한) 회원 수예요. 체험 후 결제 = 그 기간에 체험을 시작한 회원 중 이후 싸인 이용권을 결제한 회원(오늘까지 누적, 수동 지급 제외). 지금 체험 중·사용 = 오늘 기준 값이라 가장 최근 기간(이번 달·최근 7일·어제)에만 보여요. 관리자 회원 상세 기준이고 내부 테스트 계정이 섞일 수 있어요.',
   '관리자 방문자': '예스폼싸인 관리자 방문 통계예요. 여러 날을 볼 때는 일별 방문자를 더한 값이라, 같은 사람이 다른 날 오면 따로 세요. 참고용이며 기준 지표는 활성 사용자예요.',
   '전자계약 실사용자': '관리자 이용 통계에서 전자계약을 실제로 쓴 사용자 수예요. 데일리·주간은 일별 값의 합계, 월간은 관리자 월간 값이라 업데이트 당일이 일부 들어갈 수 있어요.',
@@ -790,6 +792,9 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
   // 싸인 무료 체험(관리자 회원 상세 스캔, scripts/trial.js): 기간 안에 체험 시작(이메일 인증)한 회원 [시작, 크레딧 사용, 결제 전환]
   const trialSum = (s, e) => { const T = D.trial; if (!T || !T.d || e < T.start) return null; const r = [0, 0, 0]; for (const [d, v] of Object.entries(T.d)) if (d >= s && d <= e) v.forEach((n, i) => { r[i] += n; }); return r; };
   const TR = trialSum(SEL.s, SEL.e), TRP = pm ? trialSum(pm.s || mStart(pm), pm.e || pm.end) : null;
+  // 무료체험 → 결제 전환(2026-12-07): 기간 안에 결제한 체험 회원 수(사람 기준) — D.trial.tpu [결제일, 회원 일련번호, 체험 시작일]
+  const tpuIn = (s, e) => { const T = D.trial; if (!T || !T.tpu || e < T.start) return null; const u = new Set(); let n = 0; for (const [d, k] of T.tpu) if (d >= s && d <= e) { u.add(k); n++; } return [u.size, n]; };
+  const TCV = view !== 'day' ? tpuIn(SEL.s, SEL.e) : null, TCVP = TCV && pm ? tpuIn(pm.s || mStart(pm), pm.e || pm.end) : null;
   const dAct = diff(S.active, P && P.active, cd, pd), dSign = diff(S.signup, P && P.signup, cd, pd), dPay = diff(pay[0], ppay && ppay[0], cd, pd);
   const pl = mk.place, plTot = mk.placeTot || [0, 0, 0], plMax = Math.max(...pl.map(r => r[1]), 1);
   const prevPl = Object.fromEntries((pmk ? pmk.place : []).map(r => [r[0], r]));
@@ -818,13 +823,14 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
   ${REP ? actionPlan(NT) : ''}
 
   <section class="blk"><h2>핵심 지표 <small>${CMP.note}</small></h2>
-    <div class="kpis${S.contrib ? (TR ? ' k6' : ' k5') : (TR ? ' k5' : '')}">
+    <div class="kpis${TCV && TR && S.contrib ? ' k7' : S.contrib ? (TR ? ' k6' : ' k5') : (TR ? ' k5' : '')}">
       ${kpi('결제 건수', pay[0], '건', dPay, `결제 금액 ${won(pay[1])}`, true)}
       ${S.contrib ? kpi('예스폼 기여 결제', S.contrib[1], '원', diff(S.contrib[1], P && P.contrib && P.contrib[1], cd, pd), `${fmt(S.contrib[0])}건`) : ''}
       ${kpi('신규 가입', S.signup, '명', dSign, `활성 사용자의 ${pctTxt(pct(S.signup, S.active))}`)}
       ${kpi('활성 사용자', S.active, '명', dAct, `GA4 순 사용자 · 관리자 방문자 ${fmt(S.visit)}명(일별 합계)`)}
       ${kpi(S.usersSum ? '전자계약 실사용자 (월별 합)' : '전자계약 실사용자', S.users, '명', diff(S.users, P && P.users, cd, pd), `에디터 경유 ${fmt(S.editorUsers)}명${view === 'week' ? ' · 일별 합계' : ''}`)}
-      ${TR ? kpi('싸인 무료 체험', TR[0], '명', TRP ? diff(TR[0], TRP[0], cd, pd) : null, `체험 후 결제 ${fmt(TR[2])}명 (${pctTxt(pct(TR[2], TR[0]))}) · 지금까지${SEL.e >= D.range.end ? `<br>지금 체험 중 ${fmt(D.trial.now)}명 · 사용 ${fmt(D.trial.nowUsed)}명` : ''}`) : ''}
+      ${TR ? kpi('싸인 무료 체험', TR[0], '명', TRP ? diff(TR[0], TRP[0], cd, pd) : null, `${TCV ? '' : `체험 후 결제 ${fmt(TR[2])}명 (${pctTxt(pct(TR[2], TR[0]))}) · 지금까지`}${SEL.e >= D.range.end ? `${TCV ? '' : '<br>'}지금 체험 중 ${fmt(D.trial.now)}명 · 사용 ${fmt(D.trial.nowUsed)}명` : ''}`) : ''}
+      ${TCV ? kpi('무료체험 → 결제 전환', TCV[0], '명', TCVP ? diff(TCV[0], TCVP[0], cd, pd) : null, `이 기간 결제 ${fmt(pay[0])}건 중 체험 회원 ${fmt(TCV[1])}건 (${pctTxt(pct(TCV[1], pay[0]))})${TR ? `<br>체험 시작 기준 ${fmt(TR[2])}/${fmt(TR[0])}명 (${pctTxt(pct(TR[2], TR[0]))}) · 지금까지` : ''}`) : ''}
     </div></section>
 
   ${REP ? mktResult({ pm, cd, pd, label }) : funnelBlk()}
