@@ -2,6 +2,375 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261123-173640-design",
+      "title": "[예스폼] 이용요금 디자인 시안",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.11.23",
+      "updated": "2026.12.07",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261123-173640-design",
+          "label": "v1",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.11.23",
+          "folder": "archive/20261123-173640-design",
+          "preview": "archive/20261123-173640-design/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261123-173640-design/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261123-174316-design",
+          "label": "v2",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.11.23",
+          "folder": "archive/20261123-174316-design",
+          "preview": "archive/20261123-174316-design/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261123-174316-design/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261126-163752-design",
+          "label": "v3",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.11.26",
+          "folder": "archive/20261126-163752-design",
+          "preview": "archive/20261126-163752-design/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261126-163752-design/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261130-173742-261130",
+          "label": "v4",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.11.30",
+          "folder": "archive/20261130-173742-261130",
+          "preview": "archive/20261130-173742-261130/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261130-173742-261130/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261201-162436-261130",
+          "label": "v5",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.12.01",
+          "folder": "archive/20261201-162436-261130",
+          "preview": "archive/20261201-162436-261130/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261201-162436-261130/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261201-163106-261130",
+          "label": "v6",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.12.01",
+          "folder": "archive/20261201-163106-261130",
+          "preview": "archive/20261201-163106-261130/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261201-163106-261130/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261202-153016-261202",
+          "label": "v7",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.12.02",
+          "folder": "archive/20261202-153016-261202",
+          "preview": "archive/20261202-153016-261202/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261202-153016-261202/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261202-162750-css",
+          "label": "v8",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.12.02",
+          "folder": "archive/20261202-162750-css",
+          "preview": "archive/20261202-162750-css/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261202-162750-css/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261203-171000-261203",
+          "label": "v9",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "피그마 261203 섹션 3종 반영 · 시안 02·03은 상단 배경만 다름",
+          "created": "2026.12.03",
+          "folder": "archive/20261203-171000-261203",
+          "preview": "archive/20261203-171000-261203/01/index.html",
+          "hidden": true,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261203-171000-261203/01/index.html"
+            },
+            {
+              "label": "시안 02",
+              "href": "archive/20261203-171000-261203/02/index.html"
+            },
+            {
+              "label": "시안 03",
+              "href": "archive/20261203-171000-261203/03/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261203-172326-261203",
+          "label": "v10",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "피그마 261203 섹션 3종 · 화면 아래 시안 01·02·03 전환 버튼 추가",
+          "created": "2026.12.03",
+          "folder": "archive/20261203-172326-261203",
+          "preview": "archive/20261203-172326-261203/01/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01 · 혜택 묶음형",
+              "href": "archive/20261203-172326-261203/01/index.html"
+            },
+            {
+              "label": "시안 02 · 블루 배경",
+              "href": "archive/20261203-172326-261203/02/index.html"
+            },
+            {
+              "label": "시안 03 · 파스텔 배경",
+              "href": "archive/20261203-172326-261203/03/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261204-111708-261204-hover-v11",
+          "label": "v11",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "시안 01·02 요금제 카드 호버 효과 추가: 6px 상승, 블루 테두리·그림자, 시작 버튼 강조. 키보드 포커스·모션 최소화 지원. 기존 문구·레이아웃 및 시안 03 유지. 작업: 유영경",
+          "created": "2026.12.04",
+          "folder": "archive/20261204-111708-261204-hover-v11",
+          "preview": "archive/20261204-111708-261204-hover-v11/01/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01 · 혜택 묶음형",
+              "href": "archive/20261204-111708-261204-hover-v11/01/index.html"
+            },
+            {
+              "label": "시안 02 · 블루 배경",
+              "href": "archive/20261204-111708-261204-hover-v11/02/index.html"
+            },
+            {
+              "label": "시안 03 · 파스텔 배경",
+              "href": "archive/20261204-111708-261204-hover-v11/03/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261204-114438-261204-pricing",
+          "label": "v12",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "261204 이용요금 시안 3종 원본 반영. 상단 탭으로 시안 01·02·03 전환, 프리미엄 월·연 결제 토글, 비즈니스 인원 계산, FAQ 동작 포함. 글꼴·이미지 자체 포함. 작업: 유영경",
+          "created": "2026.12.04",
+          "folder": "archive/20261204-114438-261204-pricing",
+          "preview": "archive/20261204-114438-261204-pricing/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01·02·03",
+              "href": "archive/20261204-114438-261204-pricing/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261204-130413-261204-pricing-v13",
+          "label": "v13",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "시안 04 화이트 비교형 추가. 요금제 설명·버튼 문구 정리, 상단 중복 소개 영역 삭제, FAQ 아래 파트너 로고 16종 카드형 구성. 프리미엄 월·연 결제와 혜택 비교 표 연동, 모바일 대응. 기존 시안 01~03 및 요금·약정 조건 유지. 작업: 유영경",
+          "created": "2026.12.04",
+          "folder": "archive/20261204-130413-261204-pricing-v13",
+          "preview": "archive/20261204-130413-261204-pricing-v13/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01·02·03·04",
+              "href": "archive/20261204-130413-261204-pricing-v13/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261204-134311-261204-pricing-v14",
+          "label": "v14",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "시안 04 문구를 예스폼 사이트 카피 기준(합니다체·명사형, 업무효율 포지셔닝)으로 재작성, 시안 04 전용 쇼핑몰 안내·FAQ 분리. 설명형 안내 문구 삭제. 글자 크기·굵기·행간·글자색을 예스폼싸인 디자인 시스템 기준으로 정리. 기존 시안 01~03 및 요금·약정 조건 유지. 작업: 유영경",
+          "created": "2026.12.04",
+          "folder": "archive/20261204-134311-261204-pricing-v14",
+          "preview": "archive/20261204-134311-261204-pricing-v14/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01·02·03·04",
+              "href": "archive/20261204-134311-261204-pricing-v14/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261204-140015-261204-pricing-v15",
+          "label": "v15",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "시안 05 네이버웍스형 추가(회색 히어로·분리형 카드·연/월 결제 선택·요금제 상세 비교·함께 쓰면 좋은 서비스·FAQ·파트너·비즈니스 문의 배너). 주소에 시안 번호가 없으면 항상 시안 01로 열리도록 수정. 문구 합니다체·명사형, 글자 Pretendard·예스폼싸인 디자인 시스템 기준. 기존 시안 01~04 유지. 작업: 유영경",
+          "created": "2026.12.04",
+          "folder": "archive/20261204-140015-261204-pricing-v15",
+          "preview": "archive/20261204-140015-261204-pricing-v15/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01·02·03·04·05",
+              "href": "archive/20261204-140015-261204-pricing-v15/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261204-142357-261204-pricing-v16",
+          "label": "v16",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "시안 04·05 혜택에서 예스폼 에디터·예스폼싸인을 맨 위 핵심 혜택으로 강조(카드·상세 비교 표). 시안 05 은은한 흐르는 배경으로 디벨롭, 혜택 상속 문구 줄 삭제. 시안 04 결제 주기 라벨, 시안 05 할인 안내 문구 삭제. 기본 시안 01 유지, 시안 01~03 변경 없음. 작업: 유영경",
+          "created": "2026.12.04",
+          "folder": "archive/20261204-142357-261204-pricing-v16",
+          "preview": "archive/20261204-142357-261204-pricing-v16/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01·02·03·04·05",
+              "href": "archive/20261204-142357-261204-pricing-v16/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261204-144239-261204-pricing-v17",
+          "label": "v17",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "시안 04·05 핵심 혜택(예스폼 에디터·예스폼싸인)에서 아이콘 네모 삭제, 줄 간격 정리. 그 외 v16과 같음. 작업: 유영경",
+          "created": "2026.12.04",
+          "folder": "archive/20261204-144239-261204-pricing-v17",
+          "preview": "archive/20261204-144239-261204-pricing-v17/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01·02·03·04·05",
+              "href": "archive/20261204-144239-261204-pricing-v17/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261204-151125-261204-pricing-v18",
+          "label": "v18",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "시안 05 컬러를 시안 01·02 블루 팔레트로 조정(보라·분홍 제거), 추천 띠 그라데이션·원형 아이콘 삭제, 배경에 구름처럼 움직이는 효과 추가. 시안 04 혜택 상속 문구(기본 혜택·혜택 모두 포함) 삭제 후 콘텐츠 제목으로 정리. 작업: 유영경",
+          "created": "2026.12.04",
+          "folder": "archive/20261204-151125-261204-pricing-v18",
+          "preview": "archive/20261204-151125-261204-pricing-v18/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01·02·03·04·05",
+              "href": "archive/20261204-151125-261204-pricing-v18/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261204-153452-261204-pricing-v19",
+          "label": "v19",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "시안 05 하단 비즈니스 문의 배너 삭제, 시안 01 구성 참고로 하단 재정리(요금제별 혜택 비교 → 쇼핑몰 안내 띠 → 자주 묻는 질문 → 파트너). 비교 표·FAQ 시안 01 스타일 적용. 작업: 유영경",
+          "created": "2026.12.04",
+          "folder": "archive/20261204-153452-261204-pricing-v19",
+          "preview": "archive/20261204-153452-261204-pricing-v19/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01·02·03·04·05",
+              "href": "archive/20261204-153452-261204-pricing-v19/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261207-163210-261207",
+          "label": "v20",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.12.07",
+          "folder": "archive/20261207-163210-261207",
+          "preview": "archive/20261207-163210-261207/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261207-163210-261207/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        }
+      ]
+    },
+    {
       "id": "20261120-170306-yesform-brief-admin",
       "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
       "team": "planning",
@@ -926,358 +1295,6 @@
               "href": "archive/20261204-164628-design/카테고리 시안 비교.html"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "20261123-173640-design",
-      "title": "[예스폼] 이용요금 디자인 시안",
-      "team": "design",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.11.23",
-      "updated": "2026.12.04",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261123-173640-design",
-          "label": "v1",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "",
-          "created": "2026.11.23",
-          "folder": "archive/20261123-173640-design",
-          "preview": "archive/20261123-173640-design/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261123-173640-design/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261123-174316-design",
-          "label": "v2",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "",
-          "created": "2026.11.23",
-          "folder": "archive/20261123-174316-design",
-          "preview": "archive/20261123-174316-design/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261123-174316-design/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261126-163752-design",
-          "label": "v3",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "",
-          "created": "2026.11.26",
-          "folder": "archive/20261126-163752-design",
-          "preview": "archive/20261126-163752-design/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261126-163752-design/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261130-173742-261130",
-          "label": "v4",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "",
-          "created": "2026.11.30",
-          "folder": "archive/20261130-173742-261130",
-          "preview": "archive/20261130-173742-261130/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261130-173742-261130/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261201-162436-261130",
-          "label": "v5",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "",
-          "created": "2026.12.01",
-          "folder": "archive/20261201-162436-261130",
-          "preview": "archive/20261201-162436-261130/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261201-162436-261130/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261201-163106-261130",
-          "label": "v6",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "",
-          "created": "2026.12.01",
-          "folder": "archive/20261201-163106-261130",
-          "preview": "archive/20261201-163106-261130/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261201-163106-261130/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261202-153016-261202",
-          "label": "v7",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "",
-          "created": "2026.12.02",
-          "folder": "archive/20261202-153016-261202",
-          "preview": "archive/20261202-153016-261202/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261202-153016-261202/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261202-162750-css",
-          "label": "v8",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "",
-          "created": "2026.12.02",
-          "folder": "archive/20261202-162750-css",
-          "preview": "archive/20261202-162750-css/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261202-162750-css/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261203-171000-261203",
-          "label": "v9",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "피그마 261203 섹션 3종 반영 · 시안 02·03은 상단 배경만 다름",
-          "created": "2026.12.03",
-          "folder": "archive/20261203-171000-261203",
-          "preview": "archive/20261203-171000-261203/01/index.html",
-          "hidden": true,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261203-171000-261203/01/index.html"
-            },
-            {
-              "label": "시안 02",
-              "href": "archive/20261203-171000-261203/02/index.html"
-            },
-            {
-              "label": "시안 03",
-              "href": "archive/20261203-171000-261203/03/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
-        },
-        {
-          "id": "20261203-172326-261203",
-          "label": "v10",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "피그마 261203 섹션 3종 · 화면 아래 시안 01·02·03 전환 버튼 추가",
-          "created": "2026.12.03",
-          "folder": "archive/20261203-172326-261203",
-          "preview": "archive/20261203-172326-261203/01/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01 · 혜택 묶음형",
-              "href": "archive/20261203-172326-261203/01/index.html"
-            },
-            {
-              "label": "시안 02 · 블루 배경",
-              "href": "archive/20261203-172326-261203/02/index.html"
-            },
-            {
-              "label": "시안 03 · 파스텔 배경",
-              "href": "archive/20261203-172326-261203/03/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
-        },
-        {
-          "id": "20261204-111708-261204-hover-v11",
-          "label": "v11",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "시안 01·02 요금제 카드 호버 효과 추가: 6px 상승, 블루 테두리·그림자, 시작 버튼 강조. 키보드 포커스·모션 최소화 지원. 기존 문구·레이아웃 및 시안 03 유지. 작업: 유영경",
-          "created": "2026.12.04",
-          "folder": "archive/20261204-111708-261204-hover-v11",
-          "preview": "archive/20261204-111708-261204-hover-v11/01/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01 · 혜택 묶음형",
-              "href": "archive/20261204-111708-261204-hover-v11/01/index.html"
-            },
-            {
-              "label": "시안 02 · 블루 배경",
-              "href": "archive/20261204-111708-261204-hover-v11/02/index.html"
-            },
-            {
-              "label": "시안 03 · 파스텔 배경",
-              "href": "archive/20261204-111708-261204-hover-v11/03/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
-        },
-        {
-          "id": "20261204-114438-261204-pricing",
-          "label": "v12",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "261204 이용요금 시안 3종 원본 반영. 상단 탭으로 시안 01·02·03 전환, 프리미엄 월·연 결제 토글, 비즈니스 인원 계산, FAQ 동작 포함. 글꼴·이미지 자체 포함. 작업: 유영경",
-          "created": "2026.12.04",
-          "folder": "archive/20261204-114438-261204-pricing",
-          "preview": "archive/20261204-114438-261204-pricing/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01·02·03",
-              "href": "archive/20261204-114438-261204-pricing/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
-        },
-        {
-          "id": "20261204-130413-261204-pricing-v13",
-          "label": "v13",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "시안 04 화이트 비교형 추가. 요금제 설명·버튼 문구 정리, 상단 중복 소개 영역 삭제, FAQ 아래 파트너 로고 16종 카드형 구성. 프리미엄 월·연 결제와 혜택 비교 표 연동, 모바일 대응. 기존 시안 01~03 및 요금·약정 조건 유지. 작업: 유영경",
-          "created": "2026.12.04",
-          "folder": "archive/20261204-130413-261204-pricing-v13",
-          "preview": "archive/20261204-130413-261204-pricing-v13/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01·02·03·04",
-              "href": "archive/20261204-130413-261204-pricing-v13/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
-        },
-        {
-          "id": "20261204-134311-261204-pricing-v14",
-          "label": "v14",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "시안 04 문구를 예스폼 사이트 카피 기준(합니다체·명사형, 업무효율 포지셔닝)으로 재작성, 시안 04 전용 쇼핑몰 안내·FAQ 분리. 설명형 안내 문구 삭제. 글자 크기·굵기·행간·글자색을 예스폼싸인 디자인 시스템 기준으로 정리. 기존 시안 01~03 및 요금·약정 조건 유지. 작업: 유영경",
-          "created": "2026.12.04",
-          "folder": "archive/20261204-134311-261204-pricing-v14",
-          "preview": "archive/20261204-134311-261204-pricing-v14/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01·02·03·04",
-              "href": "archive/20261204-134311-261204-pricing-v14/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
-        },
-        {
-          "id": "20261204-140015-261204-pricing-v15",
-          "label": "v15",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "시안 05 네이버웍스형 추가(회색 히어로·분리형 카드·연/월 결제 선택·요금제 상세 비교·함께 쓰면 좋은 서비스·FAQ·파트너·비즈니스 문의 배너). 주소에 시안 번호가 없으면 항상 시안 01로 열리도록 수정. 문구 합니다체·명사형, 글자 Pretendard·예스폼싸인 디자인 시스템 기준. 기존 시안 01~04 유지. 작업: 유영경",
-          "created": "2026.12.04",
-          "folder": "archive/20261204-140015-261204-pricing-v15",
-          "preview": "archive/20261204-140015-261204-pricing-v15/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01·02·03·04·05",
-              "href": "archive/20261204-140015-261204-pricing-v15/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
-        },
-        {
-          "id": "20261204-142357-261204-pricing-v16",
-          "label": "v16",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "시안 04·05 혜택에서 예스폼 에디터·예스폼싸인을 맨 위 핵심 혜택으로 강조(카드·상세 비교 표). 시안 05 은은한 흐르는 배경으로 디벨롭, 혜택 상속 문구 줄 삭제. 시안 04 결제 주기 라벨, 시안 05 할인 안내 문구 삭제. 기본 시안 01 유지, 시안 01~03 변경 없음. 작업: 유영경",
-          "created": "2026.12.04",
-          "folder": "archive/20261204-142357-261204-pricing-v16",
-          "preview": "archive/20261204-142357-261204-pricing-v16/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01·02·03·04·05",
-              "href": "archive/20261204-142357-261204-pricing-v16/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
-        },
-        {
-          "id": "20261204-144239-261204-pricing-v17",
-          "label": "v17",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "시안 04·05 핵심 혜택(예스폼 에디터·예스폼싸인)에서 아이콘 네모 삭제, 줄 간격 정리. 그 외 v16과 같음. 작업: 유영경",
-          "created": "2026.12.04",
-          "folder": "archive/20261204-144239-261204-pricing-v17",
-          "preview": "archive/20261204-144239-261204-pricing-v17/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01·02·03·04·05",
-              "href": "archive/20261204-144239-261204-pricing-v17/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
-        },
-        {
-          "id": "20261204-151125-261204-pricing-v18",
-          "label": "v18",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "시안 05 컬러를 시안 01·02 블루 팔레트로 조정(보라·분홍 제거), 추천 띠 그라데이션·원형 아이콘 삭제, 배경에 구름처럼 움직이는 효과 추가. 시안 04 혜택 상속 문구(기본 혜택·혜택 모두 포함) 삭제 후 콘텐츠 제목으로 정리. 작업: 유영경",
-          "created": "2026.12.04",
-          "folder": "archive/20261204-151125-261204-pricing-v18",
-          "preview": "archive/20261204-151125-261204-pricing-v18/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01·02·03·04·05",
-              "href": "archive/20261204-151125-261204-pricing-v18/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
-        },
-        {
-          "id": "20261204-153452-261204-pricing-v19",
-          "label": "v19",
-          "title": "[예스폼] 이용요금 디자인 시안",
-          "desc": "시안 05 하단 비즈니스 문의 배너 삭제, 시안 01 구성 참고로 하단 재정리(요금제별 혜택 비교 → 쇼핑몰 안내 띠 → 자주 묻는 질문 → 파트너). 비교 표·FAQ 시안 01 스타일 적용. 작업: 유영경",
-          "created": "2026.12.04",
-          "folder": "archive/20261204-153452-261204-pricing-v19",
-          "preview": "archive/20261204-153452-261204-pricing-v19/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01·02·03·04·05",
-              "href": "archive/20261204-153452-261204-pricing-v19/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
         }
       ]
     },
