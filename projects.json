@@ -2,6 +2,291 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261120-170306-yesform-brief-admin",
+      "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+      "team": "planning",
+      "category": "관리자",
+      "desc": "예스폼 메인 로그인 모달(연말연초 업무 브리핑)의 콘텐츠 관리 화면. 시트 「모달_확정안_서식」 내용을 표로 보여 주고, 표를 고치면 모달 미리보기가 바로 바뀜.",
+      "created": "2026.11.20",
+      "updated": "2026.12.07",
+      "hidden": true,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261120-170306-yesform-brief-admin",
+          "label": "v1 · 시트 표 + 모달 미리보기",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "시트 「모달_확정안_서식」 21열 표 편집 → 모달 미리보기(확정안 v21) 즉시 반영. 시트 실시간 비교, 시트 값으로 바꾸기, 되돌리기, 시트용 복사·CSV, 행 추가·삭제, 화면 크기 전환, 전체 넘침 점검.",
+          "created": "2026.11.20",
+          "folder": "archive/20261120-170306-yesform-brief-admin",
+          "preview": "archive/20261120-170306-yesform-brief-admin/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 · 모달 미리보기",
+              "href": "archive/20261120-170306-yesform-brief-admin/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261120-172951-yesform-brief-admin-v2",
+          "label": "v2 · 고유번호 열 추가 (시트 25열)",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "시트에 서식1~3·블로그 고유번호 4열이 추가되어 표를 25열로 맞춤(고유번호 열은 모달에 표시되지 않음). 시트의 화면 항목명·비고를 확정안과 맞춰 처음 열 때 「시트와 같음」.",
+          "created": "2026.11.20",
+          "folder": "archive/20261120-172951-yesform-brief-admin-v2",
+          "preview": "archive/20261120-172951-yesform-brief-admin-v2/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 · 모달 미리보기",
+              "href": "archive/20261120-172951-yesform-brief-admin-v2/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261120-173956-yesform-brief-admin-v3",
+          "label": "v3 · 시트 열 번호 + 번호 안내도",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "시트 머리글에 화면 노출 번호(①~⑭)가 붙어 표 머리글에도 같은 번호 표시. 번호 붙은 머리글로 시트 비교·복사. 미리보기 줄에 「번호 안내도」(모달 스크린샷 번호 표기) 링크 추가.",
+          "created": "2026.11.20",
+          "folder": "archive/20261120-173956-yesform-brief-admin-v3",
+          "preview": "archive/20261120-173956-yesform-brief-admin-v3/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 · 모달 미리보기",
+              "href": "archive/20261120-173956-yesform-brief-admin-v3/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261121-115515-yesform-brief-admin-v4",
+          "label": "v4 · 표시값 열(⑮~⑱) 시트 연동",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "시트에 추가된 ⑮ 목록 날짜·요일, ⑯ 목록 배지, ⑰ 상세 배지, ⑱ 시작일·종료일을 표에서 직접 읽고 씀. 경과·D-day는 시트 「개발 참고」 규칙대로 계산(시트만으로 만든 미리보기 = 확정안 v21, 42건 일치). 일정·유형을 고치면 ⑮~⑱ 자동 계산. 번호 안내도 갱신.",
+          "created": "2026.11.21",
+          "folder": "archive/20261121-115515-yesform-brief-admin-v4",
+          "preview": "archive/20261121-115515-yesform-brief-admin-v4/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 · 모달 미리보기",
+              "href": "archive/20261121-115515-yesform-brief-admin-v4/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261125-152324-yesform-brief-admin-v5",
+          "label": "v5 · 관리 대시보드 형태",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "관리 대시보드 형태로 변경: 상단 요약 6개(전체 일정·이번 달·추천 서식·블로그·시트 동기화·화면 넘침), 모달 미리보기 카드 + 점검 패널(넘침·빈 칸·썸네일 없음·월별·유형별, 누르면 해당 일정으로 이동), 콘텐츠 표 카드. 열 때 넘침 자동 점검. 자동관리 메뉴에 넣을 때 위쪽 제목은 숨김.",
+          "created": "2026.11.25",
+          "folder": "archive/20261125-152324-yesform-brief-admin-v5",
+          "preview": "archive/20261125-152324-yesform-brief-admin-v5/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 대시보드",
+              "href": "archive/20261125-152324-yesform-brief-admin-v5/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261125-153034-yesform-brief-admin-v6",
+          "label": "v6 · 콘텐츠 관리 대시보드",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "디자인 점검 요소(화면 넘침·화면 크기 전환·넘침 열) 제거. 관리 대시보드: 요약 6개(전체 일정·이번 달·2주 안 마감·시행·추천 서식·블로그·시트 동기화), 일정 현황 패널(2주 안 마감·시행, 다가오는 일정, 분야별·월별, 빈 칸), 모달 미리보기, 콘텐츠 표.",
+          "created": "2026.11.25",
+          "folder": "archive/20261125-153034-yesform-brief-admin-v6",
+          "preview": "archive/20261125-153034-yesform-brief-admin-v6/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 대시보드",
+              "href": "archive/20261125-153034-yesform-brief-admin-v6/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261125-155347-yesform-brief-admin-v7",
+          "label": "v7 · 시트 기준 · 주간 자동 갱신 · 번호 표시",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "열 때 시트 「모달_블로그포함」 값을 그대로 표·미리보기에 씀(기준일 = 이번 주 월요일). 모달 미리보기에 콘텐츠 표 열 번호 표시. 「모달_주간기록」 탭을 읽어 이번 주 바뀐 칸 초록 표시·요약. 말줄임 확인(0건 목표). 매주 월요일 루틴이 시트를 채움.",
+          "created": "2026.11.25",
+          "folder": "archive/20261125-155347-yesform-brief-admin-v7",
+          "preview": "archive/20261125-155347-yesform-brief-admin-v7/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 대시보드",
+              "href": "archive/20261125-155347-yesform-brief-admin-v7/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261125-160733-yesform-brief-admin-v8",
+          "label": "v8 · 콘텐츠 표 와이드",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "콘텐츠 표를 브라우저 창 너비 가득(좌우 여백 없이) 표시, 표 높이 = 화면 높이 - 140.",
+          "created": "2026.11.25",
+          "folder": "archive/20261125-160733-yesform-brief-admin-v8",
+          "preview": "archive/20261125-160733-yesform-brief-admin-v8/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 대시보드",
+              "href": "archive/20261125-160733-yesform-brief-admin-v8/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261125-161550-yesform-brief-admin-v9",
+          "label": "v9 · NEW 표시",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "주간 갱신으로 바뀌고 아직 확인(반영 완료) 전인 칸에 NEW 배지: 콘텐츠 표 칸, 일정 현황 목록, 모달 미리보기(번호 옆 NEW, 목록 행 NEW). 「모달_주간기록」에서 상태를 「반영 완료」로 바꾸면 그 이전 변경은 NEW에서 빠짐.",
+          "created": "2026.11.25",
+          "folder": "archive/20261125-161550-yesform-brief-admin-v9",
+          "preview": "archive/20261125-161550-yesform-brief-admin-v9/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 대시보드",
+              "href": "archive/20261125-161550-yesform-brief-admin-v9/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261125-161853-yesform-brief-admin-v10",
+          "label": "v10 · NEW 표시 위치 정리",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "NEW가 있는 행은 표 맨 왼쪽 행 번호 칸에도 NEW 표시(가로 스크롤 없이 확인). 모달 목록의 NEW는 날짜 왼쪽 위로 옮겨 배지와 겹치지 않게.",
+          "created": "2026.11.25",
+          "folder": "archive/20261125-161853-yesform-brief-admin-v10",
+          "preview": "archive/20261125-161853-yesform-brief-admin-v10/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 대시보드",
+              "href": "archive/20261125-161853-yesform-brief-admin-v10/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261125-163633-yesform-brief-admin-v11",
+          "label": "v11 · 링크 칸 클릭 시 새 창",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "콘텐츠 표의 링크 칸(서식1~3 확정 링크, 서식1 링크(시안), 블로그 링크)을 파란 밑줄 ↗로 표시하고 클릭하면 새 창으로 열림. 링크 수정은 칸에 마우스를 올리면 나오는 ✎ 버튼.",
+          "created": "2026.11.25",
+          "folder": "archive/20261125-163633-yesform-brief-admin-v11",
+          "preview": "archive/20261125-163633-yesform-brief-admin-v11/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 대시보드",
+              "href": "archive/20261125-163633-yesform-brief-admin-v11/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261125-165810-yesform-brief-admin-v12",
+          "label": "v12 · N 표시 축소, 표 열 너비 고정",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "NEW 배지를 작은 초록 N으로 변경. 모달 목록 행의 N은 목록에 보이는 칸(월·일정·목록 이름·배지)이 바뀐 경우만. 링크 칸 때문에 일부 열이 넓어져 앞 칸 글자가 가려지던 문제 수정(열 너비 고정).",
+          "created": "2026.11.25",
+          "folder": "archive/20261125-165810-yesform-brief-admin-v12",
+          "preview": "archive/20261125-165810-yesform-brief-admin-v12/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 대시보드",
+              "href": "archive/20261125-165810-yesform-brief-admin-v12/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261125-170824-yesform-brief-admin-v13",
+          "label": "v13 · 내용 변경(N)과 표시용 줄임 구분",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "초록 N은 내용이 바뀐 칸(새 서식·링크·블로그·일정·문구)만. 말줄임 방지로 글자만 줄인 칸은 회색 「줄」로 따로 표시. 실제 예스폼 메인 모달과 비교하면 지금은 내용 변경 0칸, 표시용 줄임 71칸.",
+          "created": "2026.11.25",
+          "folder": "archive/20261125-170824-yesform-brief-admin-v13",
+          "preview": "archive/20261125-170824-yesform-brief-admin-v13/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 대시보드",
+              "href": "archive/20261125-170824-yesform-brief-admin-v13/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261125-172741-yesform-brief-admin-v14",
+          "label": "v14 · 서식명 원래 이름 유지",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "서식명 63칸을 예스폼 원래 이름으로 복원. 서식명은 말줄임 점검·자동 줄이기에서 제외. 표시용 줄임은 블로그 제목·상세 문구 8칸만.",
+          "created": "2026.11.25",
+          "folder": "archive/20261125-172741-yesform-brief-admin-v14",
+          "preview": "archive/20261125-172741-yesform-brief-admin-v14/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 대시보드",
+              "href": "archive/20261125-172741-yesform-brief-admin-v14/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261126-175636-yesform-brief-admin-v15",
+          "label": "v15 · D-day 오늘 기준",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "배지 D-day를 예스폼 실제 모달처럼 오늘 날짜 기준으로 계산(이전: 이번 주 월요일).",
+          "created": "2026.11.26",
+          "folder": "archive/20261126-175636-yesform-brief-admin-v15",
+          "preview": "archive/20261126-175636-yesform-brief-admin-v15/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 대시보드",
+              "href": "archive/20261126-175636-yesform-brief-admin-v15/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261203-085928-yesform-brief-admin-v16",
+          "label": "v16 · 새 서식 썸네일",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "새로 넣은 서식(원천징수 2.2% 일정)의 썸네일이 미리보기에 나오도록 서식 이미지 보충 목록 추가.",
+          "created": "2026.12.03",
+          "folder": "archive/20261203-085928-yesform-brief-admin-v16",
+          "preview": "archive/20261203-085928-yesform-brief-admin-v16/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 대시보드",
+              "href": "archive/20261203-085928-yesform-brief-admin-v16/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261207-161028-yesform-brief-admin-v17",
+          "label": "v17 · AI 인사말 줄",
+          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
+          "desc": "모달 미리보기: 이름에 「인사」가 들어간 일정에 AI 인사말 줄 표시(블로그 아래 · 추천 서식 위).",
+          "created": "2026.12.07",
+          "folder": "archive/20261207-161028-yesform-brief-admin-v17",
+          "preview": "archive/20261207-161028-yesform-brief-admin-v17/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "콘텐츠 관리 대시보드",
+              "href": "archive/20261207-161028-yesform-brief-admin-v17/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261116-125722-yesform-brief-timeline-v1",
       "title": "예스폼 메인 로그인 모달 (연말연초 타임라인)",
       "team": "design",
@@ -993,275 +1278,6 @@
             }
           ],
           "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
-        }
-      ]
-    },
-    {
-      "id": "20261120-170306-yesform-brief-admin",
-      "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-      "team": "planning",
-      "category": "관리자",
-      "desc": "예스폼 메인 로그인 모달(연말연초 업무 브리핑)의 콘텐츠 관리 화면. 시트 「모달_확정안_서식」 내용을 표로 보여 주고, 표를 고치면 모달 미리보기가 바로 바뀜.",
-      "created": "2026.11.20",
-      "updated": "2026.12.03",
-      "hidden": true,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261120-170306-yesform-brief-admin",
-          "label": "v1 · 시트 표 + 모달 미리보기",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "시트 「모달_확정안_서식」 21열 표 편집 → 모달 미리보기(확정안 v21) 즉시 반영. 시트 실시간 비교, 시트 값으로 바꾸기, 되돌리기, 시트용 복사·CSV, 행 추가·삭제, 화면 크기 전환, 전체 넘침 점검.",
-          "created": "2026.11.20",
-          "folder": "archive/20261120-170306-yesform-brief-admin",
-          "preview": "archive/20261120-170306-yesform-brief-admin/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 · 모달 미리보기",
-              "href": "archive/20261120-170306-yesform-brief-admin/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261120-172951-yesform-brief-admin-v2",
-          "label": "v2 · 고유번호 열 추가 (시트 25열)",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "시트에 서식1~3·블로그 고유번호 4열이 추가되어 표를 25열로 맞춤(고유번호 열은 모달에 표시되지 않음). 시트의 화면 항목명·비고를 확정안과 맞춰 처음 열 때 「시트와 같음」.",
-          "created": "2026.11.20",
-          "folder": "archive/20261120-172951-yesform-brief-admin-v2",
-          "preview": "archive/20261120-172951-yesform-brief-admin-v2/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 · 모달 미리보기",
-              "href": "archive/20261120-172951-yesform-brief-admin-v2/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261120-173956-yesform-brief-admin-v3",
-          "label": "v3 · 시트 열 번호 + 번호 안내도",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "시트 머리글에 화면 노출 번호(①~⑭)가 붙어 표 머리글에도 같은 번호 표시. 번호 붙은 머리글로 시트 비교·복사. 미리보기 줄에 「번호 안내도」(모달 스크린샷 번호 표기) 링크 추가.",
-          "created": "2026.11.20",
-          "folder": "archive/20261120-173956-yesform-brief-admin-v3",
-          "preview": "archive/20261120-173956-yesform-brief-admin-v3/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 · 모달 미리보기",
-              "href": "archive/20261120-173956-yesform-brief-admin-v3/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261121-115515-yesform-brief-admin-v4",
-          "label": "v4 · 표시값 열(⑮~⑱) 시트 연동",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "시트에 추가된 ⑮ 목록 날짜·요일, ⑯ 목록 배지, ⑰ 상세 배지, ⑱ 시작일·종료일을 표에서 직접 읽고 씀. 경과·D-day는 시트 「개발 참고」 규칙대로 계산(시트만으로 만든 미리보기 = 확정안 v21, 42건 일치). 일정·유형을 고치면 ⑮~⑱ 자동 계산. 번호 안내도 갱신.",
-          "created": "2026.11.21",
-          "folder": "archive/20261121-115515-yesform-brief-admin-v4",
-          "preview": "archive/20261121-115515-yesform-brief-admin-v4/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 · 모달 미리보기",
-              "href": "archive/20261121-115515-yesform-brief-admin-v4/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261125-152324-yesform-brief-admin-v5",
-          "label": "v5 · 관리 대시보드 형태",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "관리 대시보드 형태로 변경: 상단 요약 6개(전체 일정·이번 달·추천 서식·블로그·시트 동기화·화면 넘침), 모달 미리보기 카드 + 점검 패널(넘침·빈 칸·썸네일 없음·월별·유형별, 누르면 해당 일정으로 이동), 콘텐츠 표 카드. 열 때 넘침 자동 점검. 자동관리 메뉴에 넣을 때 위쪽 제목은 숨김.",
-          "created": "2026.11.25",
-          "folder": "archive/20261125-152324-yesform-brief-admin-v5",
-          "preview": "archive/20261125-152324-yesform-brief-admin-v5/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 대시보드",
-              "href": "archive/20261125-152324-yesform-brief-admin-v5/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261125-153034-yesform-brief-admin-v6",
-          "label": "v6 · 콘텐츠 관리 대시보드",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "디자인 점검 요소(화면 넘침·화면 크기 전환·넘침 열) 제거. 관리 대시보드: 요약 6개(전체 일정·이번 달·2주 안 마감·시행·추천 서식·블로그·시트 동기화), 일정 현황 패널(2주 안 마감·시행, 다가오는 일정, 분야별·월별, 빈 칸), 모달 미리보기, 콘텐츠 표.",
-          "created": "2026.11.25",
-          "folder": "archive/20261125-153034-yesform-brief-admin-v6",
-          "preview": "archive/20261125-153034-yesform-brief-admin-v6/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 대시보드",
-              "href": "archive/20261125-153034-yesform-brief-admin-v6/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261125-155347-yesform-brief-admin-v7",
-          "label": "v7 · 시트 기준 · 주간 자동 갱신 · 번호 표시",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "열 때 시트 「모달_블로그포함」 값을 그대로 표·미리보기에 씀(기준일 = 이번 주 월요일). 모달 미리보기에 콘텐츠 표 열 번호 표시. 「모달_주간기록」 탭을 읽어 이번 주 바뀐 칸 초록 표시·요약. 말줄임 확인(0건 목표). 매주 월요일 루틴이 시트를 채움.",
-          "created": "2026.11.25",
-          "folder": "archive/20261125-155347-yesform-brief-admin-v7",
-          "preview": "archive/20261125-155347-yesform-brief-admin-v7/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 대시보드",
-              "href": "archive/20261125-155347-yesform-brief-admin-v7/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261125-160733-yesform-brief-admin-v8",
-          "label": "v8 · 콘텐츠 표 와이드",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "콘텐츠 표를 브라우저 창 너비 가득(좌우 여백 없이) 표시, 표 높이 = 화면 높이 - 140.",
-          "created": "2026.11.25",
-          "folder": "archive/20261125-160733-yesform-brief-admin-v8",
-          "preview": "archive/20261125-160733-yesform-brief-admin-v8/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 대시보드",
-              "href": "archive/20261125-160733-yesform-brief-admin-v8/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261125-161550-yesform-brief-admin-v9",
-          "label": "v9 · NEW 표시",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "주간 갱신으로 바뀌고 아직 확인(반영 완료) 전인 칸에 NEW 배지: 콘텐츠 표 칸, 일정 현황 목록, 모달 미리보기(번호 옆 NEW, 목록 행 NEW). 「모달_주간기록」에서 상태를 「반영 완료」로 바꾸면 그 이전 변경은 NEW에서 빠짐.",
-          "created": "2026.11.25",
-          "folder": "archive/20261125-161550-yesform-brief-admin-v9",
-          "preview": "archive/20261125-161550-yesform-brief-admin-v9/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 대시보드",
-              "href": "archive/20261125-161550-yesform-brief-admin-v9/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261125-161853-yesform-brief-admin-v10",
-          "label": "v10 · NEW 표시 위치 정리",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "NEW가 있는 행은 표 맨 왼쪽 행 번호 칸에도 NEW 표시(가로 스크롤 없이 확인). 모달 목록의 NEW는 날짜 왼쪽 위로 옮겨 배지와 겹치지 않게.",
-          "created": "2026.11.25",
-          "folder": "archive/20261125-161853-yesform-brief-admin-v10",
-          "preview": "archive/20261125-161853-yesform-brief-admin-v10/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 대시보드",
-              "href": "archive/20261125-161853-yesform-brief-admin-v10/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261125-163633-yesform-brief-admin-v11",
-          "label": "v11 · 링크 칸 클릭 시 새 창",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "콘텐츠 표의 링크 칸(서식1~3 확정 링크, 서식1 링크(시안), 블로그 링크)을 파란 밑줄 ↗로 표시하고 클릭하면 새 창으로 열림. 링크 수정은 칸에 마우스를 올리면 나오는 ✎ 버튼.",
-          "created": "2026.11.25",
-          "folder": "archive/20261125-163633-yesform-brief-admin-v11",
-          "preview": "archive/20261125-163633-yesform-brief-admin-v11/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 대시보드",
-              "href": "archive/20261125-163633-yesform-brief-admin-v11/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261125-165810-yesform-brief-admin-v12",
-          "label": "v12 · N 표시 축소, 표 열 너비 고정",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "NEW 배지를 작은 초록 N으로 변경. 모달 목록 행의 N은 목록에 보이는 칸(월·일정·목록 이름·배지)이 바뀐 경우만. 링크 칸 때문에 일부 열이 넓어져 앞 칸 글자가 가려지던 문제 수정(열 너비 고정).",
-          "created": "2026.11.25",
-          "folder": "archive/20261125-165810-yesform-brief-admin-v12",
-          "preview": "archive/20261125-165810-yesform-brief-admin-v12/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 대시보드",
-              "href": "archive/20261125-165810-yesform-brief-admin-v12/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261125-170824-yesform-brief-admin-v13",
-          "label": "v13 · 내용 변경(N)과 표시용 줄임 구분",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "초록 N은 내용이 바뀐 칸(새 서식·링크·블로그·일정·문구)만. 말줄임 방지로 글자만 줄인 칸은 회색 「줄」로 따로 표시. 실제 예스폼 메인 모달과 비교하면 지금은 내용 변경 0칸, 표시용 줄임 71칸.",
-          "created": "2026.11.25",
-          "folder": "archive/20261125-170824-yesform-brief-admin-v13",
-          "preview": "archive/20261125-170824-yesform-brief-admin-v13/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 대시보드",
-              "href": "archive/20261125-170824-yesform-brief-admin-v13/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261125-172741-yesform-brief-admin-v14",
-          "label": "v14 · 서식명 원래 이름 유지",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "서식명 63칸을 예스폼 원래 이름으로 복원. 서식명은 말줄임 점검·자동 줄이기에서 제외. 표시용 줄임은 블로그 제목·상세 문구 8칸만.",
-          "created": "2026.11.25",
-          "folder": "archive/20261125-172741-yesform-brief-admin-v14",
-          "preview": "archive/20261125-172741-yesform-brief-admin-v14/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 대시보드",
-              "href": "archive/20261125-172741-yesform-brief-admin-v14/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261126-175636-yesform-brief-admin-v15",
-          "label": "v15 · D-day 오늘 기준",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "배지 D-day를 예스폼 실제 모달처럼 오늘 날짜 기준으로 계산(이전: 이번 주 월요일).",
-          "created": "2026.11.26",
-          "folder": "archive/20261126-175636-yesform-brief-admin-v15",
-          "preview": "archive/20261126-175636-yesform-brief-admin-v15/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 대시보드",
-              "href": "archive/20261126-175636-yesform-brief-admin-v15/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261203-085928-yesform-brief-admin-v16",
-          "label": "v16 · 새 서식 썸네일",
-          "title": "연말연초 업무 브리핑 모달 · 콘텐츠 관리 (관리자)",
-          "desc": "새로 넣은 서식(원천징수 2.2% 일정)의 썸네일이 미리보기에 나오도록 서식 이미지 보충 목록 추가.",
-          "created": "2026.12.03",
-          "folder": "archive/20261203-085928-yesform-brief-admin-v16",
-          "preview": "archive/20261203-085928-yesform-brief-admin-v16/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "콘텐츠 관리 대시보드",
-              "href": "archive/20261203-085928-yesform-brief-admin-v16/index.html"
-            }
-          ]
         }
       ]
     },
