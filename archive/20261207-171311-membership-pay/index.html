@@ -1,0 +1,554 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!-- 예스폼 멤버십 결제 (프리미엄) — 작업 중 확인용 · 원본 pay-premium/index.html -->
+<meta name="color-scheme" content="light">
+<title>멤버십 결제 시안</title>
+<link rel="stylesheet" href="css/font.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/sian.js"></script><!-- 맨 위 시안 탭 바 (확인용 · 전달할 때 이 줄만 지우면 됨) -->
+<!-- 헤더 (header-main · sub_mypage · PC · logout) — 높이 110 · 화면 위에 고정 · 안쪽 1280 -->
+<header class="hd">
+  <div class="hd__inner">
+    <div class="hd__left">
+      <div class="hd__h1">
+        <h1 class="hd__logo"><a href="#"><img src="images/logo-yesform.svg" width="78" height="34" alt="예스폼"></a></h1>
+        <a class="hd__cat" href="#">MEMBERSHIP</a>
+      </div>
+    </div>
+    <nav class="hd__right" aria-label="회원 메뉴">
+      <a href="#"><img src="images/ic-join-24.svg" width="24" height="24" alt="">회원가입</a>
+      <a href="#"><img src="images/ic-charge-24.svg" width="24" height="24" alt="">이용요금</a>
+      <a href="#"><img src="images/ic-call-24.svg" width="24" height="24" alt="">고객센터</a>
+      <a href="#"><img src="images/ic-login-24.svg" width="24" height="24" alt="">로그인</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pay scr scr--1-basic s1" data-screen>
+<!-- 시안01 · 베이직 — Figma 결제_베이직1 6484:15857 -->
+<div class="pay__inner">
+<h2 class="pay__title pay__title--tight">멤버십 결제</h2>
+<div class="pay__row">
+<div class="pay__left">
+<section class="box box--plan" aria-labelledby="s1-basic-plan">
+<div class="box__group">
+<div class="box__head box__head--plan">
+  <h3 class="box__ttl" id="s1-basic-plan">요금제</h3>
+  <a class="txt-btn" href="#">변경하기<img src="images/ic-chevron-right-20.svg" width="20" height="20" alt=""></a>
+</div>
+<div class="plan">
+  <span class="plan__radio"><span class="radio is-on" aria-hidden="true"></span></span>
+  <div class="plan__body">
+    <div class="plan__head"><p class="plan__name">베이직</p><p class="plan__desc">필요한 기간에만 사용하는 유료 콘텐츠</p></div>
+    <hr class="line">
+<dl class="kv kv--plan">
+  <div><dt>이용 기간</dt><dd>2026.11.10 ~ 2027.11.10</dd></div>
+</dl>
+  </div>
+</div>
+</div>
+</section>
+<section class="box" aria-labelledby="s1-basic-method">
+<div class="box__head"><h3 class="box__ttl" id="s1-basic-method">결제수단 선택</h3></div>
+<div class="opts opts--m6 opts--pb" role="radiogroup" aria-labelledby="s1-basic-method" data-group="method">
+  <button type="button" class="opt opt--pm is-on" role="radio" aria-checked="true"><span class="opt__name">신용카드</span></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><span class="opt__name">해외 신용카드</span></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><img src="images/pay-naverpay.svg" width="64" height="22" alt="네이버페이"></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><img src="images/pay-kakaopay.svg" width="65" height="26" alt="카카오페이"></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><span class="opt__name">휴대폰</span></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><span class="opt__name">가상계좌</span></button>
+</div>
+</section>
+</div>
+<aside class="box box--cost" aria-labelledby="s1-basic-cost">
+<div class="box__head"><h3 class="box__ttl" id="s1-basic-cost">결제 금액</h3></div>
+<div class="cost">
+<dl class="kv kv--cost">
+  <div><dt>멤버십 정가</dt><dd>9,000원</dd></div>
+  <div><dt>부가세</dt><dd>900원</dd></div>
+</dl>
+<hr class="line">
+<p class="total total--sm"><span class="total__l">총 결제 금액</span><strong class="total__v">9,900원</strong></p>
+</div>
+<div class="agree">
+  <label class="chk chk--all"><input type="checkbox" data-agree-all><span class="chk__box" aria-hidden="true"></span><span class="agree__all">주문 내용을 확인했으며 결제에 동의합니다.</span></label>
+  <ul class="agree__list">
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>예스폼 이용약관(멤버십) 동의</span></span></label><a class="agree__view" href="#">보기</a></li>
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>청약철회 조건 확인</span></span></label><a class="agree__view" href="#">보기</a></li>
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>결제대행 서비스 이용약관</span></span></label><a class="agree__view" href="#">보기</a></li>
+  </ul>
+</div>
+<button type="button" class="btn-pay" data-pay disabled>결제하기</button>
+</aside>
+</div>
+</div>
+</main>
+
+<main class="pay scr scr--1-premium s1" data-screen>
+<!-- 시안01 · 프리미엄 — Figma 결제_프리미엄1 6598:14544 · 월 결제 on 6589:13392 -->
+<div class="pay__inner">
+<h2 class="pay__title pay__title--tight">멤버십 결제</h2>
+<div class="pay__row">
+<div class="pay__left">
+<section class="box box--plan" aria-labelledby="s1-premium-plan">
+<div class="box__group">
+<div class="box__head box__head--plan">
+  <h3 class="box__ttl" id="s1-premium-plan">요금제</h3>
+  <a class="txt-btn" href="#">변경하기<img src="images/ic-chevron-right-20.svg" width="20" height="20" alt=""></a>
+</div>
+<div class="plan">
+  <span class="plan__radio"><span class="radio is-on" aria-hidden="true"></span></span>
+  <div class="plan__body">
+    <div class="plan__head"><p class="plan__name">프리미엄</p><p class="plan__desc">작성부터 계약까지, 1년 동안 한 번에</p></div>
+    <hr class="line">
+<dl class="kv kv--plan">
+  <div><dt>이용 기간</dt><dd>2026.11.10 ~ 2027.11.10</dd></div>
+  <div data-only="month" hidden><dt>약정 만료일</dt><dd>2027.11.10</dd></div>
+  <div data-only="year"><dt>자동 결제일</dt><dd>매년 11월 10일</dd></div>
+  <div data-only="month" hidden><dt>자동 결제일</dt><dd>매월 10일</dd></div>
+</dl>
+  </div>
+</div>
+</div>
+<div class="sec">
+  <h4 class="sec__ttl" id="s1-premium-cycle">자동결제 주기</h4>
+<div class="opts" role="radiogroup" aria-labelledby="s1-premium-cycle" data-group="cycle">
+  <button type="button" class="opt opt--cyc is-on" role="radio" aria-checked="true" data-cycle="year"><span class="radio" aria-hidden="true"></span><span class="opt__l"><span class="opt__name">연 결제</span><span class="chip">44,000원 절약!</span></span></button>
+  <button type="button" class="opt opt--cyc" role="radio" aria-checked="false" data-cycle="month"><span class="radio" aria-hidden="true"></span><span class="opt__l"><span class="opt__name">월 결제</span><span class="opt__note">12개월 약정</span></span></button>
+</div>
+</div>
+</section>
+<section class="box" aria-labelledby="s1-premium-method">
+<div class="box__head"><h3 class="box__ttl" id="s1-premium-method">결제수단 선택</h3></div>
+<div class="opts opts--m3 opts--pb" role="radiogroup" aria-labelledby="s1-premium-method" data-group="method">
+  <button type="button" class="opt opt--pm is-on" role="radio" aria-checked="true"><span class="opt__name">신용카드</span></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><img src="images/pay-naverpay.svg" width="64" height="22" alt="네이버페이"></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><img src="images/pay-kakaopay.svg" width="65" height="26" alt="카카오페이"></button>
+</div>
+</section>
+<section class="box" data-only="month" hidden aria-labelledby="s1-premium-notes">
+<div class="box__head"><h3 class="box__ttl" id="s1-premium-notes">결제 전 꼭 확인하세요</h3></div>
+<ul class="notes">
+  <li>프리미엄 월정액 멤버십은 12개월 약정 상품입니다.</li>
+  <li>약정 기간 중 해지하면(결제 실패로 약정이 끝나는 경우 포함) 이용한 서식의 판매가를 기준으로 정산하며, 이미 결제한 금액을 포함해 최대 월 이용요금의 12개월분까지 청구될 수 있습니다.</li>
+  <li class="is-link"><button type="button" class="notes__link" data-to-year>연 결제로 변경하고 30% 할인받기</button></li>
+</ul>
+</section>
+</div>
+<aside class="box box--cost" aria-labelledby="s1-premium-cost">
+<div class="box__head"><h3 class="box__ttl" id="s1-premium-cost">결제 금액</h3></div>
+<div class="cost" data-only="year">
+<dl class="kv kv--cost">
+  <div><dt>멤버십 정가</dt><dd>144,000원</dd></div>
+  <div><dt>할인 금액(31%)</dt><dd class="is-minus">-44,000원</dd></div>
+</dl>
+<hr class="line">
+<dl class="kv kv--cost">
+  <div><dt>할인 적용 금액</dt><dd>100,000원</dd></div>
+  <div><dt>부가세</dt><dd>10,000원</dd></div>
+</dl>
+<hr class="line">
+<p class="total"><span class="total__l">총 결제 금액</span><strong class="total__v">110,000원</strong></p>
+</div>
+<div class="cost" data-only="month" hidden>
+<dl class="kv kv--cost">
+  <div><dt>멤버십 정가</dt><dd data-v="list">12,000원</dd></div>
+  <div><dt>부가세</dt><dd data-v="vat">1,200원</dd></div>
+</dl>
+<hr class="line">
+<p class="total"><span class="total__l">총 결제 금액</span><strong class="total__v" data-v="total">13,200원</strong></p>
+</div>
+<div class="agree">
+  <label class="chk chk--all"><input type="checkbox" data-agree-all><span class="chk__box" aria-hidden="true"></span><span class="agree__all">주문 내용을 확인했으며 결제에 동의합니다.</span></label>
+  <ul class="agree__list">
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>예스폼 이용약관(멤버십) 동의</span></span></label><a class="agree__view" href="#">보기</a></li>
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>청약철회 조건 확인</span></span></label><a class="agree__view" href="#">보기</a></li>
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>결제대행 서비스 이용약관</span></span></label><a class="agree__view" href="#">보기</a></li>
+  </ul>
+</div>
+<button type="button" class="btn-pay" data-pay disabled>결제하기</button>
+</aside>
+</div>
+</div>
+</main>
+
+<main class="pay scr scr--1-business s1" data-screen>
+<!-- 시안01 · 비즈니스 — Figma 결제_비즈니스1 6598:14777 -->
+<div class="pay__inner">
+<h2 class="pay__title">멤버십 결제</h2>
+<div class="pay__row">
+<div class="pay__left">
+<section class="box box--plan" aria-labelledby="s1-business-plan">
+<div class="box__group">
+<div class="box__head box__head--plan">
+  <h3 class="box__ttl" id="s1-business-plan">요금제</h3>
+  <a class="txt-btn" href="#">변경하기<img src="images/ic-chevron-right-20.svg" width="20" height="20" alt=""></a>
+</div>
+<div class="plan">
+  <span class="plan__radio"><span class="radio is-on" aria-hidden="true"></span></span>
+  <div class="plan__body">
+    <div class="plan__head"><p class="plan__name">비즈니스</p><p class="plan__desc">팀 업무를 함께 든든하게 챙기기</p></div>
+    <hr class="line">
+<dl class="kv kv--plan">
+  <div><dt>이용 기간</dt><dd>2026.11.10 ~ 2027.11.10</dd></div>
+  <div><dt>약정 만료일</dt><dd>2027.11.10</dd></div>
+  <div><dt>자동 결제일</dt><dd>매월 10일</dd></div>
+</dl>
+  </div>
+</div>
+</div>
+<div class="sec">
+  <h4 class="sec__ttl" id="s1-business-people">이용 인원</h4>
+<div class="people" data-biz>
+  <div class="stepper"><button type="button" data-b-minus aria-label="인원 줄이기"><img src="images/ic-minus-20.svg" width="20" height="20" alt=""></button><output data-b-count aria-live="polite">3명</output><button type="button" data-b-plus aria-label="인원 늘리기"><img src="images/ic-plus-20.svg" width="20" height="20" alt=""></button></div>
+  <p class="people__hint">1인 월 4,000원</p>
+</div>
+</div>
+<div class="sec">
+  <h4 class="sec__ttl" id="s1-business-cycle">자동결제 주기</h4>
+<div class="opts" role="radiogroup" aria-labelledby="s1-business-cycle" data-group="cycle">
+  <button type="button" class="opt opt--cyc is-on" role="radio" aria-checked="true" data-cycle="month"><span class="radio" aria-hidden="true"></span><span class="opt__l"><span class="opt__name">월 결제</span><span class="opt__note">12개월 약정</span></span></button>
+</div>
+</div>
+</section>
+<section class="box" aria-labelledby="s1-business-method">
+<div class="box__head"><h3 class="box__ttl" id="s1-business-method">결제수단 선택</h3></div>
+<div class="opts opts--m3 opts--pb" role="radiogroup" aria-labelledby="s1-business-method" data-group="method">
+  <button type="button" class="opt opt--pm is-on" role="radio" aria-checked="true"><span class="opt__name">신용카드</span></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><img src="images/pay-naverpay.svg" width="64" height="22" alt="네이버페이"></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><img src="images/pay-kakaopay.svg" width="65" height="26" alt="카카오페이"></button>
+</div>
+</section>
+<section class="box" aria-labelledby="s1-business-notes">
+<div class="box__head"><h3 class="box__ttl" id="s1-business-notes">결제 전 꼭 확인하세요</h3></div>
+<ul class="notes">
+  <li>비즈니스 월정액 멤버십은 12개월 약정 상품입니다.</li>
+  <li>약정 기간 중 해지하면(결제 실패로 약정이 끝나는 경우 포함) 이용한 서식의 판매가를 기준으로 정산하며, 이미 결제한 금액을 포함해 최대 월 이용요금의 12개월분까지 청구될 수 있습니다.</li>
+  <li class="is-link"><a class="notes__link" href="#">연 결제로 변경하고 30% 할인받기</a></li>
+</ul>
+</section>
+</div>
+<aside class="box box--cost" aria-labelledby="s1-business-cost">
+<div class="box__head"><h3 class="box__ttl" id="s1-business-cost">결제 금액</h3></div>
+<div class="cost">
+<dl class="kv kv--cost">
+  <div><dt>멤버십 정가</dt><dd data-v="list">12,000원</dd></div>
+  <div><dt>부가세</dt><dd data-v="vat">1,200원</dd></div>
+</dl>
+<hr class="line">
+<p class="total"><span class="total__l">총 결제 금액</span><strong class="total__v" data-v="total">13,200원</strong></p>
+</div>
+<div class="agree">
+  <label class="chk chk--all"><input type="checkbox" data-agree-all><span class="chk__box" aria-hidden="true"></span><span class="agree__all">주문 내용을 확인했으며 결제에 동의합니다.</span></label>
+  <ul class="agree__list">
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>예스폼 이용약관(멤버십) 동의</span></span></label><a class="agree__view" href="#">보기</a></li>
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>청약철회 조건 확인</span></span></label><a class="agree__view" href="#">보기</a></li>
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>결제대행 서비스 이용약관</span></span></label><a class="agree__view" href="#">보기</a></li>
+  </ul>
+</div>
+<button type="button" class="btn-pay" data-pay disabled>결제하기</button>
+</aside>
+</div>
+</div>
+</main>
+
+<main class="pay scr scr--2-basic s2" data-screen>
+<!-- 시안02 · 베이직 — Figma 결제_베이직2 6598:14325 -->
+<div class="pay__inner">
+<h2 class="pay__title">멤버십 결제</h2>
+<div class="pay__row">
+<div class="pay__left">
+<section class="box box--plan" aria-labelledby="s2-basic-plan">
+<div class="box__group">
+<div class="box__head box__head--plan">
+  <h3 class="box__ttl" id="s2-basic-plan">요금제</h3>
+  <a class="txt-btn" href="#">변경하기<img src="images/ic-chevron-right-20.svg" width="20" height="20" alt=""></a>
+</div>
+<div class="plan2"><p class="plan2__name">베이직</p><p class="plan2__desc">필요한 기간에만 사용하는 유료 콘텐츠</p></div>
+</div>
+<hr class="line">
+<div class="sec">
+  <h4 class="sec__ttl" id="s2-basic-info">이용 및 결제 정보</h4>
+<dl class="info">
+  <div><dt>이용 기간</dt><dd>2026.11.10 ~ 2027.11.10</dd></div>
+</dl>
+</div>
+</section>
+<section class="box" aria-labelledby="s2-basic-method">
+<div class="box__head"><h3 class="box__ttl" id="s2-basic-method">결제수단 선택</h3></div>
+<div class="opts opts--m6 opts--pb" role="radiogroup" aria-labelledby="s2-basic-method" data-group="method">
+  <button type="button" class="opt opt--pm is-on" role="radio" aria-checked="true"><span class="opt__name">신용카드</span></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><span class="opt__name">해외 신용카드</span></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><img src="images/pay-naverpay.svg" width="64" height="22" alt="네이버페이"></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><img src="images/pay-kakaopay.svg" width="65" height="26" alt="카카오페이"></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><span class="opt__name">휴대폰</span></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><span class="opt__name">가상계좌</span></button>
+</div>
+</section>
+</div>
+<aside class="box box--cost" aria-labelledby="s2-basic-cost">
+<div class="box__head"><h3 class="box__ttl" id="s2-basic-cost">결제 금액</h3></div>
+<div class="cost">
+<dl class="kv kv--cost">
+  <div><dt>멤버십 정가</dt><dd>9,000원</dd></div>
+  <div><dt>부가세</dt><dd>900원</dd></div>
+</dl>
+<hr class="line">
+<p class="total"><span class="total__l">총 결제 금액</span><strong class="total__v">9,900원</strong></p>
+</div>
+<div class="agree">
+  <label class="chk chk--all"><input type="checkbox" data-agree-all><span class="chk__box" aria-hidden="true"></span><span class="agree__all">주문 내용을 확인했으며 결제에 동의합니다.</span></label>
+  <ul class="agree__list">
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>예스폼 이용약관(멤버십) 동의</span></span></label><a class="agree__view" href="#">보기</a></li>
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>청약철회 조건 확인</span></span></label><a class="agree__view" href="#">보기</a></li>
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>결제대행 서비스 이용약관</span></span></label><a class="agree__view" href="#">보기</a></li>
+  </ul>
+</div>
+<button type="button" class="btn-pay" data-pay disabled>결제하기</button>
+</aside>
+</div>
+</div>
+</main>
+
+<main class="pay scr scr--2-premium s2" data-screen>
+<!-- 시안02 · 프리미엄 — Figma 결제_프리미엄2 6491:9581 -->
+<div class="pay__inner">
+<h2 class="pay__title">멤버십 결제</h2>
+<div class="pay__row">
+<div class="pay__left">
+<section class="box box--plan" aria-labelledby="s2-premium-plan">
+<div class="box__group">
+<div class="box__head box__head--plan">
+  <h3 class="box__ttl" id="s2-premium-plan">요금제</h3>
+  <a class="txt-btn" href="#">변경하기<img src="images/ic-chevron-right-20.svg" width="20" height="20" alt=""></a>
+</div>
+<div class="plan2"><p class="plan2__name">프리미엄</p><p class="plan2__desc">작성부터 계약까지, 1년 동안 한 번에</p></div>
+</div>
+<div class="sec">
+  <h4 class="sec__ttl" id="s2-premium-cycle">자동결제 주기</h4>
+<div class="opts" role="radiogroup" aria-labelledby="s2-premium-cycle" data-group="cycle">
+  <button type="button" class="opt opt--cyc is-on" role="radio" aria-checked="true" data-cycle="year"><span class="radio" aria-hidden="true"></span><span class="opt__l"><span class="opt__name">연 결제</span><span class="chip">44,000원 절약!</span></span></button>
+  <button type="button" class="opt opt--cyc" role="radio" aria-checked="false" data-cycle="month"><span class="radio" aria-hidden="true"></span><span class="opt__l"><span class="opt__name">월 결제</span><span class="opt__note">12개월 약정</span></span></button>
+</div>
+</div>
+<hr class="line">
+<div class="sec">
+  <h4 class="sec__ttl" id="s2-premium-info">이용 및 결제 정보</h4>
+<dl class="info">
+  <div><dt>이용 기간</dt><dd>2026.11.10 ~ 2027.11.10</dd></div>
+  <div data-only="month" hidden><dt>약정 만료일</dt><dd>2027.11.10</dd></div>
+  <div data-only="year"><dt>자동 결제일</dt><dd>매년 11월 10일</dd></div>
+  <div data-only="month" hidden><dt>자동 결제일</dt><dd>매월 10일</dd></div>
+</dl>
+</div>
+</section>
+<section class="box" aria-labelledby="s2-premium-method">
+<div class="box__head"><h3 class="box__ttl" id="s2-premium-method">결제수단 선택</h3></div>
+<div class="opts opts--m3 opts--pb" role="radiogroup" aria-labelledby="s2-premium-method" data-group="method">
+  <button type="button" class="opt opt--pm is-on" role="radio" aria-checked="true"><span class="opt__name">신용카드</span></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><img src="images/pay-naverpay.svg" width="64" height="22" alt="네이버페이"></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><img src="images/pay-kakaopay.svg" width="65" height="26" alt="카카오페이"></button>
+</div>
+</section>
+<section class="box" data-only="month" hidden aria-labelledby="s2-premium-notes">
+<div class="box__head"><h3 class="box__ttl" id="s2-premium-notes">결제 전 꼭 확인하세요</h3></div>
+<ul class="notes">
+  <li>프리미엄 월정액 멤버십은 12개월 약정 상품입니다.</li>
+  <li>약정 기간 중 해지하면(결제 실패로 약정이 끝나는 경우 포함) 이용한 서식의 판매가를 기준으로 정산하며, 이미 결제한 금액을 포함해 최대 월 이용요금의 12개월분까지 청구될 수 있습니다.</li>
+  <li class="is-link"><button type="button" class="notes__link" data-to-year>연 결제로 변경하고 30% 할인받기</button></li>
+</ul>
+</section>
+</div>
+<aside class="box box--cost" aria-labelledby="s2-premium-cost">
+<div class="box__head"><h3 class="box__ttl" id="s2-premium-cost">결제 금액</h3></div>
+<div class="cost" data-only="year">
+<dl class="kv kv--cost">
+  <div><dt>멤버십 정가</dt><dd>144,000원</dd></div>
+  <div><dt>할인 금액(31%)</dt><dd class="is-minus">-44,000원</dd></div>
+</dl>
+<hr class="line">
+<dl class="kv kv--cost">
+  <div><dt>할인 적용 금액</dt><dd>100,000원</dd></div>
+  <div><dt>부가세</dt><dd>10,000원</dd></div>
+</dl>
+<hr class="line">
+<p class="total"><span class="total__l">총 결제 금액</span><strong class="total__v">110,000원</strong></p>
+</div>
+<div class="cost" data-only="month" hidden>
+<dl class="kv kv--cost">
+  <div><dt>멤버십 정가</dt><dd data-v="list">12,000원</dd></div>
+  <div><dt>부가세</dt><dd data-v="vat">1,200원</dd></div>
+</dl>
+<hr class="line">
+<p class="total"><span class="total__l">총 결제 금액</span><strong class="total__v" data-v="total">13,200원</strong></p>
+</div>
+<div class="agree">
+  <label class="chk chk--all"><input type="checkbox" data-agree-all><span class="chk__box" aria-hidden="true"></span><span class="agree__all">주문 내용을 확인했으며 결제에 동의합니다.</span></label>
+  <ul class="agree__list">
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>예스폼 이용약관(멤버십) 동의</span></span></label><a class="agree__view" href="#">보기</a></li>
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>청약철회 조건 확인</span></span></label><a class="agree__view" href="#">보기</a></li>
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>결제대행 서비스 이용약관</span></span></label><a class="agree__view" href="#">보기</a></li>
+  </ul>
+</div>
+<button type="button" class="btn-pay" data-pay disabled>결제하기</button>
+</aside>
+</div>
+</div>
+</main>
+
+<main class="pay scr scr--2-business s2" data-screen>
+<!-- 시안02 · 비즈니스 — Figma 결제_비즈니스2 6598:14117 -->
+<div class="pay__inner">
+<h2 class="pay__title">멤버십 결제</h2>
+<div class="pay__row">
+<div class="pay__left">
+<section class="box box--plan" aria-labelledby="s2-business-plan">
+<div class="box__group">
+<div class="box__head box__head--plan">
+  <h3 class="box__ttl" id="s2-business-plan">요금제</h3>
+  <a class="txt-btn" href="#">변경하기<img src="images/ic-chevron-right-20.svg" width="20" height="20" alt=""></a>
+</div>
+<div class="plan2"><p class="plan2__name">비즈니스</p><p class="plan2__desc">팀 업무를 함께 든든하게 챙기기</p></div>
+</div>
+<div class="sec">
+  <h4 class="sec__ttl" id="s2-business-people">이용 인원</h4>
+<div class="people" data-biz>
+  <div class="stepper"><button type="button" data-b-minus aria-label="인원 줄이기"><img src="images/ic-minus-20.svg" width="20" height="20" alt=""></button><output data-b-count aria-live="polite">3명</output><button type="button" data-b-plus aria-label="인원 늘리기"><img src="images/ic-plus-20.svg" width="20" height="20" alt=""></button></div>
+  <p class="people__hint">1인 월 4,000원</p>
+</div>
+</div>
+<div class="sec">
+  <h4 class="sec__ttl" id="s2-business-cycle">자동결제 주기</h4>
+<div class="opts" role="radiogroup" aria-labelledby="s2-business-cycle" data-group="cycle">
+  <button type="button" class="opt opt--cyc is-on" role="radio" aria-checked="true" data-cycle="month"><span class="radio" aria-hidden="true"></span><span class="opt__l"><span class="opt__name">월 결제</span><span class="opt__note">12개월 약정</span></span></button>
+</div>
+</div>
+<hr class="line">
+<div class="sec">
+  <h4 class="sec__ttl" id="s2-business-info">이용 및 결제 정보</h4>
+<dl class="info">
+  <div><dt>이용 기간</dt><dd>2026.11.10 ~ 2027.11.10</dd></div>
+  <div><dt>약정 만료일</dt><dd>2027.11.10</dd></div>
+  <div><dt>자동 결제일</dt><dd>매월 10일</dd></div>
+</dl>
+</div>
+</section>
+<section class="box" aria-labelledby="s2-business-method">
+<div class="box__head"><h3 class="box__ttl" id="s2-business-method">결제수단 선택</h3></div>
+<div class="opts opts--m3 opts--pb" role="radiogroup" aria-labelledby="s2-business-method" data-group="method">
+  <button type="button" class="opt opt--pm is-on" role="radio" aria-checked="true"><span class="opt__name">신용카드</span></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><img src="images/pay-naverpay.svg" width="64" height="22" alt="네이버페이"></button>
+  <button type="button" class="opt opt--pm" role="radio" aria-checked="false"><img src="images/pay-kakaopay.svg" width="65" height="26" alt="카카오페이"></button>
+</div>
+</section>
+</div>
+<aside class="box box--cost" aria-labelledby="s2-business-cost">
+<div class="box__head"><h3 class="box__ttl" id="s2-business-cost">결제 금액</h3></div>
+<div class="cost">
+<dl class="kv kv--cost">
+  <div><dt>멤버십 정가</dt><dd data-v="list">12,000원</dd></div>
+  <div><dt>부가세</dt><dd data-v="vat">1,200원</dd></div>
+</dl>
+<hr class="line">
+<p class="total"><span class="total__l">총 결제 금액</span><strong class="total__v" data-v="total">13,200원</strong></p>
+</div>
+<div class="agree">
+  <label class="chk chk--all"><input type="checkbox" data-agree-all><span class="chk__box" aria-hidden="true"></span><span class="agree__all">주문 내용을 확인했으며 결제에 동의합니다.</span></label>
+  <ul class="agree__list">
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>예스폼 이용약관(멤버십) 동의</span></span></label><a class="agree__view" href="#">보기</a></li>
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>청약철회 조건 확인</span></span></label><a class="agree__view" href="#">보기</a></li>
+    <li><label class="chk"><input type="checkbox" data-agree><span class="chk__box" aria-hidden="true"></span><span class="agree__txt"><em>[필수]</em><span>결제대행 서비스 이용약관</span></span></label><a class="agree__view" href="#">보기</a></li>
+  </ul>
+</div>
+<button type="button" class="btn-pay" data-pay disabled>결제하기</button>
+</aside>
+</div>
+</div>
+</main>
+
+<!-- 결제완료 (공통) — Figma 결제완료 6493:11370 · 어느 화면이든 [결제하기]가 켜진 상태에서 누르면 이 화면으로 -->
+<main class="pay done" data-done aria-labelledby="done-ttl">
+<div class="done__inner">
+  <div class="done__top">
+    <div class="done__head">
+      <img src="images/ic-done-48.svg" width="48" height="48" alt="">
+      <h2 class="done__ttl" id="done-ttl">결제가 완료되었습니다!<br><span data-d="plan">프리미엄</span> 콘텐츠를 자유롭게 이용해보세요</h2>
+    </div>
+    <div class="done__sum">
+      <dl class="sum">
+        <div><dt>멤버십 등급</dt><dd data-d="grade">프리미엄 (연 결제)</dd></div>
+        <div><dt>결제 금액</dt><dd data-d="amount">110,000원</dd></div>
+        <div><dt>다음 결제일</dt><dd>2027.11.23</dd></div>
+      </dl>
+      <div class="done__btns">
+        <a class="btn btn--line" href="#">결제 내역 확인하기</a>
+        <a class="btn btn--primary" href="#">메인으로 가기</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="done__more">
+    <section class="done__sec" aria-labelledby="done-tools">
+      <div class="done__sec-head"><h3 class="done__sec-ttl" id="done-tools">지금 바로 업무에 활용해 보세요</h3></div>
+      <ul class="tools">
+        <li><a class="tool" href="#"><img src="images/fmt-excel-35.svg" width="35" height="35" alt=""><span class="tool__txt"><strong>엑셀</strong><span>자동화 프로그램</span></span></a></li>
+        <li><a class="tool" href="#"><img src="images/fmt-ppt-35.svg" width="35" height="35" alt=""><span class="tool__txt"><strong>PPT</strong><span>전문가 제작 고퀄리티</span></span></a></li>
+        <li><a class="tool" href="#"><span class="tool__ic"><img src="images/fmt-worktool-32.svg" width="32" height="32" alt=""></span><span class="tool__txt"><strong>워크툴</strong><span>웹에서 바로 사용</span></span></a></li>
+        <li><a class="tool" href="#"><img src="images/fmt-word-35.svg" width="35" height="35" alt=""><span class="tool__txt"><strong>계약서</strong><span>법적 효력</span></span></a></li>
+        <li><a class="tool" href="#"><span class="tool__sign"><img src="images/logo-yesformsign-61.png" width="33" height="33" alt=""></span><span class="tool__txt"><strong>예스폼싸인</strong><span>전자계약</span></span></a></li>
+      </ul>
+    </section>
+
+    <section class="done__sec" aria-labelledby="done-pick">
+      <div class="done__sec-head"><h3 class="done__sec-ttl" id="done-pick">맞춤 서식 추천을 위해 알려 주세요</h3>
+        <a class="txt-btn txt-btn--md" href="#">관심사 추가 설정하고 정확하게 추천받기<img src="images/ic-chevron-right-blue-20.svg" width="20" height="20" alt=""></a></div>
+      <div class="pick">
+        <div class="pick__rows">
+          <div class="pick__row pick__row--pb">
+            <p class="pick__label">관심 분야<span>중복 선택 가능</span></p>
+            <div class="pick__chips" data-chips="multi">
+      <button type="button" class="chip2" aria-pressed="false">HR 관리·채용</button>
+      <button type="button" class="chip2" aria-pressed="false">총무·경영·일반사무</button>
+      <button type="button" class="chip2" aria-pressed="false">회계·경리·재무 실무</button>
+      <button type="button" class="chip2" aria-pressed="false">AI·IT</button>
+      <button type="button" class="chip2" aria-pressed="false">현장·공사·부동산 관리</button>
+      <button type="button" class="chip2" aria-pressed="false">법무·계약·지식재산</button>
+      <button type="button" class="chip2" aria-pressed="false">영업·마케팅·사업기획</button>
+      <button type="button" class="chip2" aria-pressed="false">공공행정·생활·서비스</button>
+      <button type="button" class="chip2" aria-pressed="false">생산·구매·자재·SCM 관리</button>
+            </div>
+          </div>
+          <hr class="line line--soft">
+          <div class="pick__row">
+            <p class="pick__label pick__label--mid">업종</p>
+            <div class="pick__chips" data-chips="single">
+      <button type="button" class="chip2 is-on" aria-pressed="true">교육·학교·학원</button>
+      <button type="button" class="chip2" aria-pressed="false">건설·시공</button>
+      <button type="button" class="chip2" aria-pressed="false">부동산·중개·임대</button>
+      <button type="button" class="chip2" aria-pressed="false">금융·보험·증권</button>
+      <button type="button" class="chip2" aria-pressed="false">문화·예술·종교</button>
+      <button type="button" class="chip2" aria-pressed="false">광고·홍보·미디어</button>
+      <button type="button" class="chip2" aria-pressed="false">제조·화학·에너지</button>
+      <button type="button" class="chip2" aria-pressed="false">생활·여가</button>
+      <button type="button" class="chip2" aria-pressed="false">유통·무역·소매</button>
+      <button type="button" class="chip2" aria-pressed="false">의료·바이오·헬스케어</button>
+      <button type="button" class="chip2" aria-pressed="false">법률·회계·노무</button>
+      <button type="button" class="chip2" aria-pressed="false">공공·행정·비영리</button>
+      <button type="button" class="chip2" aria-pressed="false">IT·SW·정보통신</button>
+            </div>
+          </div>
+        </div>
+        <hr class="line line--soft">
+        <div class="pick__foot">
+          <p class="pick__note">관심사 추가 설정하고 정확하게 추천받기</p>
+          <button type="button" class="btn btn--primary btn--md">저장하기</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</main>
+
+<script src="js/main.js"></script>
+
+</body></html>

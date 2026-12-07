@@ -2,6 +2,35 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261207-171311-membership-pay",
+      "title": "[예스폼] 멤버십 결제 시안",
+      "team": "design",
+      "category": "멤버십",
+      "desc": "예스폼 멤버십 결제 화면 시안 2종 · 상단 바에서 시안01/시안02와 요금제(베이직·프리미엄·비즈니스) 전환",
+      "created": "2026.12.07",
+      "updated": "2026.12.07",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261207-171311-membership-pay",
+          "label": "v1",
+          "title": "[예스폼] 멤버십 결제 시안",
+          "desc": "시안01·시안02 결제 화면 첫 등록 (베이직·프리미엄·비즈니스)",
+          "created": "2026.12.07",
+          "folder": "archive/20261207-171311-membership-pay",
+          "preview": "archive/20261207-171311-membership-pay/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01·02",
+              "href": "archive/20261207-171311-membership-pay/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261207-170529-1207",
       "title": "예스폼 카테고리",
       "team": "planning",

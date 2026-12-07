@@ -1,0 +1,266 @@
+/* ==========================================================================
+   예스폼 멤버십 결제 — 시안01 · 시안02 × 베이직 · 프리미엄 · 비즈니스 (Figma 섹션 "결제" 6598:15015)
+   · 헤더는 css/common.css (이용요금 261204 와 같은 부품)
+   · 테두리: Figma 에서 "레이아웃에 포함"인 상자는 border 1 + Figma 여백 그대로, 아닌 버튼은 여백에서 1 을 뺌
+   · 시안01 = .s1 (둥글기 5) · 시안02 = .s2 (둥글기 10)
+   ========================================================================== */
+
+/* ---------- 화면 고르기 — 고른 시안 · 요금제 하나만 보임 (js/sian.js 가 html 에 data-sian · data-plan 을 넣음) ---------- */
+.scr{display:none}
+html:not([data-sian]) .scr--1-premium,
+html[data-sian="1"][data-plan="basic"] .scr--1-basic,
+html[data-sian="1"][data-plan="premium"] .scr--1-premium,
+html[data-sian="1"][data-plan="business"] .scr--1-business,
+html[data-sian="2"][data-plan="basic"] .scr--2-basic,
+html[data-sian="2"][data-plan="premium"] .scr--2-premium,
+html[data-sian="2"][data-plan="business"] .scr--2-business{display:block}
+
+/* ---------- 바탕 · 본문 1260 ---------- */
+.pay{min-height:max(790px,calc(100vh - 110px));background:#F6F6F6}
+.pay.s2,.pay.done{background:#fff}                            /* 시안02 바탕 흰색 (12-04 요청 · Figma 는 #F6F6F6) */
+.s2 .box{border-color:#D9D9D9}                      /* 시안02 상자 테두리 #D9D9D9 (12-04 요청 · 흰 바탕에서 잘 보이게 · Figma 는 #F3F3F3) */
+.pay__inner{display:flex;flex-direction:column;gap:8px;width:1260px;margin:0 auto;padding:40px 0}
+.pay__title{padding:10px 8px;font-size:24px;line-height:34px;font-weight:600}
+.pay__title--tight{padding:0 8px}                  /* 시안01 베이직 · 프리미엄: 타이틀 칸 34 */
+.pay__row{display:flex;align-items:flex-start;gap:24px}
+.pay__left{display:flex;flex-direction:column;gap:12px;width:816px}
+
+/* ---------- 상자 — 흰색 · 테두리 1 #F3F3F3 · 둥글기 10 · 여백 22/24 ---------- */
+.box{display:flex;flex-direction:column;gap:16px;padding:22px 24px;background:#fff;border:1px solid #F3F3F3;border-radius:10px}
+.box--plan{gap:24px}
+.box--cost{width:420px}
+.box__group{display:flex;flex-direction:column;gap:16px}
+.box__head{display:flex;align-items:center;justify-content:space-between;height:28px}
+.box__head--plan{padding-left:4px}
+.box__ttl{font-size:20px;line-height:28px;font-weight:600}
+
+/* 변경하기 (button_text · small · Default — 상태는 Default 하나) */
+.txt-btn{display:flex;align-items:center;font-size:15px;line-height:22px;font-weight:600;color:#7F7F7F}
+.txt-btn img{width:20px;height:20px}
+
+/* 선 — Figma 높이 0 · 1 #EAEAEA (자리는 차지하지 않음) */
+.line{flex:none;height:0;margin:0 0 -1px;border:0;border-top:1px solid #EAEAEA}
+
+/* 작은 제목 묶음 (자동결제 주기 · 이용 인원 · 이용 및 결제 정보) — 제목 16 / 26 · 사이 12 */
+.sec{display:flex;flex-direction:column;gap:12px}
+.sec__ttl{height:26px;margin:0;font-size:16px;line-height:26px;font-weight:600}
+
+/* 이름 · 값 목록 */
+.kv{display:flex;flex-direction:column;gap:8px;margin:0}
+.kv > div{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.kv dt,.kv dd{margin:0;white-space:nowrap}
+.kv dt{font-weight:500}
+.kv dd{font-weight:600}
+.kv--plan > div{height:20px}                       /* 시안01 요금제 상자 안 — 14 / 20 */
+.kv--plan dt,.kv--plan dd{font-size:14px;line-height:20px}
+.kv--plan dt{color:#929292}
+.kv--plan dd{color:#444}
+.kv--cost > div{height:22px}                       /* 결제 금액 — 15 / 22 */
+.kv--cost dt,.kv--cost dd{font-size:15px;line-height:22px}
+.kv--cost dt{color:#666}
+.kv--cost dd{color:#000}
+.kv--cost dd.is-minus{color:#FF4E33}
+
+/* ---------- 시안01 요금제 상자 — 흰색 · 테두리 1 #0472E3 · 둥글기 5 · 여백 20 · radio ---------- */
+.plan{display:flex;align-items:center;gap:8px;padding:20px;background:#fff;border:1px solid #0472E3;border-radius:5px}
+.plan__radio{align-self:flex-start;display:flex;align-items:center;height:28px}
+.plan__body{flex:1 1 auto;display:flex;flex-direction:column;gap:12px;padding-right:4px;min-width:0}
+.plan__head{display:flex;flex-direction:column;gap:6px}
+.plan__name{font-size:20px;line-height:28px;font-weight:600;color:#0472E3}
+.plan__desc{font-size:14px;line-height:20px;font-weight:500;color:#666}
+
+/* ==========================================================================
+   시안02 (12-04 · 결제_베이직2 6598:14325 기준 — 베이직 · 프리미엄 · 비즈니스 모두)
+   · 왼쪽은 카드 없이 펼침 (흰 바탕 그대로) · 폭 800 · 오른쪽 결제 금액 카드와 사이 40
+   · 타이틀 칸 44 (여백 0) · 타이틀 ↔ 본문 16
+   · 요금 묶음 (요금제 · 이용 인원 · 자동결제 주기 · 이용 및 결제 정보) 사이 36 → 선 1 #EAEAEA → 사이 36 → 결제수단 선택
+   · 제목 18 / 28 · 제목 ↔ 내용 12 · 결제 금액 카드 제목만 20 / 28
+   ========================================================================== */
+.s2 .pay__inner{gap:16px}
+.s2 .pay__title{display:flex;align-items:center;height:44px;padding:0}
+.s2 .pay__row{gap:40px}
+.s2 .pay__left{gap:0;width:800px}
+.s2 .pay__left > .box{gap:12px;padding:0;background:none;border:0;border-radius:0}
+.s2 .pay__left > .box--plan{gap:36px}
+.s2 .pay__left > .box + .box{margin-top:36px;padding-top:35px;border-top:1px solid #EAEAEA}   /* 선 · 위아래 36 */
+.s2 .box--plan > .line{display:none}               /* 묶음 안 선은 없음 (선은 결제수단 위에만) */
+.s2 .box__ttl{font-size:18px;line-height:28px}
+.s2 .box--cost .box__ttl{font-size:20px}
+.s2 .box__head--plan{padding-left:0}
+.s2 .box__group{gap:12px}
+.s2 .sec__ttl{height:26px;font-size:18px;line-height:26px}   /* Figma 칸 26 (글자 상자 28) */
+/* 자동결제 주기 — 두 칸이 800 을 나눠 씀 (395 × 50 · 사이 10) · 비즈니스는 한 칸 395 */
+.s2 .opt--cyc{flex:0 0 395px;width:395px}
+/* 결제수단 — 3칸 같은 폭 (800 ÷ 3) · 높이 56 · 사이 8 (Figma 베이직2 는 249 · 289 · 246 으로 폭이 달라 같은 폭으로 맞춤) */
+.s2 .opts--m3,.s2 .opts--m6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-bottom:0}
+.s2 .opts--m3 .opt,.s2 .opts--m6 .opt{width:auto;height:56px}
+
+/* ---------- 시안02 요금제 상자 — 바탕 #0472E3 3% · 테두리 #0472E3 5% · 둥글기 10 · 여백 20 · 이름 20 / 28 #0472E3 · 설명 16 / 26 ---------- */
+.plan2{display:flex;flex-direction:column;gap:2px;padding:20px;background:rgba(4,114,227,.03);border:1px solid rgba(4,114,227,.05);border-radius:10px}
+.plan2__name{font-size:20px;line-height:28px;font-weight:600;color:#0472E3}
+.plan2__desc{font-size:16px;line-height:26px;font-weight:500;color:#444}
+
+/* 시안02 이용 및 결제 정보 — 이름 칸 120 · 15 / 22 · 줄 사이 4 */
+.info{display:flex;flex-direction:column;gap:4px;margin:0}
+.info > div{display:flex;align-items:center;height:22px}
+.info dt,.info dd{margin:0;font-size:15px;line-height:22px;font-weight:500;white-space:nowrap}
+.info dt{flex:none;width:120px;color:#929292}
+.info dd{color:#444}
+
+/* radio 24 — default 흰 바탕 + 테두리 #BDBDBD · selected 원 20 #0472E3 + 점 8 흰색 */
+.radio{position:relative;flex:none;display:block;width:24px;height:24px}
+.radio::before{content:"";position:absolute;inset:2px;border:1px solid #BDBDBD;border-radius:50%;background:#fff}
+.radio.is-on::before,.opt.is-on .radio::before{border-color:#0472E3;background:#0472E3}
+.radio.is-on::after,.opt.is-on .radio::after{content:"";position:absolute;left:8px;top:8px;width:8px;height:8px;border-radius:50%;background:#fff}
+
+/* ---------- 선택 버튼 (자동결제 주기 · 결제수단) — 테두리 1 · 둥글기 5 (시안02 10) · 여백 0/20 ---------- */
+.opts{display:flex;gap:10px}
+.opt{display:flex;align-items:center;justify-content:center;gap:5px;height:50px;padding:0 19px;background:#fff;border:1px solid #D9D9D9;border-radius:5px;cursor:pointer}
+.s2 .opt{border-radius:10px}
+.opt__name{font-size:15px;line-height:22px;font-weight:600;color:#666;white-space:nowrap}
+.opt__note{font-size:13px;line-height:18px;font-weight:500;color:#B4B4B4;white-space:nowrap}
+.opt.is-on{border-color:#0472E3}
+.opt.is-on .opt__name{color:#0472E3}
+/* 자동결제 주기 378 × 50 — radio 24 · 사이 8 · 글 칸 (이름 왼쪽 · 칩/약정 오른쪽 끝) */
+.opt--cyc{justify-content:flex-start;gap:8px;width:378px}
+.opt--cyc .opt__l{flex:1 1 auto;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.chip{display:inline-flex;align-items:center;padding:4px 8px;border-radius:99px;background:#0472E3;font-size:12px;line-height:12px;font-weight:600;color:#fff;white-space:nowrap}
+/* 결제수단 — 250 × 50 · 사이 8 · 3개 한 줄 (프리미엄 · 비즈니스) / 6개 3칸 2줄 (베이직 · 12-04 요청 — Figma 는 186 × 56 4칸) */
+.opts--m3,.opts--m6{gap:8px}
+.opts--m3 .opt,.opts--m6 .opt{width:250px}
+.opts--m6{display:grid;grid-template-columns:repeat(3,250px)}
+.opts--pb{padding-bottom:2px}
+
+/* ---------- 이용 인원 (비즈니스) — stepper 126 × 42 · 바탕 #F3F3F3 · 테두리 #EAEAEA · 둥글기 10 ---------- */
+.people{display:flex;align-items:center;gap:12px}
+.stepper{display:flex;align-items:center;height:42px;padding:0 2px;background:#F3F3F3;border:1px solid #EAEAEA;border-radius:10px}
+.stepper button{display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:8px;background:#fff;cursor:pointer}
+.stepper button:disabled{cursor:default}
+.stepper img{width:20px;height:20px}
+.s1 .stepper{border-radius:7px}                    /* 시안01 (12-04 · 6598:14990): 바탕 둥글기 7 · −/+ 둥글기 5 */
+.s1 .stepper button{border-radius:5px}
+.stepper output{display:flex;align-items:center;justify-content:center;width:48px;height:32px;font-size:14px;line-height:24px;font-weight:600;color:#000}
+.people__hint{font-size:14px;line-height:20px;font-weight:500;color:#929292;white-space:nowrap}
+
+/* ---------- 결제 전 꼭 확인하세요 — 점 3 #D0D4D7 · 14 / 20 #929292 · 줄 사이 4 ---------- */
+.notes{display:flex;flex-direction:column;gap:4px;padding-bottom:2px}
+.notes li{display:flex;gap:4px;font-size:14px;line-height:20px;font-weight:500;color:#929292}
+.notes li::before{content:"";flex:none;width:9px;height:20px;background:radial-gradient(circle,#D0D4D7 1.5px,transparent 1.5px) 3px 9px / 3px 3px no-repeat}
+.notes li.is-link::before{background:none}
+.notes__link{padding:0;border:0;background:none;font:inherit;color:#0472E3;text-decoration:underline;cursor:pointer}
+
+/* ---------- 결제 금액 ---------- */
+.cost{display:flex;flex-direction:column;gap:16px}
+.total{display:flex;align-items:center;justify-content:space-between;height:38px;padding-bottom:4px}
+.total__l{font-size:16px;line-height:26px;font-weight:500;color:#666}
+.total__v{font-size:24px;line-height:34px;font-weight:600;color:#000}
+.total--sm{height:40px;padding-bottom:12px}         /* 시안01 베이직: 총액 20 / 28 */
+.total--sm .total__v{font-size:20px;line-height:28px}
+
+/* 동의 — 바탕 #F8F8F8 · 둥글기 5 (시안02 10) · 여백 20 · 사이 16 */
+.agree{display:flex;flex-direction:column;gap:16px;padding:20px;background:#F8F8F8;border-radius:5px}
+.s2 .agree{border-radius:10px}
+.agree__list{display:flex;flex-direction:column;gap:8px}
+.agree__list li{display:flex;align-items:center;justify-content:space-between;height:24px}
+.agree__all{font-size:15px;line-height:22px;font-weight:600;color:#000}
+.agree__txt{display:flex;align-items:center;gap:2px;font-size:14px;line-height:20px;font-weight:500;color:#929292;white-space:nowrap}
+.agree__txt em{color:#0472E3}
+.agree__view{font-size:14px;line-height:20px;font-weight:500;color:#929292;text-decoration:underline;white-space:nowrap}
+
+/* check box 24 — 칸 20 (위치 2) · Default 흰 바탕 + 테두리 #C2C2C2 · hovered 테두리 #0472E3 · selected 바탕 #0472E3 + 흰 체크 */
+.chk{position:relative;display:flex;align-items:center;gap:6px;cursor:pointer}
+.chk input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.chk__box{position:relative;flex:none;width:24px;height:24px}
+.chk__box::before{content:"";position:absolute;inset:2px;border:1px solid #C2C2C2;border-radius:5px;background:#fff}
+.chk input:checked + .chk__box::before{border-color:#0472E3;background:#0472E3 url(../images/ic-check-white-24.svg) -3px -3px / 24px 24px no-repeat}
+.chk input:focus-visible + .chk__box::before{outline:2px solid #7DB5F2;outline-offset:2px}
+@media (hover:hover){
+  .chk:hover input:not(:checked) + .chk__box::before{border-color:#0472E3}
+}
+
+/* 결제하기 — 화면 값: 바탕 #F1F2F4 · 글자 #A0A6AC (못 누름) / 누를 수 있으면 button primary default #0472E3 · hover #005CBF · 둥글기 5 (시안02 10) */
+.btn-pay{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0 20px;border:0;border-radius:5px;background:#0472E3;font-size:15px;line-height:22px;font-weight:600;color:#fff;cursor:pointer}
+.s2 .btn-pay{border-radius:10px}
+.btn-pay:disabled{background:#F1F2F4;color:#A0A6AC;cursor:default}
+@media (hover:hover){
+  .btn-pay:not(:disabled):hover{background:#005CBF}
+}
+
+/* ==========================================================================
+   결제완료 (공통) — Figma 결제완료 6493:11370 (1920 × 1265)
+   · [결제하기]를 누르면 html 에 data-step="done" — 결제 화면은 숨기고 이 화면만 보임
+   ========================================================================== */
+.done{display:none}
+html[data-step="done"] .scr{display:none !important}
+html[data-step="done"] .done{display:block}
+.done__inner{display:flex;flex-direction:column;align-items:center;gap:40px;width:920px;margin:0 auto;padding:40px 10px}
+/* 시안02 에서 넘어온 결제완료 — 바탕 흰색 · 카드 테두리 #D9D9D9 (시안02 결제 화면과 같게 · 12-04 요청) */
+.done.s2 .tool,.done.s2 .pick{border-color:#D9D9D9}
+.done.s2 .sum{background:#fff;border:1px solid #D9D9D9}   /* 시안02 완료: 흰 카드 + D9D9D9 테두리 유지 (12-04 요청) */
+
+/* 위 — 체크 48 · 제목 24 / 34 가운데 · 요약 420 · 버튼 */
+.done__top{display:flex;flex-direction:column;align-items:center;gap:24px;width:900px}
+.done__head{display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 8px}
+.done__ttl{font-size:24px;line-height:34px;font-weight:600;text-align:center}
+.done__sum{display:flex;flex-direction:column;gap:12px;width:420px}
+.sum{margin:0;padding:20px 24px;background:#F8F8F8;border:0;border-radius:10px}   /* 12-07 Figma: 채움 #F8F8F8 · 테두리 없음 · 높이 184 */
+.sum > div{display:flex;align-items:center;justify-content:space-between;height:48px}
+.sum dt,.sum dd{margin:0;font-size:16px;line-height:26px;white-space:nowrap}
+.sum dt{font-weight:500;color:#666}
+.sum dd{font-weight:600;color:#000}
+.done__btns{display:flex;gap:8px}
+
+/* 버튼 (button · large 50 / medium 40 · 둥글기 5) — 부품 상태 hover: tertiary 바탕 #EAEAEA · primary #005CBF */
+.btn{display:flex;align-items:center;justify-content:center;height:50px;padding:0 20px;border:0;border-radius:5px;font:inherit;font-size:15px;line-height:22px;font-weight:600;white-space:nowrap;cursor:pointer}
+.btn--line{width:207px;padding:0 19px;background:#fff;border:1px solid #D9D9D9;color:#666}
+.btn--primary{background:#0472E3;color:#fff}
+.done__btns .btn--primary{width:205px}
+.btn--md{height:40px}
+@media (hover:hover){
+  .btn--line:hover{background:#EAEAEA}
+  .btn--primary:hover{background:#005CBF}
+}
+
+/* 아래 묶음 — 제목 18 / 28 (왼쪽 여백 4) · 제목 ↔ 내용 8 · 묶음 사이 40 */
+.done__more{display:flex;flex-direction:column;gap:40px;width:900px}
+.done__sec{display:flex;flex-direction:column;gap:8px}
+.done__sec-head{display:flex;align-items:center;justify-content:space-between;height:28px;padding-left:4px}
+.done__sec-ttl{font-size:18px;line-height:28px;font-weight:600}
+.txt-btn--md{font-weight:500;color:#0472E3}        /* 관심사 추가 설정… 15 / 22 Medium #0472E3 + 파란 화살표 20 (12-07 Figma) */
+
+/* 업무 도구 카드 172 × 133 · 사이 10 · 흰색 · 테두리 #F3F3F3 · 둥글기 10 · 여백 20/16 */
+.tools{display:flex;gap:10px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:12px;width:172px;height:133px;padding:20px 16px;background:#fff;border:1px solid #EAEAEA;border-radius:10px}   /* 12-07 요청: 테두리 #F3F3F3 → #EAEAEA (흰 바탕에서 카드 경계가 보이게) */
+.tool__ic{flex:none;display:flex;align-items:center;justify-content:center;width:35px;height:35px}   /* 워크툴 32 를 35 칸에 — 다섯 카드 이름 줄 높이 맞춤 (12-07 요청) */
+.tool__sign{position:relative;flex:none;width:35px;height:35px}
+.tool__sign img{position:absolute;left:1px;top:2px;width:33px;height:33px}
+.tool__txt{display:flex;flex-direction:column;align-items:center;white-space:nowrap}
+.tool__txt strong{font-size:16px;line-height:26px;font-weight:600;color:#000}
+.tool__txt span{font-size:13px;line-height:18px;font-weight:500;color:#929292}
+
+/* 맞춤 서식 추천 — 상자 여백 20/24 · 이름 칸 120 · 칩 칸 714 */
+.pick{display:flex;flex-direction:column;gap:12px;padding:20px 24px;background:#fff;border:1px solid #EAEAEA;border-radius:10px}   /* 12-07 요청: 테두리 #EAEAEA */
+/* 시안01 결제완료 — 맞춤 서식 추천을 선 대신 회색 면으로 (12-07 요청 · 시안02 결제완료는 흰 상자 + #D9D9D9 그대로)
+   · 회색 면 #F8F8F8 · 테두리 없음 · 여백 32 · 안쪽 구분선 없앰 → 여백 32 */
+.done:not(.s2) .pick{gap:32px;padding:32px;background:#F8F8F8;border:0}
+.done:not(.s2) .pick .line--soft{display:none}
+.done:not(.s2) .pick__rows{gap:32px}
+.done:not(.s2) .pick__row--pb .pick__chips{padding-bottom:0}
+.pick__rows{display:flex;flex-direction:column;gap:30px}
+.pick__row{display:flex;gap:16px}
+.pick__label{flex:none;display:flex;flex-direction:column;justify-content:center;gap:2px;width:120px;height:42px;font-size:15px;line-height:15px;font-weight:600;color:#383B3E}
+.pick__label span{font-size:13px;line-height:18px;font-weight:400;color:#A0A6AC}
+.pick__chips{flex:1 1 auto;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;min-width:0}
+.pick__row--pb .pick__chips{padding-bottom:16px}
+.line--soft{border-top-color:#F1F2F4}
+.pick__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;height:40px}
+.pick__note{font-size:14px;line-height:20px;font-weight:500;color:#7F7F7F}
+
+/* 칩 (button_primary · line · h36 · R-100 · neutral) — 테두리 #E3E5E8 · 글자 14 / 14 #383B3E
+   · 부품 상태: hover 바탕 #F2F2F5 · pressed #EDEDF0 · 고른 것은 화면 예시대로 테두리 · 글자 #0472E3 */
+.chip2{height:36px;padding:0 13px;background:#fff;border:1px solid #E3E5E8;border-radius:100px;font:inherit;font-size:14px;line-height:14px;font-weight:500;color:#383B3E;white-space:nowrap;cursor:pointer}
+.chip2.is-on{border-color:#0472E3;color:#0472E3}
+@media (hover:hover){
+  .chip2:hover{background:#F2F2F5}
+}
+.chip2:active{background:#EDEDF0}
