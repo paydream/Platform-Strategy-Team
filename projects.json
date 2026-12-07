@@ -2,64 +2,6 @@
   "version": 2,
   "projects": [
     {
-      "id": "20261207-171311-membership-pay",
-      "title": "[예스폼] 멤버십 결제 시안",
-      "team": "design",
-      "category": "멤버십",
-      "desc": "예스폼 멤버십 결제 화면 시안 2종 · 상단 바에서 시안01/시안02와 요금제(베이직·프리미엄·비즈니스) 전환",
-      "created": "2026.12.07",
-      "updated": "2026.12.07",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261207-171311-membership-pay",
-          "label": "v1",
-          "title": "[예스폼] 멤버십 결제 시안",
-          "desc": "시안01·시안02 결제 화면 첫 등록 (베이직·프리미엄·비즈니스)",
-          "created": "2026.12.07",
-          "folder": "archive/20261207-171311-membership-pay",
-          "preview": "archive/20261207-171311-membership-pay/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01·02",
-              "href": "archive/20261207-171311-membership-pay/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261207-170529-1207",
-      "title": "예스폼 카테고리",
-      "team": "planning",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.07",
-      "updated": "2026.12.07",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261207-170529-1207",
-          "label": "v1",
-          "title": "예스폼 카테고리",
-          "desc": "",
-          "created": "2026.12.07",
-          "folder": "archive/20261207-170529-1207",
-          "preview": "archive/20261207-170529-1207/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261207-170529-1207/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "20261123-173640-design",
       "title": "[예스폼] 이용요금 디자인 시안",
       "team": "design",
@@ -425,6 +367,81 @@
             }
           ],
           "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261207-172117-261207",
+          "label": "v21",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "",
+          "created": "2026.12.07",
+          "folder": "archive/20261207-172117-261207",
+          "preview": "archive/20261207-172117-261207/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261207-172117-261207/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        }
+      ]
+    },
+    {
+      "id": "20261207-171311-membership-pay",
+      "title": "[예스폼] 멤버십 결제 시안",
+      "team": "design",
+      "category": "멤버십",
+      "desc": "예스폼 멤버십 결제 화면 시안 2종 · 상단 바에서 시안01/시안02와 요금제(베이직·프리미엄·비즈니스) 전환",
+      "created": "2026.12.07",
+      "updated": "2026.12.07",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261207-171311-membership-pay",
+          "label": "v1",
+          "title": "[예스폼] 멤버십 결제 시안",
+          "desc": "시안01·시안02 결제 화면 첫 등록 (베이직·프리미엄·비즈니스)",
+          "created": "2026.12.07",
+          "folder": "archive/20261207-171311-membership-pay",
+          "preview": "archive/20261207-171311-membership-pay/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01·02",
+              "href": "archive/20261207-171311-membership-pay/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20261207-170529-1207",
+      "title": "예스폼 카테고리",
+      "team": "planning",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.07",
+      "updated": "2026.12.07",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261207-170529-1207",
+          "label": "v1",
+          "title": "예스폼 카테고리",
+          "desc": "",
+          "created": "2026.12.07",
+          "folder": "archive/20261207-170529-1207",
+          "preview": "archive/20261207-170529-1207/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261207-170529-1207/index.html"
+            }
+          ]
         }
       ]
     },
