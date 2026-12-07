@@ -2,42 +2,13 @@
   "version": 2,
   "projects": [
     {
-      "id": "20261204-164628-design",
-      "title": "카테고리 추가",
-      "team": "planning",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.04",
-      "updated": "2026.12.04",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261204-164628-design",
-          "label": "v1",
-          "title": "카테고리 추가",
-          "desc": "",
-          "created": "2026.12.04",
-          "folder": "archive/20261204-164628-design",
-          "preview": "archive/20261204-164628-design/카테고리 시안 비교.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "카테고리 시안 비교",
-              "href": "archive/20261204-164628-design/카테고리 시안 비교.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "20261126-170559-membership",
       "title": "멤버십 개편 페이지",
       "team": "planning",
       "category": "멤버십 개편",
       "desc": "",
       "created": "2026.11.26",
-      "updated": "2026.12.04",
+      "updated": "2026.12.07",
       "hidden": false,
       "final": null,
       "versions": [
@@ -150,6 +121,51 @@
             {
               "label": "멤버십개편_한눈에보기",
               "href": "archive/20261204-164231-1204/멤버십개편_한눈에보기.html"
+            }
+          ]
+        },
+        {
+          "id": "20261207-151601-1207",
+          "label": "v8",
+          "title": "멤버십 개편 페이지",
+          "desc": "",
+          "created": "2026.12.07",
+          "folder": "archive/20261207-151601-1207",
+          "preview": "archive/20261207-151601-1207/멤버십개편_한눈에보기.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "멤버십개편_한눈에보기",
+              "href": "archive/20261207-151601-1207/멤버십개편_한눈에보기.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20261204-164628-design",
+      "title": "카테고리 추가",
+      "team": "planning",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.04",
+      "updated": "2026.12.04",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261204-164628-design",
+          "label": "v1",
+          "title": "카테고리 추가",
+          "desc": "",
+          "created": "2026.12.04",
+          "folder": "archive/20261204-164628-design",
+          "preview": "archive/20261204-164628-design/카테고리 시안 비교.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "카테고리 시안 비교",
+              "href": "archive/20261204-164628-design/카테고리 시안 비교.html"
             }
           ]
         }
