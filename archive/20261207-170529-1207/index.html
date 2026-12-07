@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예스폼 전체 카테고리 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+/* VOICE: 사내 검토용 시안 뷰어, 차분하고 실무적
+   IDEA: 실제 예스폼 헤더 위에서 4가지 전체 카테고리 메뉴를 바꿔 끼워 보는 비교판
+   PICTURE: 열린 메가메뉴 자체가 그림 (마우스를 올리면 실제로 바뀜)
+   COLOUR and TYPE: 흰 바탕, 잉크 #111, 예스폼 레드 #C8202A 포인트, Pretendard
+   LAYOUT: 상단 안 선택 바 → 설명 한 줄 → 1280px 데스크톱 무대 (좁은 화면은 가로 스크롤) */
+:root{color-scheme:light;--bg:#F5F6F8;--ink:#111111;--sub:#4B5563;--line:#E5E7EB;--red:#C8202A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{position:sticky;top:0;z-index:50;background:#111;color:#fff;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.bar h1{margin:0;font-size:16px;font-weight:700;white-space:nowrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #3a3a3a;border-radius:999px;background:transparent;color:#d1d5db;cursor:pointer;font-size:14px}
+.tabs button b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#2a2a2a;color:#fff;font-size:12px}
+.tabs button[aria-selected=true]{background:#fff;color:#111;border-color:#fff}
+.tabs button[aria-selected=true] b{background:var(--red)}
+.tabs button:focus-visible,.stage button:focus-visible,.stage a:focus-visible{outline:2px solid #1A73E8;outline-offset:2px}
+.note{padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-bottom:1px solid var(--line);background:#fff}
+.note strong{font-size:17px}.note span{color:var(--sub);font-size:14px}
+.note em{font-style:normal;margin-left:auto;font-size:13px;color:#6B7280}
+.scroll{overflow-x:auto}
+</style>
+<div class="bar">
+  <h1>예스폼 전체 카테고리 시안</h1>
+  <div class="tabs" role="tablist" aria-label="시안 선택" id="tabs"></div>
+</div>
+<div class="note" id="note"></div>
+
+<style>
+.stage{position:relative;width:1440px;min-height:820px;margin:0 auto;background:#fff}
+.hd{position:relative;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.row1{max-width:1280px;margin:0 auto;height:72px;display:grid;grid-template-columns:380px minmax(0,1fr) 380px;align-items:center}
+.row2{border-top:1px solid #EEF0F3}
+.row2 nav{max-width:1280px;margin:0 auto;height:52px;display:flex;align-items:center;gap:30px}
+.row2 nav a{display:flex;align-items:center;height:52px;text-decoration:none;font-size:15px;color:var(--sub);white-space:nowrap}
+.logo img{display:block;height:34px}
+.srch{justify-self:center;width:520px;height:50px;display:flex;align-items:center;border-bottom:2px solid #C4C4C4;padding-left:8px}
+.srch input{flex:1;border:0;outline:0;font:inherit;font-size:18px;background:transparent}
+.srch button,.ic{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:transparent;cursor:pointer;color:#555}
+.ut{display:flex;justify-content:flex-end;gap:18px}
+.ut a{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:52px;text-decoration:none;font-size:12px}
+.hb{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-10px;border:0;border-radius:8px;background:transparent;cursor:pointer;color:#111}
+.hb[aria-expanded=true]{background:#F2F3F5}
+.catbtn{display:flex;align-items:center;gap:10px;width:172px;height:52px;padding:0 14px;border:0;border-radius:10px 10px 0 0;background:#fff;color:#111;font-size:15px;font-weight:700;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.catbtn[aria-expanded=true]{background:var(--red);color:#fff;box-shadow:none}
+.body{max-width:1280px;margin:28px auto 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.body i{display:block;aspect-ratio:3/4;border-radius:8px;background:#F2F3F5}
+.panel{position:absolute;z-index:10;background:#fff;box-shadow:0 16px 32px rgba(17,17,17,.12);overflow:hidden}
+.panel.wide{top:73px;left:80px;right:80px;border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px}
+.close{position:absolute;top:14px;right:14px;z-index:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:var(--sub);cursor:pointer}
+.tile{flex:none;display:flex;align-items:center;justify-content:center}
+.chev{display:inline-flex}
+.fam{position:relative;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;padding:14px;border-radius:8px;text-decoration:none}
+.fam .tag{position:absolute;top:10px;right:10px;padding:1px 6px;border-radius:4px;background:#fff;color:var(--sub);font-size:11px}
+.ph{border-radius:8px;background:#F2F3F5}
+.ln{height:12px;border-radius:4px;background:#E5E7EB}
+.hint{position:absolute;left:80px;bottom:18px;font-size:13px;color:#6B7280}
+</style>
+<div class="scroll"><div class="stage" id="stage"></div></div>
+
+<script>
+{
+const LOGO='data:image/png;base64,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';
+const sv=(p,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const P={menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',chev:'<path d="M9 6l6 6-6 6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/>',
+ userplus:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M19 7v6M16 10h6"/>',won:'<circle cx="12" cy="12" r="9"/><path d="M7 8.5l2 7.5 3-6 3 6 2-7.5"/><path d="M6 12h12"/>',
+ phone:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',login:'<path d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M9 7l5 5-5 5"/><path d="M14 12H3"/>'};
+const S=[
+ {n:'문서서식',p:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',bg:'#E7F0FF',fg:'#1D4ED8',s:['회사서식','법률서식','생활서식','교육행정 서식']},
+ {n:'엑셀',p:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/>',bg:'#E3F5EA',fg:'#15803D',s:['엑셀프로그램','엑셀템플릿','차트/대시보드','엑셀강좌'],fam:'pay'},
+ {n:'파워포인트',p:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/><path d="M8 12l3-3 2 2 3-3"/>',bg:'#FFEDE3',fg:'#C2410C',s:['파워포인트 템플릿','인포그래픽']},
+ {n:'사업계획서',p:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',bg:'#F1EBFF',fg:'#6D28D9',s:['사업계획서 샘플','목차별 슬라이드','무료 사업계획서','사업계획서 자동작성']},
+ {n:'계약서',p:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8 17c1.5-2 2.5-2 3 0s1.5 2 3 0"/>',bg:'#E0F5F4',fg:'#0F766E',s:['계약서 양식','계약서 작성가이드','변호사 계약서','계약서 구성항목'],fam:'sign'},
+ {n:'자기소개서',p:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 16.5c.8-1.5 2-2 3.5-2s2.7.5 3.5 2M15 10h3M15 13h3"/>',bg:'#FDEBF3',fg:'#BE185D',s:['자소서 예시','경력기술서','이력서','자소서 구성항목']},
+ {n:'인사말',p:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',bg:'#FEF3DC',fg:'#B45309',s:['AI 인사말','AI 스피치','상황별 스피치','메일 인사말','카드 만들기','이미지 카드']},
+ {n:'영문서식',p:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/>',bg:'#E8EAFF',fg:'#4338CA',s:['회사서식','법률서식','생활서식','취업문서','영문레터']},
+ {n:'프리미엄 전용관',p:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',bg:'#FFF4D6',fg:'#A16207',s:['부서별 서식','신설법인 주소록','프리미엄 UPDATE']},
+ {n:'서비스',p:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',bg:'#F1F2F4',fg:'#374151',s:['에디터','블로그','맞춤 서식 큐레이션','서식상담실','온라인 도장','예스폼 쇼핑몰']}];
+const FAM={sign:{ch:'싸',c:'#3B5BDB',bg:'#EEF2FF',q:'간편하게 계약하고 싶을 땐?',n:'예스폼싸인'},pay:{ch:'페',c:'#0F766E',bg:'#E6F6F3',q:'급여 관리를 자동으로 하고 싶을 땐?',n:'페이존'}};
+const FAMLIST=[['싸','#3B5BDB','예스폼싸인','간편하게 계약하고 싶을 땐?'],['씽','#5B7BD5','씽크존','필요한 자료를 찾고 있을 땐?'],['참','#E03131','참잘했어요','아이 학습지가 필요할 땐?'],['페','#20B2A0','페이존','급여 관리를 자동으로 하고 싶을 땐?'],['폼','#C92A3A','기프트','회사 판촉물을 준비할 땐?']];
+const tile=(i,sz,r,isz)=>`<span class="tile" aria-hidden="true" style="width:${sz}px;height:${sz}px;border-radius:${r}px;background:${S[i].bg};color:${S[i].fg}">${sv(S[i].p,isz)}</span>`;
+const famCard=(k,h)=>{const f=FAM[k];return `<a href="#" class="fam" style="height:${h}px;background:${f.bg};color:#111"><span class="tag">Family</span><span class="tile" aria-hidden="true" style="width:28px;height:28px;border-radius:7px;background:${f.c};color:#fff;font-size:13px;font-weight:700">${f.ch}</span><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#374151;line-height:1.4">${f.q}</span><span style="display:flex;align-items:center;gap:2px;font-size:14px;font-weight:700;color:${f.c}">${f.n}${sv(P.chev,14)}</span></span></a>`};
+
+const V={
+ a:{t:'카테고리별로 바뀌는 메뉴',d:'왼쪽 서브사이트에 마우스를 올리면 오른쪽 내용이 통째로 바뀌어요. 지금 보는 카테고리와 맞는 패밀리 서비스를 서식 칸에 함께 보여줘요.',trig:'hb',act:1},
+ b:{t:'아이콘형 전체 카테고리',d:'서브사이트 10개를 색 아이콘 카드로 한눈에 보여줘요. 마우스 이동 없이 전체를 훑을 수 있어요.',trig:'hb'},
+ c:{t:'1depth > 2depth | 서식 + Family Site',d:'다나와식 구조예요. 빨간 1depth에 마우스를 올리면 2depth와 많이 찾는 서식이 바뀌고, 아래 Family Site에 마우스를 올리면 소개 말풍선이 떠요.',trig:'cat',act:1,fam:0},
+ d:{t:'추천 서비스 + 그 외 전체 카테고리',d:'밀고 싶은 서비스 4개를 위쪽 카드로 강조하고, 나머지 카테고리는 아래 목록으로 모았어요.',trig:'hb'}};
+const ORDER=['a','b','c','d'];
+let cur='a',open=true;
+
+const header=v=>{
+  const util=[['userplus','회원가입'],['won','이용요금'],['phone','고객센터'],['login','로그인']].map(([i,t])=>`<a href="#">${sv(P[i])}<span>${t}</span></a>`).join('');
+  const hb=`<button type="button" class="hb" id="trig" aria-label="전체 카테고리" title="전체 카테고리" aria-expanded="${open}">${sv(P.menu,24)}</button>`;
+  const cat=`<button type="button" class="catbtn" id="trig" aria-expanded="${open}">${sv(open?P.x:P.menu,20)}전체 카테고리</button>`;
+  const tabs=['문서서식','엑셀','파워포인트','계약서','블로그'].map(x=>`<a href="#">${x}</a>`).join('');
+  return `<header class="hd"><div class="row1"><div style="display:flex;align-items:center;gap:14px">${v.trig==='hb'?hb:''}<a class="logo" href="#"><img src="${LOGO}" alt="예스폼"></a></div><form class="srch" role="search"><label style="flex:1;display:flex"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">서식 검색</span><input type="search" placeholder="찾으시는 서식을 검색하세요"></label><button type="button" aria-label="검색">${sv(P.search)}</button></form><nav class="ut" aria-label="유틸 메뉴">${util}</nav></div>${v.trig==='cat'?`<div class="row2"><nav aria-label="서비스 메뉴">${cat}${tabs}</nav></div>`:''}</header>`;
+};
+const closeBtn=`<button type="button" class="close" data-close aria-label="전체 카테고리 닫기">${sv(P.x)}</button>`;
+
+const panelA=v=>{
+  const a=v.act,c=S[a];
+  const left=S.map((x,i)=>{const on=i===a;return `<a href="#" data-pick="${i}" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 14px 0 18px;text-decoration:none;font-size:14px;${on?'background:#fff;box-shadow:inset 3px 0 0 #111;font-weight:700;color:#111':'color:#374151'}">${tile(i,26,7,15)}<span style="flex:1">${x.n}</span>${on?sv(P.chev,16):''}</a>`}).join('');
+  const links=c.s.map(x=>`<a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:14px">${x}${sv(P.chev,16)}</a>`).join('');
+  const th=Array.from({length:c.fam?3:4},()=>`<div style="display:flex;flex-direction:column;gap:8px"><div class="ph" style="height:84px"></div><div class="ln" style="width:80%;background:#EEF0F3"></div></div>`).join('')+(c.fam?famCard(c.fam,104):'');
+  return `<div class="panel wide">${closeBtn}<div style="display:grid;grid-template-columns:220px minmax(0,1fr)"><nav aria-label="서브사이트" style="background:#F7F8FA;padding:10px 0">${left}</nav><div style="padding:24px 28px;display:flex;flex-direction:column;gap:18px"><div style="display:flex;align-items:center;gap:12px">${tile(a,40,10,22)}<div style="flex:1"><h2 style="margin:0;font-size:18px">${c.n}</h2><p style="margin:2px 0 0;font-size:13px;color:var(--sub)">${c.s.slice(0,3).join(' · ')}</p></div><a href="#" style="display:flex;align-items:center;gap:4px;padding:8px 12px;margin-right:44px;border-radius:8px;background:${c.bg};color:${c.fg};text-decoration:none;font-size:13px;font-weight:500">${c.n} 전체보기${sv(P.chev,16)}</a></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${links}</div><div><h3 style="margin:0 0 10px;font-size:14px">많이 찾는 ${c.n} 서식</h3><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">${th}</div></div></div></div></div>`;
+};
+const panelB=()=>{
+  const cards=S.map((x,i)=>{const more=x.s.length>4?`<a href="#" style="text-decoration:none;color:${x.fg};font-size:13px;font-weight:500;padding:3px 0">+${x.s.length-4} 더보기</a>`:'';return `<div style="display:flex;flex-direction:column;gap:14px;padding:22px 20px;border:1px solid #EEF0F3;border-radius:14px"><a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none">${tile(i,48,12,26)}<span style="font-size:16px;font-weight:700">${x.n}</span></a><div style="display:flex;flex-direction:column">${x.s.slice(0,4).map(t=>`<a href="#" style="text-decoration:none;color:var(--sub);font-size:13px;padding:3px 0">${t}</a>`).join('')}${more}</div></div>`}).join('');
+  return `<div class="panel wide">${closeBtn}<div style="padding:36px 40px 28px"><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px">${cards}</div></div></div>`;
+};
+const panelC=v=>{
+  const a=v.act,c=S[a];
+  const left=S.map((x,i)=>{const on=i===a;return `<a href="#" data-pick="${i}" style="display:flex;align-items:center;gap:10px;height:40px;text-decoration:none;font-size:14px;${on?'margin:0 0 0 8px;padding:0 12px 0 10px;border-radius:20px 0 0 20px;background:#fff;color:var(--red);font-weight:700':'margin:0 8px;padding:0 10px;color:#fff'}">${sv(x.p,18)}${x.n}</a>`}).join('');
+  const mid=`<div style="padding:22px 24px;border-right:1px solid #EEF0F3;display:flex;flex-direction:column"><a href="#" style="display:flex;align-items:center;gap:2px;margin-bottom:10px;text-decoration:none;font-size:15px;font-weight:700">${c.n} 전체보기${sv(P.chev,16)}</a>${c.s.map(t=>`<a href="#" style="padding:6px 0;text-decoration:none;color:var(--sub);font-size:14px">${t}</a>`).join('')}</div>`;
+  const card=`<a href="#" style="display:flex;flex-direction:column;gap:8px;text-decoration:none"><div class="ph" style="height:118px;border:1px solid #EEF0F3"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:60%;background:#EEF0F3"></div></a>`;
+  const banner=`<a href="#" aria-label="배너" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:158px;border-radius:8px;background:#EEF3FB;border:1px dashed #A5B4FC;color:#3730A3;font-size:13px;text-decoration:none"><span style="font-weight:500">배너 영역</span><span style="font-size:12px">189 × 158</span></a>`;
+  const right=`<div style="padding:22px 24px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:15px;font-weight:700">많이 찾는 ${c.n} 서식</span><a href="#" style="display:flex;align-items:center;gap:2px;text-decoration:none;color:#6B7280;font-size:13px">더보기${sv(P.chev,14)}</a></div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px">${card+card+card+banner}</div></div>`;
+  const fam=FAMLIST.map(([ch,col,n,q],i)=>{const on=i===v.fam;return `<a href="#" data-fam="${i}" style="position:relative;display:flex;align-items:center;gap:8px;${on?'margin:-6px -10px;padding:6px 10px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px var(--line);color:#111;font-weight:500':'color:#374151'};text-decoration:none;font-size:13px">${on?`<span role="tooltip" style="position:absolute;bottom:calc(100% + 10px);left:0;display:flex;gap:6px;padding:9px 14px;border-radius:8px;background:#1F2937;color:#fff;font-size:13px;font-weight:400;white-space:nowrap;box-shadow:0 6px 16px rgba(17,17,17,.18)">${q}<strong style="color:#A5B4FC">${n}</strong><span aria-hidden="true" style="position:absolute;top:100%;left:18px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid #1F2937"></span></span>`:''}<span aria-hidden="true" style="width:22px;height:22px;border-radius:5px;background:${col};color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">${ch}</span>${n}</a>`}).join('');
+  return `<div class="panel" style="top:124px;left:80px;width:852px;border:1px solid var(--red);border-radius:0 12px 12px 12px"><div style="display:grid;grid-template-columns:172px 240px minmax(0,1fr);height:460px"><nav aria-label="서브사이트" style="background:var(--red);padding:14px 0;display:flex;flex-direction:column">${left}</nav>${mid}${right}</div><div style="display:flex;align-items:center;gap:24px;padding:14px 24px;background:#F7F8FA;border-top:1px solid #EEF0F3"><span style="font-size:13px;font-weight:500">Family Site</span>${fam}</div></div>`;
+};
+const panelD=()=>{
+  const F=[['예스폼 AI','AI로 서식 초안 만들기','<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>','#EEF2FF','#4338CA'],['에디터','한글·워드 없이 바로 수정','<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>','#E7F0FF','#1D4ED8'],['맞춤 서식 큐레이션','상황에 맞는 서식 모아보기','<path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/><path d="M20.2 18.2L22 20"/>','#FFEDE3','#C2410C'],['예스폼싸인','간편하게 계약하고 싶을 땐?',S[4].p,'#EEF2FF','#3B5BDB',1]];
+  const feat=F.map(([n,d,p,bg,fg,fam])=>`<a href="#" style="position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:12px;background:${bg};text-decoration:none">${fam?'<span style="position:absolute;top:14px;right:14px;padding:2px 8px;border-radius:4px;background:#fff;color:var(--sub);font-size:11px">Family</span>':''}<span class="tile" aria-hidden="true" style="width:36px;height:36px;border-radius:10px;background:#fff;color:${fg}">${sv(p,20)}</span><span style="display:flex;flex-direction:column;gap:2px"><span style="display:flex;align-items:center;gap:2px;font-size:16px;font-weight:700">${n}${sv(P.chev,16)}</span><span style="font-size:13px;color:#374151">${d}</span></span></a>`).join('');
+  const rest=[0,1,2,3,4,5,6,7,8,9].map(i=>{const x=S[i];const subs=i===9?x.s.filter(t=>!['에디터','맞춤 서식 큐레이션'].includes(t)):x.s;return `<div style="display:flex;flex-direction:column;gap:8px"><a href="#" style="display:flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;font-weight:700">${tile(i,28,7,16)}${x.n}</a><div style="display:flex;flex-direction:column;padding-left:36px">${subs.slice(0,4).map(t=>`<a href="#" style="text-decoration:none;color:var(--sub);font-size:13px;padding:3px 0">${t}</a>`).join('')}</div></div>`}).join('');
+  return `<div class="panel wide">${closeBtn}<div style="padding:28px 36px 0"><h2 style="margin:0 0 14px;font-size:15px">예스폼 추천 서비스</h2><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-right:44px">${feat}</div></div><div style="padding:26px 36px 24px"><h2 style="margin:0 0 16px;padding-top:22px;border-top:1px solid #EEF0F3;font-size:15px">전체 카테고리</h2><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 20px">${rest}</div></div></div>`;
+};
+const PANEL={a:panelA,b:panelB,c:panelC,d:panelD};
+
+const stage=document.getElementById('stage'),tabsEl=document.getElementById('tabs'),note=document.getElementById('note');
+const render=()=>{
+  const v=V[cur];
+  tabsEl.innerHTML=ORDER.map(k=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===cur}"><b>${k.toUpperCase()}</b>${V[k].t}</button>`).join('');
+  note.innerHTML=`<strong>${cur.toUpperCase()}안 · ${v.t}</strong><span>${v.d}</span><em>썸네일·배너·패밀리 문구는 시안용 자리 표시예요</em>`;
+  stage.innerHTML=header(v)+`<div class="body">${'<i></i>'.repeat(6)}</div>`+(open?PANEL[cur](v):'')+`<p class="hint">${open?'':'메뉴를 닫았어요. '+(v.trig==='cat'?'왼쪽 위 전체 카테고리':'로고 왼쪽 ☰')+' 버튼으로 다시 열 수 있어요.'}</p>`;
+};
+const setView=k=>{if(!V[k])k='a';cur=k;open=true;render();try{history.replaceState(null,'','#'+k)}catch(e){}};
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)setView(b.dataset.k)});
+stage.addEventListener('click',e=>{
+  if(e.target.closest('#trig')){open=!open;render();return}
+  if(e.target.closest('[data-close]')){open=false;render();return}
+  const a=e.target.closest('a');if(a)e.preventDefault();
+  const p=e.target.closest('[data-pick]');if(p){V[cur].act=+p.dataset.pick;render()}
+});
+stage.addEventListener('mouseover',e=>{
+  const p=e.target.closest('[data-pick]');
+  if(p&&V[cur].act!==+p.dataset.pick){V[cur].act=+p.dataset.pick;render();return}
+  const f=e.target.closest('[data-fam]');
+  if(f&&V[cur].fam!==+f.dataset.fam){V[cur].fam=+f.dataset.fam;render()}
+});
+stage.addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){open=false;render()}});
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k!==cur&&V[k])setView(k)});
+setView(location.hash.slice(1)||'a');
+}
+</script>
+</body>
+</html>
