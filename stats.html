@@ -235,6 +235,20 @@
   .hbc .bl span{white-space:nowrap}.hbc .bl span b{color:var(--text);font-weight:600}
   .hbc .r small{grid-column:2;font-size:12px;color:var(--faint);margin-top:-2px}
   .hbc .lg{display:flex;gap:14px;font-size:12px;color:var(--sub);padding-top:2px}.hbc .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .smk2{grid-template-columns:1fr 1fr}
+  .smc{display:flex;align-items:flex-end;gap:10px;height:230px;padding:44px 18px 12px}
+  .smb{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;min-width:0}
+  .smb em{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;padding-bottom:4px;text-align:center;line-height:1.25}.smb em small{display:block;font-size:11px;font-weight:400;color:var(--faint)}
+  .smb-bar{position:relative;flex:1;width:100%;max-width:44px}
+  .smb-bar i{position:absolute;left:0;right:0;bottom:0;border-radius:6px 6px 0 0}
+  .smb-bar i.cp{background:#f5d76e}.smb-bar i.cp.on{background:#f5b400}
+  .smb-bar i.pj{border:1.5px dashed #f5b400;border-bottom:0;background:transparent}
+  .smb-bar.stk{position:relative;display:flex;flex-direction:column;justify-content:flex-end}.smb-bar.stk::before{content:'';flex:1 1 calc(100% - var(--h))}
+  .smb-bar.stk i{position:static;border-radius:0;min-height:2px}.smb-bar.stk i:first-of-type{border-radius:6px 6px 0 0}
+  .smb span{font-size:12px;color:var(--sub);margin-top:6px;text-align:center;line-height:1.25}.smb span small{display:block;font-size:11px;color:var(--faint)}
+  .card .hd span b.up{color:var(--up)}.card .hd span b.dn{color:var(--down)}
+  .smlg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 10px;vertical-align:0}
+  @media (max-width:960px){.smk2{grid-template-columns:1fr}}
   .smk td b{display:block;font-weight:700;font-variant-numeric:tabular-nums}.smk .smk-d{display:block;font-size:12px;color:var(--faint);margin-top:2px;white-space:nowrap}.smk th.g,.smk td.g{background:#fffbea}.smk tr.on td{background:#fafbfc}.smk tr.on td.g{background:#fff5cc}.smk td .s{font-size:12px;color:var(--faint);font-weight:400}
   .smk-sum{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px;color:#4e5968}.smk-sum b{color:var(--text)}
   .donut{display:grid;grid-template-columns:200px minmax(0,620px);gap:36px;align-items:center;padding:16px 20px}
@@ -742,36 +756,34 @@ function paySection(pay, rep) {
         <tbody>${g.map(([k, [n, a]]) => { const tn = trialN(list.filter(p => p[3] === k)); return `<tr><td class="name">${esc(k)}${srcTi('pay', k)}</td><td>${fmt(n)}건</td><td>${shareCell(n, tot, max)}</td><td>${won(a)}</td>${PAY_TRIAL && D.trial && D.trial.tp ? `<td class="${tn ? '' : 'muted'}">${fmt(tn)}건</td>` : ''}</tr>`; }).join('')}</tbody></table></div></div>
     </div>${note}</section>`;
 }
-// 서명 만들기 이용 (관리자 Dashboard 원그래프와 같은 값: 싸인·일반 도장·법인 도장 건수, D.sigMake.d 일별 합) — 주간·월간, 2026-12-01
+// 서명 만들기 이용 (관리자 Dashboard 값: 싸인·일반 도장·법인 도장 건수, D.sigMake.d 일별 합) — 주간·월간
 function sigMakeSection(pm) {
-  // 2026-12-08 사용자 요청: 월별 건수와 전월 대비 증감(특히 법인 도장)을 보는 표로 변경. 진행 중인 달은 일평균으로 전월과 비교.
+  // 2026-12-08 사용자 요청: 표 → 단순한 막대그래프. 왼쪽 법인 도장 월별, 오른쪽 전체 종류별 쌓은 막대. 진행 중인 달은 월말 예상을 점선으로.
   const S = D.sigMake; if (!S || !S.d) return '';
   const last = view === 'month' && month !== 'q3' ? month : String(D.range.end).slice(0, 7);
   const M = {}; for (const [d, v] of Object.entries(S.d)) { const m = d.slice(0, 7); if (m > last) continue; const t = M[m] || (M[m] = { n: [0, 0, 0], days: 0, end: d }); v.forEach((x, k) => { t.n[k] += x; }); t.days++; if (d > t.end) t.end = d; }
-  const ms = Object.keys(M).sort(); if (!ms.length) return '';
+  const ms = Object.keys(M).sort().slice(-6); if (!ms.length) return '';
   const dimOf = m => new Date(+m.slice(0, 4), +m.slice(5), 0).getDate();
-  for (const m of ms) { const t = M[m]; t.full = t.days >= dimOf(m); t.tot = t.n[0] + t.n[1] + t.n[2]; }
+  for (const m of ms) { const t = M[m]; t.full = t.days >= dimOf(m); t.tot = t.n[0] + t.n[1] + t.n[2]; t.proj = t.full ? t.n[2] : Math.round(t.n[2] / t.days * dimOf(m)); }
   const ML = m => `${+m.slice(5)}월`;
-  const arrow = (a, b) => a > b ? '▲' : a < b ? '▼' : '';
-  const chg = (m, k) => { const i = ms.indexOf(m); if (i < 1) return '<span class="smk-d">-</span>'; const p = M[ms[i - 1]], c = M[m];
-    const cv = k < 0 ? c.tot : c.n[k], pv = k < 0 ? p.tot : p.n[k];
-    if (c.full) { const dn = cv - pv; return `<span class="smk-d">${arrow(cv, pv)} ${dn > 0 ? '+' : ''}${fmt(dn)}건${pv ? ` (${dn > 0 ? '+' : ''}${Math.round(dn / pv * 100)}%)` : ''}</span>`; }
-    const ca = cv / c.days, pa = pv / p.days; return `<span class="smk-d">일평균 ${ca.toFixed(1)}건 ${arrow(ca, pa)}${pa ? ` ${ca - pa > 0 ? '+' : ''}${Math.round((ca - pa) / pa * 100)}%` : ''}</span>`; };
-  const cell = (m, k) => `<td${k === 2 ? ' class="g"' : ''}><b>${fmt(k < 0 ? M[m].tot : M[m].n[k])}건</b>${chg(m, k)}</td>`;
-  const rows = ms.slice().reverse().map(m => { const t = M[m];
-    return `<tr${m === last ? ' class="on"' : ''}><td class="name">${ML(m)}${t.full ? '' : ` <span class="s">1~${+t.end.slice(8)}일</span>`}</td>${cell(m, 2)}${cell(m, 0)}${cell(m, 1)}${cell(m, -1)}<td>${t.tot ? (t.n[2] / t.tot * 100).toFixed(1) : '-'}%</td></tr>`; }).join('');
-  // 법인 도장 요약: 최근 두 달 증감과 그 전 달 증감 비교
-  const cm = ms[ms.length - 1], c = M[cm], p = ms.length > 1 ? M[ms[ms.length - 2]] : null, pp = ms.length > 2 ? M[ms[ms.length - 3]] : null;
-  let sum = '';
-  if (p) {
-    if (c.full) { const d1 = c.n[2] - p.n[2], d0 = pp ? p.n[2] - pp.n[2] : null;
-      sum = `법인 도장 ${ML(cm)} <b>${fmt(c.n[2])}건</b> · ${ML(ms[ms.length - 2])}보다 <b>${d1 > 0 ? '+' : ''}${fmt(d1)}건</b>${p.n[2] ? ` (${d1 > 0 ? '+' : ''}${Math.round(d1 / p.n[2] * 100)}%)` : ''}${d0 != null ? ` · 증감 ${ML(ms[ms.length - 2])} ${d0 > 0 ? '+' : ''}${fmt(d0)}건 → ${ML(cm)} ${d1 > 0 ? '+' : ''}${fmt(d1)}건, <b>${d1 > d0 ? '증가 폭 커짐' : d1 < d0 ? (d1 > 0 ? '증가 폭 줄어듦' : '감소') : '같음'}</b>` : ''}`; }
-    else { const ca = c.n[2] / c.days, pa = p.n[2] / p.days, proj = Math.round(ca * dimOf(cm));
-      sum = `법인 도장 ${ML(cm)} 1~${+c.end.slice(8)}일 <b>${fmt(c.n[2])}건</b> · 일평균 ${ca.toFixed(1)}건 (${ML(ms[ms.length - 2])} ${pa.toFixed(1)}건) · 이 속도면 월말 약 <b>${fmt(proj)}건</b>, ${ML(ms[ms.length - 2])} ${fmt(p.n[2])}건보다 <b>${proj > p.n[2] ? `+${fmt(proj - p.n[2])}건 늘어남` : proj < p.n[2] ? `${fmt(p.n[2] - proj)}건 줄어듦` : '같음'}</b>`; }
-  }
-  return `<section class="blk"><h2>서명 만들기 이용 <small>관리자 Dashboard · 월별 건수와 전월 대비</small></h2>
-    ${sum ? `<div class="smk-sum">${sum}</div>` : ''}
-    <div class="card"><div class="hd"><b>월별 만들기 건수 · 전월 대비</b><span>진행 중인 달은 일평균으로 비교</span></div><div class="scroll"><table class="tbl smk"><thead><tr><th>월</th><th class="g">법인 도장</th><th>싸인</th><th>일반 도장</th><th>합계</th><th>법인 도장 비중</th></tr></thead><tbody>${rows}</tbody></table></div></div></section>`;
+  const cm = ms[ms.length - 1], c = M[cm], p = ms.length > 1 ? M[ms[ms.length - 2]] : null;
+  // 법인 도장
+  const cmax = Math.max(1, ...ms.map(m => Math.max(M[m].n[2], M[m].proj)));
+  const corp = ms.map(m => { const t = M[m], h = t.n[2] / cmax * 100, ph = t.proj / cmax * 100;
+    return `<div class="smb"><div class="smb-bar"><em style="bottom:${Math.max(h, ph).toFixed(1)}%">${fmt(t.n[2])}${t.full ? '' : `<small>예상 ${fmt(t.proj)}</small>`}</em>${t.full ? '' : `<i class="pj" style="height:${ph.toFixed(1)}%"></i>`}<i class="cp${m === cm ? ' on' : ''}" style="height:${h.toFixed(1)}%"></i></div><span>${ML(m)}${t.full ? '' : `<small>1~${+t.end.slice(8)}일</small>`}</span></div>`; }).join('');
+  let head = '';
+  if (p) { const v = c.full ? c.n[2] : c.proj, d = v - p.n[2];
+    head = `${ML(ms[ms.length - 2])} ${fmt(p.n[2])}건 → ${ML(cm)} ${c.full ? '' : '예상 '}${fmt(v)}건 <b class="${d > 0 ? 'up' : d < 0 ? 'dn' : ''}">${d > 0 ? '▲' : d < 0 ? '▼' : ''} ${fmt(Math.abs(d))}건</b>`; }
+  // 전체 종류별
+  const COL = [['싸인', '#12a150', 0], ['일반 도장', '#9fd8b4', 1], ['법인 도장', '#f5b400', 2]];
+  const tmax = Math.max(1, ...ms.map(m => M[m].tot));
+  const all = ms.map(m => { const t = M[m];
+    return `<div class="smb"><div class="smb-bar stk" style="--h:${(t.tot / tmax * 100).toFixed(1)}%"><em style="bottom:${(t.tot / tmax * 100).toFixed(1)}%">${fmt(t.tot)}</em>${COL.slice().reverse().map(([nm, col, k]) => t.n[k] ? `<i title="${nm} ${fmt(t.n[k])}건" style="flex:${t.n[k]};background:${col}"></i>` : '').join('')}</div><span>${ML(m)}${t.full ? '' : `<small>1~${+t.end.slice(8)}일</small>`}</span></div>`; }).join('');
+  return `<section class="blk"><h2>서명 만들기 이용 <small>관리자 Dashboard · 월별</small></h2>
+    <div class="two smk2">
+      <div class="card"><div class="hd"><b>법인 도장</b><span>${head}</span></div><div class="smc">${corp}</div></div>
+      <div class="card"><div class="hd"><b>전체 만들기</b><span class="smlg">${COL.map(([nm, col]) => `<i style="background:${col}"></i>${nm}`).join('')}</span></div><div class="smc">${all}</div></div>
+    </div></section>`;
 }
 // 결제수단별 그래프 (싸인 주간 보기 맨 아래, 2026-12-01 사용자 요청): 관리자 결제 성공 목록의 결제수단(D.payments[6])
 const PM_COL = { '신용카드': '#2f6bff', '카카오페이': '#f5c400', 'Npay': '#03c75a', '네이버페이': '#03c75a', '기타': '#c9ced6' };
