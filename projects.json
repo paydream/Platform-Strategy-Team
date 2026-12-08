@@ -9,7 +9,7 @@
       "desc": "예스폼 회원이 필요한 워크툴을 신청하고, 완성되면 내 워크툴함에서 받아 가는 서비스의 클릭 프로토타입. PC·모바일 전환 가능.",
       "created": "2026.12.08",
       "updated": "2026.12.08",
-      "hidden": false,
+      "hidden": true,
       "final": null,
       "versions": [
         {
