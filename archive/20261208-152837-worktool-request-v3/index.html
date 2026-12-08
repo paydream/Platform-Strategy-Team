@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>워크툴 신청 서비스 · 프로토타입</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --blue:#0472E3;--blue-50:#EEF5FF;--blue-100:#DCEBFF;--blue-700:#0358B0;
+  --ink:#191C20;--body:#454B54;--sub:#8B929C;--line:#E3E7EC;--line2:#EEF1F4;--surface:#F5F7FA;
+  --red:#E12B5F;--ok:#0F9D58;--warn:#F45C26;--violet:#5B32D6;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--body);background:#fff;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4{margin:0;color:var(--ink);letter-spacing:-.02em;line-height:1.35}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+input,textarea{font:inherit}
+b{color:var(--ink);font-weight:650}
+
+/* ===== page ===== */
+.pg{max-width:1280px;margin:0 auto;padding:34px 40px 72px}
+.pg-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;margin-bottom:16px}
+.pg-eyebrow{display:inline-flex;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--blue);background:var(--blue-50);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.pg-h h1{font-size:30px;letter-spacing:-.03em}
+.pg-meta{font-size:13px;color:var(--sub)}
+.sum{display:flex;gap:12px;align-items:flex-start;background:var(--blue-50);border-radius:12px;padding:14px 18px;margin:0 0 16px;color:var(--ink);font-size:15px}
+.sum em{font-style:normal;flex:none;font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:6px;padding:2px 8px;margin-top:2px}
+.guide{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 11px;border-radius:8px;font-size:13px;color:var(--body);white-space:nowrap}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow);font-weight:650}
+.seg button i{font-style:normal;font-size:10.5px;font-weight:800;color:var(--sub);margin-right:5px}
+.seg button.on i{color:var(--blue)}
+.ops{font-size:13px;font-weight:650;border:0;border-radius:10px;padding:9px 14px;background:var(--violet);color:#fff;display:inline-flex;gap:6px;align-items:center}
+.ops:disabled{background:#D9D3F3;cursor:not-allowed}
+.reset{font-size:13px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;color:var(--body)}
+.stage{background:linear-gradient(180deg,#EEF2F7,#E6EBF2);border-radius:20px;padding:24px;display:flex;justify-content:center}
+.frame{position:relative;width:100%;max-width:1120px;background:#fff;border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.14),0 2px 6px rgba(15,23,42,.06);overflow:hidden;transition:max-width .35s ease}
+.bar{height:38px;background:#F3F5F8;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 14px}
+.bar .dots{display:flex;gap:6px}
+.bar .dots i{width:10px;height:10px;border-radius:50%;background:#DCE1E7}
+.url{flex:1;max-width:460px;margin:0 auto;height:24px;border-radius:7px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px;padding:0 10px;white-space:nowrap;overflow:hidden}
+.view{height:760px;overflow:auto;position:relative;container-type:inline-size;container-name:app;background:#fff}
+.frame[data-dev="m"]{max-width:392px;border-radius:40px;border:11px solid #111827;box-shadow:0 18px 40px rgba(15,23,42,.25)}
+.frame[data-dev="m"] .bar{display:none}
+.frame[data-dev="m"] .view{height:780px}
+.layer{position:absolute;left:0;right:0;bottom:0;top:38px;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.5);z-index:20}
+.frame[data-dev="m"] .layer{top:0;padding:16px}
+.layer.show{display:flex}
+.toast{position:absolute;left:50%;bottom:24px;transform:translate(-50%,8px);opacity:0;transition:opacity .25s,transform .25s;background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;z-index:30;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.meta{background:var(--violet)}
+.src{font-size:12px;color:var(--sub);margin-top:10px}
+
+/* ===== 예스폼 공통 헤더 ===== */
+.y-hd{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#fff;position:sticky;top:0;z-index:5}
+.y-hl{display:flex;align-items:center;gap:26px}
+.logo{border:0;background:none;padding:0;font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.04em;display:flex;align-items:center;gap:2px}
+.logo b{display:inline-grid;place-items:center;background:var(--red);color:#fff;border-radius:7px;width:26px;height:26px;font-size:14px;transform:rotate(-8deg)}
+.cat{border:0;background:none;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);font-weight:600;padding:0}
+.cat svg{width:20px;height:20px}
+.y-hr{display:flex;align-items:center;gap:4px}
+.ico{position:relative;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--body);padding:4px 10px;border-radius:8px}
+.ico svg{width:20px;height:20px}
+.ico.on{color:var(--blue);font-weight:700}
+.ico .dot{position:absolute;top:2px;right:14px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.me{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);margin-left:8px}
+.me i{width:28px;height:28px;border-radius:50%;background:#2F55D4;color:#fff;font-style:normal;font-size:12px;font-weight:700;display:grid;place-items:center}
+
+/* ===== S01 예스폼 메인 ===== */
+.y-strip{height:60px;background:linear-gradient(90deg,#E3ECFF,#CCDCFF);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 28px;font-size:13px;color:#1E3A8A}
+.y-strip strong{font-size:15px;margin-right:12px;color:#1E3A8A}
+.y-strip .cta{background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;color:#2D5BD8;font-size:12.5px;white-space:nowrap}
+.y-hero{text-align:center;padding:46px 24px 24px}
+.y-hero h1{font-size:30px}
+.y-search{max-width:560px;margin:22px auto 0;display:flex;align-items:center;border-bottom:2px solid var(--ink);padding:8px 2px;font-size:16px;color:var(--ink)}
+.y-search span{flex:1;text-align:left}
+.y-search svg{width:22px;height:22px;color:var(--body)}
+.y-tabs{display:flex;justify-content:center;gap:6px;padding:14px 24px 22px}
+.y-tabs span{padding:8px 14px;border-radius:8px;font-size:14px;color:var(--body);white-space:nowrap}
+.y-tabs span.on{background:var(--surface);color:var(--ink);font-weight:600}
+.y-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 28px 40px}
+.y-card{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.y-card .th{height:148px;padding:18px 16px;display:flex;flex-direction:column;gap:7px}
+.y-card .th i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.5)}
+.y-card .th.lt i{background:rgba(25,28,32,.12)}
+.y-card .th i:nth-child(1){width:70%;height:10px}
+.y-card .th i:nth-child(2){width:50%}
+.y-card .th i:nth-child(3){margin-top:auto;width:90%}
+.y-card .th i:nth-child(4){width:80%}
+.y-card .tt{padding:10px 12px 12px;font-size:13px;color:var(--ink);line-height:1.45;height:58px;overflow:hidden}
+
+/* 이벤트 배너 (팝업) */
+.ev{position:relative;width:340px;max-width:100%}
+.ev-card{display:block;width:100%;border:0;padding:0;text-align:left;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#F5F9FF 0%,#E2EDFF 100%);box-shadow:0 22px 44px rgba(0,0,0,.28)}
+.ev-in{padding:26px 24px 20px}
+.ev-tag{display:inline-flex;font-size:11.5px;font-weight:700;color:var(--blue);background:#fff;border-radius:999px;padding:4px 10px}
+.ev h3{font-size:24px;margin-top:14px;line-height:1.35;letter-spacing:-.03em}
+.ev h3 em{font-style:normal;color:var(--blue)}
+.ev-in > p{font-size:13.5px;margin-top:10px;color:var(--body);line-height:1.55}
+.ev-mock{margin-top:18px;background:#fff;border-radius:12px;padding:14px 14px 12px;box-shadow:0 8px 20px rgba(4,114,227,.12)}
+.ev-mock .f{font-size:11px;font-weight:600;color:var(--sub)}
+.ev-mock .v{border:1.5px solid var(--blue);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink);margin:5px 0 11px;display:flex;align-items:center}
+.ev-mock .v::after{content:"";width:1.5px;height:15px;background:var(--blue);margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ev-mock .s{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--body)}
+.ev-mock .s span{background:var(--surface);border-radius:6px;padding:3px 8px}
+.ev-mock .s span b{color:var(--blue);margin-right:4px;font-size:10.5px}
+.ev-cta{display:block;background:var(--blue);color:#fff;text-align:center;padding:15px;font-size:15px;font-weight:700}
+.ev-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.ev-foot button{border:0;background:none;color:#fff;font-size:13px;padding:2px 0}
+
+/* ===== 모달 ===== */
+.md{width:480px;max-width:100%;max-height:100%;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 24px 48px rgba(0,0,0,.25)}
+.md-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px 24px 4px}
+.md-h h3{font-size:20px}
+.md-h p{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.55}
+.md-x{border:0;background:none;width:32px;height:32px;border-radius:8px;color:var(--sub);font-size:20px;line-height:1;flex:none}
+.md-x:hover{background:var(--surface)}
+.md-b{padding:16px 24px 4px}
+.md-note{font-size:12.5px;color:var(--sub);margin-top:6px}
+.md-note button{border:0;background:none;padding:0;color:var(--blue);font-size:12.5px;text-decoration:underline}
+.md-f{display:flex;gap:8px;justify-content:flex-end;padding:14px 24px 22px}
+
+/* ===== 입력 공통 ===== */
+.fl{margin-bottom:18px}
+.fl > label,.fl > .lb{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-size:14px;font-weight:650;color:var(--ink);margin-bottom:7px}
+.req{font-size:11.5px;font-weight:700;color:var(--warn)}
+.hint{font-size:12px;font-weight:400;color:var(--sub)}
+.in,.ta{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:14px;color:var(--ink);background:#fff;outline:none}
+.in:focus,.ta:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-50)}
+.ta{min-height:92px;resize:vertical;line-height:1.55;display:block}
+.in::placeholder,.ta::placeholder{color:#A9AFB8}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;color:var(--body)}
+.chip.on{border-color:var(--blue);background:var(--blue-50);color:var(--blue-700);font-weight:650}
+.file{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px dashed var(--line);border-radius:10px;padding:11px 14px;font-size:13px;color:var(--sub)}
+.file.has{border-style:solid;background:var(--surface);color:var(--ink)}
+.file .x{font-size:10px;font-weight:800;color:#fff;background:#1D6F42;border-radius:4px;padding:2px 5px;margin-right:8px}
+.ck{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--ink);padding:4px 0;cursor:pointer}
+.ck input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--blue);flex:none}
+.ck small{color:var(--sub);font-size:12.5px;margin-left:4px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 18px;font-size:14px;font-weight:600;white-space:nowrap}
+.btn-p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-p:disabled{background:#B9D3F4;border-color:#B9D3F4;cursor:not-allowed}
+.btn-s{padding:7px 12px;font-size:13px;border-radius:8px}
+
+/* ===== S02 워크툴 신청 ===== */
+.rq{max-width:760px;margin:0 auto;padding:36px 24px 60px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--blue)}
+.rq h1{font-size:28px;margin-top:6px}
+.lead{font-size:14.5px;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 24px}
+.steps div{background:var(--surface);border-radius:12px;padding:13px 14px;display:flex;gap:10px;align-items:flex-start}
+.steps i{font-style:normal;flex:none;font-size:11px;font-weight:800;color:var(--blue);background:#fff;border-radius:6px;padding:2px 6px;margin-top:2px}
+.steps strong{display:block;font-size:14px;color:var(--ink)}
+.steps span{font-size:12.5px;color:var(--sub);line-height:1.5}
+.card{border:1px solid var(--line);border-radius:16px;padding:24px}
+.card-f{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--line2);padding-top:18px;margin-top:4px}
+.done{text-align:center;padding:34px 24px 30px}
+.done .okc{width:56px;height:56px;border-radius:50%;background:#E8F6EE;color:var(--ok);display:grid;place-items:center;margin:0 auto 14px}
+.done .okc svg{width:28px;height:28px}
+.done h2{font-size:22px}
+.done > p{font-size:14px;margin-top:6px}
+.kv{margin:20px auto 0;max-width:420px;border:1px solid var(--line);border-radius:12px;text-align:left}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line2);font-size:13.5px}
+.kv div:last-child{border-bottom:0}
+.kv span{color:var(--sub);flex:none}
+.kv b{text-align:right}
+.acts{display:flex;gap:8px;justify-content:center;margin-top:22px}
+
+/* ===== S03 내 워크툴함 ===== */
+.bx{max-width:860px;margin:0 auto;padding:36px 24px 60px}
+.bx-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.bx-h h1{font-size:26px;margin-top:6px}
+.cnt{display:flex;gap:14px;font-size:13.5px;color:var(--sub);margin-top:6px}
+.cnt b{margin-left:5px}
+.it{border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:12px;background:#fff}
+.it.new{border-color:#B9D3F4;box-shadow:0 0 0 3px var(--blue-50)}
+.it-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.it-h h3{font-size:16.5px}
+.it-h p{font-size:12.5px;color:var(--sub);margin-top:3px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:650;border-radius:6px;padding:3px 9px;white-space:nowrap;flex:none}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b0{color:#64748B;background:#F1F4F7}
+.b1{color:#6E3FFD;background:#F2EEFF}
+.b2{color:var(--blue);background:var(--blue-50)}
+.b3{color:var(--ok);background:#E8F6EE}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}
+.tl div{position:relative;padding:18px 8px 0 0;font-size:12px;color:var(--sub);line-height:1.45}
+.tl div::before{content:"";position:absolute;top:5px;left:0;right:0;height:3px;background:var(--line2)}
+.tl div::after{content:"";position:absolute;top:0;left:0;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid #D3D9E0;box-sizing:border-box}
+.tl div.ok::before{background:var(--blue)}
+.tl div.ok::after{background:var(--blue);border-color:var(--blue)}
+.tl div.now::after{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-50)}
+.tl div:last-child::before{right:auto;width:13px}
+.tl b{display:block;font-size:13px;font-weight:650}
+.tl div:not(.ok):not(.now) b{color:var(--sub);font-weight:500}
+.it-f{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line2);font-size:13px}
+.it-f .msg{color:var(--body)}
+.it-f .msg b{color:var(--ok)}
+.it-f .bt{display:flex;gap:6px;flex:none}
+.it-f .btn svg{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
+
+/* ===== 모바일 (화면 안) ===== */
+@container app (max-width:640px){
+  .y-strip{display:none}
+  .y-hd{height:56px;padding:0 14px}
+  .y-hl{gap:14px}
+  .cat span,.ico span,.me span{display:none}
+  .ico{padding:6px 7px}
+  .ico .dot{right:4px}
+  .y-hero{padding:30px 18px 16px}
+  .y-hero h1{font-size:21px}
+  .y-search{font-size:14.5px}
+  .y-tabs{justify-content:flex-start;overflow-x:auto;padding:12px 14px 16px}
+  .y-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 14px 30px}
+  .y-card .th{height:108px}
+  .rq,.bx{padding:24px 18px 50px}
+  .rq h1{font-size:23px}
+  .bx-h h1{font-size:23px}
+  .steps{gap:6px;margin:16px 0 20px}
+  .steps div{padding:10px;gap:6px;align-items:center}
+  .steps span{display:none}
+  .card{border:0;padding:0;border-radius:0}
+  .card-f .btn{flex:1}
+  .it{padding:16px}
+  .tl div{font-size:11px;padding-right:4px}
+  .tl b{font-size:12px}
+  .it-f{flex-direction:column;align-items:stretch}
+  .it-f .bt .btn{flex:1}
+  .kv div{padding:10px 12px;font-size:13px}
+}
+.frame[data-dev="m"] .ev{width:300px}
+.frame[data-dev="m"] .ev h3{font-size:21px}
+.frame[data-dev="m"] .md{border-radius:14px}
+.frame[data-dev="m"] .md-h,.frame[data-dev="m"] .md-b,.frame[data-dev="m"] .md-f{padding-left:18px;padding-right:18px}
+.frame[data-dev="m"] .md-f .btn{flex:1}
+
+/* ===== responsive page ===== */
+@media (max-width:1100px){ .pg{padding:24px 24px 64px} }
+@media (max-width:700px){
+  .pg{padding:20px 14px 48px}
+  .pg-h h1{font-size:24px}
+  .stage{padding:10px}
+}
+@media print{ .guide{display:none} }
+</style>
+</head>
+<body>
+<main class="pg">
+<header class="pg-h">
+  <div>
+    <p class="pg-eyebrow">PROTOTYPE</p>
+    <h1>워크툴 신청 서비스</h1>
+  </div>
+  <p class="pg-meta">작성 유영경 · 2026.12.08</p>
+</header>
+<section id="proto">
+  <p class="sum"><em>사용법</em><span>예스폼 메인 이벤트 배너 → 신청 모달, 또는 워크툴 신청 페이지에서 접수 · 보라색 <b>운영자 처리</b>로 검토·제작·완성 진행 · 내 워크툴함에서 완성 워크툴 받기 · PC/모바일 전환 가능</span></p>
+  <div class="guide">
+    <div class="seg" id="jump"><button data-jump="main"><i>S01</i>예스폼 메인 · 신청 모달</button><button data-jump="req"><i>S02</i>워크툴 신청</button><button data-jump="box"><i>S03</i>내 워크툴함</button></div>
+    <div class="seg" id="dev"><button data-dev="pc" class="on">PC</button><button data-dev="m">모바일</button></div>
+    <button class="ops" id="ops" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span>운영자 처리 (신청 후)</span></button>
+    <button class="reset" id="reset">처음부터</button>
+  </div>
+  <div class="stage">
+    <div class="frame" id="frame" data-dev="pc">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="url">yesform.com</span></span></div>
+      <div class="view" id="view"></div>
+      <div class="layer" id="layer"></div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+  <p class="src">예시 데이터: 회원·신청 내역·일정은 가상 데이터 · 예스폼 메인은 12/8 화면을 단순화한 목업</p>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var $ = function(s, el){ return (el || document).querySelector(s); };
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+var SV = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+var ICON = {
+  menu: '<svg ' + SV + '><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  req: '<svg ' + SV + '><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>',
+  box: '<svg ' + SV + '><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>',
+  help: '<svg ' + SV + '><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg>',
+  search: '<svg ' + SV + '><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.5 17 19 7.5"/></svg>',
+  down: '<svg ' + SV + '><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
+};
+var URLS = { main: 'yesform.com', req: 'yesform.com/worktool/request', box: 'yesform.com/my/worktools' };
+var CATS = ['회계·세무', '인사·노무', '영업·거래처', '재고·구매', '현장·안전', '총무·일반', '기타'];
+var FEATS = ['자동 계산', '목록 누적', '기간별 합계', 'A4 인쇄', '엑셀 받기', '현황 그래프'];
+var STEP_NAMES = ['접수', '검토', '제작', '완성'];
+var STATE_TXT = ['접수', '검토 중', '제작 중', '완성'];
+var OPS = [
+  { btn: '운영자 처리 · 검토 시작', toast: '알림톡 발송 · 검토 시작' },
+  { btn: '운영자 처리 · 제작 시작', toast: '알림톡 발송 · 제작 시작 (완성 예정 12.17)' },
+  { btn: '운영자 처리 · 완성', toast: '알림톡 발송 · 워크툴 완성' }
+];
+var OLD = { name: '택배 발송 내역 관리', no: 'WT-261124-012', date: '11.24 (화)', done: '12.02 (수)' };
+var CARDS = [
+  ['[2027년] 급여관리 엑셀프로그램 (주휴수당 자동계산)', 'linear-gradient(135deg,#1E3A8A,#3B5BDB)', 0],
+  ['2027 신년도 사업계획서: 성과 중심의 전략적 운영 계획', 'linear-gradient(135deg,#EEF2F8,#D8E0EC)', 1],
+  ['[2027년] 시간외근무수당 관리대장 워크툴', 'linear-gradient(135deg,#3B0A0A,#7A1F1F)', 0],
+  ['2027 올해의 베스트 시상식 PPT 템플릿', 'linear-gradient(135deg,#1A1408,#4A3A12)', 0],
+  ['[2027년] 연차/휴가관리 엑셀 프로그램', 'linear-gradient(135deg,#1E1B4B,#4338CA)', 0],
+  ['2027 인사평가 관리 템플릿', 'linear-gradient(135deg,#EAF0F9,#C9D6EA)', 1],
+  ['거래명세서 자동작성 워크툴', 'linear-gradient(135deg,#0F3D2E,#1F7A55)', 0],
+  ['2027 연간 업무 계획표', 'linear-gradient(135deg,#F3F6FA,#DDE4EE)', 1]
+];
+
+function init(){
+  return {
+    scr: 'main', popup: true, modal: null, req: null, st: 0, got: false, gotOld: false, dev: 'pc', pageDone: false,
+    f: { name: '거래처별 미수금 관리', cat: '회계·세무', purpose: '거래처별 매출과 입금 내역을 입력하면 미수금이 자동 계산되고, 월말에 거래처별 잔액을 한 화면에서 확인합니다.', feats: ['자동 계산', '기간별 합계', 'A4 인쇄'], file: true, kakao: true, agree: false },
+    m: { name: '', purpose: '', kakao: true, agree: false }
+  };
+}
+var S = init();
+var view = $('#view'), layer = $('#layer'), frame = $('#frame');
+
+/* ---------- 공통 ---------- */
+function header(){
+  function ico(k, label){
+    var dot = (k === 'box' && S.req && S.st === 3 && !S.got) ? '<em class="dot"></em>' : '';
+    return '<button class="ico' + (S.scr === k ? ' on' : '') + '" data-go="' + k + '">' + ICON[k] + '<span>' + label + '</span>' + dot + '</button>';
+  }
+  return '<header class="y-hd"><div class="y-hl"><button class="logo" data-go="main">예스<b>폼</b></button><button class="cat">' + ICON.menu + '<span>카테고리</span></button></div>' +
+    '<div class="y-hr">' + ico('req', '워크툴 신청') + ico('box', '내 워크툴함') + '<span class="ico">' + ICON.help + '<span>고객센터</span></span><span class="me"><i>김</i><span>김소연</span></span></div></header>';
+}
+function doneHTML(name, closeAct){
+  return '<div class="done"><div class="okc">' + ICON.check + '</div><h2>워크툴 신청 완료</h2><p>검토가 끝나면 알림톡으로 안내합니다.</p>' +
+    '<div class="kv"><div><span>신청 번호</span><b>WT-261208-031</b></div><div><span>워크툴</span><b>' + esc(name) + '</b></div><div><span>검토</span><b>12.09 (수) 예정</b></div><div><span>완성</span><b>12.17 (목) 예정</b></div></div>' +
+    '<div class="acts"><button class="btn" data-act="' + closeAct + '">' + (closeAct === 'mClose' ? '닫기' : '추가 신청') + '</button><button class="btn btn-p" data-go="box">내 워크툴함</button></div></div>';
+}
+function okM(){ return S.m.name.trim() && S.m.purpose.trim() && S.m.agree; }
+function okF(){ return S.f.name.trim() && S.f.purpose.trim() && S.f.cat && S.f.agree; }
+
+/* ---------- S01 예스폼 메인 ---------- */
+function vMain(){
+  return '<div class="y-strip"><span><strong>예스폼싸인</strong>근로부터 임대차, 용역계약까지 예스폼싸인에서 쉽고 빠르게</span><span class="cta">30일 무료체험 ›</span></div>' + header() +
+    '<section class="y-hero"><h1>대한민국 실무의 기준, 예스폼</h1><div class="y-search"><span>연간 실적보고서</span>' + ICON.search + '</div></section>' +
+    '<div class="y-tabs"><span class="on">연말 필수 콘텐츠</span><span>2027년 목표관리</span><span>실무활용 엑셀</span><span>바로쓰는 워크툴</span><span>예스폼 추천 콘텐츠</span></div>' +
+    '<div class="y-grid">' + CARDS.map(function(c){
+      return '<div class="y-card"><div class="th' + (c[2] ? ' lt' : '') + '" style="background:' + c[1] + '"><i></i><i></i><i></i><i></i></div><p class="tt">' + esc(c[0]) + '</p></div>';
+    }).join('') + '</div>';
+}
+function popupHTML(){
+  return '<div class="ev"><button class="ev-card" data-act="evOpen"><div class="ev-in"><span class="ev-tag">워크툴 신청 접수</span>' +
+    '<h3>찾는 워크툴이 없을 때<br><em>원하는 워크툴 신청</em></h3>' +
+    '<p>업무에 필요한 워크툴을 알려 주시면 예스폼이 직접 만들어 내 워크툴함으로 전달합니다.</p>' +
+    '<div class="ev-mock"><p class="f">원하는 워크툴</p><div class="v">거래처별 미수금 관리</div><div class="s"><span><b>01</b>신청</span>›<span><b>02</b>제작</span>›<span><b>03</b>수령</span></div></div></div>' +
+    '<span class="ev-cta">워크툴 신청 ›</span></button>' +
+    '<div class="ev-foot"><button data-act="evClose">오늘 다시 보지 않기</button><button data-act="evClose">닫기 ×</button></div></div>';
+}
+function modalForm(){
+  var m = S.m;
+  return '<div class="md" role="dialog" aria-label="워크툴 신청"><div class="md-h"><div><h3>워크툴 신청</h3><p>원하는 워크툴을 알려 주시면 예스폼이 직접 만들어 드립니다.</p></div><button class="md-x" data-act="mClose" aria-label="닫기">×</button></div>' +
+    '<div class="md-b">' +
+    '<div class="fl"><label for="mName">원하는 워크툴 <span class="req">필수</span></label><input class="in" id="mName" data-m="name" value="' + esc(m.name) + '" placeholder="예: 거래처별 미수금 관리" autocomplete="off"></div>' +
+    '<div class="fl"><label for="mPurpose">사용 목적 <span class="req">필수</span><span class="hint">어떤 업무에 쓰는지 적으면 제작이 빨라집니다.</span></label><textarea class="ta" id="mPurpose" data-m="purpose" placeholder="예: 거래처별 매출과 입금 내역을 입력하면 미수금이 자동으로 계산되면 좋겠습니다.">' + esc(m.purpose) + '</textarea></div>' +
+    '<div class="fl" style="margin-bottom:8px"><p class="lb">알림 수단</p><label class="ck"><input type="checkbox" data-mc="kakao"' + (m.kakao ? ' checked' : '') + '><span>카카오 알림톡<small>010-••••-1234</small></span></label></div>' +
+    '<label class="ck"><input type="checkbox" data-mc="agree"' + (m.agree ? ' checked' : '') + '><span><b>(필수)</b> 입력 내용을 워크툴 제작에만 사용하는 데 동의합니다.</span></label>' +
+    '<p class="md-note">참고 파일 첨부는 <button data-go="req">워크툴 신청 페이지</button>에서 가능합니다.</p>' +
+    '</div><div class="md-f"><button class="btn" data-act="mClose">취소</button><button class="btn btn-p" id="mSubmit" data-act="mSubmit"' + (okM() ? '' : ' disabled') + '>신청</button></div></div>';
+}
+function modalDone(){ return '<div class="md" role="dialog" aria-label="신청 완료">' + doneHTML(S.req ? S.req.name : '', 'mClose') + '</div>'; }
+
+/* ---------- S02 워크툴 신청 ---------- */
+function vReq(){
+  var f = S.f, body;
+  if (S.pageDone) body = '<div class="card">' + doneHTML(S.req ? S.req.name : f.name, 'again') + '</div>';
+  else body = '<div class="card">' +
+    '<div class="fl"><label for="fName">워크툴 이름 <span class="req">필수</span><span class="hint">가칭</span></label><input class="in" id="fName" data-f="name" value="' + esc(f.name) + '" placeholder="예: 거래처별 미수금 관리" autocomplete="off"></div>' +
+    '<div class="fl"><p class="lb">업무 분야 <span class="req">필수</span></p><div class="chips">' + CATS.map(function(c){ return '<button class="chip' + (f.cat === c ? ' on' : '') + '" data-cat="' + c + '">' + c + '</button>'; }).join('') + '</div></div>' +
+    '<div class="fl"><label for="fPurpose">사용 목적 <span class="req">필수</span><span class="hint">어떤 업무에 쓰는지 적으면 제작이 빨라집니다.</span></label><textarea class="ta" id="fPurpose" data-f="purpose" placeholder="예: 거래처별 매출과 입금 내역을 입력하면 미수금이 자동으로 계산되면 좋겠습니다.">' + esc(f.purpose) + '</textarea></div>' +
+    '<div class="fl"><p class="lb">필요 기능 <span class="hint">선택 · 복수 선택</span></p><div class="chips">' + FEATS.map(function(c){ return '<button class="chip' + (f.feats.indexOf(c) > -1 ? ' on' : '') + '" data-feat="' + c + '">' + c + '</button>'; }).join('') + '</div></div>' +
+    '<div class="fl"><p class="lb">참고 자료 <span class="hint">선택 · 지금 쓰는 엑셀, 종이 양식 사진</span></p>' +
+      (f.file ? '<div class="file has"><span><span class="x">XLSX</span>미수금_대조_2026.xlsx <span class="hint">84KB</span></span><button class="btn btn-s" data-act="file">삭제</button></div>'
+              : '<div class="file"><span>파일을 끌어 놓거나 선택합니다. (엑셀 · 한글 · 워드 · PDF · 이미지)</span><button class="btn btn-s" data-act="file">파일 선택</button></div>') + '</div>' +
+    '<div class="fl" style="margin-bottom:8px"><p class="lb">알림 수단</p><label class="ck"><input type="checkbox" data-fc="kakao"' + (f.kakao ? ' checked' : '') + '><span>카카오 알림톡<small>010-••••-1234</small></span></label></div>' +
+    '<label class="ck" style="margin-bottom:14px"><input type="checkbox" data-fc="agree"' + (f.agree ? ' checked' : '') + '><span><b>(필수)</b> 참고 자료와 입력 내용을 워크툴 제작에만 사용하는 데 동의합니다.</span></label>' +
+    '<div class="card-f"><button class="btn btn-p" id="fSubmit" data-act="fSubmit"' + (okF() ? '' : ' disabled') + '>신청</button></div></div>';
+  return header() + '<div class="rq"><p class="eyebrow">워크툴 신청</p><h1>원하는 워크툴 신청</h1><p class="lead">찾는 워크툴이 없으면 신청서를 남깁니다. 예스폼이 직접 만들어 내 워크툴함으로 전달합니다.</p>' +
+    '<div class="steps"><div><i>01</i><p><strong>신청</strong><span>필요한 업무와 기능 입력</span></p></div><div><i>02</i><p><strong>제작</strong><span>담당자 검토 후 제작</span></p></div><div><i>03</i><p><strong>수령</strong><span>내 워크툴함에서 받기</span></p></div></div>' +
+    body + '</div>';
+}
+
+/* ---------- S03 내 워크툴함 ---------- */
+function item(o){
+  var st = o.st;
+  var dates = ['12.08 (화)', st >= 1 ? '12.09 (수)' : '12.09 (수) 예정', st >= 2 ? '12.09 (수) 시작' : '검토 후 확정', st >= 3 ? '12.16 (수)' : '12.17 (목) 예정'];
+  if (o.old) dates = [OLD.date, '11.25 (수)', '11.25 (수) 시작', OLD.done];
+  var msg = [
+    '검토 예정 12.09 (수) · 검토가 끝나면 알림톡으로 안내합니다.',
+    '담당자가 신청 내용을 검토하고 있습니다.',
+    '제작 중입니다. 완성 예정 12.17 (목)',
+    '<b>완성</b> · 지금 바로 받을 수 있습니다.'
+  ][st];
+  var tl = STEP_NAMES.map(function(n, i){
+    var c = (i < st || st === 3) ? 'ok' : (i === st ? 'now' : '');
+    return '<div class="' + c + '"><b>' + n + '</b>' + dates[i] + '</div>';
+  }).join('');
+  var bt = st === 3 ? '<div class="bt"><button class="btn btn-s' + (o.got ? '' : ' btn-p') + '" data-get="' + (o.old ? 'old' : 'new') + '">' + ICON.down + (o.got ? '다시 받기' : '받기') + '</button></div>' : '';
+  return '<article class="it' + (o.isNew ? ' new' : '') + '"><div class="it-h"><div><h3>' + esc(o.name) + '</h3><p>' + o.no + ' · ' + o.date + ' 신청</p></div><span class="badge b' + st + '">' + STATE_TXT[st] + '</span></div>' +
+    '<div class="tl">' + tl + '</div><div class="it-f"><p class="msg">' + msg + '</p>' + bt + '</div></article>';
+}
+function vBox(){
+  var list = [];
+  if (S.req) list.push({ name: S.req.name, no: 'WT-261208-031', date: '12.08 (화)', st: S.st, got: S.got, isNew: true });
+  list.push({ name: OLD.name, no: OLD.no, date: OLD.date, st: 3, got: S.gotOld, old: true });
+  var ing = list.filter(function(o){ return o.st < 3; }).length;
+  return header() + '<div class="bx"><div class="bx-h"><div><p class="eyebrow">신청한 워크툴</p><h1>내 워크툴함</h1><p class="cnt"><span>진행 중<b>' + ing + '</b></span><span>완성<b>' + (list.length - ing) + '</b></span></p></div><button class="btn" data-go="req">워크툴 신청</button></div>' +
+    list.map(item).join('') + '</div>';
+}
+
+/* ---------- 렌더 ---------- */
+function renderLayer(){
+  var h = '';
+  if (S.modal === 'form') h = modalForm();
+  else if (S.modal === 'done') h = modalDone();
+  else if (S.scr === 'main' && S.popup) h = popupHTML();
+  layer.innerHTML = h;
+  layer.classList.toggle('show', !!h);
+}
+function renderBar(){
+  $('#url').textContent = URLS[S.scr];
+  [].forEach.call(document.querySelectorAll('#jump button'), function(b){ b.classList.toggle('on', b.dataset.jump === S.scr); });
+  [].forEach.call(document.querySelectorAll('#dev button'), function(b){ b.classList.toggle('on', b.dataset.dev === S.dev); });
+  var ops = $('#ops');
+  ops.disabled = !S.req || S.st >= 3;
+  ops.querySelector('span').textContent = !S.req ? '운영자 처리 (신청 후)' : (S.st >= 3 ? '운영 처리 완료' : OPS[S.st].btn);
+}
+function render(keep){
+  var prev = view.scrollTop;
+  view.innerHTML = S.scr === 'main' ? vMain() : S.scr === 'req' ? vReq() : vBox();
+  view.scrollTop = keep ? prev : 0;
+  renderLayer(); renderBar();
+}
+var tT = 0;
+function toast(msg, meta){
+  var t = $('#toast'); t.textContent = msg; t.classList.toggle('meta', !!meta); t.classList.add('show');
+  clearTimeout(tT); tT = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+}
+function go(k){ S.scr = k; S.modal = null; render(); }
+function submit(d){
+  S.req = { name: d.name.trim() }; S.st = 0; S.got = false;
+  toast('알림톡 발송 · 신청 접수', true);
+}
+
+/* ---------- 이벤트 ---------- */
+frame.addEventListener('click', function(e){
+  var t = e.target.closest('[data-go],[data-act],[data-cat],[data-feat],[data-get]');
+  if (!t) return;
+  if (t.dataset.go) { go(t.dataset.go); return; }
+  if (t.dataset.cat) { S.f.cat = t.dataset.cat; render(true); return; }
+  if (t.dataset.feat) { var i = S.f.feats.indexOf(t.dataset.feat); if (i > -1) S.f.feats.splice(i, 1); else S.f.feats.push(t.dataset.feat); render(true); return; }
+  if (t.dataset.get) {
+    var isOld = t.dataset.get === 'old';
+    var name = isOld ? OLD.name : S.req.name;
+    if (isOld) S.gotOld = true; else S.got = true;
+    render(true); toast(name.replace(/\s+/g, '_') + '.html 저장 완료'); return;
+  }
+  switch (t.dataset.act) {
+    case 'evClose': S.popup = false; renderLayer(); break;
+    case 'evOpen': S.popup = false; S.modal = 'form'; renderLayer(); setTimeout(function(){ var el = $('#mName'); if (el) el.focus(); }, 30); break;
+    case 'mClose': S.modal = null; renderLayer(); break;
+    case 'mSubmit': if (okM()) { submit(S.m); S.modal = 'done'; render(true); } break;
+    case 'fSubmit': if (okF()) { submit(S.f); S.pageDone = true; render(); } break;
+    case 'again': S.pageDone = false; S.f.agree = false; render(); break;
+    case 'file': S.f.file = !S.f.file; render(true); break;
+  }
+});
+frame.addEventListener('input', function(e){
+  var t = e.target;
+  if (t.dataset.m) { S.m[t.dataset.m] = t.value; var b = $('#mSubmit'); if (b) b.disabled = !okM(); }
+  if (t.dataset.f) { S.f[t.dataset.f] = t.value; var c = $('#fSubmit'); if (c) c.disabled = !okF(); }
+});
+frame.addEventListener('change', function(e){
+  var t = e.target;
+  if (t.dataset.mc) { S.m[t.dataset.mc] = t.checked; var b = $('#mSubmit'); if (b) b.disabled = !okM(); }
+  if (t.dataset.fc) { S.f[t.dataset.fc] = t.checked; var c = $('#fSubmit'); if (c) c.disabled = !okF(); }
+});
+$('#jump').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.jump === 'main') S.popup = true;
+  go(b.dataset.jump);
+});
+$('#dev').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; S.dev = b.dataset.dev; frame.dataset.dev = S.dev; render(true); });
+$('#ops').addEventListener('click', function(){
+  if (!S.req || S.st >= 3) return;
+  var m = OPS[S.st].toast; S.st++; S.modal = null; S.scr = 'box'; render(); toast(m, true);
+});
+$('#reset').addEventListener('click', function(){ S = init(); frame.dataset.dev = 'pc'; render(); toast('처음 상태로 초기화', true); });
+
+render();
+})();
+</script>
+</body>
+</html>

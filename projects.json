@@ -43,6 +43,22 @@
               "href": "archive/20261208-150611-worktool-request-prototype/index.html"
             }
           ]
+        },
+        {
+          "id": "20261208-152837-worktool-request-v3",
+          "label": "v3",
+          "title": "[예스폼] 워크툴 신청 서비스 MVP",
+          "desc": "검색 제거, 신청·내 워크툴함 2화면으로 축소, 예스폼 메인 이벤트 배너·신청 모달 추가",
+          "created": "2026.12.08",
+          "folder": "archive/20261208-152837-worktool-request-v3",
+          "preview": "archive/20261208-152837-worktool-request-v3/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "프로토타입",
+              "href": "archive/20261208-152837-worktool-request-v3/index.html"
+            }
+          ]
         }
       ]
     },
