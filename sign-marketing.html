@@ -191,7 +191,7 @@ function cafeCard(P,it,card){
     chip('카페 링크 유입',fmt(pc[0])+' · 결제 '+fmt(pc[1])+'건'),
     ip!=null||ic!=null?chip('기간 조회 증가',`글 ${ip==null?'-':fmt(ip)} · 덧글 대상 ${ic==null?'-':fmt(ic)}`):'',
     sc.alk?chip('덧글 유지',`${sc.al}/${sc.alk}`,sc.al<sc.alk):'',
-    cs?chip('통합검색 카페 자리',`${cs[0]}/${cs[1]} (${MD(sh.at)})`,!cs[0]):'',
+    cs?`<span class="${cs[0]?'':'warn'}" title="관리 키워드 50개를 네이버에서 검색했을 때 첫 화면 카페 영역에 뜬 글 ${cs[1]}개 중 예스폼·예스폼싸인 글 수">네이버 검색 첫 화면에 뜬 우리 카페 글<b>${cs[0]}개</b> (전체 ${cs[1]}개 중 · ${MD(sh.at)} 기준)</span>`:'',
     wait?chip('대기 덧글',fmt(wait)+'건'):''].filter(Boolean).join('');
   const N=[],goal=view==='month'?Math.round(nd(P.s,P.e)/7*10):10;
   if(sp.n<goal)N.push(it('up',`카페 글 ${sp.n}/${goal}건`));
