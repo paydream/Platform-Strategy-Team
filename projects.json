@@ -2,119 +2,13 @@
   "version": 2,
   "projects": [
     {
-      "id": "20261207-170529-1207",
-      "title": "예스폼 카테고리",
-      "team": "planning",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.07",
-      "updated": "2026.12.08",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261207-170529-1207",
-          "label": "v1",
-          "title": "예스폼 카테고리",
-          "desc": "",
-          "created": "2026.12.07",
-          "folder": "archive/20261207-170529-1207",
-          "preview": "archive/20261207-170529-1207/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261207-170529-1207/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261208-170350-1208",
-          "label": "v2",
-          "title": "예스폼 카테고리",
-          "desc": "",
-          "created": "2026.12.08",
-          "folder": "archive/20261208-170350-1208",
-          "preview": "archive/20261208-170350-1208/예스폼 전체 카테고리 G안 시안.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "예스폼 전체 카테고리 G안 시안",
-              "href": "archive/20261208-170350-1208/예스폼 전체 카테고리 G안 시안.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261208-144832-worktool-request-mvp",
-      "title": "[예스폼] 워크툴 신청 서비스 MVP",
-      "team": "planning",
-      "category": "웹 메인",
-      "desc": "예스폼 회원이 필요한 워크툴을 신청하고, 완성되면 내 워크툴함에서 받아 가는 서비스의 클릭 프로토타입. PC·모바일 전환 가능.",
-      "created": "2026.12.08",
-      "updated": "2026.12.08",
-      "hidden": true,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261208-144832-worktool-request-mvp",
-          "label": "v1",
-          "title": "[예스폼] 워크툴 신청 서비스 MVP",
-          "desc": "첫 버전: 디자인 키워드 · 톤앤매너 · 페르소나 2 · 저니맵 · 핵심 가치 · 비즈니스·사용자 GOAL · MVP 플로우 · 프로토타입(PC·모바일)",
-          "created": "2026.12.08",
-          "folder": "archive/20261208-144832-worktool-request-mvp",
-          "preview": "archive/20261208-144832-worktool-request-mvp/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "MVP 디자인 문서",
-              "href": "archive/20261208-144832-worktool-request-mvp/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261208-150611-worktool-request-prototype",
-          "label": "v2",
-          "title": "[예스폼] 워크툴 신청 서비스 MVP",
-          "desc": "프로토타입만 남김(디자인 키워드~MVP 플로우·근거 자료 제외), 신청서 필수 표시 위치·체크박스 문구 색 수정",
-          "created": "2026.12.08",
-          "folder": "archive/20261208-150611-worktool-request-prototype",
-          "preview": "archive/20261208-150611-worktool-request-prototype/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "프로토타입",
-              "href": "archive/20261208-150611-worktool-request-prototype/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261208-152837-worktool-request-v3",
-          "label": "v3",
-          "title": "[예스폼] 워크툴 신청 서비스 MVP",
-          "desc": "검색 제거, 신청·내 워크툴함 2화면으로 축소, 예스폼 메인 이벤트 배너·신청 모달 추가",
-          "created": "2026.12.08",
-          "folder": "archive/20261208-152837-worktool-request-v3",
-          "preview": "archive/20261208-152837-worktool-request-v3/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "프로토타입",
-              "href": "archive/20261208-152837-worktool-request-v3/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "20261123-173640-design",
       "title": "[예스폼] 이용요금 디자인 시안",
       "team": "design",
       "category": "웹 메인",
       "desc": "",
       "created": "2026.11.23",
-      "updated": "2026.12.07",
+      "updated": "2026.12.08",
       "hidden": false,
       "final": null,
       "versions": [
@@ -490,6 +384,129 @@
             }
           ],
           "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261208-172143-261208-pricing-v22",
+          "label": "v22",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "261208 이용요금 시안. 채택_시안01(Figma 시안 6, 프리미엄 카드 월·연 결제 토글, 등장 효과)과 시안02(채택안 복제, 등장 효과 없음, 토글 디자인 D~H 비교) 상단 탭 전환. 글꼴·이미지 자체 포함. 작업: 유영경",
+          "created": "2026.12.08",
+          "folder": "archive/20261208-172143-261208-pricing-v22",
+          "preview": "archive/20261208-172143-261208-pricing-v22/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "채택_시안01·시안02",
+              "href": "archive/20261208-172143-261208-pricing-v22/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        }
+      ]
+    },
+    {
+      "id": "20261207-170529-1207",
+      "title": "예스폼 카테고리",
+      "team": "planning",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.07",
+      "updated": "2026.12.08",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261207-170529-1207",
+          "label": "v1",
+          "title": "예스폼 카테고리",
+          "desc": "",
+          "created": "2026.12.07",
+          "folder": "archive/20261207-170529-1207",
+          "preview": "archive/20261207-170529-1207/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261207-170529-1207/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261208-170350-1208",
+          "label": "v2",
+          "title": "예스폼 카테고리",
+          "desc": "",
+          "created": "2026.12.08",
+          "folder": "archive/20261208-170350-1208",
+          "preview": "archive/20261208-170350-1208/예스폼 전체 카테고리 G안 시안.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "예스폼 전체 카테고리 G안 시안",
+              "href": "archive/20261208-170350-1208/예스폼 전체 카테고리 G안 시안.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20261208-144832-worktool-request-mvp",
+      "title": "[예스폼] 워크툴 신청 서비스 MVP",
+      "team": "planning",
+      "category": "웹 메인",
+      "desc": "예스폼 회원이 필요한 워크툴을 신청하고, 완성되면 내 워크툴함에서 받아 가는 서비스의 클릭 프로토타입. PC·모바일 전환 가능.",
+      "created": "2026.12.08",
+      "updated": "2026.12.08",
+      "hidden": true,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261208-144832-worktool-request-mvp",
+          "label": "v1",
+          "title": "[예스폼] 워크툴 신청 서비스 MVP",
+          "desc": "첫 버전: 디자인 키워드 · 톤앤매너 · 페르소나 2 · 저니맵 · 핵심 가치 · 비즈니스·사용자 GOAL · MVP 플로우 · 프로토타입(PC·모바일)",
+          "created": "2026.12.08",
+          "folder": "archive/20261208-144832-worktool-request-mvp",
+          "preview": "archive/20261208-144832-worktool-request-mvp/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "MVP 디자인 문서",
+              "href": "archive/20261208-144832-worktool-request-mvp/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261208-150611-worktool-request-prototype",
+          "label": "v2",
+          "title": "[예스폼] 워크툴 신청 서비스 MVP",
+          "desc": "프로토타입만 남김(디자인 키워드~MVP 플로우·근거 자료 제외), 신청서 필수 표시 위치·체크박스 문구 색 수정",
+          "created": "2026.12.08",
+          "folder": "archive/20261208-150611-worktool-request-prototype",
+          "preview": "archive/20261208-150611-worktool-request-prototype/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "프로토타입",
+              "href": "archive/20261208-150611-worktool-request-prototype/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261208-152837-worktool-request-v3",
+          "label": "v3",
+          "title": "[예스폼] 워크툴 신청 서비스 MVP",
+          "desc": "검색 제거, 신청·내 워크툴함 2화면으로 축소, 예스폼 메인 이벤트 배너·신청 모달 추가",
+          "created": "2026.12.08",
+          "folder": "archive/20261208-152837-worktool-request-v3",
+          "preview": "archive/20261208-152837-worktool-request-v3/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "프로토타입",
+              "href": "archive/20261208-152837-worktool-request-v3/index.html"
+            }
+          ]
         }
       ]
     },
