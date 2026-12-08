@@ -27,6 +27,22 @@
               "href": "archive/20261208-144832-worktool-request-mvp/index.html"
             }
           ]
+        },
+        {
+          "id": "20261208-150611-worktool-request-prototype",
+          "label": "v2",
+          "title": "[예스폼] 워크툴 신청 서비스 MVP",
+          "desc": "프로토타입만 남김(디자인 키워드~MVP 플로우·근거 자료 제외), 신청서 필수 표시 위치·체크박스 문구 색 수정",
+          "created": "2026.12.08",
+          "folder": "archive/20261208-150611-worktool-request-prototype",
+          "preview": "archive/20261208-150611-worktool-request-prototype/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "프로토타입",
+              "href": "archive/20261208-150611-worktool-request-prototype/index.html"
+            }
+          ]
         }
       ]
     },
