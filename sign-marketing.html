@@ -111,7 +111,8 @@ const mon=s=>day(s,-((new Date(s+'T00:00:00Z').getUTCDay()+6)%7));
 function periods(){
   const E=M.end,out=[];
   if(view==='day'){for(let i=0;i<7;i++){const d=day(E,-i);out.push({k:d,s:d,e:d,label:`${MD(d)} (${wd(d)})`,ps:day(d,-7),pe:day(d,-7),cmp:'지난주 같은 요일'});}}
-  else if(view==='week'){const m0=mon(E);for(let i=0;i<6;i++){const s=day(m0,-7*i),full=day(s,6),e=i?full:E;out.push({k:s,s,e,label:i?`${MD(s)} ~ ${MD(full)}`:`이번 주 ${MD(s)} ~`,ps:day(s,-7),pe:day(e,-7),cmp:i||e===full?'지난주':'지난주 같은 기간',wk:s});}}
+  /* 주간 = 매주 월요일(W) 기준 이전 7일(W-7 ~ W-1, 월~일) 완결 데이터. 액션 플랜은 W 주에 저장 */
+  else if(view==='week'){const w0=mon(day(E,1));for(let i=0;i<6;i++){const w=day(w0,-7*i),s=day(w,-7),e=day(w,-1);out.push({k:w,s,e,label:`${MD(w)}(월) · ${MD(s)} ~ ${MD(e)}`,ps:day(s,-7),pe:day(e,-7),cmp:'지난주',wk:w});}}
   else{let y=+E.slice(0,4),mo=+E.slice(5,7);for(let i=0;i<4;i++){const ym=`${y}-${String(mo).padStart(2,'0')}`;const s=ym+'-01';if(s<'2026-08-01')break;const last=new Date(Date.UTC(y,mo,0)).toISOString().slice(0,10);const e=last<E?last:E;const py=mo===1?y-1:y,pm=mo===1?12:mo-1,pym=`${py}-${String(pm).padStart(2,'0')}`;out.push({k:ym,s,e,label:`${mo}월`+(e<last?` (~${+e.slice(8)}일)`:''),ps:pym+'-01',pe:new Date(Date.UTC(py,pm,0)).toISOString().slice(0,10),cmp:'전월 일평균',avg:true,noPrev:pym+'-01'<'2026-08-01'});mo--;if(!mo){mo=12;y--;}}}
   return out;
 }
