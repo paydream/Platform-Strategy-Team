@@ -2,6 +2,51 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261207-170529-1207",
+      "title": "예스폼 카테고리",
+      "team": "planning",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.07",
+      "updated": "2026.12.08",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261207-170529-1207",
+          "label": "v1",
+          "title": "예스폼 카테고리",
+          "desc": "",
+          "created": "2026.12.07",
+          "folder": "archive/20261207-170529-1207",
+          "preview": "archive/20261207-170529-1207/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261207-170529-1207/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261208-170350-1208",
+          "label": "v2",
+          "title": "예스폼 카테고리",
+          "desc": "",
+          "created": "2026.12.08",
+          "folder": "archive/20261208-170350-1208",
+          "preview": "archive/20261208-170350-1208/예스폼 전체 카테고리 G안 시안.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "예스폼 전체 카테고리 G안 시안",
+              "href": "archive/20261208-170350-1208/예스폼 전체 카테고리 G안 시안.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261208-144832-worktool-request-mvp",
       "title": "[예스폼] 워크툴 신청 서비스 MVP",
       "team": "planning",
@@ -472,35 +517,6 @@
             {
               "label": "시안 01·02",
               "href": "archive/20261207-171311-membership-pay/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261207-170529-1207",
-      "title": "예스폼 카테고리",
-      "team": "planning",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.07",
-      "updated": "2026.12.07",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261207-170529-1207",
-          "label": "v1",
-          "title": "예스폼 카테고리",
-          "desc": "",
-          "created": "2026.12.07",
-          "folder": "archive/20261207-170529-1207",
-          "preview": "archive/20261207-170529-1207/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261207-170529-1207/index.html"
             }
           ]
         }
