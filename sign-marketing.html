@@ -46,11 +46,20 @@ footer{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:13px;color
 .todo ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.todo li{font-size:14px;line-height:1.5;display:flex;gap:8px;align-items:baseline}.todo li .k{flex:none;font-size:11px;font-weight:600;border-radius:6px;padding:1px 7px}.todo .none{color:var(--faint);font-size:13px}
 .ch .bar{max-width:260px}
 @media(max-width:820px){.ch .chb{grid-template-columns:1fr}.ch .todo{border-left:0;border-top:1px solid var(--line)}.ch .chh .meet{margin-left:0}th,td{padding:8px}}
+/* 주간 액션 플랜 메모 (2026-12-08 사용자 요청: 매주 월요일 기준 지표 + 주마다 최상단 액션 플랜 메모) */
+.plan{margin-top:12px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:14px 18px}
+.plan .ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.plan .ph b{font-size:15px}.plan .ph .wk{font-size:13px;color:var(--sub)}
+.plan .ph .st{margin-left:auto;font-size:12px;color:var(--faint)}.plan .ph .st.dirty{color:#c27c00}
+.plan .ph button{font-size:12.5px;font-weight:600;border:0;border-radius:7px;padding:5px 12px;background:var(--c);color:#fff}.plan .ph button:disabled{opacity:.45;cursor:default}
+.plan textarea{display:block;width:100%;min-height:84px;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:14px/1.65 inherit;font-family:inherit;color:var(--text);resize:vertical;background:#fcfcfd}
+.plan textarea:focus{outline:none;border-color:var(--c);background:#fff}
+.plan details{margin-top:8px;font-size:13px;color:var(--sub)}.plan summary{cursor:pointer}.plan details div{white-space:pre-wrap;margin-top:6px;padding:8px 12px;background:#f6f7f9;border-radius:8px;color:#4e5968;line-height:1.6}
 </style><main>
 <div class="top"><div class="tabs" role="tablist"><button role="tab" data-t="perf" aria-selected="true">광고 성과 · 진행 제안</button><button role="tab" data-t="ops" aria-selected="false">실무 상세</button></div><div class="seg" role="group" aria-label="보기"><button data-v="day">데일리</button><button data-v="week">주간</button><button data-v="month">월간</button></div></div>
 <div id="fail" role="status"></div>
 <section id="report" hidden>
 <div class="chips" id="chips" role="group" aria-label="기간 선택"></div>
+<div class="plan" id="plan" hidden><div class="ph"><b>액션 플랜</b><span class="wk" id="planWk"></span><span class="st" id="planSt"></span><button id="planSave" disabled>저장</button></div><textarea id="planTx" placeholder="이번 주 액션 플랜 (한 줄에 하나)"></textarea><details id="planPrev" hidden><summary>지난주 액션 플랜</summary><div id="planPrevTx"></div></details></div>
 <div class="meta"><div><span class="date" id="date"></span><span class="cmp" id="cmp"></span></div><div class="reload"><span class="upd" id="upd"></span><button id="reload">최신 데이터 불러오기</button></div></div>
 <div id="notice" class="alert" hidden></div>
 <div class="headline" id="hl"></div>
@@ -98,10 +107,11 @@ function model(D){
 const sumDays=(days,s,e,len)=>{const t=Array(len).fill(0);if(!days)return t;for(const [d,a] of Object.entries(days))if(d>=s&&d<=e)a.forEach((v,i)=>t[i]+=v);return t};
 const covered=(c,s,e)=>!!(c.end&&c.start<=s&&c.end>=e);
 
+const mon=s=>day(s,-((new Date(s+'T00:00:00Z').getUTCDay()+6)%7));
 function periods(){
   const E=M.end,out=[];
   if(view==='day'){for(let i=0;i<7;i++){const d=day(E,-i);out.push({k:d,s:d,e:d,label:`${MD(d)} (${wd(d)})`,ps:day(d,-7),pe:day(d,-7),cmp:'지난주 같은 요일'});}}
-  else if(view==='week'){for(let i=0;i<4;i++){const e=day(E,-7*i),s=day(e,-6);out.push({k:e,s,e,label:i?`${MD(s)} ~ ${MD(e)}`:`최근 7일`,ps:day(s,-7),pe:day(s,-1),cmp:'이전 7일'});}}
+  else if(view==='week'){const m0=mon(E);for(let i=0;i<6;i++){const s=day(m0,-7*i),full=day(s,6),e=i?full:E;out.push({k:s,s,e,label:i?`${MD(s)} ~ ${MD(full)}`:`이번 주 ${MD(s)} ~`,ps:day(s,-7),pe:day(e,-7),cmp:i||e===full?'지난주':'지난주 같은 기간',wk:s});}}
   else{let y=+E.slice(0,4),mo=+E.slice(5,7);for(let i=0;i<4;i++){const ym=`${y}-${String(mo).padStart(2,'0')}`;const s=ym+'-01';if(s<'2026-08-01')break;const last=new Date(Date.UTC(y,mo,0)).toISOString().slice(0,10);const e=last<E?last:E;const py=mo===1?y-1:y,pm=mo===1?12:mo-1,pym=`${py}-${String(pm).padStart(2,'0')}`;out.push({k:ym,s,e,label:`${mo}월`+(e<last?` (~${+e.slice(8)}일)`:''),ps:pym+'-01',pe:new Date(Date.UTC(py,pm,0)).toISOString().slice(0,10),cmp:'전월 일평균',avg:true,noPrev:pym+'-01'<'2026-08-01'});mo--;if(!mo){mo=12;y--;}}}
   return out;
 }
@@ -205,7 +215,7 @@ function paint(){
   $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{key=b.dataset.k;save();paint();});
   $('date').textContent=P.s===P.e?`${MD(P.s)} (${wd(P.s)})`:`${MD(P.s)} ~ ${MD(P.e)}`;
   $('cmp').textContent=P.noPrev?'':`${P.cmp} 대비`;
-  table(P);trend(P);chCards(P);
+  table(P);trend(P);chCards(P);planShow(P);
   post();
 }
 function rowData(k,P){const c=M.ch[k];return {k,ok:covered(c,P.s,P.e),okP:covered(c,P.ps,P.pe),cur:sumDays(c.days,P.s,P.e,4),prev:sumDays(c.days,P.ps,P.pe,4),pay:sumDays(M.pay[k],P.s,P.e,2)};}
@@ -269,7 +279,29 @@ function suggest(P){
   $('sug').innerHTML=out.join('');
 }
 
-function save(){history.replaceState(null,'',`#v=${view}&k=${key||''}`);}
+/* 주간 액션 플랜: /api/stats?notes=sign 의 'mkt-<그 주 월요일>' 키에 memo 로 저장 */
+let NOTES=null,planWk=null,planBase='';
+const nk=w=>'mkt-'+w;
+async function loadNotes(){try{const r=await fetch('/api/stats?notes=sign',{cache:'no-store'});if(r.ok)NOTES=(await r.json()).months||{};}catch{}if(NOTES&&M)paint();}
+const at2=s=>{if(!s)return '';const u=new Date(new Date(s).getTime()+9*36e5);return `${u.getUTCMonth()+1}.${u.getUTCDate()} ${String(u.getUTCHours()).padStart(2,'0')}:${String(u.getUTCMinutes()).padStart(2,'0')} 저장`;};
+function planShow(P){
+  const box=$('plan');if(view!=='week'||!P.wk){box.hidden=true;planWk=null;return;}
+  box.hidden=false;const tx=$('planTx');
+  if(planWk!==P.wk||tx.value===planBase){planWk=P.wk;const n=(NOTES||{})[nk(P.wk)]||{};planBase=n.memo||'';tx.value=planBase;$('planSt').textContent=NOTES?at2(n.memo?n.at:''):'불러오는 중…';$('planSt').className='st';fit();}
+  $('planWk').textContent=`${MD(P.wk)}(월) ~ ${MD(day(P.wk,6))}(일)`;
+  const pv=((NOTES||{})[nk(day(P.wk,-7))]||{}).memo||'';$('planPrev').hidden=!pv;$('planPrevTx').textContent=pv;
+  $('planSave').disabled=tx.value===planBase;
+}
+function fit(){const t=$('planTx');t.style.height='auto';t.style.height=Math.max(84,t.scrollHeight+2)+'px';post();}
+$('planTx').addEventListener('input',()=>{const d=$('planTx').value!==planBase;$('planSave').disabled=!d;$('planSt').textContent=d?'저장 안 됨':'';$('planSt').className='st'+(d?' dirty':'');fit();});
+$('planTx').addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();savePlan();}});
+async function savePlan(){const w=planWk,b=$('planSave'),v=$('planTx').value;if(!w||v===planBase)return;b.disabled=true;$('planSt').textContent='저장 중…';
+  try{const r=await fetch('/api/stats?notes=sign',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({m:nk(w),memo:v})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'저장 실패');
+    NOTES=j.months||NOTES;if(w===planWk){planBase=v;$('planSt').textContent=at2((NOTES[nk(w)]||{}).at);$('planSt').className='st';}}
+  catch(e){$('planSt').textContent=e.message||'저장 실패';$('planSt').className='st dirty';b.disabled=false;}}
+$('planSave').onclick=savePlan;
+addEventListener('beforeunload',e=>{if(planWk&&$('planTx').value!==planBase){e.preventDefault();e.returnValue='';}});
+function save(){try{history.replaceState(null,'',`#v=${view}&k=${key||''}`);}catch{}}
 function readHash(){const h=new URLSearchParams(location.hash.slice(1));if(['day','week','month'].includes(h.get('v')))view=h.get('v');key=h.get('k')||null;}
 function post(){try{if(window.parent!==window)parent.postMessage({type:'auto-h',h:document.documentElement.scrollHeight},location.origin);}catch{}}
 function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));const ops=t==='ops';$('ops').hidden=!ops;$('report').hidden=ops||!M;document.querySelector('.seg').style.visibility=ops?'hidden':'';if(ops&&!$('opsFrame').getAttribute('src'))$('opsFrame').src='stats.html?mode=mkt';post();}
@@ -282,6 +314,6 @@ async function load(){const b=$('reload');b.disabled=true;b.textContent='불러�
   M=model(D);const u=new Date(new Date(D.updatedAt||Date.now()).getTime()+9*36e5);$('upd').textContent=`데이터 ~${MD(D.range.end)} · 갱신 ${u.getUTCMonth()+1}.${u.getUTCDate()} ${String(u.getUTCHours()).padStart(2,'0')}:${String(u.getUTCMinutes()).padStart(2,'0')}`;
   if(!key)readHash();$('fail').textContent='';$('report').hidden=tab==='ops';paint();}
   catch(e){$('fail').textContent='지표를 읽지 못했어요. 아카이브에 로그인한 뒤 「최신 데이터 불러오기」를 눌러 주세요.';$('report').hidden=false;}finally{b.disabled=false;b.textContent='최신 데이터 불러오기'}}
-$('reload').onclick=load;load();
+$('reload').onclick=load;load();loadNotes();
 if(window.parent!==window)new ResizeObserver(post).observe(document.querySelector('main'));
 </script></html>
