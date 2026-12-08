@@ -2,6 +2,35 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261208-144832-worktool-request-mvp",
+      "title": "[예스폼] 워크툴 신청 서비스 MVP",
+      "team": "planning",
+      "category": "웹 메인",
+      "desc": "예스폼 회원이 필요한 워크툴을 신청하고, 완성되면 내 워크툴함에서 받아 가는 서비스의 MVP 디자인 문서. 디자인 키워드부터 클릭 프로토타입까지 8단계.",
+      "created": "2026.12.08",
+      "updated": "2026.12.08",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261208-144832-worktool-request-mvp",
+          "label": "v1",
+          "title": "[예스폼] 워크툴 신청 서비스 MVP",
+          "desc": "첫 버전: 디자인 키워드 · 톤앤매너 · 페르소나 2 · 저니맵 · 핵심 가치 · 비즈니스·사용자 GOAL · MVP 플로우 · 프로토타입(PC·모바일)",
+          "created": "2026.12.08",
+          "folder": "archive/20261208-144832-worktool-request-mvp",
+          "preview": "archive/20261208-144832-worktool-request-mvp/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "MVP 디자인 문서",
+              "href": "archive/20261208-144832-worktool-request-mvp/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261123-173640-design",
       "title": "[예스폼] 이용요금 디자인 시안",
       "team": "design",
