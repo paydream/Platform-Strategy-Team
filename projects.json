@@ -2,6 +2,35 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261209-175826-mypage-home",
+      "title": "[예스폼] 마이페이지_첫화면",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "마이페이지 첫 화면 시안 3종 · 상단 바에서 시안01~03과 회원 상태(연 결제·월 결제·해지 예정·중도 해지·무료 회원) 전환",
+      "created": "2026.12.09",
+      "updated": "2026.12.09",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261209-175826-mypage-home",
+          "label": "v1",
+          "title": "[예스폼] 마이페이지_첫화면",
+          "desc": "마이페이지 첫 화면 시안01~03 첫 등록 (유영경)",
+          "created": "2026.12.09",
+          "folder": "archive/20261209-175826-mypage-home",
+          "preview": "archive/20261209-175826-mypage-home/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01·02·03",
+              "href": "archive/20261209-175826-mypage-home/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261207-170529-1207",
       "title": "예스폼 카테고리",
       "team": "planning",

@@ -1,0 +1,159 @@
+/* ==========================================================================
+   예스폼 마이페이지 첫 화면 — 시안용 (2026-12-08)
+   · 화면 모양은 사이트 CSS 그대로 — 이 파일은 시안 규칙만 (정기결제 관리 · 쿠폰함 시안과 같음)
+   ========================================================================== */
+
+/* 헤더 고정 (실제 사이트는 sticky — 시안 규칙: 맨 위 고정) · 높이 111 */
+.headerWrap{position:fixed !important;top:0;left:0;right:0;z-index:1000;background:#fff}
+body{padding-top:111px}
+html{scroll-padding-top:111px}
+
+/* 헤더 "카테고리" — 시안에서는 눌러도 · 마우스를 올려도 메뉴가 열리지 않게 */
+.headerWrap .gnb_list-wrap,.headerWrap .gnb_list-wrap-bg{display:none !important}
+.headerWrap .gnb .header__subLogo{pointer-events:none;cursor:default}
+
+/* ---------- 위 요약 박스 — 4묶음 (12-09 요청 · 참고 이미지 바탕 · 시안에 없어 새로 정함) ----------
+   박스: 바탕 #F6F6F6 · 둥글기 10 · 안쪽 32
+   윗줄: ① 나 (왼쪽) | 세로선 1 #EAEAEA | ② 결제 (오른쪽 320 · 선과 32)
+     ① 이름 15 SemiBold #000 → (12) 요금제 24 / 32 Bold #E12B5F (무료 회원 #666) + 칩 (높이 24 · 12 SemiBold · 흰 바탕 · 선 #EAEAEA · #666 / 해지 예정 #FCEBF0 · #DA034A)
+     ② 이름 13 / 18 #666 → (4) 값 20 / 28 Bold #000 → (4) 작은 글 13 / 18 #929292 · 오른쪽 "멤버십 관리 ›" 14 SemiBold #0472E3 (값 줄과 가운데)
+   아랫줄 (위 24): ③ 이번 달 남은 혜택 | ④ 보유 — 반반 · 사이 24 · 묶음 이름 13 / 18 SemiBold #666 (아래 8)
+     카드 2개씩 · 사이 12 · 높이 64 · 흰 바탕 · 선 1 #EAEAEA · 둥글기 10 · 좌우 16
+     아이콘 32 (둥글기 8 · #E2F2FF · 글자 #0472E3 13 Bold — 한 가지 색) · 사이 12 · 서비스 12 / 16 #929292 + 기능 15 / 20 SemiBold #000 · 오른쪽 값 18 Bold #000 + 단위 13 #929292 */
+/* 시안01 (12-09 요청: Figma 심현지 38:16665) — 흰 박스 + 선 #EAEAEA · 안쪽 32 · 둥글기 10 · 위 이름 · 요금제 / 40 / 아래 줄 4칸 같은 폭 (결제 | 카드 3) · 칸 사이 세로선 높이 100 */
+.mh-sum{display:flex;flex-direction:column;gap:40px;box-sizing:border-box;padding:32px;border:1px solid #EAEAEA;border-radius:10px;background:#FFFFFF}
+.mh-sum p{margin:0}
+.mh-row{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr) 1px minmax(0,1fr) 1px minmax(0,1fr);align-items:stretch}   /* 4칸 같은 폭 (Figma fill) + 세로선 3 · 12-09: 네 칸 내용 위아래 줄을 같게 */
+.mh-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:20px;min-width:0;box-sizing:border-box;padding:16px 0}   /* 카드와 같은 위아래 16 → 내용 위 · 아래 줄이 카드와 같음 */
+.mh-me{display:flex;flex-direction:column;gap:4px}
+.mh-name{font-size:16px;line-height:26px;font-weight:600;color:#444;white-space:nowrap}
+.mh-plan{display:flex;align-items:center;gap:8px}
+.mh-plan__name{font-size:30px;line-height:42px;font-weight:600;color:#000;white-space:nowrap}
+.mh-plan__name--free{color:#666}
+.mh-pay__in{display:flex;flex-direction:column;gap:6px}
+.mh-k{font-size:12px;line-height:16px;font-weight:500;color:#929292}   /* 12-09: "다음 결제일"을 카드 서비스 이름(예스폼싸인)과 같은 12 / 16 Medium #929292 */
+.mh-v{margin-top:-4px !important;font-size:16px;line-height:26px;font-weight:600;color:#000;white-space:nowrap}   /* 이름 · 값 사이 2 · 아래 줄과 6 */
+.mh-s{display:flex;align-items:center;gap:2px;height:20px;font-size:14px;line-height:20px;font-weight:500;color:#929292;white-space:nowrap}
+.mh-s em{font-style:normal;color:#929292}   /* 12-09: "1개월 이용중"도 "매년 자동 결제"와 같은 회색 */
+.mh-dot{position:relative;flex:none;width:9px;height:9px}
+.mh-dot::before{content:"";position:absolute;left:3px;top:3px;width:3px;height:3px;border-radius:50%;background:#D0D4D7}
+.mh-btn{display:inline-flex;align-items:center;font-size:15px;line-height:1;font-weight:500;color:#0472E3;white-space:nowrap;text-decoration:none}   /* Figma button_text — 15 Medium #0472E3 + Icon/thin/right 20 · 행간 100% */
+.mh-btn__ic{display:block;flex:none;width:20px;height:20px}
+.mh-cards{display:contents}
+.mh-sep{width:1px;margin:16px 0;background:#EAEAEA}   /* 12-09: 세로선 길이 = 칸 내용 높이 (위아래 줄 맞춤) */
+.mh-card{display:flex;align-items:stretch;justify-content:space-between;gap:8px;align-self:stretch;min-width:0;box-sizing:border-box;padding:16px 24px}   /* 선 · 바탕 없음 · 카드 3칸 높이 같게 */
+.mh-card__main{display:flex;align-items:stretch;gap:12px;min-width:0}
+.mh-card__txt{display:flex;flex-direction:column;gap:16px;min-width:0}
+.mh-card__logo{display:block;flex:none;width:18px;height:18px}
+.mh-card__logo--stamp{box-sizing:border-box;padding:2px}   /* 도장은 동그라미라 커 보여서 14 */
+.mh-card__t{display:flex;flex-direction:column}
+.mh-card__t small{font-size:12px;line-height:16px;font-weight:500;color:#929292;white-space:nowrap}
+.mh-card__t b{font-size:15px;line-height:24px;font-weight:600;color:#000;word-break:keep-all}   /* 칸이 좁으면 두 줄 (칩을 빼서 1280 에서도 한 줄) */
+.mh-card__v{display:flex;align-items:flex-end;gap:2px;margin-top:auto !important;white-space:nowrap}   /* 이름이 두 줄이 돼도(1280) 숫자 줄은 세 칸이 같은 높이 */
+.mh-card__v b{font-size:30px;line-height:42px;font-weight:600;color:#000}
+.mh-card__v span{padding-bottom:6px;font-size:13px;line-height:18px;font-weight:500;color:#929292}
+.mh-card__go{align-self:flex-end;display:flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;margin-bottom:5px;border-radius:50%;background:#F6F6F6;color:#666}   /* 12-09: ↗ 20 (선 1.2 · #666) 뒤 아주 연한 회색 동그라미 32 #F6F6F6 · 숫자 줄과 세로 가운데 */
+.mh-card__go svg{display:block;width:20px;height:20px}
+.mh-chip{display:inline-flex;align-items:center;box-sizing:border-box;height:24px;padding:0 8px;border:1px solid #EAEAEA;border-radius:5px;background:#FFFFFF;font-size:12px;line-height:1;font-weight:600;color:#666;white-space:nowrap}
+.mh-chip--due{border-color:#FCEBF0;background:#FCEBF0;color:#DA034A}
+.mh-ic{display:flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;border-radius:8px;background:#E2F2FF;font-size:13px;line-height:1;font-weight:700;color:#0472E3}
+
+/* 상태마다 보이는 것 (data-in 에 적힌 상태에서만 보임 · 없으면 연 결제) */
+html:not([data-st]) .mh-sum [data-in]:not([data-in~="year"]),
+html:not([data-st]) .mh2 [data-in]:not([data-in~="year"]),
+html[data-st="year"] .mh-sum [data-in]:not([data-in~="year"]),
+html[data-st="year"] .mh2 [data-in]:not([data-in~="year"]),
+html[data-st="month"] .mh-sum [data-in]:not([data-in~="month"]),
+html[data-st="month"] .mh2 [data-in]:not([data-in~="month"]),
+html[data-st="cancel"] .mh-sum [data-in]:not([data-in~="cancel"]),
+html[data-st="cancel"] .mh2 [data-in]:not([data-in~="cancel"]),
+html[data-st="early"] .mh-sum [data-in]:not([data-in~="early"]),
+html[data-st="early"] .mh2 [data-in]:not([data-in~="early"]),
+html[data-st="free"] .mh-sum [data-in]:not([data-in~="free"]),
+html[data-st="free"] .mh2 [data-in]:not([data-in~="free"]){display:none !important}
+
+/* ---------- 시안02 — 위 요약 박스 (12-09 요청 · 참고 이미지: 카카오페이 페이포인트 카드 방식 · 시안에 없어 새로 정함) ----------
+   박스: 흰 바탕 · 선 1 #EAEAEA · 둥글기 10 · 안쪽 32 (12-09 요청: 면 → 선)
+   윗줄: "김하늘 님의 멤버십" 18 / 26 SemiBold #929292 → (4) "프리미엄" 28 / 36 Bold #000 + 칩 (시안01 칩) | 오른쪽 둥근 버튼 높이 36 · 좌우 16 · 둥글기 18 · #0472E3 · 15 SemiBold 흰 글자
+   결제 일정 한 줄 ("프리미엄 연 결제" 아래 8 · 12-09 요청): 달력 아이콘 20 #929292 · 사이 8 · 15 / 22 #666 · 날짜 Bold #000 · 윗줄 아래 가는 선 1 #EAEAEA (위아래 20)
+   카드 3개 (위 20 · 사이 16 · 12-09 요청: 어두운 카드 2개 → 회색 카드 3개 예스폼싸인 · 예스폼 · 씽크존) — 아래 카드 줄 주석 참고
+   바로가기 3개 (위 24): 같은 폭 · 사이 세로선 1 #EAEAEA (위아래 8 띄움) · 아이콘 28 #444 → (8) 14 / 20 Medium #444 · 쿠폰함 개수 뱃지 18 원 #DA034A 흰 글자 12 Bold */
+.mh2{display:none}
+html[data-sian="2"] .mh-sum,html[data-sian="3"] .mh-sum{display:none}
+html[data-sian="2"] .mh2,html[data-sian="3"] .mh2{display:block;box-sizing:border-box;padding:32px;border:1px solid #EAEAEA;border-radius:10px;background:#FFFFFF}   /* 12-09 요청: 면 → 선 (흰 바탕 · 선 #EAEAEA) */
+.mh2 p{margin:0}
+.mh2-top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:20px}   /* 12-09: 카드 위 가는 선 삭제 */
+.mh2-me{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mh2-k{font-size:18px;line-height:26px;font-weight:600;color:#929292}
+.mh2-v{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mh2-v b{font-size:28px;line-height:36px;font-weight:700;color:#000}
+.mh2-v b.mh2-v--free{color:#666}
+.mh2-v__link{display:inline-flex;align-items:center;gap:0;color:#000;text-decoration:none}   /* 12-09: 요금제 이름 + 회색 꺽쇠 (멤버십 관리 버튼 대신 · 누르는 자리) */
+.mh2-v__link .mh2-v__arr{display:block;flex:none;width:32px;height:32px;margin-left:-2px;color:#929292}   /* 12-09: 글자 끝 → 꺽쇠 선 눈으로 12px (꺽쇠 칸 안쪽 빈자리 약 12 를 2 당겨 맞춤) */   /* 12-09: 24 → 32 · 굵기는 24 때와 같은 1.5px (사이트 Keyboard_arrow_right 모양을 선으로 다시 그림 · 선 44.7 = 59.6 × 24/32) */
+.mh2-pill{display:inline-flex;align-items:center;flex:none;height:36px;padding:0 16px;border-radius:18px;background:#0472E3;font-size:15px;line-height:1;font-weight:600;color:#FFFFFF;white-space:nowrap;text-decoration:none}
+.mh2-pay{display:flex;align-items:center;gap:8px;margin-top:4px !important;font-size:15px;line-height:22px;font-weight:500;color:#666}   /* 12-09 요청: "프리미엄 연 결제" 바로 아래 (값과 사이 8) */
+.mh2-pay .gicon{flex:none;width:20px;height:20px;color:#929292}
+.mh2-pay b{font-weight:700;color:#000}
+.mh2-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+/* 카드 3개 — 예스폼싸인 · 예스폼 · 씽크존 (12-09 요청 · 참고 이미지 카드 방식): 바탕 #F6F6F6 · 둥글기 10 · 안쪽 20 · 세로로 — 아이콘 32 (시안01 아이콘) → (12) 서비스 13 / 18 #929292 → (2) 기능 16 / 24 SemiBold #000 → (8) 값 28 / 36 Bold #000 + 단위 14 #929292 */
+.mh2-card{display:flex;flex-direction:column;align-items:flex-start;box-sizing:border-box;padding:20px;border-radius:10px;background:#F6F6F6;color:#000;text-decoration:none}
+.mh2-card small{margin-top:12px;font-size:13px;line-height:18px;font-weight:500;color:#929292;white-space:nowrap}
+.mh2-card b{margin-top:2px;font-size:16px;line-height:24px;font-weight:600;color:#000;white-space:nowrap}
+.mh2-card__v{margin-top:8px;font-size:14px;line-height:36px;font-weight:500;color:#929292;white-space:nowrap}
+.mh2-card__v strong{font-size:28px;font-weight:700;color:#000}
+/* 12-09: 카드 배치 KREAM 카드 참고 (면 #F6F6F6 · 둥글기 10 · 안쪽 20 그대로) — 윗줄: 서비스 이름 왼쪽 · ↗ 원 오른쪽 / 기능 이름 · 값 / 왼쪽 아래 큰 아이콘 */
+.mh2-card .mh2-card__top{display:flex;align-items:center;justify-content:space-between;align-self:stretch;height:32px}
+.mh2-card .mh2-card__top small{margin-top:0}
+.mh2-card .mh2-card__top + b{margin-top:16px}
+.mh2-card__go{display:flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;border-radius:50%;background:#000000;color:#FFFFFF}
+.mh2-card__go svg{display:block;width:20.8px;height:20.8px}   /* 12-09: 16 → 1.3배 20.8 · 선 굵기 1.5px (viewBox 16 기준 1.154 = 1.5 × 16 / 20.8) */
+/* 12-09: 카드 바탕 — 로고 색을 흰색에 섞은 세로 그라데이션 (위 6% → 아래 18%) · 예스폼싸인 #618FFF · 온라인 도장 #E0353A · 씽크존 #5C7CBD */
+.mh2-card.mh2-card--sign{background:linear-gradient(180deg,#F6F8FF 0%,#E3EBFF 100%)}
+.mh2-card.mh2-card--stamp{background:linear-gradient(180deg,#FFF8F8 0%,#FFE3E4 100%)}   /* 12-09: 더 맑게 — 회색기 뺌 (빨강 R 255 유지 · 채도만 낮춤) */
+.mh2-card.mh2-card--zone{background:linear-gradient(180deg,#F5F7FB 0%,#E2E7F3 100%)}
+.mh2-card .mh2-card__ic{display:block;flex:none;align-self:flex-end;width:64px;height:64px;margin-top:24px}
+.mh2-card.mh2-card--stamp .mh2-card__ic{box-sizing:border-box;padding:6px}   /* 12-09: 도장(동그라미)이 기울어진 네모 로고보다 커 보여서 52 로 줄임 · 칸은 64 그대로라 가운데 · 오른쪽 · 아래 줄이 다른 로고와 같음 */   /* 12-09: 오른쪽 아래로 이동 (↗ 원과 같은 오른쪽 줄) · 글자 아이콘(싸 · 도 · 씽) 대신 서비스 로고 그림 64 — images/ic-yesformsign.svg · ic-stamp.png · ic-thinkzone.svg */
+/* 시안02 박스 위 여백 0 — 왼쪽 "마이페이지" 제목과 같은 높이에서 시작 (12-09 요청 · 사이트 article.contents 위 80 이 숨긴 시안01 박스 뒤라서 붙어 있었음) */
+html[data-sian="2"] .layout-myPage .rightWrap .container article.contents.mh2,html[data-sian="3"] .layout-myPage .rightWrap .container article.contents.mh2{margin-top:0}
+
+/* 시안03 (12-09 요청) — 위쪽은 시안02 와 같고 카드만 진행 막대 카드 (참고: Tasks Done 카드)
+   로고 40 · 기능 이름 14 #666 · 값 (28 Bold + 단위 14 #929292) · 막대 높이 8 (로고 색 · 바탕은 로고 색 16%) + 오른쪽 % 13 #666 */
+.mh3-cards{display:none}
+html[data-sian="3"] .mh2 .mh2-cards{display:none}
+html[data-sian="3"] .mh3-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.mh3-card{display:flex;flex-direction:column;align-items:flex-start;box-sizing:border-box;padding:20px;border:0;border-radius:10px;background:#F8F8F8}   /* 12-09: 선 없이 아주 연한 회색 면 #F8F8F8 (카드 위 가는 선은 다시 삭제) */   /* 12-09: 카드 바탕 #F8F8F8 → 흰색 */
+/* 12-09: 카드 오른쪽 위 [바로가기 >] 파랑 글자 버튼 — 아이콘 네모와 세로 가운데 · 14 SemiBold #0472E3 · 행간 100% · 꺽쇠 16 */
+.mh3-card .mh3-card__head{display:flex;align-items:center;justify-content:space-between;gap:8px;align-self:stretch}   /* 12-09: 아이콘 없앤 만큼 카드 줄임 — 윗줄 대신 기능 이름 줄 오른쪽에 [바로가기 ›] */
+.mh3-card .mh3-card__go{display:inline-flex;align-items:center;font-size:13px;line-height:1;font-weight:400;color:#666;white-space:nowrap;text-decoration:none}
+.mh3-card .mh3-card__go .gicon{display:block;flex:none;width:16px;height:16px;color:#666}   /* 12-09: [바로가기] 파랑 → #666 (숫자 · 막대가 먼저 보이게) */   /* 12-09: 아이콘 네모 바탕 연한 회색으로 통일 */
+.mh2 .mh3-card .mh3-card__k{margin-top:0;font-size:14px;line-height:20px;font-weight:500;color:#666;white-space:nowrap}
+.mh2 .mh3-card .mh3-card__v{margin-top:4px;font-size:14px;line-height:36px;font-weight:500;color:#929292;white-space:nowrap}   /* 12-09: 보조 정보(/ 100건 · %) 더 연한 회색 #666 → #929292 */
+.mh3-card__v strong{font-size:28px;font-weight:700;color:#000}
+.mh3-card__bar{display:flex;align-items:center;gap:12px;align-self:stretch;margin-top:12px}
+.mh3-card__track{position:relative;flex:1;height:8px;border-radius:4px;overflow:hidden;background:#EAEAEA}   /* 12-09: 막대 빈 부분 연한 회색 #EAEAEA 로 통일 */
+.mh3-card__track i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.mh3-card__pct{flex:none;font-size:13px;line-height:20px;font-weight:500;color:#929292}
+.mh3-card--sign .mh3-card__track i{background:#0472E3}   /* 12-09: 브랜드 파랑 */
+.mh3-card--stamp .mh3-card__track i{background:#0472E3}   /* 12-09: 막대는 모두 브랜드 파랑으로 같게 */
+.mh3-card--zone .mh3-card__track i{background:#5C7CBD}
+/* 12-09: 시안03 윗부분 — 참고 이미지(총 결제금액 · 분할 결제) 방식
+   왼쪽: 회색 이름 → 큰 요금제 이름 (꺽쇠 없음) / 오른쪽: 연파랑 버튼 [요금제 보기] (무료 회원은 [프리미엄 전환]) — 위 두 줄과 세로 가운데
+   아래 줄: 연파랑 동그라미 28 안 달력 16 + 결제 일정 (요금제 이름과 사이 20) */
+.mh3-planbtn{display:none}
+html[data-sian="3"] .mh2-v .mh2-v__arr{display:none}
+html[data-sian="3"] .mh2 .mh2-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;align-items:center}
+html[data-sian="3"] .mh2 .mh2-me{display:contents}
+html[data-sian="3"] .mh2 .mh2-k{grid-column:1;grid-row:1;margin-bottom:2px}   /* 이름 줄 칸이 버튼 40 이라 요금제 이름이 2 내려감 → 2 + 2 = 4 그대로 */
+html[data-sian="3"] .mh2 .mh2-v{grid-column:1;grid-row:2}
+html[data-sian="3"] .mh2 .mh2-pay{grid-column:1 / -1;grid-row:3;margin-top:18px !important}   /* 2 + 18 = 요금제 이름과 20 그대로 */
+html[data-sian="3"] .mh2 .mh2-pay .gicon{display:none}   /* 12-09: 시안03 달력 아이콘 삭제 (시안02 는 그대로) */
+/* 12-09: 오른쪽 버튼 = Figma button · Grade=subtle · Size=medium (3279:5148) — 높이 40 · 좌우 20 · 최소 폭 89 · 둥글기 5 · #F3F3F3 · 15 SemiBold #666 (행간 100%) · hover #EAEAEA · disabled #D9D9D9 / #929292 · 12-09: 요금제 이름 줄과 세로 가운데 */
+html[data-sian="3"] .mh2 .mh3-planbtn,
+html[data-sian="3"] .mh2 .mh2-pill{grid-column:2;grid-row:2;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;box-sizing:border-box;min-width:89px;height:40px;padding:0 20px;border:0;border-radius:5px;background:#F3F3F3;font-size:15px;line-height:1;font-weight:600;color:#666;white-space:nowrap;text-decoration:none}
+html[data-sian="3"] .mh2 .mh3-planbtn:hover,
+html[data-sian="3"] .mh2 .mh2-pill:hover{background:#EAEAEA}
+html[data-sian="3"] .mh2 .mh3-planbtn[aria-disabled="true"],
+html[data-sian="3"] .mh2 .mh2-pill[aria-disabled="true"]{background:#D9D9D9;color:#929292;pointer-events:none}
+/* 12-09: 시안03 쿠폰 카드 — 사이트 쿠폰 아이콘 24 브랜드 파랑 · 바로가기 없음 · 막대 없음 (4칸) */
+/* 12-09: 시안03 "김하늘 님의 멤버십" 18 SemiBold #929292 → 16 Medium #666 (작게 · 더 잘 읽히게 · 시안02 는 그대로) */
+html[data-sian="3"] .mh2 .mh2-k{font-size:16px;line-height:24px;font-weight:500;color:#666}
