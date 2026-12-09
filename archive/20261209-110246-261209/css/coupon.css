@@ -1,0 +1,140 @@
+/* ==========================================================================
+   예스폼 마이페이지 › 보유 쿠폰 — 시안용 (2026-12-08)
+   · 쿠폰 화면 모양은 사이트 CSS(yesform-myPage_2024.css .sec-manageCoupon) 그대로 — 이 파일은 시안 규칙만
+   ========================================================================== */
+
+/* 헤더 고정 (실제 사이트는 sticky — 시안 규칙: 맨 위 고정) · 높이 111 — 정기결제 관리 시안과 같음 */
+.headerWrap{position:fixed !important;top:0;left:0;right:0;z-index:1000;background:#fff}
+body{padding-top:111px}
+html{scroll-padding-top:111px}
+
+/* 헤더 "카테고리" — 시안에서는 눌러도 · 마우스를 올려도 메뉴가 열리지 않게 (정기결제 관리 시안과 같음) */
+.headerWrap .gnb_list-wrap,.headerWrap .gnb_list-wrap-bg{display:none !important}
+.headerWrap .gnb .header__subLogo{pointer-events:none;cursor:default}
+
+/* [이용권 등록] — Figma button 컴포넌트 (Grade=secondary · Size=medium · 왼쪽 아이콘 add 20) · 12-08 요청 · "사용 가능한 쿠폰" 줄 오른쪽
+   높이 40 · 좌우 20 · 아이콘 ↔ 글자 5 · 선 1 #0472E3 · 둥글기 5 · 15 SemiBold #0472E3 (행간 100% — 버튼 글자 가운데) · 바탕 없음
+   hover 바탕 #F3F3F3 · disabled 바탕 #D9D9D9 · 글자 #929292 · 선 없음 (Figma State 그대로) */
+.cp-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;height:40px;min-width:89px;padding:0 20px;border:1px solid #0472E3;border-radius:5px;background:transparent;font:inherit;font-size:15px;line-height:1;font-weight:600;color:#0472E3;white-space:nowrap;cursor:pointer}
+.cp-btn img{flex:none;display:block;width:20px;height:20px}
+.cp-btn:hover{background:#F3F3F3}
+.cp-btn:disabled,.cp-btn:disabled:hover{border-color:#D9D9D9;background:#D9D9D9;color:#929292;cursor:default}
+/* 버튼이 들어간 "사용 가능한 쿠폰" 줄 — 제목과 버튼 위아래 가운데 (사이트는 아래 맞춤이라 제목이 7 내려가 보임) */
+.layout-myPage .rightWrap .container.sec-manageCoupon .contents.coupon-redeem .formTitle{align-items:center}
+
+/* ---------- 이용권 등록 모달 — Figma 심현지 27:16163 (기본) · 29:16216 (오류) — 12-09 요청 (전: 디자인가이드 6687:24574) ----------
+   폭 480 · 둥글기 10 · 그림자 5 5 20 검정 20% · 안쪽 여백 50 · 사이 15 · 가운데 정렬 · 닫기 X 없음 (Figma 에서 숨김)
+   제목 24 / 34 SemiBold #000 · 설명 15 / 24 Medium #666
+   입력칸 높이 50 · 좌우 10 · 선 1 · 둥글기 5 · 15 / 24 Medium — Figma input State: 기본 #C2C2C2 · 마우스오버 · 입력중 #0472E3 · 오류 #DA034A
+   오류: 입력칸 오른쪽 아이콘 20 + "사용불가" 14 / 22 SemiBold #DA034A (사이 5 · 글자와 10) · 입력칸 아래 4 "영문 소문자와 숫자만 포함할 수 있습니다." 13 / 18 Medium #DA034A
+   주의 사항: 위 12 · "주의 사항" 14 / 20 SemiBold #000 · 줄 사이 2 · 점 칸 9 (점 3 #D0D4D7) · 사이 4 · 13 / 18 Medium #929292
+   아래 버튼 2개 높이 50 반반 — 취소 #EAEAEA 글자 #000 / 등록하기 #0472E3 글자 #FFF · 15 SemiBold
+   뒤 바탕 검정 40% (시안에 없어 새로 정함) */
+.cp-modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.4)}
+.cp-modal[hidden]{display:none}
+.cp-modal__box{display:flex;flex-direction:column;width:480px;max-width:calc(100% - 32px);overflow:hidden;border-radius:10px;background:#fff;box-shadow:5px 5px 20px rgba(0,0,0,.2)}
+.cp-modal__body{position:relative;display:flex;flex-direction:column;align-items:center;gap:15px;padding:50px}
+.cp-modal__ttl{margin:0;font-size:24px;line-height:34px;font-weight:600;color:#000;text-align:center;white-space:nowrap}
+.cp-modal__txt{margin:0;font-size:15px;line-height:24px;font-weight:500;color:#666;text-align:center;white-space:nowrap}
+.cp-modal__fieldset{display:flex;flex-direction:column;gap:4px;width:100%}
+.cp-modal__field{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;height:50px;padding:0 10px;border:1px solid #C2C2C2;border-radius:5px;background:#fff}
+.cp-modal__field:hover,.cp-modal__field:focus-within{border-color:#0472E3}
+.cp-modal__input{flex:1 1 0;min-width:0;height:48px;margin:0;padding:0;border:0;background:none;font:inherit;font-size:15px;line-height:24px;font-weight:500;color:#000;outline:0}
+.cp-modal__input::placeholder{color:#929292;opacity:1}
+.cp-modal__state{display:none;flex:none;align-items:center;gap:5px;font-size:14px;line-height:22px;font-weight:600;color:#DA034A;white-space:nowrap}
+.cp-modal__state img{display:block;width:20px;height:20px}
+.cp-modal__err{display:none;margin:0;font-size:13px;line-height:18px;font-weight:500;color:#DA034A}
+.cp-modal.is-error .cp-modal__field,.cp-modal.is-error .cp-modal__field:hover,.cp-modal.is-error .cp-modal__field:focus-within{border-color:#DA034A}
+.cp-modal.is-error .cp-modal__state{display:flex}
+.cp-modal.is-error .cp-modal__err{display:block}
+.cp-modal__notice{display:flex;flex-direction:column;gap:2px;width:100%;padding-top:12px}
+.cp-modal__ntit{margin:0;font-size:14px;line-height:20px;font-weight:600;color:#000}
+.cp-modal__info{display:flex;flex-direction:column;gap:2px;width:100%;margin:0;padding:0;list-style:none}
+.cp-modal__info li{display:flex;align-items:flex-start;gap:4px;font-size:13px;line-height:18px;font-weight:500;color:#929292}
+.cp-modal__info li:first-child{align-items:center}
+.cp-modal__info li::before{content:"";flex:none;width:9px;height:20px;background:radial-gradient(circle,#D0D4D7 1.5px,transparent 1.5px) 3px 8.5px / 3px 3px no-repeat}
+.cp-modal__btns{display:flex;height:50px}
+.cp-modal__btn{flex:1 1 0;min-width:0;height:50px;margin:0;padding:0;border:0;border-radius:0;font:inherit;font-size:15px;line-height:1;font-weight:600;cursor:pointer}
+.cp-modal__btn--cancel{background:#EAEAEA;color:#000}
+.cp-modal__btn--ok{background:#0472E3;color:#fff}
+
+/* ---------- 쿠폰 카드 — 시안 3개 (12-08 요청) ----------
+   공통: 쿠폰번호가 2줄이 되지 않게 (지금 사이트: "쿠폰번호" 옆 남는 자리 161 · 긴 번호 177 → 2줄) · 브랜드 칩은 시안02 · 03 에서만
+   html 의 data-sian (js/sian.js 바) — 없으면 시안01 · 사이트 CSS 보다 우선하도록 사이트와 같은 앞부분(.layout-myPage …) 을 붙임 */
+.layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts .code{white-space:nowrap}
+.layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .cp-brand{display:none}
+.layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .cp-unit{display:none}   /* 값 뒤 "이용권" · "할인" — 시안03 에서만 */
+.layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .cp-exp span{font-weight:inherit}   /* 사이트 span 굵게 막음 */
+
+/* 시안01 — 지금 형태 정리: 순서 그대로 · "쿠폰번호" 위(13 / 18) · 번호 아래(15 그대로) 사이 4 · 여백 4배수로 (카드 안쪽 20 25 → 20 24 · 15 → 16 · 버튼 높이 45 → 44)
+   시안02 — 01 + 오른쪽 위 로고 그림 대신 브랜드 칩 (12-08 요청: 더 작게 — 높이 20 · 좌우 4 · 둥글기 4 · 12 SemiBold #666 · 바탕 #F3F3F3) */
+html[data-sian="1"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon a,
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon a,
+html:not([data-sian]) .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon a{padding:20px 24px}
+html[data-sian="1"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-top,
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-top,
+html:not([data-sian]) .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-top{margin-bottom:16px}
+html[data-sian="1"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts .code,
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts .code,
+html:not([data-sian]) .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts .code{flex-direction:column;align-items:flex-start;gap:4px;margin-top:16px}
+html[data-sian="1"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts .code span,
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts .code span,
+html:not([data-sian]) .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts .code span{font-size:13px;line-height:18px}
+html[data-sian="1"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon button,
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon button,
+html:not([data-sian]) .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon button{height:44px}
+/* 01 · 02 유효기간: 없으면 "유효기간 없음" · 있으면 "~2027.11.14" (사이트 표기 방식) */
+html[data-sian="1"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .cp-exp__v,
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .cp-exp__v,
+html:not([data-sian]) .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .cp-exp__v{margin-left:4px}
+html[data-sian="1"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .cp-exp--date .cp-exp__k,
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .cp-exp--date .cp-exp__k,
+html:not([data-sian]) .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .cp-exp--date .cp-exp__k{display:none}
+html[data-sian="1"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .cp-exp--date .cp-exp__v,
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .cp-exp--date .cp-exp__v,
+html:not([data-sian]) .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .cp-exp--date .cp-exp__v{margin-left:0}
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-top{align-items:center}
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-top img{display:none}
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-top .cp-brand{display:inline-flex;align-items:center;height:20px;padding:0 4px;border-radius:4px;background:#F3F3F3;font-size:12px;line-height:1;font-weight:600;color:#666;white-space:nowrap}
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon a{border-color:transparent;background:#F8F8F8}   /* 12-08 요청: 시안02 카드는 선 대신 면 — 바탕 #F8F8F8 (Figma bg 변수) · 선은 투명으로 두어 크기 그대로 */
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-top .cp-brand{order:-1;border:0;background:#000000;color:#FFFFFF}   /* 회색 면 위 칩 — 검정 #000 + 흰 글자 (12-08 요청 · 비교안 ⑤) · 윗줄 왼쪽으로 (유효기간은 오른쪽) */
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts{display:flex;flex-direction:column}   /* 12-08 요청: 시안02 는 6개월(값) 위 · 이용권 이름 아래 */
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts .price{order:1}
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts .name{order:2}
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts .code{order:3}
+
+/* 시안03 — 혜택 값 먼저 (레퍼런스: 쿠팡 · 배민 · 29CM): 브랜드 칩 → "6개월 이용권" → 회색 줄(유효기간 · 쿠폰번호) → [사용하기] (12-08 요청: 칩 맨 위 · 이름 숨김)
+   칩 (맨 위) · 값 28 / 36 Bold #0472E3 (위 8) · 회색 줄 13 / 20 (위 16 · 이름이 빠져 12 → 16) — 이름 칸 52 #929292 + 값 #444 (네 글자 모두 13)
+   12-08 요청: "없음" · "~날짜" 와 쿠폰번호 "Y…" 가 같은 세로줄에서 시작 (두 줄 모두 이름 칸 52 고정)
+   마크업은 01 · 02 와 같고 순서만 바꿈 (coupon-top · coupon-conts 를 풀어서 order) */
+html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon a{padding:20px 24px}
+html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon a > div{display:flex;flex-direction:column;align-items:flex-start}
+html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-top,html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts{display:contents}
+html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-top img{display:none}
+html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-top .cp-brand{order:0;display:inline-flex;align-items:center;height:20px;padding:0 4px;border-radius:4px;background:#F3F3F3;font-size:12px;line-height:1;font-weight:600;color:#666;white-space:nowrap}
+html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts .price{order:1;margin-top:8px;font-size:28px;line-height:36px;font-weight:700;color:#0472E3}
+html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts .price .cp-unit{display:inline;font:inherit;color:inherit}   /* 12-08 요청: "6개월 이용권" 처럼 값에 붙여 씀 (예스폼 금액 쿠폰은 "12,000원 할인" — 시안에 없어 새로 정함) */
+html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts .name{display:none}   /* 12-08 요청: 시안03 은 이름(페이존 무료이용권 등) 안 보임 */
+html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-top > .cp-exp{order:4;display:flex;margin-top:16px;font-size:13px;line-height:20px;color:#444;white-space:nowrap}
+html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-top > .cp-exp .cp-exp__k{flex:none;width:52px;font-size:13px;line-height:20px;color:#929292}   /* 12-08 요청: 유효기간 · 없음 · 쿠폰번호 · 번호 모두 13 (사이트 .coupon-top * 14 를 덮음) */
+html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-top > .cp-exp .cp-exp__v{font-size:13px;line-height:20px;color:#444}
+html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts .code{order:5;flex-direction:row;align-items:baseline;gap:0;margin-top:0;font-size:13px;line-height:20px;color:#444}
+html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon .coupon-conts .code span{flex:none;width:52px;min-width:0;font-size:13px;line-height:20px;color:#929292}
+html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon button{height:44px}
+
+/* 버튼 글자 행간 100% 일괄 (12-08 요청) — 쿠폰 카드 [사용하기] · [쿠폰 사용하기] 는 사이트 값 line-height normal → 1
+   ([이용권 등록] · 모달 [취소] [등록하기] 는 처음부터 1) */
+.layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon button{line-height:1}
+
+/* 버튼 글자 위아래 맞춤 (12-08 요청: [이용권 등록] 위아래 여백이 안 맞아 보임)
+   원인: 행간 100% 에서 Pretendard 한글은 글자 모양이 위로 치우쳐, 글자 위 여백이 아래보다 1.75px 좁음 (버튼 5종 모두 같음 — 4배 확대 측정)
+   고침: 글자만 1px 아래로 (아이콘은 그대로) → 위아래 차이 0.25px 이하 */
+.cp-btn__t{position:relative;top:1px;font-size:inherit;font-weight:inherit;line-height:inherit}   /* 사이트 span 굵기 · 행간 막음 */
+.layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .couponList .coupon button{box-sizing:border-box;padding-top:2px}   /* 글자만 있는 버튼 — 위 2 로 가운데가 1px 내려감 */
+.cp-modal__btn{box-sizing:border-box;padding-top:2px}
+
+/* 쿠폰 수 — 시안02 · 03 은 회색 뱃지 "13개" 대신 제목 뒤 "13장" · 숫자만 파랑 (12-08 요청) · 제목과 같은 글자 (18 SemiBold) */
+.cp-cnt{display:none}
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .formTitle .ribbon-gray,html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .formTitle .ribbon-gray{display:none}   /* 12-09 요청: 시안03 도 같게 */
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .formTitle .cp-cnt,html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .formTitle .cp-cnt{display:inline;font:inherit;color:inherit}
+html[data-sian="2"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .formTitle .cp-cnt__n,html[data-sian="3"] .layout-myPage .rightWrap .container.sec-manageCoupon .coupon-redeem .formTitle .cp-cnt__n{font:inherit;color:#0472E3}

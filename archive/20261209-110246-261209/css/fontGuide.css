@@ -1,0 +1,166 @@
+@charset "utf-8";
+
+/* 
+================================
+
+테스트 계정(무료회원)
+ID: font2024
+PW: 1111 
+
+================================
+*/
+
+/* 
+================================
+
+[ font-color ]
+--color-Black: #000;
+--color-Cont: #666; (기본 회색)
+--color-Gray: #929292; (밝은 회색)
+--color-Gray--line_df: #eee;
+  
+[ font-size ]
+--size-small-small: 13px; (특수케이스)
+--size-small: 14px; (본문)
+--size-small-medium: 15px; (특수케이스)
+--size-medium: 16px; (소타이틀)
+--size-x-large: 20px; (중간타이틀)
+--size-xx-large: 28px; (큰타이틀)
+
+[ line-height ] -> 1.4로 통일
+--gap-narrow: 1.4; (28px, 20px)
+--gap-moderate: 1.5; (16px, 15px) 사용 x
+--gap-wide: 1.6; (14px, 13px) 사용 x
+  
+[ font-weight ]
+--weight-medium: 500; (기본값)
+--weight-bold: 800 -> 700으로 수정; (볼드체)
+
+================================
+*/
+
+
+
+/* 기본 */
+/* *{ font-size: var(--size-small) !important; line-height: var(--gap-narrow); font-weight: var(--weight-medium) !important; } */
+
+.fontSize-S-1{font-size: var(--size-small-small) !important;}
+.fontSize-S-2{font-size: var(--size-small) !important;}
+
+.fontSize-M-1{font-size: var(--size-small-medium) !important;}
+.fontSize-M-2{font-size: var(--size-medium) !important;}
+
+.fontSize-L-1{font-size: var(--size-x-large) !important;}
+.fontSize-L-2{font-size: var(--size-xx-large) !important;}
+
+.fontWeight-M{font-weight: var(--weight-medium) !important;}
+.fontWeight-B{font-weight: var(--weight-bold) !important;}
+
+.fontColor-Black{color: var(--color-Black) !important;}
+.fontColor-Cont{color: var(--color-Cont) !important;}
+
+.lineHeight-N{line-height: var(--gap-narrow) !important;}
+
+
+
+/* 
+=================================
+
+예스폼 메인 긴급 수정 2024-01 조한
+
+=================================
+ */
+
+/* font-weight: 500 (기본값) */
+.top-menu.v2, .header, .GNB-top, .GNB-left, .swiper-container, .footer.new .center p.cscenter-info, .best-review .content, .fb_reset, .counsel .list-box *, .dic .round-thum .title span.cate, .company .company-register {
+  font-weight: var(--weight-medium) !important;
+}
+
+/* font-weight: 800 */
+.top-menu .log-menu ul li.info span, .counsel .tabs li.current a, .top-menu.v2 .log-menu ul li.info span, .top-menu.v2 .log-menu ul li.info strong, .top-menu .log-menu ul li.pay a, .best-review .review-list .tit, .header .update p, .counsel .main-txt a, .best-review .review-txt .main-txt, .monthly-tag .main-txt, .ft-pre .main-txt, .ft-pre .main-txt a, .notice p, .footer.new .address strong, .footer.new .center p:first-child, .footer.new .list-utility li.private-txt a {
+  font-weight: var(--weight-bold) !important;
+}
+
+/* line-height: 1.4 */
+.best-review .review-list .tit, .header .update a, .counsel .main-txt a {
+  line-height: var(--gap-narrow) !important;
+}
+
+/* font-color grey */
+.new-form ul li .cate, .tab .tab-menu li:not(.on) a:not(:hover), .best-review .review-list .con, .counsel .tabs li:not(.current) a, .header .update a {
+  color: var(--color-Cont) !important;
+}
+
+/* New Forms 각 리스트 우측 페이지 수 안보이도록 처리 */
+.new-form ul li a span.page{display: none !important;}
+
+/* 헤더 우측 */
+.top-menu.v2 .log-menu ul li.info, .top-menu.v2 .log-menu ul li > a:not(.top-menu.v2 .log-menu ul li.pay a) {
+  font-size: var(--size-small-small) !important; color: var(--color-Cont) !important;
+}
+.top-menu.v2 .log-menu ul li.info span, .top-menu.v2 .log-menu ul li.pay a {
+  font-size: var(--size-small-small) !important;
+}
+
+/* 새소식, 업데이트 소식 (한 줄이지만 폰트사이즈 변경 후 line-height 없으면 깨짐) */
+.notice p {
+  font-size: var(--size-medium) !important; line-height: var(--gap-narrow) !important;
+}
+.notice a {
+  font-size: var(--size-small) !important; line-height: var(--gap-narrow) !important;
+}
+
+/* 이달의 베스트 리뷰 전체 이용후기 수 */
+.best-review .review-txt .small-txt .underline {
+  font-size: var(--size-medium) !important;
+}
+
+/* 이달의 베스트 리뷰 내용 */
+.best-review .review-list .con {
+  font-size: var(--size-small) !important; line-height: var(--gap-narrow) !important; height: 56px !important;
+}
+
+/* 지금 새로나온 서식 이슈 본문 */
+.new-issue .issue-contents .txt {
+  font-size: var(--size-small-medium) !important; line-height: var(--gap-narrow) !important; 
+}
+
+/* 카테고리별 신규 콘텐츠 서식 제목 */
+.tab-con .round-thum .title.shadow-on, .dic .round-thum .title p {
+  font-size: var(--size-small-medium) !important; line-height: var(--gap-narrow) !important;
+}
+
+/* 카테고리별 신규 콘텐츠 기업홍보관 탭 - 회사소개서, 사업제안서, 제안서, 제품소개서, IR 홍보의 장 */
+.company .company-register .s-txt {
+  font-size: var(--size-medium) !important; color: var(--color-Cont) !important;
+}
+
+/* 카테고리별 신규 콘텐츠 기업홍보관 탭 - 우리 회사 홍보하기 버튼 */
+.company .company-register .go-link {
+  font-size: var(--size-medium) !important;
+}
+
+/* 카테고리별 신규 콘텐츠 서식 본문 */
+.dic .round-thum .title span.cate {
+  font-size: var(--size-small) !important; color: var(--color-Cont) !important; line-height: var(--gap-narrow) !important;
+}
+
+/* New Forms 각 li 마진 수정 */
+.new-form ul li {
+  margin-bottom: 5px !important;
+}
+
+/* 하단 고객센터 업무시간 안내 */
+.footer.new .center p.cscenter-info {  
+  font-size: var(--size-small) !important; line-height: var(--gap-narrow) !important;
+}
+
+/* 하단 고객센터 우측 주소, 사업자등록번호 등 */
+.footer.new .address p {
+  line-height: var(--gap-narrow) !important;
+}
+
+/* 하단 고객센터 자주 묻는 질문, 전화상담 예약 */
+.footer.new .center .cs-btn-v2 {
+  font-size: var(--size-small-small) !important; display: flex !important; align-items: center !important;
+}

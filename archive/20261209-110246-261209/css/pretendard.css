@@ -1,0 +1,84 @@
+/*
+Copyright (c) 2021 Kil Hyung-jin, with Reserved Font Name Pretendard.
+https://github.com/orioncactus/pretendard
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+*/
+
+
+/* [ 고정폰트 사용시 ] */
+/* @font-face {
+	font-family: 'Pretendard Variable';
+	font-weight: 900;
+	font-display: swap;
+	src: local('Pretendard Black'), url(https://imgs.yesform.com/z_n/js_css/fonts/pretendard/static_woff2/Pretendard-Black.woff2) format('woff2');
+}
+
+@font-face {
+	font-family: 'Pretendard Variable';
+	font-weight: 800;
+	font-display: swap;
+	src: local('Pretendard ExtraBold'), url(https://imgs.yesform.com/z_n/js_css/fonts/pretendard/static_woff2/Pretendard-ExtraBold.woff2) format('woff2');
+}
+
+@font-face {
+	font-family: 'Pretendard Variable';
+	font-weight: 700;
+	font-display: swap;
+	src: local('Pretendard Bold'), url(https://imgs.yesform.com/z_n/js_css/fonts/pretendard/static_woff2/Pretendard-Bold.woff2) format('woff2');
+}
+
+@font-face {
+	font-family: 'Pretendard Variable';
+	font-weight: 600;
+	font-display: swap;
+	src: local('Pretendard SemiBold'), url(https://imgs.yesform.com/z_n/js_css/fonts/pretendard/static_woff2/Pretendard-SemiBold.woff2) format('woff2');
+}
+
+@font-face {
+	font-family: 'Pretendard Variable';
+	font-weight: 500;
+	font-display: swap;
+	src: local('Pretendard Medium'), url(https://imgs.yesform.com/z_n/js_css/fonts/pretendard/static_woff2/Pretendard-Medium.woff2) format('woff2');
+}
+
+@font-face {
+	font-family: 'Pretendard Variable';
+	font-weight: 400;
+	font-display: swap;
+	src: local('Pretendard Regular'), url(https://imgs.yesform.com/z_n/js_css/fonts/pretendard/static_woff2/Pretendard-Regular.woff2) format('woff2');
+}
+
+@font-face {
+	font-family: 'Pretendard Variable';
+	font-weight: 300;
+	font-display: swap;
+	src: local('Pretendard Light'), url(https://imgs.yesform.com/z_n/js_css/fonts/pretendard/static_woff2/Pretendard-Light.woff2) format('woff2');
+}
+
+@font-face {
+	font-family: 'Pretendard Variable';
+	font-weight: 200;
+	font-display: swap;
+	src: local('Pretendard ExtraLight'), url(https://imgs.yesform.com/z_n/js_css/fonts/pretendard/static_woff2/Pretendard-ExtraLight.woff2) format('woff2');
+}
+
+@font-face {
+	font-family: 'Pretendard Variable';
+	font-weight: 100;
+	font-display: swap;
+	src: local('Pretendard Thin'), url(https://imgs.yesform.com/z_n/js_css/fonts/pretendard/static_woff2/Pretendard-Thin.woff2) format('woff2');
+} */
+
+
+
+/* [ 가변폰트 사용시 ] */
+@font-face {
+	font-family: 'Pretendard Variable';
+	font-weight: 45 920;
+	font-style: normal;
+	font-display: swap;
+	src: url('https://imgs.yesform.com/z_n/js_css/fonts/pretendard/PretendardVariable.woff2') format('woff2-variations');
+} 
