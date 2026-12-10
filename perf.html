@@ -188,6 +188,7 @@ function headline(it, d) {
   if (it.kind === 'myresource') { const m = d.myresource || {}; const pc = (k, i) => { const r = (m.events || []).find(x => x[0] === k); return r ? r[i] : 0; }; return `샘플 조회 <b>${fmt(pc('sample_view', 1))}</b>명 · 본 서식 <b>${fmt((m.rank || []).length)}</b>종 · 조회 후 결제 <b>${fmt(pc('sample_purchase', 2))}</b>건`; }
   if (it.kind === 'wfkw') { const C = kwCount(d.wfkw); return `구글 검색어 <b>${fmt(C.g)}</b>개 · 네이버 검색어 <b>${fmt(C.n)}</b>개`; }
   if (it.kind === 'detail') { const k = dtPick(d.detail), n = k.exits; return `상세 진입 <b>${fmt(k.view.u)}</b>명 · 다운로드로 끝남 <b>${n ? pc1(k.oc('download'), n) : '-'}</b> · 헛클릭 <b>${fmt(k.dead.u)}</b>명`; }
+  if (it.kind === 'notice') { const k = ntPick(d.notice); return `공지 조회 <b>${fmt(k.view.u)}</b>명 · 결제 화면 <b>${fmt(k.settle.u)}</b>명 · 결제 완료 <b>${fmt(k.buy.c)}</b>건`; }
   if (it.kind === 'autopay') { const a = d.autopay || {}; const pu = k => { const r = (a.events || []).find(x => x[0] === k); return r ? r[1] : 0; }; const sn = pu('autopay_cancel_request'); return `해지 모달 확인 <b>${fmt(sn)}</b>명 · 요금 인상 보고 중단 <b>${fmt(Math.max(sn - pu('autopay_cancel_next'), 0))}</b>명 · 해지 완료 <b>${fmt(pu('autopay_cancel_result'))}</b>명`; }
   return `노출 <b>${fmt(pick(d.events, 'brief_modal_view'))}</b>명 · 서식 클릭 <b>${fmt(pick(d.events, 'brief_modal_form_click'))}</b>명 · 블로그 <b>${fmt(pick(d.events, 'brief_modal_blog_click'))}</b>명`;
 }
@@ -210,13 +211,13 @@ async function select(id) {
   cur = id;
   const it = ITEMS.find(x => x.id === id); if (!it) return;
   const head = `<div class="dh big">${it.thumb ? `<a class="shot" href="${esc(it.thumb)}" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="${esc(it.thumb)}" alt="${esc(it.title)} 화면"></a>` : ''}<div class="info"><small>${esc(it.status || '')}</small><p>${it.gtm ? esc(it.gtm) + ' · ' : ''}측정 시작 ${esc(D0(it.start))}${it.events ? ' · 이벤트 ' + esc(it.events) + '종' : ''}</p>
-    <div class="acts">${it.archive ? `<a class="btn" href="${esc(it.archive)}">디자인 시안</a>` : ''}</div>${it.thumb ? '<p class="hint">화면 이미지를 누르면 원본 크기로 열려요</p>' : ''}</div></div>`;
+    <div class="acts">${it.archive ? `<a class="btn" href="${esc(it.archive)}">디자인 시안</a>` : ''}${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">공지 보기</a>` : ''}</div>${it.thumb ? '<p class="hint">화면 이미지를 누르면 원본 크기로 열려요</p>' : ''}</div></div>`;
   $('#dash').innerHTML = head + '<div class="db"><p class="nod">불러오는 중…</p></div>';
   if (!it.dash) { $('#dash').innerHTML = head + '<div class="db"><div class="empty">이 항목은 아직 대시보드가 없어요.</div></div>'; $('#upd').innerHTML = ''; return; }
   const d = await getData(it.dash);
   window.__series = null;
   await loadNotes();
-  $('#dash').innerHTML = head + weekly(it, d) + `<div class="db">${it.kind === 'autopay' ? dashAutopay(d && d.autopay, it) : it.kind === 'myresource' ? dashMyres(d && d.myresource, it) : it.kind === 'detail' ? dashDetail(d && d.detail, it) : it.kind === 'wfkw' ? dashWfkw(d && d.wfkw, it) : dashBody(d, it)}</div>`;
+  $('#dash').innerHTML = head + weekly(it, d) + `<div class="db">${it.kind === 'autopay' ? dashAutopay(d && d.autopay, it) : it.kind === 'myresource' ? dashMyres(d && d.myresource, it) : it.kind === 'detail' ? dashDetail(d && d.detail, it) : it.kind === 'wfkw' ? dashWfkw(d && d.wfkw, it) : it.kind === 'notice' ? dashNotice(d && d.notice, it) : dashBody(d, it)}</div>`;
   setUpd(d);
   drawLine();
 }
@@ -233,7 +234,7 @@ const mdLine = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const toText = h => String(h).replace(/<b>(.*?)<\/b>/g, '**$1**').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 function weekly(it, d) {
   try {
-    const W = it.kind === 'autopay' ? null : it.kind === 'myresource' ? wkMyres(d && d.myresource) : it.kind === 'detail' ? wkDetail(d && d.detail) : it.kind === 'wfkw' ? wkWfkw(d && d.wfkw) : (it.dash === 'perf' && !it.kind) ? wkBrief(d) : null;
+    const W = it.kind === 'autopay' || it.kind === 'notice' ? null : it.kind === 'myresource' ? wkMyres(d && d.myresource) : it.kind === 'detail' ? wkDetail(d && d.detail) : it.kind === 'wfkw' ? wkWfkw(d && d.wfkw) : (it.dash === 'perf' && !it.kind) ? wkBrief(d) : null;
     if (!W) return '';
     const end = it.kind === 'autopay' ? d.autopay.range.end : it.kind === 'myresource' ? d.myresource.range.end : it.kind === 'detail' ? d.detail.range.end : it.kind === 'wfkw' ? d.wfkw.range.end : d.range.end;
     const key = it.id + '|' + monOf(end), N = (NOTES || {})[key] || {};
@@ -593,6 +594,72 @@ function dashAutopay(a, it) {
     card('해지 끝까지 진행', done, `확인 대비 ${pct(done, seen)}${mid ? ` · 해지 안내에서 중단 ${fmt(mid)}명` : ''}`, 1) +
     `<div class="kpi"><div class="l">해지 방어율</div><div class="v">${seen ? pct(seen - done, seen) : '-'}</div><div class="s">해지 안 한 사람 ${fmt(Math.max(seen - done, 0))}명</div></div>` +
     `</div>`;
+}
+// 멤버십 개편 공지 → 이용요금 → 결제 (2026-12-10, GTM 버전 53): 공지 본 사람(쿠키 31일)이 이용요금·결제 화면에 왔나, 결제했나
+const NT_CTA = { pay_before_increase: '인상 전 요금으로 결제하기', premium_start: '지금 바로 프리미엄 시작하기', editor: '에디터 이미지', worktool: '워크툴 이미지', sign: '예스폼싸인 이미지', inquiry: '1:1 문의', pricing: '이용요금', settle: '결제 화면', other: '기타 링크' };
+const NT_SRC = { direct: '직접 방문 (주소 입력·메일 앱 등)', notice_list: '공지사항 목록', main: '예스폼 메인', ccenter: '고객센터', mypage: '마이페이지', email: '웹메일', yesform_other: '예스폼 다른 화면', external: '외부 사이트' };
+const ntVia = v => v === 'view_only' ? '공지만 보고 이동' : /^cta_/.test(v || '') ? `「${NT_CTA[v.slice(4)] || v.slice(4)}」 누른 뒤` : unset(v);
+const ntSrc = v => /^utm_/.test(v || '') ? 'utm: ' + v.slice(4) : NT_SRC[v] || unset(v);
+const NT_SEC = { intro: '도입부', closing: '맺음말' };
+const NT_GR = { guest: '비로그인', free: '무료', paid: '유료(월정액)', premium: '프리미엄', company: '기업', naver: '네이버 멤버십' };
+const won = n => n ? fmt(n) + '원' : '-';
+function ntPick(n) {
+  const ev = Object.fromEntries(((n && n.events) || []).map(r => [r[0], { u: r[1], c: r[2], v: r[3] || 0 }]));
+  const g = k => ev[k] || { u: 0, c: 0, v: 0 };
+  const payU = ((n && n.cta) || []).filter(r => /^(pay_before_increase|premium_start|settle|pricing)$/.test(r[1])).reduce((a, r) => a + r[4], 0);
+  return { view: g('notice_view'), click: g('notice_cta_click'), pricing: g('notice_pricing_view'), settle: g('notice_settle_view'), buy: g('notice_purchase'), payU };
+}
+function dashNotice(n, it) {
+  const range = n && n.range ? `${D0(n.range.start)} ~ ${D0(n.range.end)}` : '2026.12.10 ~';
+  const k = ntPick(n), vu = k.view.u;
+  const card = (l, v, unit, s, hl) => `<div class="kpi${hl ? ' hl' : ''}"><div class="l">${l}</div><div class="v">${fmt(v)}<small>${unit}</small></div><div class="s">${s}</div></div>`;
+  const kpis = `<div class="kpis">` +
+    card('공지 조회', vu, '명', `${fmt(k.view.c)}회`) +
+    card('결제 버튼 클릭', k.payU, '명', `조회 대비 ${pct(k.payU, vu)}`, 1) +
+    card('이용요금 화면', k.pricing.u, '명', `조회 대비 ${pct(k.pricing.u, vu)}`, 1) +
+    card('결제 화면', k.settle.u, '명', `조회 대비 ${pct(k.settle.u, vu)}`, 1) +
+    card('결제 완료', k.buy.c, '건', `${fmt(k.buy.u)}명 · 조회 대비 ${pct(k.buy.u, vu)}${k.buy.v ? ' · ' + won(k.buy.v) : ''}`, 1) + `</div>`;
+  const note = '공지를 본 사람에게 31일 쿠키를 남겨, 그 뒤 이용요금 화면(membership.php)·결제 화면(settle.php)·결제 완료를 공지 경유로 셉니다. 버튼 클릭은 결제 버튼(인상 전 요금·프리미엄 시작) 기준 사용자 합계예요. 측정은 GTM 버전 53(12/10 17:32)부터예요.';
+  if (!n || !(n.events || []).length) return `<p class="upd" style="margin-bottom:10px">기간 ${range} · 사용자 기준</p>` + kpis + `<div class="empty">아직 수집된 공지 조회가 없어요. GA4 처리 후(몇 시간) 다음 갱신부터 들어와요. ${note}</div>`;
+  window.__line = n.daily || [];
+  window.__series = [[/^notice_view$/, '#e8590c', 2], [/^notice_(pricing|settle)_view$/, '#868e96', 2], [/^notice_purchase$/, '#2f6bff', 3]];
+  const barTd = (v, mx) => `<span class="bar" style="width:${mx ? Math.max(4, Math.round(v / mx * 70)) : 0}px"></span>${fmt(v)}`;
+  const tbl = (cols, rows) => rows.length ? `<table><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '<p class="nod">아직 없어요</p>';
+  // 단계별 흐름
+  const steps = [['공지 조회', vu], ['결제 버튼 클릭', k.payU], ['이용요금 화면', k.pricing.u], ['결제 화면', k.settle.u], ['결제 완료', k.buy.u]];
+  const flow = tbl(['단계', '사용자', '조회 대비'], steps.map(s => [s[0], barTd(s[1], vu), pct(s[1], vu)]));
+  // 어떤 버튼을 눌렀나
+  const cta = ((n.cta) || []).slice().sort((a, b) => b[4] - a[4]), cmx = cta.length ? cta[0][4] : 0;
+  const ctaT = tbl(['버튼', '영역', '사용자', '클릭'], cta.map(r => [esc(NT_CTA[r[1]] || r[2] || r[1]), esc(NT_SEC[r[0]] || unset(r[0])), barTd(r[4], cmx), fmt(r[5])]));
+  // 경로별: 버튼 누르고 vs 공지만 보고
+  const vk = {}; ((n.via) || []).forEach(r => { const o = (vk[r[0]] = vk[r[0]] || { p: 0, s: 0, b: 0, bc: 0, v: 0 }); if (r[1] === 'notice_pricing_view') o.p += r[2]; if (r[1] === 'notice_settle_view') o.s += r[2]; if (r[1] === 'notice_purchase') { o.b += r[2]; o.bc += r[3]; o.v += r[4] || 0; } });
+  const viaT = tbl(['경로', '이용요금', '결제 화면', '결제', '금액'], Object.entries(vk).sort((a, b) => b[1].bc - a[1].bc || b[1].s - a[1].s).map(([key, o]) => [esc(ntVia(key)), fmt(o.p), fmt(o.s), `${fmt(o.bc)}건 · ${fmt(o.b)}명`, won(o.v)]));
+  // 공지 본 뒤 며칠 만에 결제
+  const dd = ((n.days) || []).filter(r => r[1] === 'notice_purchase').sort((a, b) => (+a[0]) - (+b[0]));
+  const daysT = tbl(['공지 본 뒤', '결제', '금액'], dd.map(r => [r[0] === '0' ? '당일' : r[0] === '-1' ? '(미지정)' : esc(r[0]) + '일 뒤', `${fmt(r[3])}건 · ${fmt(r[2])}명`, won(r[4])]));
+  // 결제 상품
+  const buyT = tbl(['상품', '결제', '금액'], ((n.buy) || []).slice().sort((a, b) => b[4] - a[4]).map(r => [esc(unset(r[0])), `${fmt(r[4])}건 · ${fmt(r[3])}명`, won(r[5])]));
+  // 어디서 공지를 열었나
+  const src = ((n.src) || []).slice().sort((a, b) => b[2] - a[2]), smx = src.length ? src[0][2] : 0;
+  const srcT = tbl(['유입', '사용자', '조회'], src.map(r => [esc(ntSrc(r[0])), barTd(r[2], smx), fmt(r[3])]));
+  // 회원 등급별
+  const gr = {}; ((n.grade) || []).forEach(r => { const o = (gr[r[0]] = gr[r[0]] || {}); o[r[1]] = r[2]; });
+  const grT = tbl(['회원 등급', '조회', '이용요금', '결제 화면', '결제'], Object.entries(gr).sort((a, b) => (b[1].notice_view || 0) - (a[1].notice_view || 0)).map(([g, o]) => [esc(NT_GR[g] || unset(g)), fmt(o.notice_view || 0), fmt(o.notice_pricing_view || 0), fmt(o.notice_settle_view || 0), fmt(o.notice_purchase || 0)]));
+  return `<p class="upd" style="margin-bottom:10px">기간 ${range} · 사용자 기준</p>` + kpis + `<p class="nod">${note}</p>
+    <div class="grid2">
+      <div class="box key"><h3>공지 → 결제 흐름 <span>사용자 · 조회 대비</span></h3>${flow}</div>
+      <div class="box key"><h3>어떤 버튼을 눌렀나 <span>공지 본문 링크</span></h3>${ctaT}</div>
+    </div>
+    <div class="grid2">
+      <div class="box"><h3>경로별 이동·결제 <span>버튼 누르고 / 공지만 보고</span></h3>${viaT}</div>
+      <div class="box"><h3>공지 본 뒤 결제까지 <span>공지 첫 조회 기준</span></h3>${daysT}</div>
+    </div>
+    <div class="chart"><h3>일별 추이 <span>사용자 · 결제 건수</span></h3><div class="lg"><span><i style="background:#e8590c"></i>공지 조회</span><span><i style="background:#868e96"></i>이용요금·결제 화면</span><span><i style="background:#2f6bff"></i>결제 완료</span></div><svg class="ln" id="ln"></svg></div>
+    <div class="grid2">
+      <div class="box"><h3>결제 상품</h3>${buyT}</div>
+      <div class="box"><h3>어디서 공지를 열었나</h3>${srcT}</div>
+    </div>
+    <div class="grid2" style="grid-template-columns:1fr"><div class="box"><h3>회원 등급별 <span>사용자</span></h3>${grT}</div></div>`;
 }
 function drawLine() {
   const svg = $('#ln'); if (!svg) return;
