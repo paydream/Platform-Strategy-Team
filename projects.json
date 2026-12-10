@@ -2,6 +2,35 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261210-154251-membership-notice",
+      "title": "[예스폼] 멤버십 요금 변경 공지",
+      "team": "planning",
+      "category": "멤버십 개편",
+      "desc": "12월 31일 멤버십 요금·명칭 변경 고객 공지 · 인상 전(12월 30일까지) 결제 유도",
+      "created": "2026.12.10",
+      "updated": "2026.12.10",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261210-154251-membership-notice",
+          "label": "v1",
+          "title": "[예스폼] 멤버십 요금 변경 공지",
+          "desc": "공지 첫 등록 (작성 유영경) · 인상 전 요금 이벤트형 상단, 요금제별 변경표(현재 → 변경), 회원별 적용 요금, 프리미엄 혜택, FAQ",
+          "created": "2026.12.10",
+          "folder": "archive/20261210-154251-membership-notice",
+          "preview": "archive/20261210-154251-membership-notice/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "공지",
+              "href": "archive/20261210-154251-membership-notice/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261209-175826-mypage-home",
       "title": "[예스폼] 마이페이지_첫화면",
       "team": "design",
