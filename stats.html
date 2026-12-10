@@ -826,7 +826,7 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
   const S = m.sign, P = pm && pm.sign;
   const REP = view === 'month'; // 월간(최근 3개월 포함) = 월보고서: 전환 흐름·일별/주간 추이 빼고 마케팅 채널 결과 추가 (2026-11-26 사용자 요청)
   const funnelBlk = () => `<section class="blk"><h2>전환 흐름</h2>
-    ${funnel([['활성 사용자', S.active, 'GA4 순 사용자'], ['신규 가입', S.signup], [S.usersSum ? '전자계약 실사용자 (월별 합)' : '전자계약 실사용자', S.users], ['결제', pay[0], won(pay[1])]])}</section>`;
+    ${funnel([['활성 사용자', S.active, 'GA4 순 사용자'], ['신규 가입', S.signup], ['결제', pay[0], won(pay[1])]])}</section>`;
   const chartBlk = () => `  <section class="blk"><h2>일별 추이 ${view === 'day' ? '<small>최근 3주</small>' : view === 'week' ? '<small>최근 5주</small>' : ''}</h2><div class="chartbox"><div class="legend" id="legend"></div><svg class="chart" id="chart" role="img" aria-label="일별 추이"></svg></div></section>`;
   const pay = mk.pay || [0, 0], ppay = pmk && pmk.pay;
   // 싸인 무료 체험(관리자 회원 상세 스캔, scripts/trial.js): 기간 안에 체험 시작(이메일 인증)한 회원 [시작, 크레딧 사용, 결제 전환]
@@ -869,10 +869,9 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
     </div></section>
 
   <section class="blk"><h2>유입·전환 지표 <small>결제까지 가는 흐름 · ${CMP.note}</small></h2>
-    <div class="kpis${(TR ? 1 : 0) + (TCV ? 1 : 0) + 3 >= 5 ? ' k5' : ''}">
+    <div class="kpis">
       ${kpi('활성 사용자', S.active, '명', dAct, `GA4 순 사용자 · 관리자 방문자 ${fmt(S.visit)}명(일별 합계)`)}
       ${kpi('신규 가입', S.signup, '명', dSign, `활성 사용자의 ${pctTxt(pct(S.signup, S.active))}`)}
-      ${kpi(S.usersSum ? '전자계약 실사용자 (월별 합)' : '전자계약 실사용자', S.users, '명', diff(S.users, P && P.users, cd, pd), `에디터 경유 ${fmt(S.editorUsers)}명${view === 'week' ? ' · 일별 합계' : ''}`)}
       ${TR ? kpi('싸인 무료 체험', TR[0], '명', TRP ? diff(TR[0], TRP[0], cd, pd) : null, `${TCV ? '' : `체험 후 결제 ${fmt(TR[2])}명 (${pctTxt(pct(TR[2], TR[0]))}) · 지금까지`}${SEL.e >= D.range.end ? `${TCV ? '' : '<br>'}지금 체험 중 ${fmt(D.trial.now)}명 · 사용 ${fmt(D.trial.nowUsed)}명` : ''}`) : ''}
       ${TCV ? kpi('무료체험 → 결제 전환', TCV[0], '명', TCVP ? diff(TCV[0], TCVP[0], cd, pd) : null, `이 기간 결제 ${fmt(pay[0])}건 중 체험 회원 ${fmt(TCV[1])}건 (${pctTxt(pct(TCV[1], pay[0]))})${TR ? `<br>체험 시작 기준 ${fmt(TR[2])}/${fmt(TR[0])}명 (${pctTxt(pct(TR[2], TR[0]))}) · 지금까지` : ''}`) : ''}
     </div></section>
@@ -1524,9 +1523,9 @@ function periodTable(p) {
   let L = view === 'day' ? D.periods.day.slice(-7).reverse() : wAligned(12);
   if (view === 'week' && !L.some(x => x.k === pkey.week)) L = [wFind(pkey.week), ...L];
   const ev = (x, k) => (x.editor.ev[k] || [0, 0])[1];
-  const head = p === 'editor' ? ['활성 사용자', '신규 사용자', '문서 생성', '내보내기', '싸인 이동'] : ['활성 사용자', '신규 가입', '결제', '결제 금액', '예스폼 기여 결제', '전자계약 실사용자', '관리자 방문자'];
+  const head = p === 'editor' ? ['활성 사용자', '신규 사용자', '문서 생성', '내보내기', '싸인 이동'] : ['활성 사용자', '신규 가입', '결제', '결제 금액', '예스폼 기여 결제', '관리자 방문자'];
   const row = x => p === 'editor' ? [x.editor.active, x.editor.new, ev(x, 'document_create'), ev(x, 'export_document'), ev(x, 'sign_entry')].map(fmt)
-    : [fmt(x.sign.active), fmt(x.sign.signup), paySrcCell(x.mkt.sign.pay[0], x.s, x.e), won(x.mkt.sign.pay[1]), x.sign.contrib ? `${won(x.sign.contrib[1])}<span class="psm">${fmt(x.sign.contrib[0])}건</span>` : '-', fmt(x.sign.users), fmt(x.sign.visit)];
+    : [fmt(x.sign.active), fmt(x.sign.signup), paySrcCell(x.mkt.sign.pay[0], x.s, x.e), won(x.mkt.sign.pay[1]), x.sign.contrib ? `${won(x.sign.contrib[1])}<span class="psm">${fmt(x.sign.contrib[0])}건</span>` : '-', fmt(x.sign.visit)];
   const lbl = x => view === 'day' ? `${MD(x.k)} (${wday(x.k)})` : dRange(x.s, x.e);
   return `<section class="blk"><h2>${view === 'day' ? '일별 추이 표' + ti('일별 추이 표') + ' <small>최근 7일</small>' : '7일 단위 추이' + ti('7일 단위 추이')}</h2>
     <div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>${view === 'day' ? '날짜' : '기간'}</th>${head.map(h => `<th>${TL(h)}</th>`).join('')}</tr></thead>
@@ -1549,7 +1548,7 @@ function monthTable(p) {
     ? [['활성 사용자', x => fmt(x.editor.active)], ['신규 사용자', x => fmt(x.editor.new)], ['에디터 진입', x => fmt(ev(x, 'editor_entry'))], ['문서 생성', x => fmt(ev(x, 'document_create'))],
        ['문서 생성률', x => pctTxt(pct(ev(x, 'document_create'), x.editor.active))], ['문서 내보내기', x => fmt(ev(x, 'export_document'))], ['싸인 이동', x => fmt(ev(x, 'sign_entry'))], ['로그인 성공', x => fmt(ev(x, 'login_success'))]]
     : [['예스폼 기여 결제', x => x.sign.contrib ? `${won(x.sign.contrib[1])} (${fmt(x.sign.contrib[0])}건)` : '-'], ['결제 건수', x => fmt((mkOf(x, 'sign').pay || [])[0])], ['결제 금액', x => won((mkOf(x, 'sign').pay || [])[1])], ['신규 가입', x => fmt(x.sign.signup)], ['활성 사용자', x => fmt(x.sign.active)],
-       ['가입률 (활성 사용자 대비)', x => pctTxt(pct(x.sign.signup, x.sign.active))], ['전자계약 실사용자', x => fmt(x.sign.users)], ['에디터 경유 실사용자', x => fmt(x.sign.editorUsers)], ['관리자 방문자', x => fmt(x.sign.visit)]];
+       ['가입률 (활성 사용자 대비)', x => pctTxt(pct(x.sign.signup, x.sign.active))], ['관리자 방문자', x => fmt(x.sign.visit)]];
   return `<section class="blk"><h2>월별 비교${ti('월별 비교')}</h2><div class="card"><div class="scroll"><table class="tbl">
     <thead><tr><th>지표</th>${MC.map(x => `<th>${x.m === 'q3' ? q3Label(x) : mLabel(x)}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(([l, f]) => `<tr><td class="name">${TL(l)}</td>${MC.map(x => `<td>${f(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></section>`;
