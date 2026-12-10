@@ -452,12 +452,18 @@ function dashMyres(m, it) {
   const ev = Object.fromEntries(((m && m.events) || []).map(r => [r[0], { u: r[1], c: r[2] }]));
   const g = k => ev[k] || { u: 0, c: 0 };
   const view = g('sample_view'), buy = g('sample_purchase');
+  // 샘플로 계약 완료 (월별 누적, 계약명 CSV 기준 · 2026-12-10)
+  const ct = m && m.contract, ctM = ct && ct.months ? Object.entries(ct.months).sort((a, b) => (a[0] < b[0] ? -1 : 1)) : [];
+  const ctCur = ctM.length ? ctM[ctM.length - 1] : null, ctPrev = ctM.length > 1 ? ctM[ctM.length - 2] : null;
+  const mEnd = ym => { const [y, mo] = ym.split('-').map(Number); return new Date(y, mo, 0).getDate(); };
+  const ymL = (ym, v) => +ym.slice(5) + '월' + (v.through && +v.through.slice(8) < mEnd(ym) ? ` (1~${+v.through.slice(8)}일)` : '');
   const rank = rsTop(m && m.rank, 4), cate = ((m && m.cate) || []).slice().sort((a, b) => b[2] - a[2]), buys = rsTop(m && m.buy, 4);
   const kpis = `<div class="kpis">
     <div class="kpi"><div class="l">샘플 조회</div><div class="v">${fmt(view.u)}<small>명</small></div><div class="s">${fmt(view.c)}회</div></div>
     <div class="kpi hl"><div class="l">본 샘플 종류</div><div class="v">${fmt(rank.length)}<small>종</small></div><div class="s">자료실 샘플 262종 중</div></div>
     <div class="kpi hl"><div class="l">많이 본 카테고리</div><div class="v" style="font-size:20px">${cate[0] ? esc(unset(cate[0][0])) : '-'}</div><div class="s">${cate[0] ? fmt(cate[0][2]) + '명 · 조회 사용자의 ' + pct(cate[0][2], view.u) : '-'}</div></div>
-    <div class="kpi hl"><div class="l">조회 후 결제 (7일)</div><div class="v">${fmt(buy.c)}<small>건</small></div><div class="s">${fmt(buy.u)}명 · 조회 사용자 대비 ${pct(buy.u, view.u)}</div></div></div>`;
+    <div class="kpi hl"><div class="l">조회 후 결제 (7일)</div><div class="v">${fmt(buy.c)}<small>건</small></div><div class="s">${fmt(buy.u)}명 · 조회 사용자 대비 ${pct(buy.u, view.u)}</div></div>
+    <div class="kpi hl"><div class="l">샘플로 계약 완료${ctCur ? ' · ' + ymL(ctCur[0], ctCur[1]) : ''}</div><div class="v">${ctCur ? fmt(ctCur[1].complete) : '-'}<small>건</small></div><div class="s">${ctCur ? `시작 ${fmt(ctCur[1].started)}건 중 ${pct(ctCur[1].complete, ctCur[1].started)}${ctPrev ? ` · 전월 ${fmt(ctPrev[1].complete)}건` : ''}` : '계약명 데이터 없음'}</div></div></div>`;
   const note = '샘플 카드를 눌러 미리보기를 연 횟수를 셉니다. 결제는 마지막으로 본 샘플 기준이고, 본 뒤 7일 안에 결제를 마치면 그 샘플의 결제로 잡혀요. 측정은 GTM 버전 14(11/27)부터예요.';
   if (!m || !(m.events || []).length) return `<p class="upd" style="margin-bottom:10px">기간 ${range}</p>` + kpis + `<div class="empty">아직 수집된 샘플 조회가 없어요. 매일 오후 5시에 전날까지 들어와요. ${note}</div>`;
   window.__line = m.daily || [];
@@ -477,6 +483,7 @@ function dashMyres(m, it) {
       <div class="box key"><h3>어떤 샘플을 많이 봤나 <span>조회 순위 · 카테고리 · keyn</span></h3>${rk(rank, '샘플 서식', '조회')}</div>
       <div class="box key"><h3>본 뒤 결제한 샘플 <span>7일 안 결제</span></h3>${rk(buys, '샘플 서식', '결제')}</div>
     </div>
+    ${ctM.length ? `<div class="grid2" style="grid-template-columns:1fr"><div class="box key"><h3>샘플로 계약 완료 · 월별 <span>계약명 = 샘플 서식명 · 생성월 기준 · 테스트 추정 ${fmt(ct.excludedAccounts || 0)}계정 제외</span></h3><table><thead><tr><th>월</th><th>샘플로 시작</th><th>완료</th><th>완료율</th><th style="text-align:left">완료한 샘플</th></tr></thead><tbody>${ctM.slice().reverse().map(([ym, v]) => `<tr><td>${ymL(ym, v)}</td><td>${fmt(v.started)}건<small>${fmt(v.startMembers)}명</small></td><td><b>${fmt(v.complete)}</b>건</td><td>${pct(v.complete, v.started)}</td><td style="text-align:left">${(v.rows || []).map(r => `${esc(r[0])}${r[2] > 1 ? ' ' + fmt(r[2]) + '건' : ''}<small>${esc(r[1])}</small>`).join('<br>') || '-'}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
     <div class="chart"><h3>일별 추이 <span>조회 사용자 · 결제 건수</span></h3><div class="lg"><span><i style="background:#e8590c"></i>샘플 조회 사용자</span><span><i style="background:#2f6bff"></i>조회 후 결제</span></div><svg class="ln" id="ln"></svg></div>
     <div class="grid2">
       <div class="box"><h3>카테고리별 조회</h3>${top(cateRows, ['카테고리', '사용자', '조회', '비율'], 12)}</div>
