@@ -63,7 +63,7 @@ footer{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;col
 <footer>
 <span>목표 = 2027년 1분기 직무기술서 B 스쿼드(예스폼싸인·에디터) KPI. 기준값(→ 앞 숫자)은 8~11월 월 평균.</span>
 <span>유입 = GA4 싸인 활성 사용자 · 싸인 결제 = 싸인 관리자 결제통계 · 기여매출 = 관리자 기여통계(진행 중인 달은 일별 합계) · 무료체험 = 이메일 인증일 기준 체험 시작 ÷ 신규 가입 · 요금 안내 → 결제 = GA4 purchase ÷ view_pricing 사용자.</span>
-<span>마케터 유입: 직접 유입 · 소셜 로그인 경유는 이관준, 메일링은 양지혜에 포함. 기타(½)는 유입·기준·결제를 두 사람에게 반씩. 기준 = 채널별 8~11월 월 평균, 기준 대비 = 월말 예측 ÷ 기준.</span>
+<span>마케터 유입: 직접 유입 · 소셜 로그인 경유는 이관준, 메일링은 양지혜에 포함. 기타(½)는 유입·결제를 두 사람에게 반씩.</span>
 <span>전환율 진행도 = (이번 달 − 기준값) ÷ (목표 − 기준값). 월말 예측 = 유입·건수는 일평균 × 그달 날짜, 전환율은 현재 값 유지.</span>
 <a href="https://docs.google.com/spreadsheets/d/1_F9IZXwvDRehoAVdi3f-RFKoH1wa4a836IJfb09HyNA/edit?gid=353165163#gid=353165163" target="_blank" rel="noopener">목표 시트 ↗</a>
 </footer>
@@ -174,20 +174,19 @@ function render() {
   const mkCard = g => {
     const v = T.by[g.k], pj = proj(v), r = v / g.goal, c = cls(pj / g.goal);
     const f = x => share(x, g.k), chs = Object.keys({ ...CH_BASE, ...T.ch }).filter(x => f(x) > 0);
-    const base = chs.reduce((a, x) => a + (CH_BASE[x] || 0) * f(x), 0), pay = T.payBy[g.k];
+    const pay = T.payBy[g.k];
     chs.sort((a, b) => (T.ch[b] || 0) * f(b) - (T.ch[a] || 0) * f(a) || (CH_BASE[b] || 0) * f(b) - (CH_BASE[a] || 0) * f(a));
-    const vs = (p, b) => { if (!b) return '<span class="z">-</span>'; const d = p / b - 1; return `<span class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : ''}${(d * 100).toFixed(0)}%</span>`; };
-    const row = x => { const k = f(x), u = (T.ch[x] || 0) * k, b = (CH_BASE[x] || 0) * k, pc = (T.payCh[x] || 0) * k;
-      return `<tr><td>${esc(x)}${k < 1 ? ' <span class="z">(½)</span>' : ''}</td><td class="${u ? 'r' : 'z'}">${fmt(u)}</td><td class="z">${v ? pr(u / v, 0) : '-'}</td>${full ? '' : `<td>${fmt(proj(u))}</td>`}<td class="z">${fmt(b)}</td><td>${vs(proj(u), b)}</td><td class="${pc ? '' : 'z'}">${fmtN(pc)}건</td></tr>`; };
+    const row = x => { const k = f(x), u = (T.ch[x] || 0) * k, pc = (T.payCh[x] || 0) * k;
+      return `<tr><td>${esc(x)}${k < 1 ? ' <span class="z">(½)</span>' : ''}</td><td class="${u ? 'r' : 'z'}">${fmt(u)}</td><td class="z">${v ? pr(u / v, 0) : '-'}</td>${full ? '' : `<td>${fmt(proj(u))}</td>`}<td class="${pc ? '' : 'z'}">${fmtN(pc)}건</td></tr>`; };
     return `<div class="pc"><div class="ph"><b>${g.o}</b><span>지원 · 유입</span></div>
       <div class="mt2"><div class="ml">싸인 유입 합계 · 월 ${fmt(g.goal)}명<span class="st ${c}">${ST[c]}</span></div>
         <div class="mv">${fmt(v)}<small>/ ${fmt(g.goal)}명</small></div>${bar(r, full ? null : prog)}
         <div class="g">달성 <b class="${c}">${pr(r, 0)}</b>${full ? '' : ` · 월말 예측 <b class="${c}">${fmt(pj)}명</b> (${pr(pj / g.goal, 0)})`} · 귀속 싸인 결제 <b>${fmtN(pay)}건</b></div>
-        <div class="mh">기준 ${fmt(base)}명(8~11월 평균) · ${qs.length ? `1분기 누적 ${fmt(qBy(g.k))} / ${fmt(g.goal * 3)}명 (${pr(qBy(g.k) / (g.goal * 3), 0)})` : '1분기 누적은 1월부터'}</div></div>
+        <div class="mh">${qs.length ? `1분기 누적 ${fmt(qBy(g.k))} / ${fmt(g.goal * 3)}명 (${pr(qBy(g.k) / (g.goal * 3), 0)})` : '1분기 누적은 1월부터'}</div></div>
       <div class="mt2"><div class="ml">채널별 <span>${chs.length}개 채널</span></div>
-        <table class="ct"><thead><tr><th class="l">채널</th><th>이번 달</th><th>비중</th>${full ? '' : '<th>월말 예측</th>'}<th>기준</th><th>기준 대비</th><th>결제</th></tr></thead><tbody>
+        <table class="ct"><thead><tr><th class="l">채널</th><th>이번 달</th><th>비중</th>${full ? '' : '<th>월말 예측</th>'}<th>결제</th></tr></thead><tbody>
         ${chs.map(row).join('')}
-        <tr class="sum"><td>합계</td><td>${fmt(v)}</td><td>100%</td>${full ? '' : `<td>${fmt(pj)}</td>`}<td>${fmt(base)}</td><td>${vs(pj, base)}</td><td>${fmtN(pay)}건</td></tr></tbody></table></div></div>`; };
+        <tr class="sum"><td>합계</td><td>${fmt(v)}</td><td>100%</td>${full ? '' : `<td>${fmt(pj)}</td>`}<td>${fmtN(pay)}건</td></tr></tbody></table></div></div>`; };
   h += `<h2>마케터 유입 <small>B 스쿼드 지원 · GA4 채널별 활성 사용자 · 귀속 결제 = 관리자 결제내역 출처</small></h2><div class="people two">${GOAL.mk.map(mkCard).join('')}</div>`;
   // ③ 다른 스쿼드 KPI (참고)
   h += `<div class="ref"><b>다른 스쿼드 KPI (이 화면에서 측정하지 않음)</b><br>
