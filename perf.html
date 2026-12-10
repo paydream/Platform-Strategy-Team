@@ -50,6 +50,9 @@
   .lg i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
   svg.ln{width:100%;height:180px;display:block}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .mtab{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .mtab button{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+  .mtab button.on{background:var(--text);border-color:var(--text);color:#fff}
   .box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
   table{width:100%;border-collapse:collapse;font-size:13px}
   th{font-size:12px;color:var(--faint);font-weight:500;text-align:right;padding:5px 6px;border-bottom:1px solid var(--line2)}
@@ -447,25 +450,33 @@ function wkMyres(m) {
   if (topC && cate.length > 1) act.push('「' + esc(unset(topC[0])) + '」 카테고리 샘플 보강 · 관련 블로그·광고 키워드에 연결');
   return { label: R.label + (R.hasPrev ? ' · 지난주 대비' : ''), ins, act: act.slice(0, 4) };
 }
-function dashMyres(m, it) {
+function dashMyres(m0, it) {
+  // 월별 보기 (2026-12-10): m0.months[YYYY-MM] = 그 달 range·events·rank·cate·buy·device. 「전체 기간」은 m0 그대로. 일별은 daily를 달로 나눔
+  const months = Object.keys((m0 && m0.months) || {}).sort();
+  window.__myres = { m0, it };
+  let sel = window.__myresSel;
+  if (sel === undefined) { const q = new URLSearchParams(location.search).get('m'); sel = q && (q === 'all' || months.includes(q)) ? q : (months[months.length - 1] || 'all'); }
+  if (sel !== 'all' && !months.includes(sel)) sel = 'all';
+  window.__myresSel = sel;
+  const m = sel === 'all' ? m0 : Object.assign({}, m0.months[sel], { daily: ((m0 && m0.daily) || []).filter(r => String(r[0]).startsWith(sel)), contract: m0.contract });
+  const mtab = months.length ? `<div class="mtab">${['all', ...months].map(k => `<button type="button" class="${k === sel ? 'on' : ''}" onclick="myresPick('${k}')">${k === 'all' ? '전체 기간' : +k.slice(5) + '월'}</button>`).join('')}</div>` : '';
   const range = m && m.range ? `${D0(m.range.start)} ~ ${D0(m.range.end)}` : '2026.11.27 ~';
   const ev = Object.fromEntries(((m && m.events) || []).map(r => [r[0], { u: r[1], c: r[2] }]));
   const g = k => ev[k] || { u: 0, c: 0 };
   const view = g('sample_view'), buy = g('sample_purchase');
-  // 샘플로 계약 완료 (월별 누적, 계약명 CSV 기준 · 2026-12-10)
-  const ct = m && m.contract, ctM = ct && ct.months ? Object.entries(ct.months).sort((a, b) => (a[0] < b[0] ? -1 : 1)) : [];
-  const ctCur = ctM.length ? ctM[ctM.length - 1] : null, ctPrev = ctM.length > 1 ? ctM[ctM.length - 2] : null;
-  const mEnd = ym => { const [y, mo] = ym.split('-').map(Number); return new Date(y, mo, 0).getDate(); };
-  const ymL = (ym, v) => +ym.slice(5) + '월' + (v.through && +v.through.slice(8) < mEnd(ym) ? ` (1~${+v.through.slice(8)}일)` : '');
+  // 샘플로 계약 완료: 계약명 CSV 월별 값 중 선택한 달(전체 기간이면 합계)
+  const ctMon = (m.contract && m.contract.months) || {}, ctKeys = (sel === 'all' ? Object.keys(ctMon) : ctMon[sel] ? [sel] : []).sort();
+  const ctc = ctKeys.length ? ctKeys.reduce((a, k) => { const v = ctMon[k]; a.c += v.complete; a.s += v.started; a.thr = v.through > a.thr ? v.through : a.thr; (v.rows || []).forEach(r => { const o = (a.r[r[0]] = a.r[r[0]] || [r[0], r[1], 0]); o[2] += r[2]; }); return a; }, { c: 0, s: 0, thr: '', r: {}, from: ctKeys[0] + '-01' }) : null;
+  const ctRows = ctc ? Object.values(ctc.r).sort((a, b) => b[2] - a[2]) : [];
   const rank = rsTop(m && m.rank, 4), cate = ((m && m.cate) || []).slice().sort((a, b) => b[2] - a[2]), buys = rsTop(m && m.buy, 4);
   const kpis = `<div class="kpis">
     <div class="kpi"><div class="l">샘플 조회</div><div class="v">${fmt(view.u)}<small>명</small></div><div class="s">${fmt(view.c)}회</div></div>
     <div class="kpi hl"><div class="l">본 샘플 종류</div><div class="v">${fmt(rank.length)}<small>종</small></div><div class="s">자료실 샘플 262종 중</div></div>
     <div class="kpi hl"><div class="l">많이 본 카테고리</div><div class="v" style="font-size:20px">${cate[0] ? esc(unset(cate[0][0])) : '-'}</div><div class="s">${cate[0] ? fmt(cate[0][2]) + '명 · 조회 사용자의 ' + pct(cate[0][2], view.u) : '-'}</div></div>
     <div class="kpi hl"><div class="l">조회 후 결제 (7일)</div><div class="v">${fmt(buy.c)}<small>건</small></div><div class="s">${fmt(buy.u)}명 · 조회 사용자 대비 ${pct(buy.u, view.u)}</div></div>
-    <div class="kpi hl"><div class="l">샘플로 계약 완료${ctCur ? ' · ' + ymL(ctCur[0], ctCur[1]) : ''}</div><div class="v">${ctCur ? fmt(ctCur[1].complete) : '-'}<small>건</small></div><div class="s">${ctCur ? `시작 ${fmt(ctCur[1].started)}건 중 ${pct(ctCur[1].complete, ctCur[1].started)}${ctPrev ? ` · 전월 ${fmt(ctPrev[1].complete)}건` : ''}` : '계약명 데이터 없음'}</div></div></div>`;
+    <div class="kpi hl"><div class="l">샘플로 계약 완료</div><div class="v">${ctc ? fmt(ctc.c) : '-'}<small>건</small></div><div class="s">${ctc ? `시작 ${fmt(ctc.s)}건 중 ${pct(ctc.c, ctc.s)} · 계약명 ${D0(ctc.from).slice(5)}~${D0(ctc.thr).slice(5)}` : '계약명 데이터 없음'}</div></div></div>`;
   const note = '샘플 카드를 눌러 미리보기를 연 횟수를 셉니다. 결제는 마지막으로 본 샘플 기준이고, 본 뒤 7일 안에 결제를 마치면 그 샘플의 결제로 잡혀요. 측정은 GTM 버전 14(11/27)부터예요.';
-  if (!m || !(m.events || []).length) return `<p class="upd" style="margin-bottom:10px">기간 ${range}</p>` + kpis + `<div class="empty">아직 수집된 샘플 조회가 없어요. 매일 오후 5시에 전날까지 들어와요. ${note}</div>`;
+  if (!m || !(m.events || []).length) return mtab + `<p class="upd" style="margin-bottom:10px">기간 ${range}</p>` + kpis + `<div class="empty">아직 수집된 샘플 조회가 없어요. 매일 오후 5시에 전날까지 들어와요. ${note}</div>`;
   window.__line = m.daily || [];
   window.__series = [[/^sample_view$/, '#e8590c', 2], [/^sample_purchase$/, '#2f6bff', 3]];
   const top = (rows, cols, n = 10) => rows.length ? `<table><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.slice(0, n).map(r => `<tr>${r.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '<p class="nod">아직 데이터 없음</p>';
@@ -477,19 +488,20 @@ function dashMyres(m, it) {
   const DEV = { desktop: 'PC', mobile: '모바일', tablet: '태블릿' };
   const dv = {}; ((m.device) || []).filter(r => r[0] === 'sample_view').forEach(r => { const k = DEV[r[1]] || unset(r[1]); dv[k] = dv[k] || [0, 0]; dv[k][0] += r[2]; dv[k][1] += r[3]; });
   const devRows = Object.entries(dv).sort((a, b) => b[1][0] - a[1][0]).map(([k, v]) => [esc(k), fmt(v[0]), fmt(v[1])]);
-  return `<p class="upd" style="margin-bottom:10px">기간 ${range} · 사용자는 기간 안 순 사용자</p>` + kpis +
+  return mtab + `<p class="upd" style="margin-bottom:10px">기간 ${range} · 사용자는 기간 안 순 사용자</p>` + kpis +
     `<p class="nod">${note}</p>
     <div class="grid2">
       <div class="box key"><h3>어떤 샘플을 많이 봤나 <span>조회 순위 · 카테고리 · keyn</span></h3>${rk(rank, '샘플 서식', '조회')}</div>
       <div class="box key"><h3>본 뒤 결제한 샘플 <span>7일 안 결제</span></h3>${rk(buys, '샘플 서식', '결제')}</div>
     </div>
-    ${ctM.length ? `<div class="grid2" style="grid-template-columns:1fr"><div class="box key"><h3>샘플로 계약 완료 · 월별 <span>계약명 = 샘플 서식명 · 생성월 기준 · 테스트 추정 ${fmt(ct.excludedAccounts || 0)}계정 제외</span></h3><table><thead><tr><th>월</th><th>샘플로 시작</th><th>완료</th><th>완료율</th><th style="text-align:left">완료한 샘플</th></tr></thead><tbody>${ctM.slice().reverse().map(([ym, v]) => `<tr><td>${ymL(ym, v)}</td><td>${fmt(v.started)}건<small>${fmt(v.startMembers)}명</small></td><td><b>${fmt(v.complete)}</b>건</td><td>${pct(v.complete, v.started)}</td><td style="text-align:left">${(v.rows || []).map(r => `${esc(r[0])}${r[2] > 1 ? ' ' + fmt(r[2]) + '건' : ''}<small>${esc(r[1])}</small>`).join('<br>') || '-'}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
+    ${ctc ? `<div class="grid2" style="grid-template-columns:1fr"><div class="box key"><h3>샘플로 계약 완료한 샘플 <span>계약명 = 샘플 서식명 · 테스트 추정 ${fmt((m.contract && m.contract.excludedAccounts) || 0)}계정 제외</span></h3>${ctRows.length ? `<table class="rk"><thead><tr><th>#</th><th>샘플 서식</th><th>완료</th></tr></thead><tbody>${ctRows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r[0])}<small>${esc(r[1])}</small></td><td>${fmt(r[2])}</td></tr>`).join('')}</tbody></table>` : '<p class="nod">아직 없어요</p>'}</div></div>` : ''}
     <div class="chart"><h3>일별 추이 <span>조회 사용자 · 결제 건수</span></h3><div class="lg"><span><i style="background:#e8590c"></i>샘플 조회 사용자</span><span><i style="background:#2f6bff"></i>조회 후 결제</span></div><svg class="ln" id="ln"></svg></div>
     <div class="grid2">
       <div class="box"><h3>카테고리별 조회</h3>${top(cateRows, ['카테고리', '사용자', '조회', '비율'], 12)}</div>
       <div class="box"><h3>기기별 조회</h3>${top(devRows, ['기기', '사용자', '조회'])}</div>
     </div>`;
 }
+function myresPick(k) { window.__myresSel = k; const u = new URL(location.href); u.searchParams.set('m', k); history.replaceState(null, '', u); const x = window.__myres; document.querySelector('.db').innerHTML = dashMyres(x.m0, x.it); drawLine(); }
 // 워크툴 유입 키워드 (2026-11-30): 네이버·구글에서 어떤 검색어로 들어왔나만 보여 준다
 const kwName = n => String(n || '').replace(/^\[\d{4}년\]\s*/, '');
 const kwCount = k => { const n = (k && k.naver) || {}, kw = n.keywords || [], ids = new Set(kw.flatMap(r => r[4].map(x => x[0]))); return { g: ((k && k.google && k.google.queries) || []).length, n: kw.length + (n.p30 || []).filter(r => r[2] > 0 && !ids.has(r[0])).length }; };
