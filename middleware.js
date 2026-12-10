@@ -9,8 +9,9 @@ export const config = { runtime: 'nodejs' };
 const COOKIE = 'pst_site';
 const PCOOKIE = 'pst_perf';
 // 싸인 1분기 목표(sign-q1.html)는 별도 비밀번호(환경변수 Q1_PASSWORD, 없으면 토큰 Q1_TOKEN 고정값) — 2026-12-02
+// 2026-12-10 고정 토큰 비밀번호 변경. 바뀌면 기존 pst_q1 쿠키는 무효가 되어 다시 입력해야 한다.
 const QCOOKIE = 'pst_q1';
-const Q1_TOKEN = 'de52e72ec79add0a759786fad6d34f7d53c2cb10ff0c05f6e30bd12d70aec56d';
+const Q1_TOKEN = '8d52eeaa5b5c1ef36cdb86e09529e57abf534f0c93ea3b8a23cc22e314a1c039';
 const MAX_AGE = 60 * 60 * 24 * 30;
 const enc = new TextEncoder();
 
