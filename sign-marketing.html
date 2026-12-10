@@ -57,6 +57,7 @@ footer{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:13px;color
 /* 카페 글·덧글 성과 (2026-12-08 사용자 요청) */
 .ch.cf{--cc:#03c75a}.ch .fold{margin-top:10px;font-size:13px}.ch .fold summary{cursor:pointer;color:var(--sub)}.ch .fold .scroll{max-height:320px;overflow:auto;margin-top:6px;border:1px solid #f0f2f4;border-radius:10px}
 .ch .fold table{font-size:13px}.ch .fold td,.ch .fold th{padding:6px 8px}.ch .fold td.t{text-align:left;max-width:260px;overflow:hidden;text-overflow:ellipsis}.ch .fold td.t a{color:var(--text);text-decoration:none}.ch .fold td.t a:hover{color:var(--c)}
+.ch .pk{margin-top:12px;padding-top:10px;border-top:1px solid #f0f2f4}.ch .pk h4 span{color:var(--faint);margin-left:4px}.ch .pk p{margin:0}
 .rk{font-size:11.5px;font-weight:600;border-radius:6px;padding:1px 6px;background:var(--c-bg);color:#0b7a3b}.rk.out{background:#f2f4f6;color:var(--faint)}
 </style><main>
 <div class="top"><div class="tabs" role="tablist"><button role="tab" data-t="perf" aria-selected="true">광고 성과 · 진행 제안</button><button role="tab" data-t="ops" aria-selected="false">실무 상세</button></div><div class="seg" role="group" aria-label="보기"><button data-v="day">데일리</button><button data-v="week">주간</button><button data-v="month">월간</button></div></div>
@@ -98,9 +99,9 @@ function model(D){
   const N=D.ads,G=D.gads,Me=D.metaAds;
   const nOk=N&&N.v===2&&N.meta&&N.d,gOk=G&&G.v===1&&Array.isArray(G.d),mOk=Me&&Me.ok&&Array.isArray(Me.d);
   m.ch.pl=mk(nOk?N:null);m.ch.pc=mk(nOk?N:null);m.ch.g=mk(gOk?G:null);m.ch.m=mk(mOk?Me:null);m.metaCamps=mOk?Me.camps||[]:[];
-  if(nOk){const conv=rows=>rows.map(([i,imp,clk,cost,cv,amt,rk])=>({d:day(N.start,i),imp,clk,cost,pay:nvPay(cv,amt),rk}));
+  if(nOk){const conv=rows=>rows.map(([i,imp,clk,cost,cv,amt,rk])=>({d:day(N.start,i),imp,clk,cost,pay:nvPay(cv,amt),amt:nvPay(cv,amt)?amt:0,rk}));
     for(const [id,k,name,on] of N.meta.g){const R=conv(N.d[id]||[]);for(const r of R)add(m.ch[k],r.d,[r.imp,r.clk,r.cost,r.pay]);m.grp.push({k,name,on,R});}
-    for(const [id,kw,grp,bid,grpBid,on,paused,camp] of N.meta.k){if(N.d[id])m.kw.push({kw,camp,R:conv(N.d[id])});}
+    for(const [id,kw,grp,bid,grpBid,on,paused,camp] of N.meta.k){if(N.d[id])m.kw.push({kw,grp,camp,R:conv(N.d[id])});}
     m.ads=N.meta.a.map(a=>({groupOn:a[3],state:a[7]}));}
   if(gOk){m.budget=G.camp&&G.camp.budget;for(const [i,dev,cost,clk,imp] of G.d){const d=day(G.start,i);add(m.ch.g,d,[imp,clk,cost,0]);const x=m.gDev[d]||(m.gDev[d]={});const r=x[dev]||(x[dev]=[0,0,0]);r[0]+=imp;r[1]+=clk;r[2]+=cost;}
     for(const [i,name,n] of G.cv||[]){const d=day(G.start,i);const x=m.gCv[d]||(m.gCv[d]={});x[name]=(x[name]||0)+n;}}
@@ -231,8 +232,10 @@ function chCards(P){
     else N.push(it('chk','광고센터 데이터 없음'));
     const V=D.viral||{},inP=x=>x.date&&x.date>=P.s&&x.date<=P.e,posts=(V.posts||[]).filter(inP).length,cm=(V.comments||[]).filter(x=>inP(x)&&x.status==='완료').length;
     const chip=(u,t,n)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}<b>${n}</b> ↗</a>`:`<span>${t}<b>${n}</b></span>`;
+    /* 2026-12-10 사용자 요청: 월간 보기에서 키워드 광고 아래 실제 결제 전환이 일어난 키워드 집계 (광고센터 전환 중 전환매출 있는 건, nvPay 기준) */
+    const payKw=view==='month'&&pl.ok?(()=>{const W=K.filter(x=>x.pay>0).sort((a,b)=>b.pay-a.pay||b.amt-a.amt);return `<div class="pk"><h4>결제 전환 키워드 <span>광고센터 기준 · ${W.length}개</span></h4>${W.length?`<table class="mt2"><thead><tr><th>키워드</th><th>결제</th><th>전환매출</th><th>광고비</th><th>클릭</th></tr></thead><tbody>${W.map(x=>`<tr><td>${esc(x.kw)}</td><td>${fmt(x.pay)}건</td><td>${won(x.amt)}</td><td>${won(x.cost)}</td><td>${fmt(x.clk)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">이 달 결제 전환 키워드 없음</p>'}</div>`;})():'';
     out.push(card('nv','네이버','키워드 광고 · 파워콘텐츠 · 바이럴',`회의 화 15:00 · 박치홍·이관준 · 다음 ${MD(nx)}`,
-      mt(row('키워드 광고','pl')+row('파워콘텐츠','pc'))+`<div class="tg">${chip(V.postsLink,'카페 글',fmt(posts))}${chip(V.commentsLink,'덧글',fmt(cm))}<span>블로그 글<b>-</b></span><span>지식인<b>-</b></span></div>`,N));
+      mt(row('키워드 광고','pl')+row('파워콘텐츠','pc'))+payKw+`<div class="tg">${chip(V.postsLink,'카페 글',fmt(posts))}${chip(V.commentsLink,'덧글',fmt(cm))}<span>블로그 글<b>-</b></span><span>지식인<b>-</b></span></div>`,N));
     out.push(cafeCard(P,it,card));}
   // 구글
   {const g=rowData('g',P),Gs=[],tg=[];
@@ -291,7 +294,7 @@ function trend(P){
 }
 
 /* 제안: 채널당 최대 3줄 */
-function kwStats(P){return M.kw.map(x=>{const t={clk:0,cost:0,pay:0,rk:0,imp:0};for(const r of x.R)if(r.d>=P.s&&r.d<=P.e){t.imp+=r.imp;t.clk+=r.clk;t.cost+=r.cost;t.pay+=r.pay;t.rk+=r.rk;}return {...x,...t,rank:t.imp?t.rk/t.imp:null};}).filter(x=>x.cost||x.imp);}
+function kwStats(P){return M.kw.map(x=>{const t={clk:0,cost:0,pay:0,amt:0,rk:0,imp:0};for(const r of x.R)if(r.d>=P.s&&r.d<=P.e){t.imp+=r.imp;t.clk+=r.clk;t.cost+=r.cost;t.pay+=r.pay;t.amt+=r.amt;t.rk+=r.rk;}return {...x,...t,rank:t.imp?t.rk/t.imp:null};}).filter(x=>x.cost||x.imp||x.pay);}
 function suggest(P){
   $('sugBase').textContent=`${view==='week'?P.label:P.label} 기준`;
   const it=(k,t)=>`<li><b class="k ${k}">${{cut:'줄이기',up:'늘리기',chk:'점검',test:'테스트'}[k]}</b>${t}</li>`;
