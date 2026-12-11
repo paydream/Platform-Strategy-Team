@@ -185,6 +185,13 @@
   .nerr{font-size:12px;color:var(--up);margin-right:auto;align-self:center}
   .blk h2 .nbtn{margin-left:auto;font-weight:400}
   .blk h2.nh{display:flex;align-items:center;gap:8px}
+  /* 액션 플랜 줄글 메모 (2026-12-11 사용자 요청: 싸인 마케팅 주간 액션 플랜처럼 자유롭게 쓰기) */
+  .plan{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:14px 18px}
+  .plan .ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.plan .ph b{font-size:15px}.plan .ph .wk{font-size:13px;color:var(--sub)}
+  .plan .ph .st{margin-left:auto;font-size:12px;color:var(--faint)}.plan .ph .st.dirty{color:#c27c00}
+  .plan .ph button{font-size:12.5px;font-weight:600;font-family:inherit;border:0;border-radius:7px;padding:5px 12px;background:var(--c);color:#fff;cursor:pointer}.plan .ph button:disabled{opacity:.45;cursor:default}
+  .plan textarea{display:block;width:100%;min-height:84px;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;line-height:1.65;color:var(--text);resize:vertical;background:#fcfcfd}
+  .plan textarea:focus{outline:none;border-color:var(--c);background:#fff}
   .acts td.at{text-align:left;white-space:normal;min-width:260px;font-weight:500}
   .acts td{vertical-align:middle}
   .acts td.done{color:var(--faint);text-decoration:line-through}
@@ -860,7 +867,7 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
     <div class="s">결제 <b>${fmt(pay[0])}건 · ${won(pay[1])}</b>, 신규 가입 <b>${fmt(S.signup)}명</b>이에요.${pm ? ` 가입은 ${CMP.short}보다 ${updown(dSign)}` : ''}</div>
     ${insBody}</div>
 
-  ${REP ? actionPlan(NT) : ''}
+  ${REP ? actionPlan(NT, label) : ''}
 
   <section class="blk"><h2>핵심 지표 <small>${CMP.note}</small></h2>
     <div class="kpis k2">
@@ -904,22 +911,38 @@ async function loadNotes() {
   catch { NOTES = { months: {}, err: '연결 실패' }; }
   if (view === 'month' && ptab === 'sign') render();
 }
-function actionPlan(NT) {
-  const list = NT.actions || [];
-  if (NEDIT === 'act') {
-    const nD = (NDRAFT || []).length;
-    const rows = (NDRAFT || []).map((a, i) => `<tr data-i="${i}"><td class="mv"><span class="grip" draggable="true" title="끌어서 순서 바꾸기">⠿</span><button class="mvb" data-nact="act-up" data-i="${i}" aria-label="위로"${i ? '' : ' disabled'}>▲</button> <button class="mvb" data-nact="act-down" data-i="${i}" aria-label="아래로"${i < nD - 1 ? '' : ' disabled'}>▼</button></td><td class="at"><input data-f="t" value="${esc(a.t)}" placeholder="할 일"></td><td><input data-f="owner" value="${esc(a.owner)}" placeholder="담당"></td><td><input data-f="due" value="${esc(a.due)}" placeholder="예: 12.5"></td>
-      <td><select data-f="st">${Object.entries(ST).map(([k, v]) => `<option value="${k}"${a.st === k ? ' selected' : ''}>${v}</option>`).join('')}</select></td><td><button class="adel" data-nact="act-del" data-i="${i}" aria-label="삭제">×</button></td></tr>`).join('');
-    return `<section class="blk"><h2 class="nh">액션 플랜</h2><div class="card"><div class="scroll"><table class="tbl acts">
-      <thead><tr><th style="width:74px"></th><th style="text-align:left">할 일</th><th style="width:120px">담당</th><th style="width:110px">기한</th><th style="width:110px">상태</th><th style="width:40px"></th></tr></thead>
-      <tbody>${rows}</tbody></table></div>
-      <div class="nbar" style="padding:0 14px 14px"><span class="nerr" id="nErr"></span><button class="nbtn" data-nact="act-add">+ 항목 추가</button><button class="nbtn" data-nact="cancel">취소</button><button class="nbtn pri" data-nact="act-save">저장</button></div></div></section>`;
-  }
-  return `<section class="blk"><h2 class="nh">액션 플랜${list.length && NT.at ? `<span class="nmeta">${noteAt(NT.at)}</span>` : ''}<button class="nbtn" data-nact="act-edit"${NOTES ? '' : ' disabled title="불러오는 중"'}>수정</button></h2><div class="card">${list.length ? `<div class="scroll"><table class="tbl acts">
-    <thead><tr><th style="text-align:left">할 일</th><th>담당</th><th>기한</th><th>상태</th></tr></thead>
-    <tbody>${list.map(a => `<tr><td class="at${a.st === 'done' ? ' done' : ''}">${noteFmt(a.t)}</td><td>${esc(a.owner) || '-'}</td><td>${esc(a.due) || '-'}</td><td><span class="stt ${a.st}">${ST[a.st] || '예정'}</span></td></tr>`).join('')}</tbody></table></div>`
-    : `<p class="pempty">${NOTES ? (NOTES.err ? `불러오지 못했어요 (${esc(String(NOTES.err))})` : '아직 액션 플랜이 없어요. 「수정」을 눌러 이번 달 할 일을 적어 주세요.') : '불러오는 중…'}</p>`}</div></section>`;
+// 액션 플랜 = 줄글 메모 (2026-12-11 사용자 요청: 싸인 마케팅 주간 액션 플랜처럼 줄글로 자유롭게). 저장: 그 달 키의 memo(문자열).
+// 예전 표 형식(actions)만 있는 달은 한 줄씩 줄글로 바꿔 보여 주고, 저장하면 memo로 남는다.
+let PDRAFT = null; // { k, v } 저장 전 입력값 — 화면을 다시 그려도 유지
+const planAt = iso => noteAt(iso).replace(/수정$/, '저장');
+const actsText = l => l.map(a => a.t + ([a.owner, a.due].filter(Boolean).length ? ` (${[a.owner, a.due].filter(Boolean).join(' · ')})` : '') + (a.st && a.st !== 'todo' ? ` [${ST[a.st]}]` : '')).join('\n');
+const planBase = NT => NT.memo != null ? NT.memo : actsText(NT.actions || []);
+const planSaved = NT => (NT.memo != null || (NT.actions || []).length) && NT.at ? planAt(NT.at) : '';
+function planRange(label) {
+  if (!/^\d{4}-\d{2}$/.test(month)) return label || '';
+  const [y, mo] = month.split('-').map(Number), last = new Date(Date.UTC(y, mo, 0)).getUTCDate(), wd = d => '일월화수목금토'[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()];
+  return `${mo}.1(${wd(1)}) ~ ${mo}.${last}(${wd(last)})`;
 }
+function actionPlan(NT, label) {
+  const k = noteKey(), base = planBase(NT), v = PDRAFT && PDRAFT.k === k ? PDRAFT.v : base, dirty = v !== base, ok = !!(NOTES && !NOTES.err);
+  const st = !NOTES ? '불러오는 중…' : NOTES.err ? `불러오지 못했어요 (${esc(String(NOTES.err))})` : dirty ? '저장 안 됨' : planSaved(NT);
+  return `<section class="blk"><div class="plan"><div class="ph"><b>액션 플랜</b><span class="wk">${esc(planRange(label))}</span><span class="st${dirty ? ' dirty' : ''}" id="planSt">${st}</span><button id="planSave"${dirty && ok ? '' : ' disabled'}>저장</button></div>
+    <textarea id="planTx" aria-label="액션 플랜" maxlength="4000" placeholder="이번 달 액션 플랜을 자유롭게 적어 주세요."${ok ? '' : ' disabled'}>${esc(v)}</textarea></div></section>`;
+}
+async function savePlan() {
+  const tx = $('#planTx'), b = $('#planSave'), s = $('#planSt'), k = noteKey(); if (!tx || !k || !NOTES || NOTES.err) return;
+  const v = tx.value; if (v === planBase(NOTES.months[k] || {})) return;
+  b.disabled = true; s.textContent = '저장 중…'; s.className = 'st';
+  try {
+    const r = await fetch('/api/stats?notes=sign', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ m: k, memo: v }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || `오류 (${r.status})`);
+    NOTES = { months: j.months };
+    const d = tx.value !== v; PDRAFT = d ? { k, v: tx.value } : null;
+    if (document.contains(s)) { s.textContent = d ? '저장 안 됨' : planSaved(j.months[k] || {}); s.className = 'st' + (d ? ' dirty' : ''); b.disabled = !d; }
+  } catch (e) { s.textContent = e.message || '저장하지 못했어요'; s.className = 'st dirty'; b.disabled = false; }
+}
+addEventListener('beforeunload', e => { if (PDRAFT) { e.preventDefault(); e.returnValue = ''; } });
 function readDraft() {
   document.querySelectorAll('.acts tbody tr[data-i]').forEach(tr => { const a = NDRAFT[+tr.dataset.i]; if (!a) return; tr.querySelectorAll('[data-f]').forEach(el => { a[el.dataset.f] = el.value; }); });
 }
@@ -933,6 +956,15 @@ async function saveNote(patch, btn) {
   } catch (e) { if (err) err.textContent = e.message || '저장하지 못했어요'; if (btn) btn.disabled = false; }
 }
 function bindNotes() {
+  // 액션 플랜 줄글 메모: 입력하면 「저장 안 됨」, 저장 버튼 또는 ⌘/Ctrl+Enter로 저장, 내용 길이에 맞춰 높이 늘림
+  const ptx = $('#planTx');
+  if (ptx) {
+    const k = noteKey(), fit = () => { ptx.style.height = 'auto'; ptx.style.height = Math.max(84, ptx.scrollHeight + 2) + 'px'; };
+    fit();
+    ptx.addEventListener('input', () => { const NT = (NOTES && NOTES.months[k]) || {}, d = ptx.value !== planBase(NT); PDRAFT = d ? { k, v: ptx.value } : null; $('#planSave').disabled = !d; const s = $('#planSt'); s.textContent = d ? '저장 안 됨' : planSaved(NT); s.className = 'st' + (d ? ' dirty' : ''); fit(); });
+    ptx.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); savePlan(); } });
+    $('#planSave').onclick = savePlan;
+  }
   // 액션 플랜 끌어서 순서 바꾸기: 손잡이(⠿)를 잡고 다른 줄 위·아래에 놓기
   let dragI = null;
   document.querySelectorAll('.acts tbody tr[data-i]').forEach(tr => {
