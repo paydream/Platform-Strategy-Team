@@ -7,6 +7,7 @@
 - 한 번 올린 시안 폴더·파일은 **고치거나 지우거나 이름을 바꾸지 않는다.** 같은 시안의 새 버전이라도 항상 새 폴더로 올린다.
 - 새 파일은 `archive/YYYYMMDD-HHMMSS-영문이름/` 새 폴더에 넣는다. 폴더가 이미 있으면 멈춘다.
 - 목록에서 빼려면 숨기기(`hidden: true`)나 휴지통(`trash`)을 쓴다. 시안 파일은 그대로 둔다.
+- 예외(2026-12-11 사용자 결정): 휴지통 항목은 지운 날(`deleted`)부터 30일이 지나면 `.github/workflows/trash-purge.yml`(매일 04:00 KST, `.github/workflows/purge-trash.js`)이 목록·시안 폴더·해당 코멘트·주요 업무 핀까지 완전히 지운다. 다른 버전이 같은 폴더를 쓰면 폴더는 남긴다. 사람이 시안 파일을 직접 지우지는 않는다.
 - 버전의 `folder`·`preview`·시안 `href`는 한 번 정해지면 바뀌지 않는다(`admin/model.js`의 `checkSave`가 막음).
 - 바꿔도 되는 파일은 관리용뿐이다: `projects.json`, `data/comments.json`, 루트 `index.html`, `project.html`, `tracking.html`, `wbs.html`, `perf.html`, `work.html`, `calendar.html`, `stats*.html`(통계 화면), `gnb.css`·`gnb.js`(공통 GNB), `vercel.json`, `middleware.js`(사이트 비밀번호), `admin/`, `api/`, `data/`, `README.md`, `CLAUDE.md`, `.github/`.
 - `.github/workflows/no-overwrite.yml`이 push마다 이 규칙을 검사한다.
@@ -32,7 +33,7 @@
 - `versions[]`: `{ id, label('v1'…), title, desc(바뀐 점), created, folder, preview, hidden, figma?, items[{label, href}] }`. 오래된 것이 앞.
 - `figma`: 피그마 원본 링크(https://www.figma.com/…만 허용). 시안 화면 헤더에 「피그마로 가기 ↗」 버튼으로 나옴(버전 것 → 없으면 프로젝트 것). **시안을 올릴 때 피그마에서 만든 것이면 반드시 링크를 넣는다.** 관리자 「새 시안 올리기」의 피그마 링크 칸은 자동으로 채워짐: zip 안 HTML에 적힌 피그마 주소나 `Figma … <22자 파일키> / 노드` 표기 → 없으면 기존 프로젝트의 마지막 피그마 링크. 서버(`admin/model.js` addUpload)도 링크 없이 올라온 새 버전에 이전 버전·프로젝트 링크를 이어 붙인다.
 - `final`(확정안, 디자인 프로젝트는 관리자 3번의 "확정안" 칸이나 프로젝트 화면의 "이 시안을 확정안으로" 버튼으로 지정): `null` 또는 `{ version: 버전id, href: 시안경로|null }` (href가 null이면 버전 전체가 최종안).
-- `trash[]`: `{type:'version', projectId, deleted, version}` 또는 `{type:'project', deleted, project}`.
+- `trash[]`: `{type:'version', projectId, deleted, version}` 또는 `{type:'project', deleted, project}`. 보관 30일(`M.TRASH_DAYS`), 남은 날은 `M.trashDaysLeft`, 정리는 `M.purgeTrash`.
 - 규칙 코드는 `admin/model.js` 한 곳(관리자 페이지와 서버 API가 같이 씀).
 
 ## 주요 업무 (`/work.html`, `data/work.json`)
