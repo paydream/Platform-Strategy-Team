@@ -91,6 +91,22 @@
               "href": "archive/20261211-113735-channel-2027-kr-v5/index.html"
             }
           ]
+        },
+        {
+          "id": "20261211-130255-channel-2027-kr-v6",
+          "label": "v6",
+          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
+          "desc": "블로그 자사(공식·싸인·티스토리)·외부 분리, 엘리베이터 광고 집행 전체 기간 추가, 2027 채널 구분 표 삭제 후 채널별 운영 선택 토글로 변경, 회의 전 데이터 삭제, 기준 접기 (유영경)",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-130255-channel-2027-kr-v6",
+          "preview": "archive/20261211-130255-channel-2027-kr-v6/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261211-130255-channel-2027-kr-v6/index.html"
+            }
+          ]
         }
       ]
     },
