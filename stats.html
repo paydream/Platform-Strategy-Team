@@ -234,7 +234,7 @@
   .scroll.vlim5{max-height:274px;overflow-y:auto} /* 유입 채널: 상위 5줄만 보이고 나머지는 스크롤 */
   .scroll.vlim5 thead th{position:sticky;top:0;z-index:1}
   .hbc{padding:14px 18px 16px;display:flex;flex-direction:column;gap:16px}
-  .hbc .r{display:grid;grid-template-columns:72px 1fr;gap:4px 14px;align-items:center}
+  .hbc .r{display:grid;grid-template-columns:118px 1fr;gap:4px 14px;align-items:center}
   .hbc .r > b{grid-row:span 2;font-size:15px}
   .hbc .bl{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub);min-width:0}
   .hbc .bl i{display:block;height:14px;border-radius:4px;min-width:3px;flex:none}
@@ -302,6 +302,8 @@
   .vlist{padding:12px 18px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line);font-size:14px}
   .vlist small{display:block;font-size:12px;color:var(--sub)}
   .card .hd span a{color:var(--accent);text-decoration:none}
+  .tbl tr.pch td.name{padding-left:28px}
+  .tbl tr.pgrp td{text-align:left;font-size:13px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);box-shadow:inset 3px 0 0 var(--c);border-top:2px solid color-mix(in srgb,var(--c) 25%,#fff);padding:9px 14px}
   .tbl tr.grp td{text-align:left;font-size:12px;font-weight:700;color:var(--sub);background:#fafbfc;padding:8px 14px}
   .brief .urg{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#e5484d;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
   section.blk{margin-top:30px}
@@ -455,7 +457,7 @@ const TIP = {
   '에디터 경유 실사용자': '전자계약 실사용자 중 예스폼 에디터를 거쳐 온 사용자예요.',
   '가입률 (활성 사용자 대비)': '신규 가입 ÷ 활성 사용자예요.',
   '결제 출처': "결제 1건마다 들어온 경로예요. ① 관리자 유입 결제 통계(등록된 유입 링크)에 잡힌 결제면 그 지면 이름(같은 날짜·금액으로 맞춤), ② 아니면 결제 목록의 주문번호와 GA4 결제(purchase) 이벤트를 맞춰 그 방문의 유입 경로(소스/매체·캠페인·첫 페이지)로 정했어요. 건별 목록의 회색 글씨가 근거예요. GA4 경로가 없으면 '출처 미상', 10/6 이전 일부 결제는 '출처 기록 없음'이에요. 네이버 광고 태그(NaPm)가 붙은 방문은 네이버 검색광고로 분류해요.",
-  '지면·캠페인별 성과': '관리자 유입 결제 통계예요. 유입 URL로 등록된 경로만 잡혀서, 직접 방문이나 검색 유입은 이 표에 없어요.',
+  '지면·캠페인별 성과': '관리자 유입 결제 통계예요. 유입 URL로 등록된 경로만 잡혀서, 직접 방문이나 일반 검색 유입은 이 표에 없어요. 네이버 검색광고(파워링크)·구글 검색광고는 광고센터·구글 애즈 클릭을 방문으로, 관리자 결제 출처의 결제를 결제로 더했어요.',
   '지면 그룹': '등록된 유입 경로를 지면 성격별로 묶은 그룹이에요.',
   '전환율': '결제 ÷ 방문이에요.',
   '유입 채널별 사용자': 'GA4 예스폼싸인 속성(전체 국가)의 세션 소스/매체를 묶은 채널별 사용자예요.',
@@ -822,7 +824,7 @@ function payDonut() {
   if (g.length > 6) { const rest = g.slice(6); top.push([`그 외 ${rest.length}곳`, rest.reduce((x, r) => x + r[1][0], 0), rest.reduce((x, r) => x + r[1][1], 0), tnOf(rest.map(r => r[0]))]); }
   const R = 80, C = 2 * Math.PI * R; let off = 0;
   const arcs = top.map(([, n], k) => { const len = n / tot * C; const el = `<circle r="${R}" cx="100" cy="100" fill="none" stroke="${COL[k]}" stroke-width="34" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 100 100)"></circle>`; off += len; return el; }).join('');
-  return `<section class="blk"><h2>결제 출처${ti('결제 출처')}</h2>
+  return `<section class="blk"><h2>결제 출처${ti('결제 출처')} <small>관리자 결제 · 경로는 GA4</small></h2>
     <div class="card"><div class="hd"><b>출처별 결제 건수</b><span>${fmt(tot)}건 · ${won(amt)}${TPON ? ` · 무료체험 회원 결제 <b style="color:var(--c)">${fmt(trialN(list))}건</b>${ti('무료체험 회원 결제')}` : ''}</span></div>
       <div class="donut"><svg viewBox="0 0 200 200" role="img" aria-label="결제 출처 비중">${arcs}<text x="100" y="96" text-anchor="middle" font-size="26" font-weight="700" fill="#191f28">${fmt(tot)}건</text><text x="100" y="120" text-anchor="middle" font-size="12" fill="#6b7684">결제</text></svg>
         <ul class="lgd">${top.map(([k, n, a, tn], i) => `<li><i style="background:${COL[i]}"></i><span title="${esc(k)}">${esc(k)}</span><b>${fmt(n)}건 · ${pctTxt(n / tot * 100)}</b><em>${won(a)}</em>${TPON ? `<em class="tpc${tn ? ' on' : ''}">체험 ${fmt(tn)}건</em>` : ''}</li>`).join('')}</ul></div></div></section>`;
@@ -883,11 +885,11 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
       ${TCV ? kpi('무료체험 → 결제 전환', TCV[0], '명', TCVP ? diff(TCV[0], TCVP[0], cd, pd) : null, `이 기간 결제 ${fmt(pay[0])}건 중 체험 회원 ${fmt(TCV[1])}건 (${pctTxt(pct(TCV[1], pay[0]))})${TR ? `<br>체험 시작 기준 ${fmt(TR[2])}/${fmt(TR[0])}명 (${pctTxt(pct(TR[2], TR[0]))}) · 지금까지` : ''}`) : ''}
     </div></section>
 
-  ${REP ? mktResult({ pm, cd, pd, label }) : funnelBlk()}
+  ${REP ? '' : funnelBlk()}
 
   ${paySection(pay, REP)}
 
-  ${srcSections({ m, pm, cd, pd, mk, pmk, label }, REP)}
+  ${srcSections({ m, pm, cd, pd, mk, pmk, label }, REP, REP ? mktResult({ pm, cd, pd, label }) : '')}
 
   ${mainMenuSection(REP)}
 
@@ -990,31 +992,30 @@ function bindNotes() {
   });
 }
 
-// 월보고서용 마케팅 채널 결과 (마케팅 화면 채널 지표 중 결과만, 2026-11-26)
+// 월보고서용 마케팅 채널 결과 (2026-11-26) → 2026-12-11 효율만: 광고비 · 결제 · 결제당 비용 · 광고비 대비 결제. 클릭·방문은 지면·캠페인별 성과에서 봄
 function mktResult({ pm, cd, pd, label }) {
   if (typeof mktChannels !== 'function') return '';
   const cur = [SEL.s, SEL.e], prev = pm ? [mStart(pm), pm.end] : null;
-  const R = mktChannels(cur, prev);
-  const A = D.ads, G = D.gads;
-  const nvConv = r => { if (!(A && A.v === 2) || !r) return 0; const di = d => Math.round((Date.parse(d) - Date.parse(A.start)) / 864e5), a = di(r[0]), b = di(r[1]); let t = 0;
-    for (const [id, k] of A.meta.g) if (k === 'pl' || k === 'pc') for (const x of (A.d[id] || [])) if (x[0] >= a && x[0] <= b) t += x[4]; return t; };
-  const gConv = r => { const o = gadsCv(r); return o ? (o['예스폼싸인_구매'] || 0) : null; };
-  const conv = { naver: nvConv(cur), google: gConv(cur), meta: null };
+  const R = mktChannels(cur, prev), A = D.ads;
   const pw = l => l.reduce((a, p) => a + p[2], 0);
-  const on = R.filter(r => r.on && (r.c[2] || r.pay.length));
-  const T = { c: [0, 1, 2].map(i => on.reduce((a, r) => a + r.c[i], 0)), pay: on.flatMap(r => r.pay), cv: on.reduce((a, r) => a + (conv[r.k] || 0), 0) };
-  const row = (n, c, pays, cv, tot) => `<tr${tot ? ' class="sel"' : ''}><td class="name">${tot ? '<b>합계</b>' : n}</td><td>${won(Math.round(c[2]))}</td><td>${fmt(c[1])}</td><td>${c[1] ? won(Math.round(c[2] / c[1])) : '-'}</td>
-    <td>${fmt(pays.length)}건<span class="psm">${won(pw(pays))}</span></td></tr>`;
-  const ends = on.map(r => r.end).filter(e => e && e < SEL.e);
-  // 그래프(2026-11-27 사용자 요청): 채널마다 광고비(회색)와 결제 금액(초록)을 같은 눈금 막대로
-  const mx = Math.max(1, ...on.map(r => Math.max(r.c[2], pw(r.pay))));
+  const nvCost = (kind, r) => { let t = 0; if (!(A && A.v === 2) || !r) return t; const di = d => Math.round((Date.parse(d) - Date.parse(A.start)) / 864e5), a = di(r[0]), b = di(r[1]);
+    for (const [id, k] of A.meta.g) if (k === kind) for (const x of (A.d[id] || [])) if (x[0] >= a && x[0] <= b) t += x[3]; return t; };
+  const rows = [];
+  for (const r of R) { if (!r.on) continue;
+    if (r.k === 'naver') { for (const [kind, nm] of [['pl', '네이버 파워링크'], ['pc', '네이버 파워콘텐츠']]) { const c = nvCost(kind, cur), pay = r.pay.filter(p => adPayCh(p) === kind); if (c || pay.length) rows.push({ n: nm, c, pay, end: r.end }); } }
+    else if (r.c[2] || r.pay.length) rows.push({ n: r.k === 'google' ? '구글 검색광고' : MCH[r.k] + ' 광고', c: r.c[2], pay: r.pay, end: r.end });
+  }
+  const Tc = rows.reduce((a, r) => a + r.c, 0), Tp = rows.flatMap(r => r.pay);
+  const eff = (c, pays) => `결제당 비용 ${pays.length ? won(Math.round(c / pays.length)) : '-'} · 광고비 대비 결제 ${c ? pctTxt(pw(pays) / c * 100) : '-'}`;
+  const ends = rows.map(r => r.end).filter(e => e && e < SEL.e);
+  const mx = Math.max(1, ...rows.map(r => Math.max(r.c, pw(r.pay))));
   const bar = (v, cls) => `<i class="${cls}" style="width:calc(${(v / mx * 100).toFixed(1)}% - 170px)"></i>`;
-  const chart = on.map(r => `<div class="r"><b>${MCH[r.k]}</b>
-      <div class="bl">${bar(r.c[2], 'cost')}<span>광고비 <b>${won(Math.round(r.c[2]))}</b></span></div>
+  const chart = rows.map(r => `<div class="r"><b>${r.n}</b>
+      <div class="bl">${bar(r.c, 'cost')}<span>광고비 <b>${won(Math.round(r.c))}</b></span></div>
       <div class="bl">${bar(pw(r.pay), 'rev')}<span>결제 <b>${fmt(r.pay.length)}건 · ${won(pw(r.pay))}</b></span></div>
-      <small>클릭 ${fmt(r.c[1])} · 클릭당 ${r.c[1] ? won(Math.round(r.c[2] / r.c[1])) : '-'}</small></div>`).join('');
-  return `<section class="blk"><h2>마케팅 채널 결과 <small>${label}${ends.length ? ` · 광고 데이터 ${MD(ends.sort()[0])}까지` : ''}</small></h2>
-    <div class="card"><div class="hd"><b>광고비 · 결제</b><span>합계 광고비 ${won(Math.round(T.c[2]))} · 클릭 ${fmt(T.c[1])} · 결제 ${fmt(T.pay.length)}건 ${won(pw(T.pay))}</span></div>
+      <small>${eff(r.c, r.pay)}</small></div>`).join('');
+  return `<section class="blk"><h2>마케팅 채널 결과 <small>광고센터·구글 애즈 광고비 · 결제는 관리자 · ${label}${ends.length ? ` · 광고 데이터 ${MD(ends.sort()[0])}까지` : ''}</small></h2>
+    <div class="card"><div class="hd"><b>광고비 · 결제</b><span>합계 광고비 ${won(Math.round(Tc))} · 결제 ${fmt(Tp.length)}건 ${won(pw(Tp))} · ${eff(Tc, Tp)}</span></div>
       <div class="hbc">${chart || '<p class="pempty">이 기간 광고 집행이 없어요.</p>'}<div class="lg"><span><i style="background:#c9ced6"></i>광고비</span><span><i style="background:var(--c)"></i>결제 금액 (관리자 결제 출처)</span></div></div></div></section>`;
 }
 
@@ -1088,29 +1089,47 @@ const BLOG_HINT = { '예스폼 네이버 블로그': 'blog.naver.com/yesformstor
 // 결제 출처 이름 → 지면 그룹 (관리자 plGroup과 같은 규칙). 지면이 아닌 출처(검색·직접 유입 등)는 null
 const payPlace = n => /씽크존|^thinkzon/i.test(n) ? '씽크존' : /서식사전/.test(n) ? '서식사전' : /^메일링/.test(n) ? '메일링' : /네이버 카페/.test(n) ? '네이버 카페'
   : /블로그/.test(n) && /^(네이버 (공식 )?블로그|티스토리|내부 블로그|기타블로그|개인블로그)|블로그 광고|파워콘텐츠/.test(n) ? blogGroup(n) : /온라인도장/.test(n) ? '온라인도장' : /^예스폼/.test(n) ? '예스폼 사이트 지면' : null;
-function srcSections({ m, pm, cd, pd, mk, pmk, label }, rep) {
+// 검색광고 지면 (2026-12-11): 관리자 유입 통계에 없는 네이버 파워링크·구글 검색광고를 지면 그룹에 더함. 방문 = 광고 클릭, 결제 = 관리자 결제 출처
+const AD_HINT = { '네이버 검색광고': '파워링크 · 방문=광고 클릭', '구글 검색광고': '구글 애즈 · 방문=광고 클릭' };
+function adPlaceRows(r) {
+  const A = D.ads, G = D.gads, out = {};
+  if (A && A.v === 2) { let t = 0; if (r) { const di = d => Math.round((Date.parse(d) - Date.parse(A.start)) / 864e5), a = di(r[0]), b = di(r[1]); for (const [id, k] of A.meta.g) if (k === 'pl') for (const x of (A.d[id] || [])) if (x[0] >= a && x[0] <= b) t += x[2]; } out['네이버 검색광고'] = [t, 'pl']; }
+  if (G && G.v === 1) out['구글 검색광고'] = [r ? gadsSum(r)[1] : 0, 'g'];
+  const ps = D.payments && r ? paysIn(r[0], r[1]) : [];
+  return Object.entries(out).map(([n, [c, k]]) => { const l = ps.filter(p => adPayCh(p) === k); return [n, c, l.length, l.reduce((a, p) => a + p[2], 0), 0]; });
+}
+function srcSections({ m, pm, cd, pd, mk, pmk, label }, rep, mid = '') {
   // 관리자 유입 결제 통계가 놓친 결제 중 GA4로 지면이 확인된 건을 더한다 (2026-11-20: 씽크존 thinkzon / banner 결제가 관리자 통계엔 0으로 나옴)
   const gx = {}; let gxN = 0;
   if (D.payments) for (const p of paysIn(SEL.s, SEL.e)) { if (!/^GA4:/.test(p[4] || '')) continue; const g = payPlace(p[3]); if (!g) continue; (gx[g] = gx[g] || [0, 0])[0]++; gx[g][1] += p[2]; gxN++; }
   const pl = mk.place.map(r => { const x = gx[r[0]]; return x ? [r[0], r[1], r[2] + x[0], r[3] + x[1], x[0]] : [...r.slice(0, 4), 0]; });
   for (const [g, x] of Object.entries(gx)) if (!pl.some(r => r[0] === g)) pl.push([g, 0, x[0], x[1], x[0]]);
   for (const g of ['싸인 공식 블로그', '예스폼 네이버 블로그', '예스폼 티스토리']) if (!pl.some(r => r[0] === g)) pl.push([g, 0, 0, 0, 0]); // 블로그 3곳은 0이어도 항상 표시 (2026-12-11)
-  const plTot = mk.placeTot || [0, 0, 0], plMax = Math.max(...pl.map(r => r[1]), 1);
   const prevPl = Object.fromEntries((pmk ? pmk.place : []).map(r => [r[0], r]));
+  const curR = [SEL.s, SEL.e], prvR = pm ? (view === 'month' ? [mStart(pm), pm.end] : [pm.s, pm.e]) : null;
+  const adR = adPlaceRows(curR), adP = Object.fromEntries(adPlaceRows(prvR).map(r => [r[0], r]));
+  for (const r of adR) { if (!r[1] && !r[2] && !(adP[r[0]] && adP[r[0]][1])) continue; pl.push(r); if (prvR) prevPl[r[0]] = adP[r[0]]; }
+  const adClk = adR.reduce((a, r) => a + r[1], 0), adPay = adR.reduce((a, r) => a + r[2], 0);
+  const plTot0 = mk.placeTot || [0, 0, 0], plTot = [plTot0[0] + adClk, plTot0[1], plTot0[2]], plMax = Math.max(...pl.map(r => r[1]), 1);
   const ch = mk.ch, chTot = ch.reduce((a, r) => a + r[1], 0), chMax = Math.max(...ch.map(r => r[1]), 1);
   const prevCh = Object.fromEntries((pmk ? pmk.ch : []).map(r => [r[0], r]));
+  // 유형별 묶음 (2026-12-11): 자사 / 콘텐츠 / 유료 광고 타이틀 아래 지면별 행 (소계 행 없음)
+  const PTYPE = n => /검색광고|블로그 광고/.test(n) ? '유료 광고' : /블로그|티스토리|카페/.test(n) ? '콘텐츠' : '자사';
+  const pRow = (nm, r, p, tot) => `<tr class="pch"><td class="name">${esc(nm)}${!tot && (BLOG_HINT[nm] || AD_HINT[nm]) ? ` <small class="muted">${BLOG_HINT[nm] || AD_HINT[nm]}</small>` : ''}</td><td>${fmt(r[1])}</td><td>${shareCell(r[1], plTot[0], plMax)}</td><td>${pm ? dtxt(diff(r[1], p, cd, pd)) : '-'}</td><td class="${r[2] ? 'best' : 'muted'}">${fmt(r[2])}</td><td>${r[3] ? won(r[3]) : '<span class="muted">-</span>'}</td><td>${pctTxt(pct(r[2], r[1]))}</td></tr>`;
+  const plBody = ['자사', '콘텐츠', '유료 광고'].map(t => { const L = pl.filter(r => PTYPE(r[0]) === t).sort((a, b) => b[1] - a[1] || b[2] - a[2]); if (!L.length) return '';
+    return `<tr class="pgrp"><td colspan="7">${t}</td></tr>` + L.map(r => pRow(r[0], r, (prevPl[r[0]] || [])[1])).join(''); }).join('');
   return `
-  <section class="blk"><h2>지면·캠페인별 성과${ti('지면·캠페인별 성과')} <small>관리자 유입 결제 통계</small></h2>
+  <section class="blk"><h2>지면·캠페인별 성과${ti('지면·캠페인별 성과')} <small>관리자${adR.length ? ' · 광고는 광고센터·구글 애즈 클릭' : ''}</small></h2>
     <div class="two">
-      <div class="card"><div class="hd"><b>그룹별 방문 · 결제</b><span>등록 경로 방문 ${fmt(plTot[0])} · 결제 ${fmt(plTot[1] + gxN)}건</span></div><div class="scroll"><table class="tbl">
+      <div class="card"><div class="hd"><b>그룹별 방문 · 결제</b><span>등록 경로 방문 ${fmt(plTot0[0])}${adClk ? ` · 광고 클릭 ${fmt(adClk)}` : ''} · 결제 ${fmt(plTot[1] + gxN + adPay)}건</span></div><div class="scroll"><table class="tbl">
         <thead><tr><th>${TL('지면 그룹')}</th><th>방문</th><th>${TL('비중')}</th><th>${TL(CMP.col)}</th><th>${TL('결제')}</th><th>${TL('결제 금액')}</th><th>${TL('전환율')}</th></tr></thead>
-        <tbody>${pl.map(r => { const p = prevPl[r[0]]; return `<tr><td class="name">${esc(r[0])}${BLOG_HINT[r[0]] ? ` <small class="muted">${BLOG_HINT[r[0]]}</small>` : ''}</td><td>${fmt(r[1])}</td><td>${shareCell(r[1], plTot[0], plMax)}</td><td>${pm ? dtxt(diff(r[1], p && p[1], cd, pd)) : '-'}</td><td class="${r[2] ? 'best' : 'muted'}">${fmt(r[2])}</td><td>${r[3] ? won(r[3]) : '<span class="muted">-</span>'}</td><td>${pctTxt(pct(r[2], r[1]))}</td></tr>`; }).join('')}</tbody>
+        <tbody>${plBody}</tbody>
       </table></div></div>
       <div class="card"><div class="hd"><b>상위 지면</b></div>
         <ol class="toplist">${mk.top.slice(0, 8).map((r, k) => `<li><em>${k + 1}</em><div class="nm"><b>${esc(r[0])}</b><small>${esc(r[1])}</small></div>
           <div class="nv"><span class="${r[3] ? 'best' : 'muted'}">결제 ${fmt(r[3])}건</span><small>${r[4] ? won(r[4]) + ' · ' : ''}방문 ${fmt(r[2])}</small></div></li>`).join('')}</ol></div>
     </div></section>
-
+${mid}
   <section class="blk"><h2>유입 채널별 사용자${ti('유입 채널별 사용자')} <small>GA4${rep && ch.length > 5 ? ` · 상위 5개 · 나머지 ${ch.length - 5}개는 스크롤` : ''}</small></h2>
     <div class="card"><div class="scroll${rep ? ' vlim5' : ''}"><table class="tbl">
       <thead><tr><th>${TL('유입 채널')}</th><th>사용자</th><th>${TL('비중')}</th><th>${TL(CMP.col)}</th><th>${TL('신규 사용자')}</th></tr></thead>
