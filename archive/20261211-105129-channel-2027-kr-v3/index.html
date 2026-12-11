@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>예스폼 2027 채널 운영 기준 · GA4 대한민국</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#111827;--sub:#6b7280;--line:#e5e7eb;--bg:#f8fafc;--blue:#2563eb;--green:#059669;--amber:#d97706;--red:#dc2626;--gray:#9ca3af}
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:24px;margin:0 0 4px}.meta{color:var(--sub);font-size:13px}
+h2{font-size:17px;margin:40px 0 10px;display:flex;gap:8px;align-items:baseline}h2 small{font-weight:400;color:var(--sub);font-size:12px}
+.q{font-size:13px;color:var(--blue);margin:-4px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.card .k{font-size:12px;color:var(--sub)}.card .v{font-size:22px;font-weight:700;margin-top:2px}.card .s{font-size:11px;color:var(--gray)}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--sub);font-size:12px;background:#fafafa}th:first-child,td:first-child{text-align:left}
+td.l{text-align:left}tr.tot td{font-weight:700;background:#f9fafb}
+.bar{display:inline-block;height:8px;background:var(--blue);border-radius:2px;vertical-align:middle;margin-right:6px;opacity:.75}
+.up{color:var(--green)}.dn{color:var(--red)}.mu{color:var(--gray)}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t1{background:#dbeafe;color:#1d4ed8}.t2{background:#dcfce7;color:#047857}.t3{background:#f3f4f6;color:#4b5563}.t4{background:#fee2e2;color:#b91c1c}
+.note{font-size:12px;color:var(--sub);margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.heat td{font-variant-numeric:tabular-nums}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--sub);margin-top:6px}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+ul.std{margin:0;padding-left:18px;font-size:13px}ul.std li{margin:3px 0}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<h1>예스폼 2027 채널 운영 기준 · 회의 자료</h1>
+<div class="meta">GA4 예스폼(255821535) · 국가 대한민국 · 2026.01.01 ~ 2026.11.30 · 결제 = purchase 이벤트 · 결제 금액은 매출 보정 이후 2026.11.01 ~ 12.10만 · 작성 유영경</div>
+<div class="cards" id="cards"></div>
+
+<h2>핵심 요약</h2>
+<div class="box"><ul class="std">
+<li>결제 건수(1~11월)의 54%가 네이버 브랜드검색(6,258건)과 네이버 자연검색(10,494건). 매출 보정 이후(11/1~12/10) 결제 금액도 두 채널이 53%(31.9% · 21.6%)</li>
+<li>네이버 브랜드검색 전환율 1.91%, 검색광고 1.00%로 평균(0.43%)의 2~4배. 구글 자연검색은 세션 25%를 차지하지만 전환율 0.18%</li>
+<li>1월 → 11월 세션 -51%, 결제 -71%. 채널별 결제 비중 변화는 모두 ±1.5%p 이내로, 감소가 특정 채널이 아니라 사이트 전체에서 일어남</li>
+<li>모바일 세션 22%, 모바일 전환율 0.12%(PC 0.52%). 네이버 자연검색 모바일 세션 90만이 결제로 거의 이어지지 않음</li>
+<li>AI 검색은 월 2~4천 세션으로 증가 없음. SNS·영상은 전환율 0.07%, 6월 이후 유입 사실상 중단</li>
+<li>엘리베이터 광고 QR 유입은 누적 188세션·결제 0건. 12월 연말연초 영상(elevator/video)은 2세션</li>
+</ul></div>
+<h2>0. 집계 기준</h2>
+<div class="box"><ul class="std">
+<li>채널은 GA4 기본 채널 그룹 대신 세션 소스/매체로 다시 묶음. 네이버 브랜드검색(naverbs*/da)은 기본 그룹에서 Unassigned로 빠지므로 별도 채널로 분리</li>
+<li>네이버 자연검색 = naver/organic + (m.)search.naver.com 추천. 블로그·카페·지식 = 네이버 블로그·카페·지식iN·지식백과·티스토리 등</li>
+<li>대한민국 필터 효과: 전체 국가 세션 <b id="globS"></b> 중 대한민국 <b id="krShare"></b>, 결제는 <b id="krPur"></b>가 대한민국</li>
+<li>결제 금액: GA4 매출은 10월 개발 이벤트 추가로 보정됨. 보정 전 금액은 맞지 않아 제외하고, 보정 이후인 2026.11.01~12.10 값만 사용(관리자 매출과 다를 수 있음). 결제 건수·전환율은 1~11월 기준</li><li>광고비는 GA4에 없어 유료 채널 효율(ROAS)은 별도 확인 필요</li>
+</ul></div>
+
+<h2>1. 채널별 규모와 결제 <small>결제 건수 순 · 결제 금액은 11/1~12/10</small></h2>
+<div class="q">어느 채널이 실제로 결제를 만드나</div>
+<div class="box"><table id="t1"></table></div>
+
+<h2>2. 월별 추이 <small>1~11월</small></h2>
+<div class="q">커지는 채널과 줄어드는 채널. 전체가 줄고 있어 절대값보다 결제 비중 변화로 비교</div>
+<div class="grid2">
+<div class="box"><b style="font-size:13px">전체 세션·결제 (1월 = 100)</b><div id="c2"></div><div class="leg"><span><i style="background:#94a3b8"></i>세션</span><span><i style="background:#2563eb"></i>결제</span><span><i style="background:#d97706"></i>결제 전환율</span></div></div>
+<div class="box"><b style="font-size:13px">월별 결제 건수 채널 구성</b><div id="c3"></div><div class="leg" id="c3l"></div></div>
+</div>
+<div class="box" style="margin-top:12px"><table id="t2"></table><div class="note">상반기 = 1~6월 월평균, 하반기 = 7~11월 월평균. 비중 변화는 전체 결제에서 차지하는 비율의 차이(%p)</div></div>
+
+<h2>3. 데려오는 채널 vs 결제를 마무리하는 채널</h2>
+<div class="q">첫 방문 채널 기준 결제와 결제한 세션의 채널 기준 결제 비교</div>
+<div class="box"><table id="t3"></table><div class="note">첫 유입 기준 &gt; 세션 기준이면 처음 데려온 뒤 다른 경로로 결제(획득형), 반대면 재방문해 결제를 마무리(마무리형)</div></div>
+
+<h2>4. 기기별 <small>PC / 모바일</small></h2>
+<div class="q">모바일 유입이 결제로 이어지는가</div>
+<div class="box"><table id="t4"></table></div>
+
+<h2>5. 채널 × 첫 페이지 유형</h2>
+<div class="q">채널별로 어디로 들어오고, 어디서 결제가 나오나</div>
+<div class="box heat"><table id="t5"></table><div class="note" id="n5"></div></div>
+
+<h2>6. 2027 채널 구분 초안 <small>회의 논의용</small></h2>
+<div class="q">결제 기여 × 전환율 × 비중 변화로 집중 / 육성 / 유지 / 재검토 구분</div>
+<div class="box"><div id="c6"></div><div class="leg"><span><i style="background:#2563eb"></i>집중</span><span><i style="background:#059669"></i>육성</span><span><i style="background:#9ca3af"></i>유지</span><span><i style="background:#dc2626"></i>재검토</span><span>원 크기 = 세션 수</span></div></div>
+<div class="box" style="margin-top:12px"><table id="t6"></table></div>
+
+<h2>7. 엘리베이터 광고 유입 <small>QR·UTM으로 들어온 세션 · 대한민국</small></h2>
+<div class="q">엘리베이터 광고로 직접 들어온 사람이 얼마나 되나</div>
+<div class="cards" style="grid-template-columns:repeat(4,1fr);margin-top:0">
+<div class="card"><div class="k">QR / officetv 세션</div><div class="v">188</div><div class="s">2025.04.11 ~ 2026.11.30 누적</div></div>
+<div class="card"><div class="k">QR / officetv 결제</div><div class="v">0건</div><div class="s">첫 유입 기준 사용자 88명도 결제 0</div></div>
+<div class="card"><div class="k">elevator / video 세션</div><div class="v">2</div><div class="s">캠페인 yearend-newyear · 12/4, 12/7</div></div>
+<div class="card"><div class="k">2026.1~11 전체 세션 중</div><div class="v">0.0004%</div><div class="s">QR / officetv 29세션 ÷ 7,314,884</div></div>
+</div>
+<div class="grid2" style="margin-top:12px">
+<div class="box"><b style="font-size:13px">월별 세션 (QR / officetv)</b><table style="margin-top:8px"><tr><th>월</th><th>세션</th><th>사용자</th></tr>
+<tr><td>2025.04</td><td>37</td><td>12</td></tr><tr><td>2025.05</td><td>36</td><td>12</td></tr><tr><td>2025.06</td><td>11</td><td>6</td></tr><tr><td>2025.07</td><td>14</td><td>11</td></tr><tr><td>2025.08</td><td>6</td><td>6</td></tr><tr><td>2025.09</td><td>18</td><td>14</td></tr><tr><td>2025.10</td><td>28</td><td>23</td></tr><tr><td>2025.11</td><td>7</td><td>5</td></tr><tr><td>2025.12</td><td>2</td><td>2</td></tr><tr><td>2026.01</td><td>11</td><td>6</td></tr><tr><td>2026.02</td><td>5</td><td>3</td></tr><tr><td>2026.03</td><td>6</td><td>5</td></tr><tr><td>2026.04</td><td>6</td><td>4</td></tr><tr><td>2026.05~10</td><td>0</td><td>0</td></tr><tr><td>2026.11</td><td>1</td><td>1</td></tr>
+<tr class="tot"><td>합계</td><td>188</td><td>104</td></tr></table></div>
+<div class="box"><b style="font-size:13px">도착 페이지 · 기기</b><table style="margin-top:8px"><tr><th>QR / officetv 도착 페이지</th><th>세션</th></tr>
+<tr><td>메인 (/)</td><td>86</td></tr><tr><td>AI 인사말 (/docs/ai_greeting_view.php)</td><td>37</td></tr><tr><td>워크툴 (/xls/100408336.html)</td><td>30</td></tr><tr><td>(not set)</td><td>11</td></tr><tr><td>기타 서식·검색 페이지</td><td>24</td></tr></table>
+<table style="margin-top:12px"><tr><th>기기</th><th>세션</th><th>참여 세션</th></tr><tr><td>모바일</td><td>136</td><td>125</td></tr><tr><td>PC</td><td>54</td><td>46</td></tr><tr><td>태블릿</td><td>1</td><td>1</td></tr></table>
+<div class="note">elevator / video 2세션 도착 페이지: 서식 검색 「연말연초」, 모바일</div></div>
+</div>
+<div class="box" style="margin-top:12px"><b style="font-size:13px">간접 효과 확인: 12/4 전후 평일 하루 평균 세션</b>
+<table style="margin-top:8px"><tr><th>구분</th><th>11/16 ~ 12/3 (평일 14일)</th><th>12/4 ~ 12/10 (평일 5일)</th><th>변화</th></tr>
+<tr><td>네이버 브랜드검색</td><td>899</td><td>945</td><td>+5%</td></tr><tr><td>직접 유입(Direct)</td><td>1,816</td><td>1,897</td><td>+4%</td></tr><tr><td>전체</td><td>18,333</td><td>17,580</td><td>-4%</td></tr></table>
+<div class="note">elevator / video 첫 유입일(12/4) 기준 비교. 실제 광고 집행 시작일·노출 수는 GA4에 없어 확인 필요. 브랜드검색·직접 유입 변화는 평소 주간 변동 범위라 광고 효과로 단정 불가</div></div>
+
+<h2>8. 회의 전 추가로 필요한 데이터</h2>
+<div class="box"><ul class="std">
+<li>검색광고·브랜드검색 월별 광고비 → 결제 1건당 비용, ROAS</li>
+<li>GA4 매출 보정 정확한 적용일(개발 확인) → 결제 금액 비교 기간 확정. 관리자 기준 상품별 매출과 대조</li>
+<li>네이버 자연검색 하락 원인: 서치어드바이저 노출·클릭 추이, 상위 랜딩 서식 순위 변화</li>
+<li>엘리베이터 광고 집행 기간·단지 수·노출 수, QR 주소에 UTM이 붙어 있는지 확인 → 직접 유입과 브랜드검색 증가분 비교 기준</li>
+<li>12월 반영 여부(연말연초 성수기 포함 시 1월 비교 가능)</li>
+</ul></div>
+</div>
+<script>
+const D={"period": ["2026-01-01", "2026-11-30"], "kr": [7299962, 5465478, 5048158, 6311238, 31220], "krRev": 896046700, "glob": [10369291, 31479], "globTop": [["KR", 7299962, 31220], ["US", 772479, 37], ["VN", 365731, 55], ["HK", 283127, 7], ["BR", 283110, 0], ["SG", 267095, 4], ["DE", 244145, 3], ["JP", 234877, 41], ["CN", 156549, 14], ["ID", 148422, 9]], "ch": [{"ch": "네이버 자연검색", "ses": 2906915, "users": 2353167, "newU": 2142214, "eng": 2658863, "pur": 10494, "rev": 247367000}, {"ch": "구글 자연검색", "ses": 1859267, "users": 1445309, "newU": 1311404, "eng": 1441252, "pur": 3423, "rev": 60255500}, {"ch": "직접 유입(Direct)", "ses": 563754, "users": 408533, "newU": 372058, "eng": 498452, "pur": 2493, "rev": 111633600}, {"ch": "Bing 검색", "ses": 376621, "users": 292620, "newU": 250277, "eng": 343962, "pur": 1572, "rev": 45679300}, {"ch": "블로그·카페·지식", "ses": 544811, "users": 499710, "newU": 434206, "eng": 509868, "pur": 2388, "rev": 38049000}, {"ch": "네이버 브랜드검색", "ses": 328432, "users": 135562, "newU": 90298, "eng": 277541, "pur": 6258, "rev": 247893600}, {"ch": "검색광고", "ses": 262018, "users": 171187, "newU": 130049, "eng": 217262, "pur": 2631, "rev": 86041000}, {"ch": "다음·기타 검색", "ses": 187214, "users": 151431, "newU": 124390, "eng": 175278, "pur": 983, "rev": 33152400}, {"ch": "자사 사이트(사전·싸인 등)", "ses": 48242, "users": 41556, "newU": 30763, "eng": 44374, "pur": 219, "rev": 4880800}, {"ch": "SNS·영상", "ses": 65962, "users": 60709, "newU": 59804, "eng": 54810, "pur": 43, "rev": 1074100}, {"ch": "(not set)·기타", "ses": 35049, "users": 26932, "newU": 14999, "eng": 19322, "pur": 218, "rev": 6127700}, {"ch": "이메일·뉴스레터", "ses": 19748, "users": 11357, "newU": 7221, "eng": 17521, "pur": 95, "rev": 5138100}, {"ch": "외부 사이트 추천", "ses": 80377, "users": 67217, "newU": 55467, "eng": 72997, "pur": 260, "rev": 5892100}, {"ch": "AI 검색", "ses": 32460, "users": 28041, "newU": 23780, "eng": 28527, "pur": 123, "rev": 2568600}, {"ch": "결제·로그인 경유", "ses": 4014, "users": 2289, "newU": 1228, "eng": 3230, "pur": 20, "rev": 293900}], "mon": {"네이버 자연검색": {"202601": [351917, 251999, 1572, 41104900], "202602": [271612, 194738, 1148, 27673800], "202603": [353469, 260204, 1455, 30948700], "202604": [314767, 228096, 1284, 29850600], "202605": [276114, 205150, 978, 21316900], "202606": [276834, 206130, 973, 23608700], "202607": [282276, 207554, 848, 20597600], "202608": [220085, 164292, 666, 14808500], "202609": [193593, 145050, 600, 14535300], "202610": [188569, 140467, 542, 12176800], "202611": [180562, 138534, 428, 10745200]}, "구글 자연검색": {"202601": [211761, 150515, 514, 9069600], "202602": [176426, 121681, 382, 7340000], "202603": [222495, 159912, 489, 8425700], "202604": [203400, 142204, 400, 7056300], "202605": [177199, 125739, 314, 5042900], "202606": [161927, 115677, 315, 6282800], "202607": [154289, 112666, 277, 4832900], "202608": [137450, 100874, 216, 3862400], "202609": [130479, 97869, 204, 3304200], "202610": [120363, 90835, 159, 2507000], "202611": [124593, 93432, 153, 2531700]}, "직접 유입(Direct)": {"202601": [75718, 51564, 429, 19733000], "202602": [56433, 36841, 287, 10657800], "202603": [69613, 48609, 319, 12961600], "202604": [65901, 44467, 299, 12172800], "202605": [56160, 38181, 225, 9989600], "202606": [45765, 29730, 215, 9454900], "202607": [43694, 26756, 183, 8010900], "202608": [38070, 23049, 159, 7687100], "202609": [35033, 21307, 129, 5804400], "202610": [35897, 21880, 109, 5962600], "202611": [40400, 29674, 139, 9198900]}, "Bing 검색": {"202601": [47167, 32217, 227, 5636900], "202602": [35604, 23746, 156, 4689700], "202603": [47631, 32794, 173, 5217000], "202604": [36349, 23599, 162, 3955900], "202605": [27406, 17430, 146, 4791500], "202606": [29486, 19555, 160, 4753500], "202607": [31071, 20737, 145, 4753400], "202608": [27317, 18974, 98, 3444500], "202609": [27923, 19396, 104, 2711500], "202610": [30978, 22634, 95, 2368800], "202611": [27407, 19195, 106, 3356600]}, "네이버 브랜드검색": {"202601": [47028, 12256, 1076, 43837400], "202602": [34444, 8537, 669, 26467500], "202603": [40561, 10526, 805, 32193700], "202604": [35193, 9300, 719, 25879000], "202605": [28063, 7717, 539, 21240400], "202606": [30033, 8141, 512, 18851500], "202607": [29497, 8349, 477, 18435000], "202608": [23087, 7040, 446, 17123500], "202609": [22296, 6597, 363, 13424300], "202610": [20500, 5856, 329, 15439000], "202611": [19881, 5979, 323, 15002300]}, "블로그·카페·지식": {"202601": [57926, 46052, 311, 5423800], "202602": [47751, 38147, 248, 3000700], "202603": [67221, 54652, 358, 5426700], "202604": [62888, 49834, 272, 4667600], "202605": [56321, 44680, 225, 3004400], "202606": [58769, 46443, 264, 4917400], "202607": [58214, 45921, 223, 4028800], "202608": [51882, 40203, 193, 3054100], "202609": [41654, 32762, 153, 2065300], "202610": [28282, 22221, 90, 1588600], "202611": [17199, 13291, 51, 871600]}, "검색광고": {"202601": [39785, 18566, 443, 15935100], "202602": [29121, 13665, 356, 10477500], "202603": [34626, 16777, 387, 12228800], "202604": [27786, 12797, 270, 9104500], "202605": [22330, 11821, 208, 6195100], "202606": [23913, 11931, 230, 7271700], "202607": [26667, 13758, 192, 5686600], "202608": [23587, 12713, 170, 5387800], "202609": [13669, 6421, 131, 5478400], "202610": [12055, 5376, 121, 4713300], "202611": [12939, 6224, 123, 3562200]}, "다음·기타 검색": {"202601": [29684, 19737, 172, 6109800], "202602": [22372, 15076, 108, 3501400], "202603": [27402, 18384, 127, 3856100], "202604": [20980, 13364, 113, 2575300], "202605": [14432, 9156, 91, 3203200], "202606": [15115, 9604, 77, 2620400], "202607": [13797, 8871, 65, 2243600], "202608": [11534, 7400, 71, 2715200], "202609": [11094, 7165, 65, 2721200], "202610": [11861, 7759, 51, 1893500], "202611": [11670, 7874, 43, 1712700]}, "자사 사이트(사전·싸인 등)": {"202601": [11246, 7351, 66, 1450700], "202602": [7776, 4877, 46, 953700], "202603": [7743, 5020, 29, 424800], "202604": [7690, 4769, 33, 830500], "202605": [4299, 2700, 13, 431200], "202606": [2045, 1248, 5, 228800], "202607": [2021, 1233, 12, 221100], "202608": [1582, 1005, 2, 20900], "202609": [1402, 903, 5, 149600], "202610": [1167, 793, 5, 50600], "202611": [1340, 864, 3, 118900]}, "SNS·영상": {"202601": [11199, 10421, 9, 164600], "202602": [11880, 10993, 2, 19800], "202603": [14369, 13351, 8, 340100], "202604": [14824, 13553, 2, 119900], "202605": [10958, 10112, 8, 181000], "202606": [609, 375, 3, 87300], "202607": [346, 226, 6, 109700], "202608": [319, 245, 0, 0], "202609": [217, 157, 3, 30800], "202610": [258, 203, 2, 20900], "202611": [218, 168, 0, 0]}, "(not set)·기타": {"202601": [2969, 810, 27, 872300], "202602": [2476, 684, 24, 873100], "202603": [4386, 1912, 32, 942700], "202604": [7613, 3670, 43, 1002700], "202605": [6646, 3905, 37, 899300], "202606": [4825, 1383, 23, 847900], "202607": [2913, 1540, 16, 427900], "202608": [659, 89, 4, 40700], "202609": [430, 44, 3, 30800], "202610": [1915, 913, 7, 170500], "202611": [549, 49, 2, 19800]}, "이메일·뉴스레터": {"202601": [2108, 586, 13, 936400], "202602": [2156, 733, 6, 248700], "202603": [3266, 1112, 10, 347300], "202604": [1836, 640, 13, 713800], "202605": [1399, 539, 6, 259600], "202606": [1718, 525, 8, 691900], "202607": [1296, 505, 6, 256900], "202608": [2118, 898, 9, 458700], "202609": [287, 96, 4, 139700], "202610": [449, 236, 3, 178900], "202611": [2551, 1351, 17, 906200]}, "AI 검색": {"202601": [4155, 2918, 15, 151800], "202602": [3225, 2330, 17, 313400], "202603": [3629, 2612, 19, 451300], "202604": [3544, 2578, 15, 355500], "202605": [2941, 2150, 16, 183000], "202606": [2441, 1758, 8, 81400], "202607": [2615, 1994, 8, 169400], "202608": [2499, 1930, 4, 140800], "202609": [2539, 1970, 7, 239800], "202610": [2154, 1637, 4, 79600], "202611": [2460, 1903, 10, 402600]}, "외부 사이트 추천": {"202601": [12881, 8621, 50, 1070100], "202602": [10694, 7313, 40, 617300], "202603": [11271, 7389, 38, 863600], "202604": [9526, 6148, 52, 911900], "202605": [6977, 4689, 23, 504400], "202606": [6633, 4598, 20, 547900], "202607": [5072, 3578, 15, 575300], "202608": [4368, 3117, 6, 226800], "202609": [4461, 3456, 6, 60500], "202610": [5093, 4245, 3, 30800], "202611": [3459, 2313, 7, 483500]}, "결제·로그인 경유": {"202601": [448, 120, 2, 20900], "202602": [359, 124, 1, 8800], "202603": [473, 123, 6, 154200], "202604": [402, 108, 4, 40700], "202605": [389, 120, 1, 9900], "202606": [356, 110, 2, 19800], "202607": [330, 102, 1, 9900], "202608": [337, 101, 0, 0], "202609": [327, 91, 0, 0], "202610": [347, 100, 1, 9900], "202611": [246, 129, 2, 19800]}}, "fu": {"네이버 자연검색": [2267146, 2142469, 11036, 271489300], "구글 자연검색": [1379981, 1311527, 3627, 68305300], "직접 유입(Direct)": [431187, 385553, 3607, 153157500], "Bing 검색": [262680, 250281, 1355, 39235200], "블로그·카페·지식": [449221, 434252, 2472, 39970300], "검색광고": [168997, 129699, 2827, 88220700], "다음·기타 검색": [134904, 124401, 872, 29962700], "네이버 브랜드검색": [101596, 90281, 4655, 186555600], "SNS·영상": [60161, 59821, 40, 795600], "자사 사이트(사전·싸인 등)": [34808, 30764, 216, 4842800], "외부 사이트 추천": [59336, 55468, 296, 6647600], "이메일·뉴스레터": [8314, 7219, 78, 3973800], "AI 검색": [24734, 23780, 114, 2583400], "(not set)·기타": [1507, 1421, 16, 160600], "결제·로그인 경유": [1292, 1222, 9, 146300]}, "dev": {"네이버 자연검색": {"desktop": [1975961, 9748], "mobile": [904180, 714], "tablet": [29228, 32], "smart tv": [3, 0]}, "구글 자연검색": {"desktop": [1607483, 3244], "mobile": [199698, 174], "tablet": [11943, 5], "smart tv": [17, 0]}, "직접 유입(Direct)": {"desktop": [437161, 2329], "mobile": [123884, 156], "tablet": [3896, 8], "smart tv": [9, 0]}, "Bing 검색": {"desktop": [376255, 1572], "mobile": [178, 0], "tablet": [14, 0]}, "블로그·카페·지식": {"desktop": [391076, 2089], "mobile": [145479, 284], "tablet": [9592, 15]}, "네이버 브랜드검색": {"desktop": [306132, 5859], "mobile": [21703, 384], "tablet": [1010, 15]}, "검색광고": {"desktop": [231727, 2516], "mobile": [29260, 110], "tablet": [1140, 5]}, "다음·기타 검색": {"desktop": [129229, 958], "mobile": [58037, 24], "tablet": [677, 1]}, "SNS·영상": {"mobile": [61428, 3], "desktop": [3882, 40], "tablet": [601, 0]}, "자사 사이트(사전·싸인 등)": {"desktop": [38725, 213], "mobile": [9366, 6], "tablet": [271, 0]}, "(not set)·기타": {"desktop": [28858, 202], "mobile": [6103, 15], "tablet": [272, 1]}, "이메일·뉴스레터": {"desktop": [19005, 95], "mobile": [730, 0], "tablet": [20, 0]}, "외부 사이트 추천": {"desktop": [65260, 249], "mobile": [14305, 10], "tablet": [807, 1]}, "AI 검색": {"desktop": [27434, 119], "mobile": [4987, 3], "tablet": [108, 1]}, "결제·로그인 경유": {"desktop": [2703, 17], "mobile": [1293, 3], "tablet": [21, 0]}}, "lp": {"구글 자연검색": {"(not set)": [296660, 0], "메인": [49721, 324], "서식 상세": [987009, 1756], "콘텐츠·강좌": [76944, 53], "워크툴": [227196, 609], "404 오류": [1071, 1], "서식 목록·분류": [60246, 166], "기타 페이지": [10648, 29], "요금·결제·마이": [2015, 73], "서식 검색 결과": [12568, 56]}, "네이버 브랜드검색": {"메인": [242412, 5753], "(not set)": [49962, 0], "워크툴": [3642, 63], "서식 검색 결과": [10666, 150], "요금·결제·마이": [1539, 108], "서식 상세": [3353, 52], "콘텐츠·강좌": [1943, 40], "서식 목록·분류": [1922, 15], "기타 페이지": [460, 9], "404 오류": [57, 0]}, "네이버 자연검색": {"(not set)": [139921, 0], "워크툴": [462481, 1054], "메인": [145073, 2636], "서식 상세": [1196889, 2193], "404 오류": [4462, 6], "콘텐츠·강좌": [112096, 175], "서식 검색 결과": [119400, 471], "서식 목록·분류": [219766, 528], "기타 페이지": [18124, 27], "요금·결제·마이": [2762, 169]}, "직접 유입(Direct)": {"메인": [166386, 1372], "(not set)": [30981, 0], "404 오류": [7778, 8], "기타 페이지": [14127, 56], "서식 목록·분류": [35387, 91], "서식 검색 결과": [91104, 87], "요금·결제·마이": [8608, 109], "콘텐츠·강좌": [9588, 19], "서식 상세": [104024, 420], "워크툴": [20085, 140]}, "검색광고": {"(not set)": [45020, 0], "메인": [78197, 1094], "서식 검색 결과": [60241, 478], "워크툴": [6248, 98], "요금·결제·마이": [1842, 125], "서식 상세": [13879, 149], "기타 페이지": [1415, 18], "서식 목록·분류": [12549, 96], "콘텐츠·강좌": [1564, 32], "404 오류": [345, 0]}, "Bing 검색": {"메인": [55013, 759], "(not set)": [19064, 0], "404 오류": [2259, 3], "서식 목록·분류": [22594, 76], "서식 상세": [14433, 35], "요금·결제·마이": [391, 24], "워크툴": [4906, 18], "서식 검색 결과": [5969, 8], "기타 페이지": [1404, 1], "콘텐츠·강좌": [1698, 3]}, "블로그·카페·지식": {"서식 검색 결과": [242143, 909], "(not set)": [24103, 0], "서식 상세": [130981, 549], "서식 목록·분류": [63639, 229], "메인": [24734, 273], "워크툴": [32656, 237], "404 오류": [2803, 7], "콘텐츠·강좌": [856, 4], "기타 페이지": [1963, 11], "요금·결제·마이": [534, 23]}, "다음·기타 검색": {"메인": [30955, 640], "(not set)": [8780, 0], "404 오류": [2401, 3], "서식 목록·분류": [3947, 12], "요금·결제·마이": [199, 11], "서식 상세": [9235, 2], "기타 페이지": [270, 1], "콘텐츠·강좌": [501, 2], "워크툴": [1161, 3], "서식 검색 결과": [1743, 0]}, "(not set)·기타": {"(not set)": [4170, 0], "메인": [4955, 76], "워크툴": [1527, 7], "서식 검색 결과": [2208, 9], "서식 상세": [3980, 15], "요금·결제·마이": [213, 6], "404 오류": [83, 1], "서식 목록·분류": [1361, 6], "기타 페이지": [262, 3], "콘텐츠·강좌": [687, 2]}, "자사 사이트(사전·싸인 등)": {"(not set)": [3148, 0], "메인": [2937, 39], "서식 상세": [26835, 98], "요금·결제·마이": [373, 9], "서식 목록·분류": [8694, 41], "워크툴": [1871, 12], "404 오류": [83, 1], "콘텐츠·강좌": [150, 0], "서식 검색 결과": [496, 5], "기타 페이지": [102, 1]}, "외부 사이트 추천": {"메인": [15691, 53], "요금·결제·마이": [2095, 6], "서식 상세": [18578, 35], "서식 목록·분류": [6606, 16], "콘텐츠·강좌": [3294, 7], "(not set)": [4335, 0], "서식 검색 결과": [5395, 9], "워크툴": [3668, 32], "기타 페이지": [1065, 1], "404 오류": [554, 3]}, "결제·로그인 경유": {"메인": [2617, 12], "(not set)": [687, 0], "서식 검색 결과": [139, 0], "서식 목록·분류": [83, 0], "기타 페이지": [21, 0], "요금·결제·마이": [57, 2], "서식 상세": [62, 1], "워크툴": [39, 1], "콘텐츠·강좌": [14, 0], "404 오류": [2, 0]}, "이메일·뉴스레터": {"워크툴": [6702, 38], "메인": [2409, 30], "(not set)": [1175, 0], "서식 상세": [4692, 8], "서식 검색 결과": [1600, 6], "요금·결제·마이": [248, 5], "서식 목록·분류": [801, 0], "콘텐츠·강좌": [477, 1], "기타 페이지": [181, 1], "404 오류": [20, 0]}, "AI 검색": {"메인": [2609, 27], "(not set)": [2484, 0], "404 오류": [633, 4], "콘텐츠·강좌": [1014, 0], "서식 상세": [6391, 16], "서식 목록·분류": [789, 6], "워크툴": [958, 2], "기타 페이지": [148, 1], "서식 검색 결과": [347, 1], "요금·결제·마이": [55, 3]}, "SNS·영상": {"서식 검색 결과": [918, 2], "(not set)": [1550, 0], "서식 목록·분류": [613, 1], "메인": [960, 3], "서식 상세": [1312, 16], "워크툴": [857, 15], "요금·결제·마이": [73, 0], "콘텐츠·강좌": [153, 1], "404 오류": [53, 0], "기타 페이지": [11, 0]}}, "lpCover": [6051081, 25447], "rev2": {"구글 자연검색": [168847, 198, 3295700.0046], "네이버 자연검색": [242858, 571, 14315600.019111], "직접 유입(Direct)": [57591, 183, 11837500.009557], "Bing 검색": [34520, 137, 4104600.009758], "네이버 브랜드검색": [27847, 457, 21138200.011161], "검색광고": [18367, 171, 5111000.018306], "블로그·카페·지식": [21911, 63, 988000.00309], "다음·기타 검색": [15453, 55, 2346700.006978], "이메일·뉴스레터": [3381, 22, 1125799.998781], "(not set)·기타": [2568, 23, 753900.005804], "AI 검색": [3369, 16, 503600.000327], "자사 사이트(사전·싸인 등)": [1784, 6, 149699.999869], "외부 사이트 추천": [4524, 7, 483499.999995], "SNS·영상": [301, 0, 0], "결제·로그인 경유": [366, 3, 29699.999498999998]}};
+const M=['202601','202602','202603','202604','202605','202606','202607','202608','202609','202610','202611'];const H1=M.slice(0,6),H2=M.slice(6);
+const f=n=>Math.round(n).toLocaleString('ko-KR'),pct=(a,b,d=1)=>b?(a/b*100).toFixed(d)+'%':'-',won=n=>n>=1e8?(n/1e8).toFixed(2)+'억':Math.round(n/1e4).toLocaleString()+'만';
+const R=D.rev2;D.ch.forEach(o=>{const v=R[o.ch]||[0,0,0];o.rev=v[2];o.pur2=v[1];});const P2=Object.values(R).reduce((a,v)=>a+v[1],0);
+const T=D.ch.reduce((a,o)=>({ses:a.ses+o.ses,users:a.users+o.users,newU:a.newU+o.newU,eng:a.eng+o.eng,pur:a.pur+o.pur,rev:a.rev+o.rev}),{ses:0,users:0,newU:0,eng:0,pur:0,rev:0});
+const ch=[...D.ch].sort((a,b)=>b.pur-a.pur);
+const mv=(c,k,i)=>(D.mon[c]&&D.mon[c][k]?D.mon[c][k][i]:0);
+const mt=(k,i)=>Object.keys(D.mon).reduce((a,c)=>a+mv(c,k,i),0);
+const avg=(c,ks,i)=>ks.reduce((a,k)=>a+mv(c,k,i),0)/ks.length;
+const tavg=(ks,i)=>ks.reduce((a,k)=>a+mt(k,i),0)/ks.length;
+// cards
+const globS=D.glob[0],globP=D.glob[1];
+document.getElementById('cards').innerHTML=[['세션',f(T.ses),'대한민국'],['결제',f(T.pur)+'건','purchase'],['결제 금액',won(T.rev),'매출 보정 이후 11/1~12/10'],['결제 전환율',pct(T.pur,T.ses,2),'결제 ÷ 세션'],['11월 vs 1월 결제',pct(mt('202611',2)-mt('202601',2),mt('202601',2),0),f(mt('202601',2))+' → '+f(mt('202611',2))+'건']].map(c=>`<div class="card"><div class="k">${c[0]}</div><div class="v">${c[1]}</div><div class="s">${c[2]}</div></div>`).join('');
+document.getElementById('globS').textContent=f(globS);document.getElementById('krShare').textContent=pct(T.ses,globS,0);document.getElementById('krPur').textContent=pct(T.pur,globP,1);
+// t1
+const mx=Math.max(...ch.map(o=>o.rev));
+document.getElementById('t1').innerHTML='<tr><th>채널</th><th>세션</th><th>세션 비중</th><th>신규 사용자</th><th>참여율</th><th>결제</th><th>결제 전환율</th><th>결제 금액<br><span style=\"font-weight:400\">11/1~12/10</span></th><th>금액 비중</th><th>건당 금액</th></tr>'+
+ch.map(o=>`<tr><td>${o.ch}</td><td>${f(o.ses)}</td><td>${pct(o.ses,T.ses)}</td><td>${f(o.newU)}</td><td>${pct(o.eng,o.ses,0)}</td><td>${f(o.pur)}</td><td><b>${pct(o.pur,o.ses,2)}</b></td><td style="text-align:left"><span class="bar" style="width:${o.rev/mx*90}px"></span>${won(o.rev)}</td><td>${pct(o.rev,T.rev)}</td><td>${o.pur2?f(o.rev/o.pur2)+'원':'-'}</td></tr>`).join('')+
+`<tr class="tot"><td>합계</td><td>${f(T.ses)}</td><td>100%</td><td>${f(T.newU)}</td><td>${pct(T.eng,T.ses,0)}</td><td>${f(T.pur)}</td><td>${pct(T.pur,T.ses,2)}</td><td style="text-align:left">${won(T.rev)}</td><td>100%</td><td>${f(T.rev/P2)}원</td></tr>`;
+// c2 line chart
+(function(){const W=500,H=220,p=30;const s=M.map(k=>mt(k,0)),u=M.map(k=>mt(k,2)),cv=M.map((k,i)=>u[i]/s[i]);const sI=s.map(v=>v/s[0]*100),uI=u.map(v=>v/u[0]*100),cI=cv.map(v=>v/cv[0]*100);
+const x=i=>p+i*(W-2*p)/(M.length-1),y=v=>H-p-(v-20)/(110-20)*(H-2*p);const line=(a,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${a.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`+a.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="2.5" fill="${c}"/>`).join('');
+let g='';[25,50,75,100].forEach(v=>g+=`<line x1="${p}" x2="${W-p}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${p-4}" y="${y(v)+4}" font-size="10" text-anchor="end" fill="#999">${v}</text>`);
+M.forEach((k,i)=>g+=`<text x="${x(i)}" y="${H-8}" font-size="10" text-anchor="middle" fill="#999">${+k.slice(4)}월</text>`);
+g+=`<text x="${x(10)}" y="${y(sI[10])-6}" font-size="10" text-anchor="end" fill="#64748b">${f(s[10])}</text><text x="${x(10)}" y="${y(uI[10])+14}" font-size="10" text-anchor="end" fill="#2563eb">${f(u[10])}건</text>`;
+document.getElementById('c2').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">${g}${line(sI,'#94a3b8')}${line(cI,'#d97706')}${line(uI,'#2563eb')}</svg><div class="note">결제 전환율 1월 ${pct(u[0],s[0],2)} → 11월 ${pct(u[10],s[10],2)}</div>`;})();
+// c3 stacked share
+const TOPC=['네이버 자연검색','네이버 브랜드검색','구글 자연검색','검색광고','직접 유입(Direct)','Bing 검색','블로그·카페·지식','다음·기타 검색'];const COL=['#2563eb','#7c3aed','#f59e0b','#ef4444','#64748b','#06b6d4','#10b981','#a3a3a3','#d4d4d8'];
+(function(){const W=500,H=220,p=30,bw=(W-2*p)/M.length*0.7;let g='';M.forEach((k,i)=>{const tot=mt(k,2);let acc=0;const parts=[...TOPC.map(c=>mv(c,k,2)),tot-TOPC.reduce((a,c)=>a+mv(c,k,2),0)];const x=p+i*(W-2*p)/M.length+4;
+parts.forEach((v,j)=>{const h=v/tot*(H-2*p);g+=`<rect x="${x}" y="${H-p-acc-h}" width="${bw}" height="${h}" fill="${COL[j]}"><title>${(TOPC[j]||'기타')}: ${f(v)}건 (${pct(v,tot)})</title></rect>`;acc+=h;});g+=`<text x="${x+bw/2}" y="${H-12}" font-size="10" text-anchor="middle" fill="#999">${+k.slice(4)}월</text>`;});
+document.getElementById('c3').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;document.getElementById('c3l').innerHTML=[...TOPC,'기타'].map((c,j)=>`<span><i style="background:${COL[j]}"></i>${c}</span>`).join('');})();
+// t2
+const sh=(c,ks)=>avg(c,ks,2)/tavg(ks,2)*100;
+const rows2=ch.map(o=>{const c=o.ch;const g1=avg(c,H2,0)/avg(c,H1,0)-1,g2=avg(c,H2,2)/avg(c,H1,2)-1,d=sh(c,H2)-sh(c,H1);return{c,g1,g2,s1:sh(c,H1),s2:sh(c,H2),d};});
+const tg1=tavg(H2,0)/tavg(H1,0)-1,tg2=tavg(H2,2)/tavg(H1,2)-1;
+const cl=v=>v>0.05?'up':v<-0.05?'dn':'';const pp=v=>(Math.abs(v)<0.05?'0.0':(v>0?'+':'')+v.toFixed(1))+'%p';
+document.getElementById('t2').innerHTML='<tr><th>채널</th>'+M.map(k=>`<th>${+k.slice(4)}월</th>`).join('')+'<th>세션 증감</th><th>결제 증감</th><th>결제 비중 상반기</th><th>하반기</th><th>비중 변화</th></tr>'+
+rows2.map(r=>`<tr><td>${r.c}</td>${M.map(k=>`<td>${f(mv(r.c,k,2))}</td>`).join('')}<td>${(r.g1*100).toFixed(0)}%</td><td>${(r.g2*100).toFixed(0)}%</td><td>${r.s1.toFixed(1)}%</td><td>${r.s2.toFixed(1)}%</td><td class="${cl(r.d)}"><b>${pp(r.d)}</b></td></tr>`).join('')+
+`<tr class="tot"><td>전체 결제</td>${M.map(k=>`<td>${f(mt(k,2))}</td>`).join('')}<td>${(tg1*100).toFixed(0)}%</td><td>${(tg2*100).toFixed(0)}%</td><td>100%</td><td>100%</td><td></td></tr>`;
+// t3
+const fuT=Object.values(D.fu).reduce((a,v)=>a+v[2],0);
+document.getElementById('t3').innerHTML='<tr><th>채널</th><th>첫 유입 사용자</th><th>결제 (첫 유입 기준)</th><th>결제 (세션 기준)</th><th>차이</th><th>역할</th></tr>'+
+ch.map(o=>{const v=D.fu[o.ch]||[0,0,0,0];const d=v[2]-o.pur;const r=Math.abs(d)<Math.max(30,o.pur*0.08)?'<span class="mu">비슷</span>':d>0?'<span class="tag t2">획득형</span>':'<span class="tag t1">마무리형</span>';return `<tr><td>${o.ch}</td><td>${f(v[0])}</td><td>${f(v[2])}</td><td>${f(o.pur)}</td><td class="${cl(d)}">${d>0?'+':''}${f(d)}</td><td style="text-align:center">${r}</td></tr>`}).join('');
+// t4
+document.getElementById('t4').innerHTML='<tr><th>채널</th><th>PC 세션</th><th>모바일 세션</th><th>모바일 비중</th><th>PC 전환율</th><th>모바일 전환율</th><th>모바일 결제 비중</th></tr>'+
+ch.map(o=>{const d=D.dev[o.ch]||{};const pc=d.desktop||[0,0],mo=d.mobile||[0,0];return `<tr><td>${o.ch}</td><td>${f(pc[0])}</td><td>${f(mo[0])}</td><td>${pct(mo[0],o.ses,0)}</td><td>${pct(pc[1],pc[0],2)}</td><td>${pct(mo[1],mo[0],2)}</td><td>${pct(mo[1],o.pur,1)}</td></tr>`}).join('')+
+(()=>{let pc=[0,0],mo=[0,0];for(const c in D.dev){const d=D.dev[c];if(d.desktop){pc[0]+=d.desktop[0];pc[1]+=d.desktop[1]}if(d.mobile){mo[0]+=d.mobile[0];mo[1]+=d.mobile[1]}}return `<tr class="tot"><td>합계</td><td>${f(pc[0])}</td><td>${f(mo[0])}</td><td>${pct(mo[0],T.ses,0)}</td><td>${pct(pc[1],pc[0],2)}</td><td>${pct(mo[1],mo[0],2)}</td><td>${pct(mo[1],T.pur,1)}</td></tr>`})();
+// t5
+const LT=['메인','서식 검색 결과','서식 상세','서식 목록·분류','워크툴','콘텐츠·강좌','요금·결제·마이','기타 페이지','(not set)'];
+const C5=ch.filter(o=>o.ses>30000).map(o=>o.ch);
+document.getElementById('t5').innerHTML='<tr><th>채널 \\ 첫 페이지</th>'+LT.map(t=>`<th>${t}</th>`).join('')+'</tr>'+
+C5.map(c=>{const L=D.lp[c]||{};const ts=LT.reduce((a,t)=>a+((L[t]||[0])[0]),0);return `<tr><td>${c}</td>${LT.map(t=>{const v=L[t]||[0,0];const s=v[0]/ts;return `<td style="background:rgba(37,99,235,${Math.min(s*1.2,0.6)})" title="세션 ${f(v[0])} · 결제 ${f(v[1])}">${(s*100).toFixed(0)}%<br><span class="mu" style="font-size:11px">${v[0]>300?pct(v[1],v[0],2):'-'}</span></td>`}).join('')}</tr>`}).join('');
+document.getElementById('n5').textContent=`칸 위 = 채널 내 세션 비중, 아래 = 결제 전환율. 상위 랜딩 60만 행 기준(세션 ${pct(D.lpCover[0],T.ses,0)}, 결제 ${pct(D.lpCover[1],T.pur,0)} 반영). (not set) = 페이지 조회 없이 시작한 세션`;
+// 6 classification
+const CL={'네이버 자연검색':[1,'결제 건수 1위 · 세션 40% · 모바일 전환율 0.08%','자연검색 회복: 상위 서식 노출·순위 관리'],'네이버 브랜드검색':[1,'전환율 최고 · 보정 후 매출 1위(31.9%) · 재방문 결제','브랜드 검색량 방어, 광고비 대비 효율'],'검색광고':[1,'전환율 2위(1.00%)','키워드별 결제당 비용 기준 설정'],'구글 자연검색':[2,'세션 2위인데 전환율 낮음','랜딩(서식 상세·워크툴) 전환 개선'],'Bing 검색':[2,'PC 전용 · 전환율 평균 이상','노출 관리 비용 대비 효과 확인'],'AI 검색':[2,'규모 작음 · 증가 없음','AI 답변 노출(서식·가이드 콘텐츠) 실험'],'블로그·카페·지식':[3,'신규 유입 많음 · 10~11월 결제 급감','결제 연결 동선 점검'],'직접 유입(Direct)':[3,'보정 후 매출 3위(17.9%)지만 운영으로 움직이기 어려움','관리 대상 제외, 참고 지표'],'다음·기타 검색':[3,'규모 작음 · 전체와 같은 폭 하락','유지'],'이메일·뉴스레터':[3,'규모 작음 · 결제 감소 폭 작음','회원 대상 재방문 수단으로 유지'],'자사 사이트(사전·싸인 등)':[3,'하반기 급감','사전·싸인 연결 동선 확인'],'SNS·영상':[4,'전환율 최저 · 6월 이후 사실상 중단','결제 목적 채널에서 제외 여부'],'외부 사이트 추천':[4,'하반기 결제 급감','결제 목적 관리 대상에서 제외 여부'],'(not set)·기타':[0,'',''],'결제·로그인 경유':[0,'','']};
+const TN={1:['집중','t1','#2563eb'],2:['육성','t2','#059669'],3:['유지','t3','#9ca3af'],4:['재검토','t4','#dc2626']};
+(function(){const W=1000,H=360,p=50;const xs=ch.filter(o=>CL[o.ch]&&CL[o.ch][0]);const X=v=>p+(Math.log10(Math.max(v,0.1))+1)/(Math.log10(40)+1)*(W-2*p),Y=v=>H-p-v/2.1*(H-2*p);
+let g='';[0.1,0.5,1,5,10,20,40].forEach(v=>g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${p-10}" y2="${H-p}" stroke="#f1f1f1"/><text x="${X(v)}" y="${H-p+16}" font-size="11" text-anchor="middle" fill="#999">${v}%</text>`);
+[0,0.5,1,1.5,2].forEach(v=>g+=`<line x1="${p}" x2="${W-p}" y1="${Y(v)}" y2="${Y(v)}" stroke="#f1f1f1"/><text x="${p-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#999">${v}%</text>`);
+const avgc=T.pur/T.ses*100;g+=`<line x1="${p}" x2="${W-p}" y1="${Y(avgc)}" y2="${Y(avgc)}" stroke="#d97706" stroke-dasharray="4 4"/><text x="${W-p}" y="${Y(avgc)-5}" font-size="11" text-anchor="end" fill="#d97706">평균 전환율 ${avgc.toFixed(2)}%</text>`;
+g+=`<text x="${W/2}" y="${H-8}" font-size="12" text-anchor="middle" fill="#666">결제 건수 비중 · 1~11월 (로그 축)</text><text x="14" y="${H/2}" font-size="12" fill="#666" transform="rotate(-90 14 ${H/2})" text-anchor="middle">결제 전환율</text>`;
+xs.forEach(o=>{const r=4+Math.sqrt(o.ses/T.ses)*55;const x=X(o.pur/T.pur*100),y=Y(o.pur/o.ses*100);const LB={'다음·기타 검색':['end',-r-2,-r-2],'블로그·카페·지식':['middle',0,r+14],'Bing 검색':['middle',0,-r-4],'구글 자연검색':['middle',0,r+14],'이메일·뉴스레터':['end',-r-2,-r-4],'자사 사이트(사전·싸인 등)':['end',-r,r+14],'외부 사이트 추천':['start',r,r+14]}[o.ch]||['middle',0,-r-4];
+g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${TN[CL[o.ch][0]][2]}" fill-opacity=".35" stroke="${TN[CL[o.ch][0]][2]}"/><text x="${x+LB[1]}" y="${y+LB[2]}" font-size="11" text-anchor="${LB[0]}" fill="#333">${o.ch}</text>`;});
+document.getElementById('c6').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;})();
+document.getElementById('t6').innerHTML='<tr><th>구분</th><th style="text-align:left">채널</th><th>결제 건수 비중</th><th>금액 비중<br>11/1~12/10</th><th>전환율</th><th>결제 비중 변화</th><th style="text-align:left">근거</th><th style="text-align:left">2027 확인할 것</th></tr>'+
+[1,2,3,4].flatMap(n=>ch.filter(o=>CL[o.ch]&&CL[o.ch][0]===n).map(o=>{const r=rows2.find(x=>x.c===o.ch);return `<tr><td><span class="tag ${TN[n][1]}">${TN[n][0]}</span></td><td class="l">${o.ch}</td><td>${pct(o.pur,T.pur)}</td><td>${pct(o.rev,T.rev)}</td><td>${pct(o.pur,o.ses,2)}</td><td class="${cl(r.d)}">${pp(r.d)}</td><td class="l">${CL[o.ch][1]}</td><td class="l">${CL[o.ch][2]}</td></tr>`})).join('');
+</script></body></html>
