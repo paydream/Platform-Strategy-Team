@@ -155,6 +155,22 @@
               "href": "archive/20261211-133657-channel-2027-kr-v9/index.html"
             }
           ]
+        },
+        {
+          "id": "20261211-134644-channel-2027-kr-v10",
+          "label": "v10",
+          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
+          "desc": "상단 핵심을 팀 공유 메모(직접 수정·저장)로 변경 (유영경)",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-134644-channel-2027-kr-v10",
+          "preview": "archive/20261211-134644-channel-2027-kr-v10/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261211-134644-channel-2027-kr-v10/index.html"
+            }
+          ]
         }
       ]
     },
