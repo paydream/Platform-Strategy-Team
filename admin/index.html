@@ -133,7 +133,7 @@
 
   <section>
     <h2>3. 프로젝트·버전 관리</h2>
-    <p class="note">이름·팀·설명·순서·공개 여부와 <b>확정안</b>을 정합니다. 휴지통은 목록에서만 빼고 파일은 남겨서 되살릴 수 있습니다. 바꾼 뒤 <b>저장</b>을 눌러야 반영됩니다.</p>
+    <p class="note">이름·팀·설명·순서·공개 여부와 <b>확정안</b>을 정합니다. 휴지통에 옮긴 항목은 30일 동안 되살릴 수 있고, 30일이 지나면 파일까지 완전히 삭제됩니다. 바꾼 뒤 <b>저장</b>을 눌러야 반영됩니다.</p>
     <div id="list"><p class="note">불러오는 중…</p></div>
     <div id="trashBox"></div>
     <div class="bar"><button class="primary" id="saveList">저장</button><span class="status" id="saveStatus"></span></div>
@@ -277,9 +277,9 @@ function renderList() {
       </details>
     </div>`).join('') || '<p class="note">아직 프로젝트가 없습니다.</p>';
   const T = data.trash;
-  $('trashBox').innerHTML = T.length ? `<details class="trash"><summary>휴지통 ${T.length}개 (파일은 남아 있어 되살릴 수 있습니다)</summary>
+  $('trashBox').innerHTML = T.length ? `<details class="trash"><summary>휴지통 ${T.length}개 (30일 뒤 완전 삭제)</summary>
     ${T.map((t, i) => `<div class="trow"><span>${t.type === 'project' ? `프로젝트 · ${esc(t.project.title)}` : `버전 · ${esc((P().find(p => p.id === t.projectId) || {}).title || '프로젝트 없음')} › ${esc(t.version.label)} ${esc(t.version.title)}`}
-      <span class="tag gray">${esc(t.deleted)} 삭제</span></span><button data-restore="${i}">되살리기</button></div>`).join('')}</details>` : '';
+      <span class="tag gray">${esc(t.deleted)} 삭제</span>${(l => l == null ? '' : ` <span class="tag gray">${l > 0 ? `${l}일 뒤 완전 삭제` : '완전 삭제 예정'}</span>`)(M.trashDaysLeft(t))}</span><button data-restore="${i}">되살리기</button></div>`).join('')}</details>` : '';
 }
 $('list').addEventListener('toggle', e => { const box = e.target.closest('.proj'); if (box && e.target.matches('details[data-open]')) P()[+box.dataset.p]._open = e.target.open; }, true);
 $('list').addEventListener('click', e => {
@@ -292,12 +292,12 @@ $('list').addEventListener('click', e => {
     case 'hide': p.hidden = !p.hidden; break;
     case 'team': if (p.team === b.dataset.team) return; p.team = b.dataset.team; p.updated = today(); break;
     case 'delp':
-      if (!confirm(`"${p.title}" 프로젝트를 휴지통으로 옮길까요? (파일은 남아 있어 되살릴 수 있습니다)`)) return;
+      if (!confirm(`"${p.title}" 프로젝트를 휴지통으로 옮길까요? (30일 동안 되살릴 수 있고, 그 뒤에는 파일까지 완전히 삭제됩니다)`)) return;
       P().splice(i, 1); delete p._open; data.trash.unshift({ type: 'project', deleted: today(), project: p }); break;
     case 'hidev': v.hidden = !v.hidden; p.updated = today(); break;
     case 'delv':
       if (p.versions.length === 1) return alert('버전이 하나뿐입니다. 프로젝트째 휴지통으로 옮겨 주세요.');
-      if (!confirm(`"${v.label}" 버전을 휴지통으로 옮길까요?`)) return;
+      if (!confirm(`"${v.label}" 버전을 휴지통으로 옮길까요? (30일 뒤 파일까지 완전히 삭제됩니다)`)) return;
       p.versions.splice(+vbox.dataset.v, 1); if (p.final && p.final.version === v.id) p.final = null;
       data.trash.unshift({ type: 'version', projectId: p.id, deleted: today(), version: v }); p.updated = today(); break;
     case 'finalv': p.final = (p.final && p.final.version === v.id && !p.final.href) ? null : { version: v.id, href: null }; p.updated = today(); break;

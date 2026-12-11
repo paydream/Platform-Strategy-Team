@@ -5,13 +5,16 @@
    - figma  : 피그마 원본 링크(https://www.figma.com/…). 시안 화면에 "피그마로 가기" 버튼으로 나옴. 버전 것이 우선, 없으면 프로젝트 것
    - final  : null 또는 { version: 버전id, href: 시안경로 또는 null }   ← 최종안 표시
    - trash  : [{ type:'version', projectId, deleted, version } | { type:'project', deleted, project }]
-   덮어쓰기 금지: 한 번 만든 버전의 folder·preview·시안 경로는 절대 못 바꿈. 지우는 건 trash로 옮기기만 */
+   덮어쓰기 금지: 한 번 만든 버전의 folder·preview·시안 경로는 절대 못 바꿈. 지우는 건 trash로 옮기기만
+   휴지통 보관 기간: 지운 날(deleted)부터 TRASH_DAYS(30)일이 지나면 purgeTrash로 목록·시안 폴더까지 완전히 지움
+   (.github/workflows/trash-purge.yml이 매일 실행) */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.ArchiveModel = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   const TEAMS = { design: '디자인', planning: '기획' };
   const FOLDER_RE = /^archive\/\d{8}-\d{6}-[a-z0-9-]{1,60}$/;
+  const TRASH_DAYS = 30;
 
   function todayKST() {
     return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '.');
@@ -97,5 +100,27 @@
     return data;
   }
 
-  return { TEAMS, FOLDER_RE, FIGMA_RE, todayKST, allVersions, checkSave, addUpload };
+  // 휴지통 남은 날: 'YYYY.MM.DD' 지운 날 기준. 0 이하면 지울 차례, 날짜를 못 읽으면 null(지우지 않음)
+  const dayNum = s => { const m = /^(\d{4})[.-](\d{2})[.-](\d{2})$/.exec(String(s || '').trim()); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : null; };
+  function trashDaysLeft(t, today = todayKST(), days = TRASH_DAYS) {
+    const d = dayNum(t && t.deleted), n = dayNum(today);
+    return d == null || n == null ? null : days - (n - d);
+  }
+
+  // 휴지통 비우기: 보관 기간이 지난 항목을 목록에서 빼고, 남은 목록·휴지통 어디에서도 안 쓰는 시안 폴더를 돌려줌
+  function purgeTrash(data, today = todayKST(), days = TRASH_DAYS) {
+    const keep = [], purged = [];
+    for (const t of data.trash || []) { const left = trashDaysLeft(t, today, days); (left != null && left <= 0 ? purged : keep).push(t); }
+    const next = { ...data, trash: keep };
+    const used = new Set([...allVersions(next).values()].map(v => v.folder));
+    const folders = new Set(), projectIds = [], versionIds = [];
+    for (const t of purged) {
+      const vs = t.type === 'project' ? (t.project && t.project.versions) || [] : t.version ? [t.version] : [];
+      if (t.type === 'project' && t.project) projectIds.push(t.project.id);
+      for (const v of vs) { versionIds.push(v.id); if (FOLDER_RE.test(v.folder || '') && !used.has(v.folder)) folders.add(v.folder); }
+    }
+    return { data: next, purged, folders: [...folders], projectIds, versionIds };
+  }
+
+  return { TEAMS, FOLDER_RE, FIGMA_RE, TRASH_DAYS, todayKST, allVersions, checkSave, addUpload, trashDaysLeft, purgeTrash };
 });
