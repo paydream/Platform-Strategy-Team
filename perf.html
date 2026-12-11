@@ -47,6 +47,7 @@
   .nsrc h2{font-size:14px;margin-bottom:8px}
   .nsrc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
   .nsrc .kpi.zero .v{color:var(--faint)}
+  .nsrc-note{font-size:11px;font-weight:400;color:var(--faint);margin-left:6px}
   .notice-row{display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:7px 0;font-size:13px}
   .notice-row + .notice-row{border-top:1px solid var(--line2)}
   .notice-row dd{flex-shrink:0;font-variant-numeric:tabular-nums;font-weight:700}
@@ -649,18 +650,22 @@ function noticeDetails(n) {
 }
 // 공지 도착 경로 (notice_view의 event_category): 홍보 3곳은 항상 표시, 나머지는 값이 있을 때만
 const NOTICE_SRC = [
-  ['main_modal', '메인 모달', true], ['main_header', '메인 헤더 배너', true], ['yesform_blog', '예스폼 블로그', true],
-  ['naver_blog', '네이버 블로그'], ['main', '메인 기타'], ['notice_list', '공지사항 목록'], ['ccenter', '고객센터'], ['mypage', '마이페이지'],
+  ['main_header', '메인 헤더 배너', true], ['main', '메인 기타'], ['main_modal', '메인 모달'], ['yesform_blog', '예스폼 블로그'],
+  ['naver_blog', '네이버 블로그'], ['notice_list', '공지사항 목록'], ['ccenter', '고객센터'], ['mypage', '마이페이지'],
   ['yesform_other', '예스폼 기타 화면'], ['email', '이메일'], ['external', '외부 사이트'], ['direct', '직접 접속']
 ];
+// 공지 유입 지면은 예스폼 메인 헤더 배너 하나 (2026-12-11). 헤더 배너는 항상, 나머지는 값 있을 때 조회자 순
 function noticeSources(n) {
   const m = new Map();
   (Array.isArray(n.src) ? n.src : []).filter(r => r[1] === 'notice_view').forEach(([k, , u, c]) => { const o = m.get(k) || { u: 0, c: 0 }; o.u += u || 0; o.c += c || 0; m.set(k, o); });
   const known = new Set(NOTICE_SRC.map(x => x[0]));
-  const list = NOTICE_SRC.filter(([k, , fixed]) => fixed || m.has(k)).map(([k, l]) => [l, m.get(k) || { u: 0, c: 0 }]);
-  [...m].filter(([k]) => !known.has(k)).forEach(([k, o]) => list.push([String(k).startsWith('utm_') ? '캠페인 ' + k.slice(4) : k, o]));
-  const card = ([l, o]) => `<div class="kpi${o.u ? '' : ' zero'}"><div class="l">${esc(l)} 유입</div><div class="v">${fmt(o.u)}<small>명</small></div><div class="s">${fmt(o.c)}회 조회</div></div>`;
-  return `<section class="nsrc"><h2>공지 유입 경로</h2><div class="nsrc-grid">${list.map(card).join('')}</div></section>`;
+  const vu = ntPick(n).view.u;
+  const head = ['메인 헤더 배너', m.get('main_header') || { u: 0, c: 0 }];
+  const rest = NOTICE_SRC.filter(([k, , fixed]) => !fixed && m.has(k)).map(([k, l]) => [l, m.get(k)]);
+  [...m].filter(([k]) => !known.has(k)).forEach(([k, o]) => rest.push([String(k).startsWith('utm_') ? '캠페인 ' + k.slice(4) : k, o]));
+  rest.sort((a, b) => b[1].u - a[1].u || b[1].c - a[1].c);
+  const card = ([l, o], hl) => `<div class="kpi${hl ? ' hl' : ''}${o.u ? '' : ' zero'}"><div class="l">${esc(l)}${hl ? '' : ' 유입'}</div><div class="v">${fmt(o.u)}<small>명</small></div><div class="s">${fmt(o.c)}회 조회${hl ? (vu ? ` · 전체의 ${pct(o.u, vu)}` : '') : ''}</div></div>`;
+  return `<section class="nsrc"><h2>공지 유입 경로 <small class="nsrc-note">헤더 배너 구분은 12/11 16:35부터, 이전 배너 클릭은 메인 기타에 포함</small></h2><div class="nsrc-grid">${card(head, true)}${rest.map(r => card(r)).join('')}</div></section>`;
 }
 function dashNotice(n, it) {
   const range = n && n.range ? `${D0(n.range.start)} ~ ${D0(n.range.end)}` : `${D0(it.start)} ~`;
