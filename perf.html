@@ -170,7 +170,11 @@ async function load() {
   }
   renderAlbum();
   const anyDash = ITEMS.find(x => x.dash);
-  if (anyDash) { const d = await getData(anyDash.dash); renderAlbum(d); setUpd(d); }
+  if (anyDash) {
+    const d = await getData(anyDash.dash);
+    const notice = ITEMS.some(it => it.kind === 'notice') ? await getData('membership-notice') : null;
+    renderAlbum(notice ? { ...d, notice } : d); setUpd(d);
+  }
 }
 async function getData(id) {
   if (DATA[id] !== undefined) return DATA[id];
@@ -201,10 +205,10 @@ function renderAlbum(d) {
         <div class="mt"><span>측정 시작 ${esc(D0(it.start))}</span>${it.events ? `<span>이벤트 ${esc(it.events)}종</span>` : ''}${it.gtm ? `<span>${esc(it.gtm)}</span>` : ''}</div></div></a>`).join('')
     : '<p class="nod">아직 등록된 측정이 없어요.</p>';
 }
-function setUpd(d) {
+function setUpd(d, cadence = '매일 오후 5시 자동 갱신') {
   const u = d && d.updatedAt ? new Date(new Date(d.updatedAt).getTime() + 9 * 3600e3) : null;
   const stale = d && d.range ? Math.round((Date.parse(new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)) - Date.parse(d.range.end)) / 864e5) > 2 : true;
-  $('#upd').innerHTML = u ? `<i class="${stale ? 'warn' : ''}"></i>매일 오후 5시 자동 갱신 · 마지막 갱신 ${u.getUTCMonth() + 1}.${u.getUTCDate()} ${String(u.getUTCHours()).padStart(2, '0')}:${String(u.getUTCMinutes()).padStart(2, '0')}` : '<i class="warn"></i>매일 오후 5시 자동 갱신 · 아직 갱신 전';
+  $('#upd').innerHTML = u ? `<i class="${stale ? 'warn' : ''}"></i>${cadence} · 마지막 갱신 ${u.getUTCMonth() + 1}.${u.getUTCDate()} ${String(u.getUTCHours()).padStart(2, '0')}:${String(u.getUTCMinutes()).padStart(2, '0')}` : `<i class="warn"></i>${cadence} · 아직 갱신 전`;
 }
 
 async function select(id) {
@@ -214,11 +218,14 @@ async function select(id) {
     <div class="acts">${it.archive ? `<a class="btn" href="${esc(it.archive)}">디자인 시안</a>` : ''}${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">공지 보기</a>` : ''}</div>${it.thumb ? '<p class="hint">화면 이미지를 누르면 원본 크기로 열려요</p>' : ''}</div></div>`;
   $('#dash').innerHTML = head + '<div class="db"><p class="nod">불러오는 중…</p></div>';
   if (!it.dash) { $('#dash').innerHTML = head + '<div class="db"><div class="empty">이 항목은 아직 대시보드가 없어요.</div></div>'; $('#upd').innerHTML = ''; return; }
-  const d = await getData(it.dash);
+  const isNotice = it.kind === 'notice';
+  const independentNotice = isNotice ? await getData('membership-notice') : null;
+  const d = independentNotice ? { notice: independentNotice } : await getData(it.dash);
   window.__series = null;
   await loadNotes();
   $('#dash').innerHTML = head + weekly(it, d) + `<div class="db">${it.kind === 'autopay' ? dashAutopay(d && d.autopay, it) : it.kind === 'myresource' ? dashMyres(d && d.myresource, it) : it.kind === 'detail' ? dashDetail(d && d.detail, it) : it.kind === 'wfkw' ? dashWfkw(d && d.wfkw, it) : it.kind === 'notice' ? dashNotice(d && d.notice, it) : dashBody(d, it)}</div>`;
-  setUpd(d);
+  if (isNotice) setUpd(d && d.notice, '2시간마다 자동 갱신');
+  else setUpd(d);
   drawLine();
 }
 
