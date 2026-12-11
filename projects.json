@@ -2,6 +2,147 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261211-102203-channel-2027-kr",
+      "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
+      "team": "planning",
+      "category": "데이터",
+      "desc": "2027 집중 운영 채널 선정 회의 자료. GA4 예스폼 · 국가 대한민국 · 2026.01~11 채널별 유입·결제·추이·기기·랜딩·구분 초안",
+      "created": "2026.12.11",
+      "updated": "2026.12.11",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261211-102203-channel-2027-kr",
+          "label": "v1",
+          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
+          "desc": "최초 작성 (유영경)",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-102203-channel-2027-kr",
+          "preview": "archive/20261211-102203-channel-2027-kr/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "회의 자료",
+              "href": "archive/20261211-102203-channel-2027-kr/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261211-102530-channel-2027-kr-v2",
+          "label": "v2",
+          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
+          "desc": "엘리베이터 광고 유입(QR·영상) 추가 (유영경)",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-102530-channel-2027-kr-v2",
+          "preview": "archive/20261211-102530-channel-2027-kr-v2/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "회의 자료",
+              "href": "archive/20261211-102530-channel-2027-kr-v2/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261211-105129-channel-2027-kr-v3",
+          "label": "v3",
+          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
+          "desc": "결제 금액을 매출 보정 이후(11/1~12/10)만 반영 (유영경)",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-105129-channel-2027-kr-v3",
+          "preview": "archive/20261211-105129-channel-2027-kr-v3/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "회의 자료",
+              "href": "archive/20261211-105129-channel-2027-kr-v3/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261211-112324-channel-2027-kr-v4",
+          "label": "v4 · 프리미엄 결제 건수 기준",
+          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
+          "desc": "프리미엄 결제 건수 기준으로 전환, 핵심만 남겨 간결화 (유영경)",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-112324-channel-2027-kr-v4",
+          "preview": "archive/20261211-112324-channel-2027-kr-v4/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261211-112324-channel-2027-kr-v4/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261211-113735-channel-2027-kr-v5",
+          "label": "v5 · 마케팅 채널별 성과 (프리미엄·유료·기업)",
+          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
+          "desc": "마케팅 채널(광고·SEO·직접·블로그 등)별 성과로 재구성, 결제 유형 프리미엄(월·연)·유료·기업 구분, 월별 추이 제외 (유영경)",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-113735-channel-2027-kr-v5",
+          "preview": "archive/20261211-113735-channel-2027-kr-v5/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261211-113735-channel-2027-kr-v5/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261211-130255-channel-2027-kr-v6",
+          "label": "v6",
+          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
+          "desc": "블로그 자사(공식·싸인·티스토리)·외부 분리, 엘리베이터 광고 집행 전체 기간 추가, 2027 채널 구분 표 삭제 후 채널별 운영 선택 토글로 변경, 회의 전 데이터 삭제, 기준 접기 (유영경)",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-130255-channel-2027-kr-v6",
+          "preview": "archive/20261211-130255-channel-2027-kr-v6/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261211-130255-channel-2027-kr-v6/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261211-131324-channel-2027-kr-v7",
+          "label": "v7",
+          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
+          "desc": "참고 영역의 채널별 세션 소스/매체 표 삭제 (유영경)",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-131324-channel-2027-kr-v7",
+          "preview": "archive/20261211-131324-channel-2027-kr-v7/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261211-131324-channel-2027-kr-v7/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261211-132836-channel-2027-kr-v8",
+          "label": "v8",
+          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
+          "desc": "엘리베이터 광고를 유입·회원가입 화면 도달·결제 3개 숫자로 간소화 (유영경)",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-132836-channel-2027-kr-v8",
+          "preview": "archive/20261211-132836-channel-2027-kr-v8/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261211-132836-channel-2027-kr-v8/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261116-125722-yesform-brief-timeline-v1",
       "title": "예스폼 메인 로그인 모달 (연말연초 타임라인)",
       "team": "design",
@@ -569,131 +710,6 @@
             }
           ],
           "figma": "https://www.figma.com/design/qH9puRCOmTRfDDyMGqubIX/?node-id=200-591"
-        }
-      ]
-    },
-    {
-      "id": "20261211-102203-channel-2027-kr",
-      "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
-      "team": "planning",
-      "category": "데이터",
-      "desc": "2027 집중 운영 채널 선정 회의 자료. GA4 예스폼 · 국가 대한민국 · 2026.01~11 채널별 유입·결제·추이·기기·랜딩·구분 초안",
-      "created": "2026.12.11",
-      "updated": "2026.12.11",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261211-102203-channel-2027-kr",
-          "label": "v1",
-          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
-          "desc": "최초 작성 (유영경)",
-          "created": "2026.12.11",
-          "folder": "archive/20261211-102203-channel-2027-kr",
-          "preview": "archive/20261211-102203-channel-2027-kr/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "회의 자료",
-              "href": "archive/20261211-102203-channel-2027-kr/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261211-102530-channel-2027-kr-v2",
-          "label": "v2",
-          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
-          "desc": "엘리베이터 광고 유입(QR·영상) 추가 (유영경)",
-          "created": "2026.12.11",
-          "folder": "archive/20261211-102530-channel-2027-kr-v2",
-          "preview": "archive/20261211-102530-channel-2027-kr-v2/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "회의 자료",
-              "href": "archive/20261211-102530-channel-2027-kr-v2/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261211-105129-channel-2027-kr-v3",
-          "label": "v3",
-          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
-          "desc": "결제 금액을 매출 보정 이후(11/1~12/10)만 반영 (유영경)",
-          "created": "2026.12.11",
-          "folder": "archive/20261211-105129-channel-2027-kr-v3",
-          "preview": "archive/20261211-105129-channel-2027-kr-v3/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "회의 자료",
-              "href": "archive/20261211-105129-channel-2027-kr-v3/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261211-112324-channel-2027-kr-v4",
-          "label": "v4 · 프리미엄 결제 건수 기준",
-          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
-          "desc": "프리미엄 결제 건수 기준으로 전환, 핵심만 남겨 간결화 (유영경)",
-          "created": "2026.12.11",
-          "folder": "archive/20261211-112324-channel-2027-kr-v4",
-          "preview": "archive/20261211-112324-channel-2027-kr-v4/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261211-112324-channel-2027-kr-v4/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261211-113735-channel-2027-kr-v5",
-          "label": "v5 · 마케팅 채널별 성과 (프리미엄·유료·기업)",
-          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
-          "desc": "마케팅 채널(광고·SEO·직접·블로그 등)별 성과로 재구성, 결제 유형 프리미엄(월·연)·유료·기업 구분, 월별 추이 제외 (유영경)",
-          "created": "2026.12.11",
-          "folder": "archive/20261211-113735-channel-2027-kr-v5",
-          "preview": "archive/20261211-113735-channel-2027-kr-v5/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261211-113735-channel-2027-kr-v5/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261211-130255-channel-2027-kr-v6",
-          "label": "v6",
-          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
-          "desc": "블로그 자사(공식·싸인·티스토리)·외부 분리, 엘리베이터 광고 집행 전체 기간 추가, 2027 채널 구분 표 삭제 후 채널별 운영 선택 토글로 변경, 회의 전 데이터 삭제, 기준 접기 (유영경)",
-          "created": "2026.12.11",
-          "folder": "archive/20261211-130255-channel-2027-kr-v6",
-          "preview": "archive/20261211-130255-channel-2027-kr-v6/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261211-130255-channel-2027-kr-v6/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261211-131324-channel-2027-kr-v7",
-          "label": "v7",
-          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
-          "desc": "참고 영역의 채널별 세션 소스/매체 표 삭제 (유영경)",
-          "created": "2026.12.11",
-          "folder": "archive/20261211-131324-channel-2027-kr-v7",
-          "preview": "archive/20261211-131324-channel-2027-kr-v7/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261211-131324-channel-2027-kr-v7/index.html"
-            }
-          ]
         }
       ]
     },
