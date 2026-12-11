@@ -38,6 +38,7 @@
   .db{padding:18px 20px 20px}
   .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
   .notice-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .notice-meta .nm-acts{display:flex;gap:8px;flex-wrap:wrap}
   .kpis.notice-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
   .notice-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
   .notice-detail{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -663,7 +664,7 @@ function noticeSources(n) {
 }
 function dashNotice(n, it) {
   const range = n && n.range ? `${D0(n.range.start)} ~ ${D0(n.range.end)}` : `${D0(it.start)} ~`;
-  const meta = `<div class="notice-meta"><p class="upd">집계 기간 ${esc(range)}</p>${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">공지 보기</a>` : ''}</div>`;
+  const meta = `<div class="notice-meta"><p class="upd">집계 기간 ${esc(range)}</p><div class="nm-acts">${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">공지 보기</a>` : ''}${it.explore ? `<a class="btn" href="${esc(it.explore)}" target="_blank" rel="noopener">GA4 탐색 분석</a>` : ''}</div></div>`;
   if (!n) return meta + '<div class="empty">공지 데이터를 불러오지 못했습니다.</div>';
   const k = ntPick(n), vu = k.view.u;
   const rate = v => vu ? `공지 조회 대비 ${pct(v, vu)}` : '공지 조회 대비 -';
