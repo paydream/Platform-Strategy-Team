@@ -59,6 +59,22 @@
               "href": "archive/20261211-105129-channel-2027-kr-v3/index.html"
             }
           ]
+        },
+        {
+          "id": "20261211-112324-channel-2027-kr-v4",
+          "label": "v4 · 프리미엄 결제 건수 기준",
+          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
+          "desc": "프리미엄 결제 건수 기준으로 전환, 핵심만 남겨 간결화 (유영경)",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-112324-channel-2027-kr-v4",
+          "preview": "archive/20261211-112324-channel-2027-kr-v4/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261211-112324-channel-2027-kr-v4/index.html"
+            }
+          ]
         }
       ]
     },
