@@ -79,23 +79,6 @@
             }
           ],
           "figma": "https://www.figma.com/design/qH9puRCOmTRfDDyMGqubIX/?node-id=200-591"
-        },
-        {
-          "id": "20261211-131534-261211",
-          "label": "v5",
-          "title": "연말연초 업무 브리핑 모달 · 룰북 기준",
-          "desc": "",
-          "created": "2026.12.11",
-          "folder": "archive/20261211-131534-261211",
-          "preview": "archive/20261211-131534-261211/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261211-131534-261211/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/qH9puRCOmTRfDDyMGqubIX/?node-id=200-591"
         }
       ]
     },
@@ -5326,6 +5309,28 @@
     }
   ],
   "trash": [
+    {
+      "type": "version",
+      "projectId": "20261126-172850-yesform-brief-rulebook-v1",
+      "deleted": "2026.12.11",
+      "version": {
+        "id": "20261211-131534-261211",
+        "label": "v5",
+        "title": "연말연초 업무 브리핑 모달 · 룰북 기준",
+        "desc": "",
+        "created": "2026.12.11",
+        "folder": "archive/20261211-131534-261211",
+        "preview": "archive/20261211-131534-261211/index.html",
+        "hidden": false,
+        "items": [
+          {
+            "label": "시안 01",
+            "href": "archive/20261211-131534-261211/index.html"
+          }
+        ],
+        "figma": "https://www.figma.com/design/qH9puRCOmTRfDDyMGqubIX/?node-id=200-591"
+      }
+    },
     {
       "type": "project",
       "deleted": "2026.12.11",
