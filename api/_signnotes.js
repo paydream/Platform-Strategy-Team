@@ -5,6 +5,7 @@
 //   insight: 문자열(줄바꿈 = 한 줄씩, 빈 문자열이면 자동 요약으로 되돌림)
 //   actions: [{ t(할 일), owner(담당), due(기한), st('todo'|'doing'|'done') }] (최대 20개)
 // 2026-12-08: 예스폼싸인 마케팅(sign-marketing.html) 주간 액션 플랜 → m='mkt-<그 주 월요일 YYYY-MM-DD>', memo(문자열)
+// 2026-12-11: 아카이브 회의 자료 상단 메모 → m='page-<영문 소문자·숫자·하이픈>', memo(문자열) (예: page-channel-2027-kr)
 // 인증: 사이트 비밀번호 쿠키(siteOk). 저장: data/stats/sign-notes.enc.json (저장소가 공개라 암호화, 재배포 없음)
 const L = require('./_lib');
 const F = require('./_statsfile');
@@ -22,7 +23,7 @@ module.exports = async (req, res) => {
     if (req.method !== 'POST') return res.status(405).json({ error: '허용되지 않는 요청입니다.' });
     let b; try { b = L.body(req); } catch { return res.status(400).json({ error: '요청 형식이 올바르지 않습니다.' }); }
     const m = String(b.m || '');
-    if (!/^((q3-)?\d{4}-\d{2}|mkt-\d{4}-\d{2}-\d{2})$/.test(m)) return res.status(400).json({ error: '월 값이 올바르지 않습니다.' });
+    if (!/^((q3-)?\d{4}-\d{2}|mkt-\d{4}-\d{2}-\d{2}|page-[a-z0-9-]{1,60})$/.test(m)) return res.status(400).json({ error: '월 값이 올바르지 않습니다.' });
     let d = null; try { d = await F.readData(ID); } catch { d = null; }
     d = d && d.months ? d : { months: {} };
     const cur = { ...(d.months[m] || {}) };
