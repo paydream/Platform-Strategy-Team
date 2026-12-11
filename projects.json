@@ -2,6 +2,83 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261207-170529-1207",
+      "title": "예스폼 카테고리",
+      "team": "planning",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.07",
+      "updated": "2026.12.11",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261207-170529-1207",
+          "label": "v1",
+          "title": "예스폼 카테고리",
+          "desc": "",
+          "created": "2026.12.07",
+          "folder": "archive/20261207-170529-1207",
+          "preview": "archive/20261207-170529-1207/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261207-170529-1207/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261208-170350-1208",
+          "label": "v2",
+          "title": "예스폼 카테고리",
+          "desc": "",
+          "created": "2026.12.08",
+          "folder": "archive/20261208-170350-1208",
+          "preview": "archive/20261208-170350-1208/예스폼 전체 카테고리 G안 시안.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "예스폼 전체 카테고리 G안 시안",
+              "href": "archive/20261208-170350-1208/예스폼 전체 카테고리 G안 시안.html"
+            }
+          ]
+        },
+        {
+          "id": "20261209-171627-i",
+          "label": "v3",
+          "title": "예스폼 카테고리",
+          "desc": "",
+          "created": "2026.12.09",
+          "folder": "archive/20261209-171627-i",
+          "preview": "archive/20261209-171627-i/예스폼_전체카테고리_I안.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "예스폼_전체카테고리_I안",
+              "href": "archive/20261209-171627-i/예스폼_전체카테고리_I안.html"
+            }
+          ]
+        },
+        {
+          "id": "20261211-130817-design",
+          "label": "v4",
+          "title": "예스폼 카테고리",
+          "desc": "",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-130817-design",
+          "preview": "archive/20261211-130817-design/예스폼 전체 카테고리 I안 · 카테고리 확정안.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "예스폼 전체 카테고리 I안 · 카테고리 확정안",
+              "href": "archive/20261211-130817-design/예스폼 전체 카테고리 I안 · 카테고리 확정안.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261211-102203-channel-2027-kr",
       "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
       "team": "planning",
@@ -134,67 +211,6 @@
             {
               "label": "시안 01·02·03",
               "href": "archive/20261209-175826-mypage-home/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261207-170529-1207",
-      "title": "예스폼 카테고리",
-      "team": "planning",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.07",
-      "updated": "2026.12.09",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261207-170529-1207",
-          "label": "v1",
-          "title": "예스폼 카테고리",
-          "desc": "",
-          "created": "2026.12.07",
-          "folder": "archive/20261207-170529-1207",
-          "preview": "archive/20261207-170529-1207/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261207-170529-1207/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261208-170350-1208",
-          "label": "v2",
-          "title": "예스폼 카테고리",
-          "desc": "",
-          "created": "2026.12.08",
-          "folder": "archive/20261208-170350-1208",
-          "preview": "archive/20261208-170350-1208/예스폼 전체 카테고리 G안 시안.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "예스폼 전체 카테고리 G안 시안",
-              "href": "archive/20261208-170350-1208/예스폼 전체 카테고리 G안 시안.html"
-            }
-          ]
-        },
-        {
-          "id": "20261209-171627-i",
-          "label": "v3",
-          "title": "예스폼 카테고리",
-          "desc": "",
-          "created": "2026.12.09",
-          "folder": "archive/20261209-171627-i",
-          "preview": "archive/20261209-171627-i/예스폼_전체카테고리_I안.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "예스폼_전체카테고리_I안",
-              "href": "archive/20261209-171627-i/예스폼_전체카테고리_I안.html"
             }
           ]
         }
