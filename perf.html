@@ -220,7 +220,7 @@ function headline(it, d) {
   if (it.kind === 'myresource') { const m = d.myresource || {}; const pc = (k, i) => { const r = (m.events || []).find(x => x[0] === k); return r ? r[i] : 0; }; return `샘플 조회 <b>${fmt(pc('sample_view', 1))}</b>명 · 본 서식 <b>${fmt((m.rank || []).length)}</b>종 · 조회 후 결제 <b>${fmt(pc('sample_purchase', 2))}</b>건`; }
   if (it.kind === 'wfkw') { const C = kwCount(d.wfkw); return `구글 검색어 <b>${fmt(C.g)}</b>개 · 네이버 검색어 <b>${fmt(C.n)}</b>개`; }
   if (it.kind === 'detail') { const k = dtPick(d.detail), n = k.exits; return `상세 진입 <b>${fmt(k.view.u)}</b>명 · 다운로드로 끝남 <b>${n ? pc1(k.oc('download'), n) : '-'}</b> · 헛클릭 <b>${fmt(k.dead.u)}</b>명`; }
-  if (it.kind === 'notice') { const k = ntPick(d.notice); return `공지 조회 <b>${fmt(k.view.u)}</b>명 · 결제 화면 <b>${fmt(k.settle.u)}</b>명 · 결제 완료 <b>${fmt(k.buy.c)}</b>건`; }
+  if (it.kind === 'notice') { const k = ntBtn(d.notice), b = d.notice && d.notice.banner && !d.notice.banner.error ? ntFlow(d.notice.banner.events, ['mbn_click', 'mbn_pricing_view', 'mbn_settle_view', 'mbn_purchase']) : null; return `공지 버튼 클릭 <b>${fmt(k.click.u)}</b>명 · 결제 <b>${fmt(k.buy.u)}</b>명` + (b ? ` · 배너 클릭 <b>${fmt(b.in.u)}</b>명 · 결제 <b>${fmt(b.buy.u)}</b>명` : ''); }
   if (it.kind === 'autopay') { const a = d.autopay || {}; const pu = k => { const r = (a.events || []).find(x => x[0] === k); return r ? r[1] : 0; }; const sn = pu('autopay_cancel_request'); return `해지 모달 확인 <b>${fmt(sn)}</b>명 · 요금 인상 보고 중단 <b>${fmt(Math.max(sn - pu('autopay_cancel_next'), 0))}</b>명 · 해지 완료 <b>${fmt(pu('autopay_cancel_result'))}</b>명`; }
   return `노출 <b>${fmt(pick(d.events, 'brief_modal_view'))}</b>명 · 서식 클릭 <b>${fmt(pick(d.events, 'brief_modal_form_click'))}</b>명 · 블로그 <b>${fmt(pick(d.events, 'brief_modal_blog_click'))}</b>명`;
 }
@@ -642,6 +642,15 @@ function ntPick(n) {
   const g = k => ev[k] || { u: 0, c: 0 };
   return { view: g('notice_view'), pricing: g('notice_pricing_view'), settle: g('notice_settle_view'), buy: g('notice_purchase') };
 }
+// 2026-12-11: 공지 결제 전환은 공지 본문 버튼 2개(인상 전 요금으로 결제하기 · 지금 바로 프리미엄 시작하기)를 누른 사람만 센다 (via = cta_버튼코드)
+const NT_BTN_RE = /^(pay_before_increase|premium_start)$/;
+function ntBtn(n) {
+  const view = ntPick(n).view;
+  const click = { u: 0, c: 0 };
+  ((n && n.cta) || []).forEach(r => { if (r[3] === 'notice_cta_click' && NT_BTN_RE.test(r[1])) { click.u += Number(r[4]) || 0; click.c += Number(r[5]) || 0; } });
+  const st = k => { const o = { u: 0, c: 0, v: 0 }; ((n && n.via) || []).forEach(r => { if (r[1] === k && /^cta_/.test(r[0]) && NT_BTN_RE.test(r[0].slice(4))) { o.u += r[2] || 0; o.c += r[3] || 0; o.v += r[4] || 0; } }); return o; };
+  return { view, click, pricing: st('notice_pricing_view'), settle: st('notice_settle_view'), buy: st('notice_purchase') };
+}
 const NOTICE_GRADES = new Map([
   ['guest', '비로그인'], ['free', '무료'], ['paid', '유료(월정액)'], ['premium', '프리미엄'], ['company', '기업'], ['naver', '네이버 멤버십']
 ]);
@@ -688,14 +697,14 @@ function ntFlow(rows, names) {
   const g = k => ev[k] || { u: 0, c: 0, v: 0 };
   return { in: g(names[0]), pricing: g(names[1]), settle: g(names[2]), buy: g(names[3]) };
 }
-function flowCards(f, inLabel, inSub, note) {
+function flowCards(f, inLabel, inSub, steps) {
   const base = f.in.u;
   const rate = v => base ? `${inLabel} 대비 ${pct(v, base)}` : `${inLabel} 대비 -`;
   const card = (l, v, unit, s, hl) => `<div class="kpi${hl ? ' hl' : ''}${v ? '' : ' zero'}"><div class="l">${l}</div><div class="v">${fmt(v)}<small>${unit}</small></div><div class="s">${s}</div></div>`;
+  const mid = steps || [['이용요금 조회', f.pricing], ['결제 화면 진입', f.settle]];
   return `<div class="kpis notice-kpis nt5">` +
     card(inLabel, base, '명', inSub) +
-    card('이용요금 조회', f.pricing.u, '명', rate(f.pricing.u)) +
-    card('결제 화면 진입', f.settle.u, '명', rate(f.settle.u)) +
+    mid.map(([l, o]) => card(l, o.u, '명', rate(o.u))).join('') +
     card('결제 완료', f.buy.u, '명', `${fmt(f.buy.c)}건 · ${rate(f.buy.u)}`, true) +
     card('결제 금액', f.buy.v, '원', f.buy.u ? `1명당 ${fmt(Math.round(f.buy.v / f.buy.u))}원` : '결제 없음', true) + '</div>';
 }
@@ -716,12 +725,12 @@ function dashNotice(n, it) {
   const range = n && n.range ? `${D0(n.range.start)} ~ ${D0(n.range.end)}` : `${D0(it.start)} ~`;
   const meta = `<div class="notice-meta"><p class="upd">집계 기간 ${esc(range)}</p><div class="nm-acts">${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">공지 보기</a>` : ''}${it.explore ? `<a class="btn" href="${esc(it.explore)}" target="_blank" rel="noopener">GA4 탐색 분석</a>` : ''}</div></div>`;
   if (!n) return meta + '<div class="empty">공지 데이터를 불러오지 못했습니다.</div>';
-  const nf = ntFlow(n.events, ['notice_view', 'notice_pricing_view', 'notice_settle_view', 'notice_purchase']);
+  const k = ntBtn(n), nf = { in: k.view, pricing: k.pricing, settle: k.settle, buy: k.buy };
   const b = n.banner && !n.banner.error ? n.banner : null;
   const bf = ntFlow(b && b.events, ['mbn_click', 'mbn_pricing_view', 'mbn_settle_view', 'mbn_purchase']);
   const head = (t, note) => `<h2 class="nt-h">${t}${note ? ` <small class="nsrc-note">${note}</small>` : ''}</h2>`;
   return meta +
-    `<section class="nt-sec">${head('공지 경유 결제 전환', '멤버십 변경 공지(1082) 조회 후')}${flowCards(nf, '공지 조회', `${fmt(nf.in.c)}회 조회`)}${noticeSources(n)}</section>` +
+    `<section class="nt-sec">${head('공지 경유 결제 전환', '공지 본문 버튼 2개(인상 전 요금으로 결제하기 · 지금 바로 프리미엄 시작하기)를 누른 사람만')}${flowCards(nf, '공지 조회', `${fmt(nf.in.c)}회 조회`, [['버튼 클릭', k.click], ['결제 화면 진입', k.settle]])}${noticeSources(n)}</section>` +
     `<section class="nt-sec">${head('배너 경유 결제 전환', '멤버십 변경 안내 배너 클릭 후 · 12/11 20:45부터')}${b ? flowCards(bf, '배너 클릭', `${fmt(bf.in.c)}회 클릭`) + bannerSlots(b) : '<div class="empty">배너 데이터를 아직 불러오지 못했습니다. 다음 갱신부터 들어옵니다.</div>'}</section>` +
     noticeDetails(n);
 }
