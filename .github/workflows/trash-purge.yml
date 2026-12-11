@@ -1,0 +1,27 @@
+name: 휴지통 30일 지난 항목 삭제
+on:
+  schedule:
+    - cron: '0 19 * * *'   # 매일 04:00 (한국 시간)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: trash-purge
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: 지운 지 30일 지난 항목 정리
+        id: purge
+        run: node .github/workflows/purge-trash.js
+      - name: 커밋
+        if: steps.purge.outputs.count != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "휴지통 정리: 지운 지 30일 지난 항목 ${{ steps.purge.outputs.count }}개 완전 삭제"
+          for i in 1 2 3; do git push && exit 0; sleep 5; git pull --rebase; done
+          exit 1
