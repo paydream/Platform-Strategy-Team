@@ -25,7 +25,10 @@ const enc = p => p.split('/').map(encodeURIComponent).join('/');
 async function readJson(path, fallback) {
   const f = await gh(`/repos/${REPO}/contents/${enc(path)}?ref=${encodeURIComponent(BRANCH)}`, { allow404: true });
   if (!f) return { sha: null, data: fallback };
-  return { sha: f.sha, data: JSON.parse(Buffer.from(f.content, 'base64').toString('utf8')) };
+  // 1MB가 넘는 파일은 contents API가 내용을 비워(encoding: none) 준다 → blob API로 받는다 (2026-12-11 marketing.enc.json 1MB 초과)
+  let c = f.content;
+  if (!c || f.encoding === 'none') { const b = await gh(`/repos/${REPO}/git/blobs/${f.sha}`); c = b.content; }
+  return { sha: f.sha, data: JSON.parse(Buffer.from(c, 'base64').toString('utf8')) };
 }
 async function writeJson(path, data, sha, message) {
   const body = { message, content: Buffer.from(JSON.stringify(data, null, 2) + '\n', 'utf8').toString('base64'), branch: BRANCH };
