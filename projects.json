@@ -2,6 +2,35 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261211-102203-channel-2027-kr",
+      "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
+      "team": "planning",
+      "category": "데이터",
+      "desc": "2027 집중 운영 채널 선정 회의 자료. GA4 예스폼 · 국가 대한민국 · 2026.01~11 채널별 유입·결제·추이·기기·랜딩·구분 초안",
+      "created": "2026.12.11",
+      "updated": "2026.12.11",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261211-102203-channel-2027-kr",
+          "label": "v1",
+          "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
+          "desc": "최초 작성 (유영경)",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-102203-channel-2027-kr",
+          "preview": "archive/20261211-102203-channel-2027-kr/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "회의 자료",
+              "href": "archive/20261211-102203-channel-2027-kr/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261209-175826-mypage-home",
       "title": "[예스폼] 마이페이지_첫화면",
       "team": "design",
