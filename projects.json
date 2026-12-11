@@ -2,6 +2,35 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261211-163016-design",
+      "title": "프리미엄 혜택 소개(제휴사)",
+      "team": "planning",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.11",
+      "updated": "2026.12.11",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261211-163016-design",
+          "label": "v1",
+          "title": "프리미엄 혜택 소개(제휴사)",
+          "desc": "",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-163016-design",
+          "preview": "archive/20261211-163016-design/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261211-163016-design/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261211-102203-channel-2027-kr",
       "title": "[예스폼] 2027 채널 운영 기준 (GA4 대한민국)",
       "team": "planning",
