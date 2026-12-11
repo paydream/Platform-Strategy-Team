@@ -42,6 +42,10 @@
   .notice-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
   .notice-detail{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
   .notice-detail h2{font-size:14px;margin-bottom:4px}
+  .nsrc{margin-top:14px}
+  .nsrc h2{font-size:14px;margin-bottom:8px}
+  .nsrc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .nsrc .kpi.zero .v{color:var(--faint)}
   .notice-row{display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:7px 0;font-size:13px}
   .notice-row + .notice-row{border-top:1px solid var(--line2)}
   .notice-row dd{flex-shrink:0;font-variant-numeric:tabular-nums;font-weight:700}
@@ -642,6 +646,21 @@ function noticeDetails(n) {
   });
   return `<div class="notice-details">${block('회원 등급별 공지 조회', gradeRows, '집계된 회원 등급이 없습니다.')}${block('공지 버튼별 클릭', buttonRows, '')}</div>`;
 }
+// 공지 도착 경로 (notice_view의 event_category): 홍보 3곳은 항상 표시, 나머지는 값이 있을 때만
+const NOTICE_SRC = [
+  ['main_modal', '메인 모달', true], ['main_header', '메인 헤더 배너', true], ['yesform_blog', '예스폼 블로그', true],
+  ['naver_blog', '네이버 블로그'], ['main', '메인 기타'], ['notice_list', '공지사항 목록'], ['ccenter', '고객센터'], ['mypage', '마이페이지'],
+  ['yesform_other', '예스폼 기타 화면'], ['email', '이메일'], ['external', '외부 사이트'], ['direct', '직접 접속']
+];
+function noticeSources(n) {
+  const m = new Map();
+  (Array.isArray(n.src) ? n.src : []).filter(r => r[1] === 'notice_view').forEach(([k, , u, c]) => { const o = m.get(k) || { u: 0, c: 0 }; o.u += u || 0; o.c += c || 0; m.set(k, o); });
+  const known = new Set(NOTICE_SRC.map(x => x[0]));
+  const list = NOTICE_SRC.filter(([k, , fixed]) => fixed || m.has(k)).map(([k, l]) => [l, m.get(k) || { u: 0, c: 0 }]);
+  [...m].filter(([k]) => !known.has(k)).forEach(([k, o]) => list.push([String(k).startsWith('utm_') ? '캠페인 ' + k.slice(4) : k, o]));
+  const card = ([l, o]) => `<div class="kpi${o.u ? '' : ' zero'}"><div class="l">${esc(l)} 유입</div><div class="v">${fmt(o.u)}<small>명</small></div><div class="s">${fmt(o.c)}회 조회</div></div>`;
+  return `<section class="nsrc"><h2>공지 유입 경로</h2><div class="nsrc-grid">${list.map(card).join('')}</div></section>`;
+}
 function dashNotice(n, it) {
   const range = n && n.range ? `${D0(n.range.start)} ~ ${D0(n.range.end)}` : `${D0(it.start)} ~`;
   const meta = `<div class="notice-meta"><p class="upd">집계 기간 ${esc(range)}</p>${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">공지 보기</a>` : ''}</div>`;
@@ -653,7 +672,7 @@ function dashNotice(n, it) {
     card('공지 조회', vu, '명', `${fmt(k.view.c)}회 조회`) +
     card('이용요금 조회', k.pricing.u, '명', rate(k.pricing.u)) +
     card('결제 화면 진입', k.settle.u, '명', rate(k.settle.u)) +
-    card('결제 완료', k.buy.c, '건', `${fmt(k.buy.u)}명 · ${rate(k.buy.u)}`, true) + '</div>' + noticeDetails(n);
+    card('결제 완료', k.buy.c, '건', `${fmt(k.buy.u)}명 · ${rate(k.buy.u)}`, true) + '</div>' + noticeSources(n) + noticeDetails(n);
 }
 function drawLine() {
   const svg = $('#ln'); if (!svg) return;
