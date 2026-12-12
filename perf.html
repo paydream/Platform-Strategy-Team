@@ -216,6 +216,8 @@
   .nr-row-product-mobile{display:none}
   @media(max-width:640px){.nr-thumb{width:53px;height:32px}.nr-thumb img{max-height:30px}.nr-thumb.nr-thumb-header{width:84px}.nr-list-table th:first-child,.nr-list-table td:first-child{width:59px}.nr-list-table th,.nr-list-table td{font-size:10.5px;padding:3px 3px}.nr-list-table thead th{white-space:normal;line-height:1.2}.nr-list-table .nr-product-cell{display:none}.nr-venue-sub,.nr-cell-count,.nr-row-product-mobile{font-size:9.5px}.nr-row-product-mobile{display:block}}
   @media print{.nr-thumb{width:68px;height:29px}.nr-thumb img{max-height:27px}.nr-list-table tr{break-inside:avoid}}
+  .nr-thumb-text{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:86px;height:38px;padding:3px 6px;border:1px solid var(--nr-border);border-radius:5px;background:#f6f8fc;color:#333d4b;font-size:11px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all}
+  @media(max-width:640px){.nr-thumb-text{width:53px;height:32px;font-size:9.5px;padding:2px 3px}}
 
 </style>
 </head>
@@ -756,7 +758,8 @@ function prodSum(rows) { const m = new Map(); (rows || []).forEach(([p, u, c]) =
 // 통계에 나중에 등장하는 같은 캠페인 구좌는 이미지 미확인 상태로 자동 노출한다.
 const NT_CREATIVE_PATH = 'assets/perf/membership-notice-banners/';
 const NT_HEADER_CREATIVE = { title: '메인 헤더 배너', alt: '12월 31일 예스폼 멤버십 개편 안내 헤더 배너', img: NT_CREATIVE_PATH + 'main-header-notice.jpg' };
-const NT_DIRECT_CREATIVE = [{ slot: 'main_modal', key: '1991', title: '메인 모달 배너', target: '이용요금', alt: '12월 31일 멤버십 개편 전 지금 월 9,000원 그대로 이용요금 안내 모달 배너', img: NT_CREATIVE_PATH + 'main-modal-1991.jpg' },
+const NT_DIRECT_CREATIVE = [{ slot: 'gnb_menu', key: '유료 회원 전환', title: '헤더 텍스트 배너', target: '결제', text: '유료 회원 전환' },
+  { slot: 'main_modal', key: '1991', title: '메인 모달 배너', target: '이용요금', alt: '12월 31일 멤버십 개편 전 지금 월 9,000원 그대로 이용요금 안내 모달 배너', img: NT_CREATIVE_PATH + 'main-modal-1991.jpg' },
   { slot: 'banner_left', group: 'category', key: '1994', title: '문서서식', alt: '문서서식에서 확인한 멤버십 개편 상단 배너', img: NT_CREATIVE_PATH + 'list-1994.jpg' },
   { slot: 'banner_left', group: 'category', key: '1997', title: '엑셀', alt: '엑셀에서 확인한 멤버십 개편 상단 배너', img: NT_CREATIVE_PATH + 'list-1997.jpg' },
   { slot: 'banner_left', group: 'category', key: '1998', title: '파워포인트', alt: '파워포인트에서 확인한 멤버십 개편 상단 배너', img: NT_CREATIVE_PATH + 'list-1998.jpg' },
@@ -786,6 +789,7 @@ function nrProducts(rows, payments) {
 }
 function nrThumb(art, type = '') {
   const key=art.key ? ' '+esc(art.key)+'번' : '';
+  if (art.text) return `<span class="nr-thumb-text" title="${esc(art.text)}">${esc(art.text)}</span>`;
   return art.img ? `<button type="button" class="nr-zoom nr-thumb ${type}" data-nr-zoom="${esc(art.title)}" aria-label="${esc(art.title)}${key} 이미지 확대"><img src="${esc(art.img)}" alt="${esc(art.alt)}" decoding="async"></button>` : '<span class="nr-thumb-empty">미확인</span>';
 }
 function nrSection(i, title, nodes, body) {
@@ -813,12 +817,12 @@ function nrBannerCards(b) {
     const k=flow(a);
     const ps=prodSum((b?.buy || []).filter(r=>String(r[1])===a.key).map(r=>[r[2],r[4],r[5]]));
     const pv=ps.length ? ps.map(([p,o])=>`${esc(p)} ${fmt(o.c)}건`).join(' · ') : k?.buy?.c ? '상품 미확인' : '';
-    const name=a.img ? a.title : b?.names?.[a.key] || a.title;
+    const name=(a.img || a.text) ? a.title : b?.names?.[a.key] || a.title;
     return `<tr><td class="nr-thumb-cell">${nrThumb(a)}</td><th scope="row"><span class="nr-venue">${esc(name)}</span><span class="nr-venue-sub">${esc(a.key)} · ${esc(a.target || '이용요금')}</span>${pv ? `<span class="nr-row-product-mobile">${pv}</span>` : ''}</th><td>${k ? `${fmt(k.in.u)}명<span class="nr-cell-count">${fmt(k.in.c)}회</span>` : '미집계'}</td><td>${k ? `${fmt(k.pricing.u)}명` : '미집계'}</td><td>${k ? `${fmt(k.settle.u)}명` : '미집계'}</td><td class="nr-list-key">${k ? `${fmt(k.buy.c)}건` : '미집계'}</td><td class="nr-product-cell">${pv || '없음'}</td></tr>`;
   }).join('');
   const totals=b ? ntFlow(b.events,NT_BANNER_EVENTS) : null, partial=items.some(a=>!flow(a));
   const summary = totals ? `<p class="nr-total"><strong>${partial ? '일부 구좌 집계' : '직행 전체'}</strong><span>클릭 ${fmt(totals.in.u)}명 · ${fmt(totals.in.c)}회</span><span>이용요금 조회 ${fmt(totals.pricing.u)}명</span><span>결제 화면 진입 ${fmt(totals.settle.u)}명</span><span>결제 ${fmt(totals.buy.u)}명 · ${fmt(totals.buy.c)}건</span></p>` : '';
-  return summary + `<div class="nr-list-head"><h3>이용요금 직행 배너</h3><span>확인 구좌 ${fmt(items.length)}개 · 이미지 확대</span></div><div class="tbl-wrap"><table class="nr-list-table" aria-label="이용요금 직행 배너 구좌별 성과"><thead><tr><th scope="col">썸네일</th><th scope="col">배너 구좌</th><th scope="col">클릭</th><th scope="col">요금 조회</th><th scope="col">결제 화면</th><th scope="col">결제 완료</th><th scope="col" class="nr-product-cell">결제 상품</th></tr></thead><tbody>${body}</tbody></table></div>${partial ? '<p class="nr-note">미집계 구좌는 해당 ID를 포함한 GA4 갱신 후 표시합니다.</p>' : ''}`;
+  return summary + `<div class="nr-list-head"><h3>이용요금·결제 직행 배너</h3><span>확인 구좌 ${fmt(items.length)}개 · 이미지 확대</span></div><div class="tbl-wrap"><table class="nr-list-table" aria-label="이용요금·결제 직행 배너 구좌별 성과"><thead><tr><th scope="col">썸네일</th><th scope="col">배너 구좌</th><th scope="col">클릭</th><th scope="col">요금 조회</th><th scope="col">결제 화면</th><th scope="col">결제 완료</th><th scope="col" class="nr-product-cell">결제 상품</th></tr></thead><tbody>${body}</tbody></table></div>${partial ? '<p class="nr-note">미집계 구좌는 해당 ID를 포함한 GA4 갱신 후 표시합니다.</p>' : ''}`;
 }
 function dashNotice(n, it) {
   const range = n?.range ? `${D0(n.range.start)} ~ ${D0(n.range.end)}` : `${D0(it.start)} ~`;
@@ -830,7 +834,7 @@ function dashNotice(n, it) {
   const headSummary = `<div class="nr-compact-head">${nrThumb(NT_HEADER_CREATIVE,'nr-thumb-header')}<div><strong>메인 헤더 배너</strong><div class="nr-head-capture">공지 도달 <b>${h ? `${fmt(h.u)}명 · ${fmt(h.c)}회${headerRate}` : '미집계'}</b></div></div></div>`;
   const notice = headSummary + `<dl class="nr-grid">${nrStat('전체 공지 조회', k.view, `${fmt(k.view.c)}회 조회`)}${nrStat('본문 결제 버튼 클릭', k.click, `공지 조회 대비 ${pct(k.click.u,k.view.u)}`)}${nrStat('결제 화면 진입', k.settle, `공지 조회 대비 ${pct(k.settle.u,k.view.u)}`)}${nrStat('결제 완료', k.buy, `${fmt(k.buy.c)}건 · 공지 조회 대비 ${pct(k.buy.u,k.view.u)}`, true)}</dl>${nrProducts(k.prods,k.buy)}<p class="nr-note">공지 도달은 배너 클릭 수가 아닙니다. 전체 공지 지표에는 기타 유입도 포함되며, 결제는 본문 버튼 클릭 후 같은 세션 기준입니다.</p>`;
   const b = n.banner && !n.banner.error && Array.isArray(n.banner.events) && Array.isArray(n.banner.steps) ? n.banner : null;
-  const bNote = b ? '직행 배너 클릭 후 같은 세션 내 결제 기준입니다. 공지로 이동하는 헤더 배너는 제외합니다.' : '배너 전환 데이터를 불러오지 못했습니다. 확인된 운영 소재만 표시합니다.';
+  const bNote = b ? '직행 배너 클릭 후 같은 세션 내 결제 기준입니다. 헤더 텍스트 배너는 로그인 회원 헤더의 「유료 회원 전환」 링크이며, 공지로 이동하는 헤더 이미지 배너는 01에서 집계합니다.' : '배너 전환 데이터를 불러오지 못했습니다. 확인된 운영 소재만 표시합니다.';
   const names = new Map(NOTICE_SRC.map(([code,name]) => [code,name]));
   const otherRows = [...(sources || [])].filter(([code]) => code !== 'main_header').sort((a,b) => b[1].u-a[1].u || b[1].c-a[1].c).map(([code, o]) => `<div class="notice-row"><dt>${esc(names.get(code) || (code.startsWith('utm_') ? '캠페인 ' + code.slice(4) : code))}</dt><dd>${fmt(o.u)}명 · ${fmt(o.c)}회</dd></div>`).join('');
   const extra = `<details class="nr-more"><summary>상세 지표 · 기타 공지 유입, 회원 등급, 버튼별 클릭</summary><section class="notice-detail nr-sources"><h2>기타 공지 유입</h2>${otherRows ? '<dl>' + otherRows + '</dl>' : '<p class="nod">집계된 기타 유입이 없습니다.</p>'}<p class="nr-note">헤더 배너 구분은 12/11 16:35부터입니다. 이전 메인 헤더 유입은 메인 기타에 포함됩니다.</p></section>${noticeDetails(n)}<p class="nr-note">직행 배너 이벤트는 12/11 20:45부터, 동일 세션 추적은 두 경로 모두 12/11 21:44부터 적용됐습니다.</p></details>`;
