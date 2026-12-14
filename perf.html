@@ -195,6 +195,24 @@
   .nr-dialog::backdrop{background:rgba(22,31,52,.65)}
   .nr-dialog figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:13px;font-weight:700;margin-bottom:9px}
   .nr-dialog img{display:block;width:auto;height:auto;max-width:min(1150px,89vw);max-height:78vh;object-fit:contain}
+  .rc-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+  .rc-rate{display:flex;align-items:baseline;gap:8px}.rc-rate b{font-size:34px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .rc-rate span{font-size:12px;font-weight:700;color:#475571}
+  .rc-badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok)}.rc-badge.no{background:var(--c-bg);color:var(--c)}
+  .rc-bar{position:relative;flex:1;min-width:220px;height:12px;border-radius:6px;background:#e9edf5;margin:14px 0 4px}
+  .rc-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--nr-blue)}
+  .rc-bar em{position:absolute;top:-17px;transform:translateX(-50%);font-size:11px;font-style:normal;color:#4d5c79;white-space:nowrap}
+  .rc-bar em::after{content:'';position:absolute;left:50%;top:15px;width:2px;height:16px;background:#18233c}
+  .rc-tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+  .rc-tbl th{font-size:11.5px;color:#4d5c79;font-weight:650;text-align:right;padding:5px 6px;border-bottom:1px solid var(--line)}
+  .rc-tbl th:first-child,.rc-tbl td:first-child{text-align:left}
+  .rc-tbl td{text-align:right;padding:6px;border-bottom:1px solid var(--line2)}
+  .rc-tbl td.rc-p{font-weight:750;width:30%}.rc-tbl td.rc-p.no{color:var(--c)}
+  .rc-mini{display:inline-block;width:56px;height:6px;border-radius:3px;background:#e9edf5;margin-left:6px;vertical-align:middle;position:relative;overflow:hidden}
+  .rc-mini i{position:absolute;left:0;top:0;bottom:0;background:var(--nr-blue)}.rc-p.no .rc-mini i{background:var(--c)}
+  .rc-tbl small{color:#7080a0;font-weight:500;font-size:11px}
+  .notice-details>.notice-detail{min-width:0}
+  @media(max-width:640px){.rc-mini{display:none}.rc-tbl td.rc-p{width:auto}.rc-tbl th,.rc-tbl td{padding:6px 4px}.rc-rate b{font-size:30px}}
   @media(max-width:640px){.notice-report .nr-section{padding:12px}.nr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nr-direct-card{grid-template-columns:88px minmax(0,1fr);gap:8px;padding:8px}.nr-stat{padding:6px 7px}.nr-stat dd{font-size:19px}.nr-stat dt,.nr-stat .nr-stat-sub{font-size:11px}.nr-top{margin-bottom:9px}.nr-creative-cap .nr-zoom-hint{margin-left:0}.nr-direct-card .nr-creative-cap{display:none}}
   @media print{.gnb,.crumb,.nr-top .nm-acts,.nr-zoom-hint,.nr-dialog{display:none!important}.nr-print{display:block!important}.notice-report,.nr-stat,.nr-index{-webkit-print-color-adjust:exact;print-color-adjust:exact}.nr-section,.nr-direct-card,.nr-creative{break-inside:avoid}main.wrap{max-width:none;padding:0}.dash{border:0;margin-top:8px}.hero{padding:0}.nr-section{padding:12px;margin-top:8px}}
   .nr-compact-head{display:flex;align-items:center;gap:10px;padding:6px 9px;background:#f6f8fc;border:1px solid var(--nr-border);border-radius:8px;margin-bottom:9px;font-size:13px}
@@ -292,7 +310,7 @@ function headline(it, d) {
   if (it.kind === 'myresource') { const m = d.myresource || {}; const pc = (k, i) => { const r = (m.events || []).find(x => x[0] === k); return r ? r[i] : 0; }; return `샘플 조회 <b>${fmt(pc('sample_view', 1))}</b>명 · 본 서식 <b>${fmt((m.rank || []).length)}</b>종 · 조회 후 결제 <b>${fmt(pc('sample_purchase', 2))}</b>건`; }
   if (it.kind === 'wfkw') { const C = kwCount(d.wfkw); return `구글 검색어 <b>${fmt(C.g)}</b>개 · 네이버 검색어 <b>${fmt(C.n)}</b>개`; }
   if (it.kind === 'detail') { const k = dtPick(d.detail), n = k.exits; return `상세 진입 <b>${fmt(k.view.u)}</b>명 · 다운로드로 끝남 <b>${n ? pc1(k.oc('download'), n) : '-'}</b> · 헛클릭 <b>${fmt(k.dead.u)}</b>명`; }
-  if (it.kind === 'notice') { const k = ntBtn(d.notice), b = d.notice && d.notice.banner && !d.notice.banner.error ? ntFlow(d.notice.banner.events, ['mbn_click', 'mbn_pricing_view', 'mbn_settle_view', 'mbn_purchase']) : null; return `공지 버튼 클릭 <b>${fmt(k.click.u)}</b>명 · 결제 <b>${fmt(k.buy.u)}</b>명` + (b ? ` · 직행 배너 클릭 <b>${fmt(b.in.u)}</b>명 · 결제 <b>${fmt(b.buy.u)}</b>명` : ''); }
+  if (it.kind === 'notice') { const rc = d.notice && d.notice.reach && d.notice.reach.total ? `배너 노출 <b>${pct(d.notice.reach.exposed, d.notice.reach.total)}</b> (활성 ${fmt(d.notice.reach.total)}명 중) · ` : ''; const k = ntBtn(d.notice), b = d.notice && d.notice.banner && !d.notice.banner.error ? ntFlow(d.notice.banner.events, ['mbn_click', 'mbn_pricing_view', 'mbn_settle_view', 'mbn_purchase']) : null; return rc + `공지 버튼 클릭 <b>${fmt(k.click.u)}</b>명 · 결제 <b>${fmt(k.buy.u)}</b>명` + (b ? ` · 직행 배너 클릭 <b>${fmt(b.in.u)}</b>명 · 결제 <b>${fmt(b.buy.u)}</b>명` : ''); }
   if (it.kind === 'autopay') { const a = d.autopay || {}; const pu = k => { const r = (a.events || []).find(x => x[0] === k); return r ? r[1] : 0; }; const sn = pu('autopay_cancel_request'); return `해지 모달 확인 <b>${fmt(sn)}</b>명 · 요금 인상 보고 중단 <b>${fmt(Math.max(sn - pu('autopay_cancel_next'), 0))}</b>명 · 해지 완료 <b>${fmt(pu('autopay_cancel_result'))}</b>명`; }
   return `노출 <b>${fmt(pick(d.events, 'brief_modal_view'))}</b>명 · 서식 클릭 <b>${fmt(pick(d.events, 'brief_modal_form_click'))}</b>명 · 블로그 <b>${fmt(pick(d.events, 'brief_modal_blog_click'))}</b>명`;
 }
@@ -868,6 +886,29 @@ function nrBtnRef(b) {
   const pv = ps.length ? ps.map(([p, o]) => `${esc(p)} ${fmt(o.c)}건`).join(' · ') : '';
   return `<p class="nr-total nr-btn-ref"><strong>참고 · 헤더 「유료 회원 전환」 버튼 (배너 아님)</strong><span>클릭 ${fmt(k.in.u)}명 · ${fmt(k.in.c)}회</span><span>결제 화면 진입 ${fmt(k.settle.u)}명</span><span>결제 ${fmt(k.buy.u)}명 · ${fmt(k.buy.c)}건</span>${pv ? `<span>${pv}</span>` : ''}</p>`;
 }
+// 전체 활성 사용자 대비 멤버십 안내 상단 배너 노출 (2026-12-14, 목표 90%): GA4 page_view 활성 사용자 중 배너가 있는 화면을 1번 이상 본 사람
+const RC_HOST_NAME = { 'www.yesformdic.com': '서식사전', 'pop.yesform.com': 'pop (팝업 창)', 'm.yesform.com': '예전 모바일 (m)', 'shop.yesform.com': '쇼핑몰', 'stamp.yesform.com': '온라인 도장', 'contents.yesform.com': '예스폼 블로그 (하단 공지 글자만)', 'auto.yesform.com': 'auto', 'freeimage.yesform.com': '무료 이미지', 'formadmin.yesform.com': '관리자 (내부)' };
+const RC_DEV = { desktop: '데스크톱', mobile: '모바일', tablet: '태블릿' };
+const rcDay = d => `${+d.slice(5, 7)}.${+d.slice(8)} (${'일월화수목금토'[new Date(Date.parse(d + 'T12:00:00Z')).getUTCDay()]})`;
+function nrReach(n) {
+  const r = n && n.reach;
+  if (!r || r.error || !r.total) return '<p class="nod">노출 데이터를 아직 수집하지 못했습니다.</p>';
+  const goal = r.goal || 0.9, rate = r.exposed / r.total, ok = rate >= goal, miss = Math.max(r.total - r.exposed, 0);
+  const pw = v => Math.min(100, v * 100).toFixed(1);
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const head = `<div class="rc-top"><div class="rc-rate"><span>도달률</span><b>${pct(r.exposed, r.total)}</b><span class="rc-badge${ok ? '' : ' no'}">목표 ${Math.round(goal * 100)}% ${ok ? '달성' : '미달 · ' + fmt(Math.ceil(goal * r.total - r.exposed)) + '명 부족'}</span></div><div class="rc-bar" role="img" aria-label="도달률 ${pct(r.exposed, r.total)}, 목표 ${Math.round(goal * 100)}%"><i style="width:${pw(rate)}%"></i><em style="left:${goal * 100}%">목표 ${Math.round(goal * 100)}%</em></div></div>`;
+  const st = (l, v, sub, key) => `<div class="nr-stat${key ? ' is-key' : ''}"><dt>${l}</dt><dd>${fmt(v)}<small>명</small></dd><dd class="nr-stat-sub">${sub}</dd></div>`;
+  const grid = `<dl class="nr-grid">${st('전체 활성 사용자', r.total, '예스폼 전체 화면 기준')}${st('안내 배너 노출', r.exposed, `활성 대비 ${pct(r.exposed, r.total)}`, true)}${st('미노출', miss, `활성 대비 ${pct(miss, r.total)}`)}${st('개편 공지 조회', r.notice, `활성 대비 ${pct(r.notice, r.total)}`)}</dl>`;
+  const rowP = (t, e) => { const v = t ? e / t : 0; return `<td class="rc-p${v < goal ? ' no' : ''}">${pct(e, t)}<span class="rc-mini"><i style="width:${pw(v)}%"></i></span></td>`; };
+  const daily = (r.daily || []).map(([d, t, e]) => `<tr><td>${rcDay(d)}${d === today ? ' <small>집계 중</small>' : ''}</td><td>${fmt(t)}</td><td>${fmt(e)}</td>${rowP(t, e)}</tr>`).join('');
+  const dev = (r.device || []).filter(x => x[1] >= 20).map(([k, t, e]) => `<tr><td>${esc(RC_DEV[k] || k)}</td><td>${fmt(t)}</td><td>${fmt(e)}</td>${rowP(t, e)}</tr>`).join('');
+  const holes = (r.hosts || []).filter(h => !h[2] && h[0] !== 'formadmin.yesform.com').map(h => [RC_HOST_NAME[h[0]] || h[0], h[1]]);
+  if (r.exPath) holes.push(['로그인·회원가입·404 화면', r.exPath]);
+  holes.sort((a, b) => b[1] - a[1]);
+  const holeRows = holes.map(([l, u]) => `<div class="notice-row"><dt>${esc(l)}</dt><dd>${fmt(u)}명 <small style="color:#7080a0;font-weight:500">${pct(u, r.total)}</small></dd></div>`).join('');
+  const th = '<tr><th></th><th>활성 사용자</th><th>노출</th><th>도달률</th></tr>';
+  return head + grid + `<div class="notice-details"><section class="notice-detail"><h2>일별</h2><table class="rc-tbl">${th}${daily}</table></section><section class="notice-detail"><h2>기기별</h2><table class="rc-tbl">${th}${dev}</table><h2 style="margin-top:14px">배너 없는 화면 이용자</h2>${holeRows ? '<dl>' + holeRows + '</dl>' : '<p class="nod">없음</p>'}</section></div><p class="nr-note">GA4 page_view 활성 사용자 기준. 노출은 상단 안내 배너가 있는 화면(예스폼 본 사이트·하위 사이트, 로그인·회원가입·404 제외)을 기간 중 1번 이상 본 사람입니다. 배너를 닫았거나 화면에서 지나친 경우도 노출에 포함됩니다. 배너 없는 화면 이용자는 다른 화면에서 배너를 봤을 수 있어 미노출 수와 다릅니다.</p>`;
+}
 function dashNotice(n, it) {
   const range = n?.range ? `${D0(n.range.start)} ~ ${D0(n.range.end)}` : `${D0(it.start)} ~`;
   const meta = `<div class="notice-meta nr-top"><p class="upd">집계 기간 ${esc(range)}</p><div class="nm-acts">${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">공지 보기</a>` : ''}${it.explore ? `<a class="btn" href="${esc(it.explore)}" target="_blank" rel="noopener">GA4 탐색 분석</a>` : ''}</div></div>`;
@@ -887,7 +928,7 @@ function dashNotice(n, it) {
   names.set('footer_notice', '푸터 공지 목록'); names.set('header_text', '헤더 텍스트 배너');
   const otherRows = [...(sources || [])].filter(([code]) => code !== 'main_header' && code !== 'header_text').sort((a,b) => b[1].u-a[1].u || b[1].c-a[1].c).map(([code, o]) => `<div class="notice-row"><dt>${esc(names.get(code) || (code.startsWith('utm_') ? '캠페인 ' + code.slice(4) : code))}</dt><dd>${fmt(o.u)}명 · ${fmt(o.c)}회</dd></div>`).join('');
   const extra = `<details class="nr-more"><summary>상세 지표 · 기타 공지 유입, 회원 등급, 버튼별 클릭</summary><section class="notice-detail nr-sources"><h2>기타 공지 유입</h2>${otherRows ? '<dl>' + otherRows + '</dl>' : '<p class="nod">집계된 기타 유입이 없습니다.</p>'}<p class="nr-note">헤더 이미지 배너 구분은 12/11 16:35(메인)부터, 메인 외 화면·헤더 텍스트 배너·푸터 공지 목록 구분은 12/12 18:40(GTM v58)부터입니다. 이전 클릭은 메인 기타·이전 페이지 기준 경로에 포함됩니다.</p></section>${noticeDetails(n)}<p class="nr-note">직행 배너 이벤트는 12/11 20:45부터, 동일 세션 추적은 두 경로 모두 12/11 21:44부터 적용됐습니다.</p></details>`;
-  return `<div class="notice-report">${meta}${nrSection('01','공지 경유 결제 전환',['헤더 배너·기타 유입','개편 공지','본문 버튼','결제'],notice)}${nrSection('02','배너 경유 결제 전환',['이용요금·결제 직행 배너','결제'],nrBannerCards(b, ad) + `<p class="nr-note">${bNote}${ad ? ' 클릭·결제는 예스폼 관리자 배너·모달 통계 기준(12/11 등록 이후 횟수·건수)입니다. 결제 상품과 GA4 참고는 12/11 20:45 이후 GA4 사람 수 기준이라 관리자 값과 다를 수 있습니다.' : ' 관리자 통계를 읽지 못해 GA4 값으로 표시합니다.'}</p>`)}${extra}<dialog class="nr-dialog" aria-labelledby="nr-img-title"><figure><figcaption><span id="nr-img-title"></span><form method="dialog"><button class="btn">닫기</button></form></figcaption><img alt=""></figure></dialog></div>`;
+  return `<div class="notice-report">${meta}${nrSection('00','전체 활성 사용자 대비 노출',['예스폼 전체 활성 사용자','멤버십 안내 상단 배너 노출','개편 공지 조회'],nrReach(n))}${nrSection('01','공지 경유 결제 전환',['헤더 배너·기타 유입','개편 공지','본문 버튼','결제'],notice)}${nrSection('02','배너 경유 결제 전환',['이용요금·결제 직행 배너','결제'],nrBannerCards(b, ad) + `<p class="nr-note">${bNote}${ad ? ' 클릭·결제는 예스폼 관리자 배너·모달 통계 기준(12/11 등록 이후 횟수·건수)입니다. 결제 상품과 GA4 참고는 12/11 20:45 이후 GA4 사람 수 기준이라 관리자 값과 다를 수 있습니다.' : ' 관리자 통계를 읽지 못해 GA4 값으로 표시합니다.'}</p>`)}${extra}<dialog class="nr-dialog" aria-labelledby="nr-img-title"><figure><figcaption><span id="nr-img-title"></span><form method="dialog"><button class="btn">닫기</button></form></figcaption><img alt=""></figure></dialog></div>`;
 }
 document.addEventListener('click', e => {
   const button = e.target.closest?.('[data-nr-zoom]');
