@@ -376,6 +376,9 @@
   .delta,.delta.up,.delta.down,.delta.flat{color:var(--faint);font-weight:400}
   @media (max-width:520px){.kpi .v{font-size:34px}}
   .two{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+  .two.eq{grid-template-columns:1fr 1fr}
+  .scr td.name small{display:block;color:var(--faint);font-size:11px;font-weight:400;margin-top:1px}
+  .scr tr.sub td{background:#fafbfc;color:#8b95a1;font-size:12px;font-weight:600;padding-top:6px;padding-bottom:6px;text-align:left}
   .two > .card{margin-top:12px}
   .toplist{list-style:none}
   .toplist li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
@@ -676,6 +679,7 @@ function render() {
   document.querySelectorAll('.vseg button[data-v]').forEach(b => b.onclick = () => { view = b.dataset.v; render(); });
   const on = document.querySelector('.seg.sub button[aria-selected="true"]'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   drawChart();
+  const edT = $('#edTrend'); if (edT) edT.ontoggle = () => { if (edT.open) drawChart(); }; // 에디터 일별 추이는 접은 상태 (2026-12-14), 펼칠 때 폭에 맞춰 다시 그림
   bindNotes();
   if (window.parent !== window) setTimeout(() => parent.postMessage({ type: 'auto-h', h: document.documentElement.scrollHeight }, '*'), 80);
 }
@@ -690,6 +694,44 @@ function funnel(steps) {
       <div class="r">${k === 0 ? (note || '기준') : `이전 단계의 <b>${pctTxt(pct(v, steps[k - 1][1]))}</b>`}${k > 0 && note ? ` · ${note}` : ''}</div></div>`).join('')}</div>`;
 }
 const shareCell = (v, tot, max) => `<div class="share"><i style="width:${Math.max(3, v / max * 90)}px"></i><em>${pctTxt(pct(v, tot))}</em></div>`;
+
+/* ---------- 에디터 화면·기능별 이용 (2026-12-14 사용자 요청, 주간·월간) ---------- */
+// 화면 = GA4 페이지 경로(unified_page_path_screen) 사용자 (editor.pg {경로: [사용자, 조회수]}), 창·기능 = 이벤트 사용자 (editor.ev)
+const ED_PG = [['/', '에디터 메인', '문서 편집 · 예스폼 AI'], ['/templates', '템플릿'], ['/prompts', '프롬프트']];
+const ED_WIN = [['guide_view', '이용 가이드', '첫 방문 자동 표시 포함'], ['template_detail_view', '서식 상세'], ['login_modal_open', '로그인 창'], ['grade_modal', '멤버십 등급 안내'], ['report_modal_open', '문서 오류 신고']];
+const ED_FN = [['template_open_result', '서식 열기'], ['ai_prompt_submit', 'AI 문서 생성 요청'], ['ai_quick_action', 'AI 빠른 편집'], ['template_search', '템플릿 검색'], ['editor_format', '글자 서식'], ['table_edit', '표 편집'], ['image_edit', '이미지 편집'], ['export_document', '다운로드 · 내보내기'], ['sign_entry', '전자계약 이동']];
+function edScreens(E, P) {
+  if (!E || !E.pg) return null;
+  const pg = (x, k) => x && x.pg ? x.pg[k] : null, evv = (x, k) => x && x.ev ? x.ev[k] : null;
+  const known = new Set(ED_PG.map(r => r[0]));
+  // 경로별 사용자를 더한 값(같은 사람이 두 경로를 쓰면 중복)
+  const etc = (x, promo) => { if (!x || !x.pg) return null; const a = [0, 0]; for (const [k, v] of Object.entries(x.pg)) if (!known.has(k) && /^\/promo\//.test(k) === promo) { a[0] += v[0]; a[1] += v[1]; } return a; };
+  const scr = [...ED_PG.map(([k, n, note]) => ({ n, note, v: pg(E, k), p: pg(P, k), unit: '조회' })),
+    { n: '마케팅 서식 페이지', note: '/promo · 메타 광고 랜딩', v: etc(E, true), p: etc(P, true), unit: '조회', min: 10 },
+    { n: '기타 페이지', note: '', v: etc(E, false), p: etc(P, false), unit: '조회', min: 10 }]
+    .filter(r => r.v && r.v[0] >= (r.min || 1)); // 마케팅 서식·기타 페이지는 10명 이상일 때만
+  const win = ED_WIN.map(([k, n, note]) => ({ n, note, v: evv(E, k), p: evv(P, k), unit: '회' })).filter(r => r.v && r.v[1] > 0);
+  const fn = ED_FN.map(([k, n, note]) => ({ n, note, v: evv(E, k), p: evv(P, k), unit: '회' })).filter(r => r.v && r.v[1] > 0)
+    .sort((a, b) => b.v[1] - a.v[1]);
+  win.sort((a, b) => b.v[1] - a.v[1]);
+  // pg: [사용자, 조회수] / ev: [횟수, 사용자] → 사용자·횟수로 통일
+  const norm = r => ({ ...r, u: r.unit === '조회' ? r.v[0] : r.v[1], c: r.unit === '조회' ? r.v[1] : r.v[0], pu: r.p ? (r.unit === '조회' ? r.p[0] : r.p[1]) : null });
+  return { scr: scr.map(norm), win: win.map(norm), fn: fn.map(norm) };
+}
+function screenSection(E, P, act, cd, pd, pm) {
+  if (view === 'day') return '';
+  const S = edScreens(E, P);
+  if (!S) return `<section class="blk"><h2>화면·기능별 이용</h2><div class="card"><p class="pempty">다음 자동 갱신부터 표시돼요.</p></div></section>`;
+  const max = Math.max(1, ...[...S.scr, ...S.win, ...S.fn].map(r => r.u));
+  const row = r => `<tr><td class="name">${esc(r.n)}${r.note ? `<small>${esc(r.note)}</small>` : ''}</td><td>${fmt(r.u)}</td><td>${shareCell(r.u, act, max)}</td><td>${!pm || r.pu == null ? '-' : r.pu < 20 ? `<span class="muted">${CMP.short} ${fmt(r.pu)}명</span>` : dtxt(diff(r.u, r.pu, cd, pd))}</td><td class="muted">${fmt(r.c)}${r.unit}</td></tr>`;
+  const head = `<thead><tr><th>이름</th><th>사용자</th><th>활성 대비</th><th>${CMP.col}</th><th>이용</th></tr></thead>`;
+  return `<section class="blk"><h2>화면·기능별 이용 <small>GA4 · 사용자 많은 순</small></h2>
+    <div class="two eq">
+      <div class="card"><div class="hd"><b>화면</b><span>페이지 · 창</span></div><div class="scroll"><table class="tbl scr">${head}<tbody>
+        ${S.scr.map(row).join('')}${S.win.length ? `<tr class="sub"><td colspan="5">에디터 안에서 연 창</td></tr>${S.win.map(row).join('')}` : ''}</tbody></table></div></div>
+      <div class="card"><div class="hd"><b>기능</b><span>한 번 이상 쓴 사용자</span></div><div class="scroll"><table class="tbl scr">${head}<tbody>${S.fn.map(row).join('')}</tbody></table></div></div>
+    </div></section>`;
+}
 
 /* ---------- 에디터 ---------- */
 function editorView({ m, pm, cd, pd, mk, pmk, label }) {
@@ -709,6 +751,9 @@ function editorView({ m, pm, cd, pd, mk, pmk, label }) {
     `문서를 가장 많이 만든 채널은 <b>${esc(topCrt[0])}</b> (${fmt(topCrt[4])}명, 생성률 ${pctTxt(pct(topCrt[4], topCrt[1]))})`,
   ];
   if (ads && ads[1] > 0) bullets.push(`메타 광고 유입 ${fmt(ads[1])}명 중 문서 생성 ${fmt(ads[4])}명 (${pctTxt(pct(ads[4], ads[1]))})`);
+  const scrS = view !== 'day' && edScreens(E, P);
+  if (scrS) { const s2 = scrS.scr.filter(r => r.n !== '에디터 메인').concat(scrS.win).sort((a, b) => b.u - a.u)[0], f1 = scrS.fn[0];
+    if (s2 || f1) bullets.push(`메인 다음으로 많이 쓴 화면은 ${s2 ? `<b>${esc(s2.n)}</b> (${fmt(s2.u)}명)` : '-'}, 기능은 ${f1 ? `<b>${esc(f1.n)}</b> (${fmt(f1.u)}명)` : '-'}`); }
   return `
   <div class="headline"><div class="t">${label} 요약 · 예스폼 에디터</div>
     <div class="s">활성 사용자 <b>${fmt(act)}명</b>, 그중 <b>${fmt(crt)}명(${pctTxt(pct(crt, act))})</b>이 문서를 만들었어요.${pm ? ` ${CMP.short}보다 사용자가 ${updown(dAct)}` : ''}</div>
@@ -726,6 +771,8 @@ function editorView({ m, pm, cd, pd, mk, pmk, label }) {
   <section class="blk"><h2>전환 흐름</h2>
     ${funnel([['활성 사용자', act, 'GA4 전체'], ['에디터 진입', ent], ['문서 생성', crt], ['문서 내보내기', exp], ['싸인 이동', sgn], ['계약서 전송', sgnUse, '관리자']])}</section>
 
+  ${screenSection(E, P, act, cd, pd, pm)}
+
   <section class="blk"><h2>채널별 성과${ti('채널별 성과')}</h2>
     <div class="card"><div class="scroll"><table class="tbl">
       <thead><tr><th>${TL('유입 채널')}</th><th>사용자</th><th>${TL('비중')}</th><th>${TL(CMP.col)}</th><th>${TL('문서 생성')}</th><th>${TL('생성률')}</th><th>${TL('내보내기')}</th><th>${TL('싸인 이동')}</th></tr></thead>
@@ -735,7 +782,7 @@ function editorView({ m, pm, cd, pd, mk, pmk, label }) {
       <tfoot><tr><td>합계</td><td>${fmt(chTot)}</td><td></td><td></td><td>${fmt(ch.reduce((a, r) => a + r[4], 0))}</td><td>${pctTxt(pct(ch.reduce((a, r) => a + r[4], 0), chTot))}</td><td>${fmt(ch.reduce((a, r) => a + r[5], 0))}</td><td>${fmt(ch.reduce((a, r) => a + r[6], 0))}</td></tr></tfoot>
     </table></div></div></section>
 
-  <section class="blk"><h2>일별 추이 ${view === 'day' ? '<small>최근 7일</small>' : view === 'week' ? '<small>최근 5주</small>' : ''}</h2><div class="chartbox"><div class="legend" id="legend"></div><svg class="chart" id="chart" role="img" aria-label="일별 추이"></svg></div></section>
+  <details class="fold" id="edTrend"><summary>일별 추이 ${view === 'day' ? '<small>최근 7일</small>' : view === 'week' ? '<small>최근 5주</small>' : ''}<span class="open-hint">펼치기</span></summary><div class="chartbox" style="margin-top:12px"><div class="legend" id="legend"></div><svg class="chart" id="chart" role="img" aria-label="일별 추이"></svg></div></details>
 
   ${trendTables('editor')}`;
 }
