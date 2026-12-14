@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!-- 예스폼 멤버십 해지 모달 — 작업 중 확인용 · 원본 cancel-modal/index.html -->
+<title>해지 모달 (Copy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="css/font.css" rel="stylesheet">
+<link href="css/cancel.css" rel="stylesheet">
+<script src="js/sian.js"></script><!-- 맨 위 시안 바 (확인용 · 전달할 때 이 줄만 지우면 됨) -->
+<div class="proto-bar">
+  <h1>해지 모달 프로토타입 v2</h1>
+  <div class="tabs" role="tablist" aria-label="사용자 유형" id="tabs"></div>
+  <span class="proto-desc" id="tabDesc"></span>
+  <div class="proto-opts">
+    <button type="button" class="tab" id="restartBtn">처음부터</button>
+    <label>남은 건수 <select id="optLeft" style="font-family:inherit;font-size:13px;height:30px;border-radius:6px;border:1px solid #C4CAD4"><option value="both">둘 다 남음</option><option value="stamp">전자계약 다 씀</option><option value="esign">도장 다 씀</option><option value="none">둘 다 다 씀</option></select></label>
+  </div>
+</div>
+
+
+<div class="stage" id="dim">
+  <div class="modal" id="modal" role="dialog" aria-labelledby="dlgTitle"></div>
+</div>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script src="js/cancel.js"></script>
+
+</body></html>

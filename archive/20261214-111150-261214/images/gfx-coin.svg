@@ -1,0 +1,12 @@
+<svg width="112" height="96" viewBox="0 0 112 96" fill="none" xmlns="http://www.w3.org/2000/svg"><!-- 시안02 아낀 금액 그래픽 — 동전 (플랫 · 12-10 새로 그림) -->
+<ellipse cx="56" cy="86" rx="40" ry="6" fill="#0472E3" opacity=".08"/>
+<rect x="18" y="70" width="44" height="10" rx="5" fill="#FFC83D"/>
+<rect x="18" y="60" width="44" height="10" rx="5" fill="#F5B70A"/>
+<rect x="18" y="52" width="44" height="10" rx="5" fill="#FFC83D"/>
+<circle cx="72" cy="44" r="24" fill="#F5B70A"/>
+<circle cx="72" cy="41" r="24" fill="#FFD45C"/>
+<circle cx="72" cy="41" r="17" fill="#FFC83D"/>
+<path d="M63 32l4 18 5-12 5 12 4-18M62 40h20" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 18v8M94 22h8" stroke="#5AA9FF" stroke-width="2" stroke-linecap="round"/>
+<path d="M22 30v6M19 33h6" stroke="#5AA9FF" stroke-width="2" stroke-linecap="round"/>
+</svg>
