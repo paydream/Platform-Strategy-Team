@@ -1,0 +1,197 @@
+/* ==========================================================================
+   예스폼 마이페이지 › 정기결제 관리 (2026-12-08 · 시안에 없어 새로 정함)
+   · 바탕 화면은 실제 마이페이지 저장본(_ref/mypage_saved.html)의 CSS 그대로 — 이 파일은 새 화면 부품만
+   · 값은 이용요금 · 멤버십 결제 시안 기준 (파랑 #0472E3 · hover #005CBF · 선 #EAEAEA / #D9D9D9 · 둥글기 10 · 버튼 5)
+   · 여백은 4의 배수
+   ========================================================================== */
+
+/* ---------- 헤더 고정 (실제 사이트는 sticky — 시안 규칙: 맨 위 고정) · 높이 111 ---------- */
+.headerWrap{position:fixed !important;top:0;left:0;right:0;z-index:1000;background:#fff}
+body{padding-top:111px}
+html{scroll-padding-top:111px}
+
+/* 헤더 "카테고리" — 시안에서는 눌러도 · 마우스를 올려도 메뉴가 열리지 않게 (12-08 요청 · 사이트는 hover 로 전체 메뉴가 열림) */
+.headerWrap .gnb_list-wrap,.headerWrap .gnb_list-wrap-bg{display:none !important}
+.headerWrap .gnb .header__subLogo{pointer-events:none;cursor:default}
+
+/* hidden 은 아래 display 값보다 먼저 (변경 예정 줄 · 결제 실패 → 결제 완료 모양) */
+.sec-regular [hidden]{display:none !important}
+
+/* ---------- 화면 고르기 — html 의 data-st 하나만 보임 (없으면 약정 중) · 12-08 요청: 약정 상태 4개 ---------- */
+.rg-scr{display:none}
+html:not([data-st]) .rg-scr[data-scr="active"],
+html[data-st="active"] .rg-scr[data-scr="active"],
+html[data-st="expired"] .rg-scr[data-scr="expired"],
+html[data-st="cancel"] .rg-scr[data-scr="cancel"],
+html[data-st="early"] .rg-scr[data-scr="early"]{display:block}
+
+/* 해지 예정 (data-cancel) · 변경 예정 (data-plan) — data-when 묶음 */
+.rg-scr:not([data-cancel]) [data-when="off"],
+.rg-scr[data-cancel] [data-when="on"],
+.rg-scr[data-plan] [data-when="noplan"]{display:none !important}
+
+/* 페이지 제목 "정기결제 관리" 아래 선 삭제 (12-08 요청 · 사이트 titleBox ty2 는 아래 선 1 #EAEAEA + 여백 30) — 선과 선 위 여백만 빼고 아래 80 은 그대로 */
+.layout-myPage .rightWrap .titleBox.ty2{padding-bottom:0;border-bottom:0}
+
+/* ---------- 묶음 · 제목 — 제목 18 (12-08 요청 · 페이지 제목 "정기결제 관리"는 그대로) ---------- */
+.sec-regular .rg-scr > .rg-sec + .rg-sec{margin-top:80px}
+.layout-myPage .rightWrap .container.sec-regular .contents .formTitle{margin-bottom:20px}
+.layout-myPage .rightWrap .container.sec-regular .contents .formTitle.bigger .to-left{margin-bottom:0;font-size:18px;line-height:26px}   /* 사이트 24 → 18 · 제목 ↔ 내용 20 (사이트와 같음) */
+
+/* 안내 글 (표 · 띠 아래) — Figma 6671:17308 list (점 9 칸 · 사이 4 · 14 / 20 #929292 · 점 3 #D9D9D9) · 아래 "꼭 확인하세요" 상자 대신 (12-08 요청) */
+.rg-info-list{display:flex;flex-direction:column;gap:4px;margin-top:16px}   /* 표 · 띠 아래 16 (12-08 요청: 인포는 표 아래 — 종료된 계약 예시처럼) */
+.rg-info-list li{display:flex;gap:4px;font-size:14px;line-height:20px;font-weight:500;color:#929292}
+.rg-info-list li::before{content:"";flex:none;width:9px;height:20px;background:radial-gradient(circle,#D9D9D9 1.5px,transparent 1.5px) 3px 9px / 3px 3px no-repeat}
+
+/* ---------- 이용 중인 멤버십 — 3칸 띠 (12-08 요청 이미지) ----------
+   둘레 선 1 #EAEAEA · 둥글기 10 (12-08 요청 · 전: 위 검정 선 + 아래 선) · 칸 사이 세로선 1 #EAEAEA (위아래 32 띄움) · 글자 왼쪽 · 칸 여백 32
+   이름 14 / 20 #666 · 값 20 / 28 SemiBold #000 · 아래 작은 글 13 / 18 #666 */
+.rg-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border:0;border-radius:10px;background:#F8F8F8}   /* 12-14 요청: 선 상자 → 면 (마이페이지 첫 화면 회원 정보 상자처럼 · 사이트 회색 면 #F8F8F8) */   /* 12-08 요청: 시안01 위 검정 선 · 아래 선 → 둘레 선 상자 (선 #EAEAEA · 둥글기 10) */
+.rg-col{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:32px;text-align:left}   /* 12-08 요청: 시안01 글자 가운데 → 다시 왼쪽 정렬 */
+.rg-col + .rg-col::before{content:"";position:absolute;left:0;top:32px;bottom:32px;width:1px;background:#EAEAEA}   /* 칸 사이 세로선 — 위아래 32 띄움 (12-08 요청 · 전: 상자 높이 전체) */
+.rg-col dt{font-size:14px;line-height:20px;font-weight:500;color:#666}
+.rg-col dd{margin:0}
+.rg-val{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-top:8px !important;font-size:20px;line-height:28px;font-weight:600;color:#000;white-space:nowrap}
+.rg-of{margin-left:4px;font-size:15px;font-weight:500;color:#929292}
+.rg-val .rg-of{margin-left:0}
+.rg-slash{font-style:normal;color:#D9D9D9}   /* "5 / 12회" 의 / — 아주 연한 회색 (12-08 요청) */
+.rg-pt{font-style:normal;font-size:inherit;font-weight:inherit;line-height:inherit;color:#0472E3}   /* 약정 만료 "함께한 시간" — 13개월째 포인트 파랑 (12-08 요청) · 사이트 em 글자 크기 무시 */
+.rg-val:has(.rg-pt){display:block;white-space:normal}   /* 한 문장으로 (칸 나눔 없이) */
+.rg-sub{margin-top:8px !important;font-size:13px;line-height:18px;font-weight:500;color:#B4B4B4}   /* 12-08 요청: 날짜 등 작은 글 위계 낮춤 #666 → #B4B4B4 (이름 #666 보다 연하게) */
+
+
+
+/* ---------- 시안02 — PC 2칸 카드 (12-08 요청: 멤버십 기간을 요금제 카드 안으로 · PC 에 맞는 배치 제안) ----------
+   높이 200 고정 (상태가 바뀌어도 흔들리지 않게) · 두 카드 같은 폭 · 사이 20 · 둥글기 10 · 여백 40
+   왼쪽 = 요금제 카드 (이용요금 토글 D 하늘색 그라데이션) — 위: 현재 요금제 + "프리미엄 월 결제" 한 줄 32 / 44 Bold · 아래: 멤버십 기간 (이름 14 #666 + 값 18 / 26 SemiBold)
+   오른쪽 = 흰 카드 선 #EAEAEA — 위: 약정 현황 · 함께한 시간 값 24 / 32 SemiBold · 아래: 작은 글 13 #B4B4B4 (왼쪽 멤버십 기간 줄과 아래선 맞춤)
+   마크업은 시안01 과 같음 — 두 번째 칸(멤버십 기간)을 왼쪽 카드와 같은 칸에 겹쳐 아래에 붙임 */
+html[data-sian="2"] .rg-strip{height:200px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0 20px;padding:0;border:0;background:none}
+html[data-sian="2"] .rg-col + .rg-col::before{display:none}   /* 시안02 는 세로선 없음 */
+html[data-sian="2"] .rg-col .rg-val{justify-content:flex-start}
+html[data-sian="2"] .rg-col:first-child{grid-column:1;grid-row:1;align-items:flex-start;justify-content:flex-start;padding:40px;border:1px solid #EAEAEA;border-radius:10px;background:linear-gradient(180deg,rgba(77,168,255,.32) 0,rgba(77,168,255,.18) 80px,rgba(77,168,255,.07) 160px,rgba(77,168,255,0) 240px),#fff;text-align:left}
+html[data-sian="2"] .rg-col:first-child dt{color:#666}
+html[data-sian="2"] .rg-col:first-child .rg-chip{position:absolute;top:38px;right:40px}   /* 해지 예정 칩 — "현재 요금제" 줄 오른쪽 끝 */
+html[data-sian="2"] .rg-col:first-child .rg-val{margin-top:12px !important;font-size:32px;line-height:44px;font-weight:700;color:#000;white-space:nowrap}
+html[data-sian="2"] .rg-plan{display:inline}   /* "프리미엄 월 결제" 한 줄 (전: 두 줄) */
+html[data-sian="2"] .rg-col:nth-child(2){grid-column:1;grid-row:1;align-self:end;flex-direction:row;align-items:center;gap:12px;padding:0 41px 41px;border:0;background:none}   /* 멤버십 기간 → 왼쪽 카드 아래 · 41 = 카드 선 1 + 여백 40 (선이 없는 칸이라 1 더함 · 카드 안 글자와 줄 맞춤) */
+html[data-sian="2"] .rg-col:nth-child(2) dt{color:#666}
+html[data-sian="2"] .rg-col:nth-child(2) .rg-val{margin-top:0 !important;font-size:18px;line-height:26px;font-weight:600}
+html[data-sian="2"] .rg-col:nth-child(3){grid-column:2;grid-row:1;align-items:flex-start;justify-content:flex-start;padding:40px;border:1px solid #EAEAEA;border-radius:10px;background:#fff}
+html[data-sian="2"] .rg-col:nth-child(3) .rg-val{margin-top:12px !important;font-size:24px;line-height:32px;font-weight:600}
+html[data-sian="2"] .rg-col:nth-child(3) .rg-of{font-size:18px}
+html[data-sian="2"] .rg-col:nth-child(3) .rg-sub{margin-top:auto !important;font-size:13px;line-height:26px}   /* 아래 붙임 · 줄 높이 26 = 왼쪽 멤버십 기간 줄과 같은 높이 */
+
+/* 시안01 상자 안 글자 위계 (12-08 요청 · 참고 이미지 "실 지급액 / 179,268,145 원 / -0.96%")
+   이름 15 / 22 #666 → 값 24 / 32 Bold #000 → 작은 글 13 / 18 #B4B4B4 · 사이 8 (12-08 요청: 이름 16 → 15 · 작은 글 14 → 13)
+   (값 26 은 "2026-11-26 ~ 2026-12-25" 가 칸 폭 325 에 323 으로 꽉 차서 24 로 — Windows 글꼴에서 넘칠 수 있음) */
+html:not([data-sian="2"]) .rg-col dt{font-size:15px;line-height:22px}
+html:not([data-sian="2"]) .rg-val{font-size:24px;line-height:32px;font-weight:600}   /* 12-08 요청: 페이지 제목(600)과 같게 */
+.rg-plan,.rg-plan__a,.rg-plan__b{font-size:inherit;line-height:inherit;font-weight:inherit}   /* 사이트 span 글자 크기 무시 — 칸끼리 값 높이 맞춤 */
+html:not([data-sian="2"]) .rg-of{font-size:18px}
+html:not([data-sian="2"]) .rg-sub{font-size:13px;line-height:18px}
+
+/* 중도 해지 — 제목 옆 칩 + 제목 아래 안내 상자 (12-08 요청 이미지)
+   상자 높이 52 · 여백 좌우 20 · 둥글기 10 · 바탕 #0472E3 6% · 선 #0472E3 16% (이미지 #F0F6FF / #D6E6FF 에 맞춤) · 아이콘 20 #0472E3 · 사이 8 · 글자 14 / 20 #444 · 날짜 SemiBold #0472E3 · 띠와 사이 16 */
+.layout-myPage .rightWrap .container.sec-regular .contents .formTitle .to-left{gap:8px}   /* 제목 ↔ 칩 8 (사이트 5) */
+.rg-alert{display:flex;align-items:center;gap:8px;box-sizing:border-box;min-height:52px;margin:0 0 16px;padding:0 20px;border:1px solid rgba(4,114,227,.16);border-radius:10px;background:rgba(4,114,227,.06);font-size:14px;line-height:20px;font-weight:500;color:#444}
+.rg-alert__ic{flex:none;width:20px;height:20px;fill:#0472E3}
+.rg-alert b{font-weight:600;color:#0472E3}
+
+/* 상태 칩 — 높이 24 · 12 SemiBold (해지 예정 · 해지 완료) */
+.rg-chip{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:5px;font-size:12px;line-height:1;font-weight:600;white-space:nowrap}
+.rg-chip--due{background:#FCEBF0;color:#DA034A}   /* "해지 예정" 칩 공통 (해지 예정 띠 안 · 중도 해지 제목 옆) — 바탕 #FCEBF0 (#DA034A 8% 를 흰 바탕에 얹은 색 · 투명도 없이 — 시안02 하늘색 카드 위에서 보라로 섞이지 않게) · 글자 #DA034A (12-08 요청 · 전: 해지 예정 회색 #F3F3F3 + #666) */
+.rg-chip--done{background:#F3F3F3;color:#666}   /* 종료된 계약 "해지 완료" (12-08 요청 이미지) */
+/* 시안마다 칩 자리 (12-08 요청) — 해지 예정: 시안01 은 제목 옆 · 시안02 는 왼쪽 카드 안 */
+html[data-sian="2"] .rg-chip.rg-only1,html:not([data-sian="2"]) .rg-chip.rg-only2{display:none}
+
+/* 띠 아래 한 줄 — 왼쪽 안내 글 · 오른쪽 글자 버튼 ([정기결제 해지] · [해지 취소]) */
+.rg-under{display:flex;align-items:center;margin-top:12px}
+.rg-under--note{margin-top:16px}   /* 연 결제: 안내 글(점 없음)과 [정기결제 해지]를 한 줄에 — 위아래 가운데 (12-08 요청) */
+.rg-note{font-size:14px;line-height:20px;font-weight:500;color:#929292}
+.rg-txt{display:inline-flex;align-items:center;gap:2px;height:24px;margin-left:auto;padding:0;border:0;background:none;font:inherit;font-size:14px;line-height:1;font-weight:500;color:#929292;cursor:pointer}
+.rg-txt .gicon{width:16px;height:16px;color:#929292}
+.rg-txt:hover,.rg-txt:hover .gicon{color:#666}
+
+/* ---------- 버튼 — 높이 40 · 둥글기 5 · 15 SemiBold · 행간 100% (이용요금 시안 버튼과 같은 값) ---------- */
+.rg-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border:1px solid #D9D9D9;border-radius:5px;background:#fff;font:inherit;font-size:15px;line-height:1;font-weight:600;color:#666;white-space:nowrap;cursor:pointer}
+.rg-btn:hover{background:#EAEAEA}
+.rg-btn--primary{border-color:#0472E3;background:#0472E3;color:#fff}
+.rg-btn--primary:hover{border-color:#005CBF;background:#005CBF}
+.rg-btn:disabled,.rg-btn:disabled:hover{border-color:#F3F3F3;background:#F3F3F3;color:#B4B4B4;cursor:default}
+
+/* ---------- 정기결제 내역 표 — 마이페이지 표(.listTable) 위에 상태 글자만 ---------- */
+.rg-table td{white-space:nowrap}
+.rg-st{font-size:14px;font-weight:500;color:#666}
+/* 결제 예정 줄 — disabled 상태 (12-08 요청 · 바탕 bg color/200 #F3F3F3 · 글자 font color/450 #B4B4B4 — 12-08 Figma 변수 값으로 맞춤) */
+.layout-myPage .listTable table tr.rg-tr--plan td{background:#F3F3F3;color:#B4B4B4}
+.rg-tr--plan .rg-st{color:#B4B4B4}
+
+/* 색은 Figma 변수 값만 씀 (12-08 검토: #A0A6AC→#B4B4B4 · #F1F2F4·#FDEEF3→#F3F3F3 · #D0D4D7→#D9D9D9 · 모달 바탕 검정 50→40% bg color/Op) — 시안02 카드 하늘색 #4DA8FF 만 이용요금 토글 D 값 그대로 */
+/* ---------- 모달 — 폭 440 · 둥글기 10 · 여백 32 (시안에 없어 새로 정함) ---------- */
+.rg-modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.4)}
+.rg-modal[hidden]{display:none}
+.rg-modal__box{width:440px;max-width:calc(100% - 32px);padding:32px;border-radius:10px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.rg-modal__in{display:none;flex-direction:column}
+.rg-modal__in.is-on{display:flex}
+.rg-modal__ttl{font-size:20px;line-height:28px;font-weight:600;color:#000}
+.rg-modal__txt{margin-top:8px;font-size:15px;line-height:22px;font-weight:500;color:#666}
+.rg-modal__txt b{font-weight:600;color:#000}
+.rg-modal__warn{margin-top:12px;padding:12px 16px;border-radius:5px;background:#F3F3F3;font-size:14px;line-height:20px;font-weight:500;color:#DA034A}
+.rg-modal__btns{display:flex;gap:8px;margin-top:28px}
+.rg-modal__btns .rg-btn{flex:1 1 0;height:48px}
+.rg-modal [data-mtxt]{display:none}
+.rg-modal[data-for="active"] [data-mtxt="active"],.rg-modal[data-for="expired"] [data-mtxt="expired"]{display:block}
+
+/* ---------- 해지 방어 모달 — 임시 자리 (12-14 요청 · 480 × 640) ----------
+   [정기결제 해지] → 이 모달 · 가운데 빈 자리(점선) · 아래 버튼 2개 [해지하기] [멤버십 유지하기] · 오른쪽 위 닫기 */
+.rg-modal__box[hidden]{display:none}
+.rg-def{position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:480px;height:640px;max-height:calc(100vh - 32px);padding:32px}
+.rg-def__x{position:absolute;top:16px;right:16px;display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer}
+.rg-def__x .gicon{width:24px;height:24px;color:#929292}
+.rg-def__x:hover .gicon{color:#444}
+.rg-def__body{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin-top:24px;border:1px dashed #D9D9D9;border-radius:10px;background:#F8F8F8;text-align:center}
+.rg-def__tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:5px;background:#EAEAEA;font-size:12px;line-height:1;font-weight:600;color:#666}
+.rg-def__ttl{font-size:20px;line-height:28px;font-weight:600;color:#000}
+.rg-def__txt{font-size:14px;line-height:20px;font-weight:500;color:#929292}
+.rg-def__btns{margin-top:24px}
+
+/* 결제 내역 표 — 결제 금액 오른쪽 정렬 (12-14 요청) */
+.layout-myPage .listTable.rg-table:not(.rg-table--ended) table th:nth-child(4),
+.layout-myPage .listTable.rg-table:not(.rg-table--ended) table td:nth-child(4){text-align:right;padding-right:24px}
+
+/* 약정 현황 "5 / 12회" — 가운데 맞춤 → 글자 아래선(baseline) 맞춤 (12-14 요청) */
+.rg-val:has(.rg-of){align-items:baseline;gap:6px}
+.rg-of{display:inline-flex;align-items:baseline;gap:4px}
+
+/* ---------- 표 페이지 나눔 — 5줄이 넘으면 (12-14 요청 · 사이트 검색 결과 "다음 페이지" + 쪽 번호 모양) ----------
+   가운데 [다음 페이지] 140 × 40 둥글기 20 선 #D9D9D9 · 오른쪽 < [1] / 7 > (번호 칸 50 × 36 바탕 #F3F3F3 둥글기 5) · 표와 사이 24 */
+.rg-pager{position:relative;display:flex;align-items:center;justify-content:center;margin-top:24px}
+.rg-pager__more{display:inline-flex;align-items:center;justify-content:center;width:140px;height:40px;padding:0;border:1px solid #D9D9D9;border-radius:20px;background:#fff;font:inherit;font-size:14px;line-height:1;font-weight:500;color:#666;cursor:pointer}
+.rg-pager__more:hover{border-color:#929292;color:#444}
+.rg-pager__more:disabled{border-color:#EAEAEA;color:#B4B4B4;cursor:default}
+.rg-pager__nav{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font-size:15px;line-height:20px;font-weight:500;color:#444}
+.rg-pager__arr{display:flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+.rg-pager__arr .gicon{width:20px;height:20px;color:#444}
+.rg-pager__arr:disabled{cursor:default}
+.rg-pager__arr:disabled .gicon{color:#D9D9D9}
+.rg-pager__num{box-sizing:border-box;width:50px;height:36px;margin:0 4px;border:0;border-radius:5px;background:#F3F3F3;font:inherit;font-size:15px;text-align:center;color:#000;outline:0}
+.rg-pager__num:focus{box-shadow:0 0 0 1px #0472E3 inset}
+.rg-pager__all{color:#444}
+.rg-tr--hide{display:none !important}
+
+/* 중도 해지 안내 상자 — 연한 하늘색 면 + 하늘색 선 (12-14 요청 · 다른 화면 요금제 카드와 같은 값 · 전: #0472E3 6% 면 / 16% 선) · 3칸 회색 상자는 그대로 */
+.rg-alert{border-color:#EAF3FC;background:#F7FAFE}
+.rg-alert{gap:6px}
+.rg-alert__ic{width:16px;height:16px;transform:translateY(-1px)}   /* 12-14: 아이콘 20 → 16 · 사이 8 → 6 · Pretendard 글자 중심이 1px 위라 아이콘도 1px 올려 맞춤 (측정 차이 0.1px) */
+html:not([data-sian="2"]) .rg-sub{color:#929292}   /* 12-14 점검: #B4B4B4 는 회색 면(#F8F8F8) 위 대비 1.95:1 로 거의 안 보임 → #929292 (2.93:1 · 이름 #666 보다 한 단계 연하게 위계 유지) */
+.rg-note,.rg-txt{font-size:13px}   /* 12-14 요청: 약정 만료 안내 · [정기결제 해지] 14 → 13 (색 #929292 · 대비 3.11:1 유지) */
+.rg-note{line-height:18px}
+
+/* "이용 중" 칩 — 약정 중 · 약정 만료 제목 옆 (12-14 요청 · 기획 badge.ing) · 파랑 #0472E3 + 연한 하늘색 바탕 (해지 예정 칩과 같은 크기) */
+.rg-chip--ing{background:#EAF3FC;color:#0472E3}
+
+/* 회원 유형 — html 의 data-type (new = 신규 정기결제 · legacy = 기존 월정액) · 없으면 신규 (12-14 · 기획 "회원 유형" 전환) */
+html:not([data-type="legacy"]) .rg-scr[data-type="legacy"],
+html[data-type="legacy"] .rg-scr[data-type="new"]{display:none !important}
+.rg-under{padding:0 4px}   /* 12-14 요청: 띠 아래 안내 글 · [정기결제 해지] 가 둥근 상자 모서리보다 튀어나와 보여 양쪽 4 안으로 */
