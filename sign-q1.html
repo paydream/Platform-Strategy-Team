@@ -1,9 +1,9 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>예스폼싸인 1분기 목표 | 성과 측정 | 플랫폼전략팀 업무 아카이브</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B 스쿼드 1분기 지표 | 성과 측정 | 플랫폼전략팀 업무 아카이브</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="gnb.css">
 <style>
-/* 2026-12-02: 1분기 월 100건 목표 대시보드. 기준·목표는 시트 「예스폼싸인 11월 결산 › 1분기 역할별 목표」(8~11월 월 평균 기준). 「에디터/싸인 지표」와 같은 디자인 */
+/* 2026-12-15: B 스쿼드(예스폼싸인·에디터) 구성원 지표 대시보드. 목표는 「(초안) 예스폼 2027 조직도 직무기술서 및 KPI」 Sheet 3 B 스쿼드 행. 「에디터/싸인 지표」와 같은 디자인 */
 *{box-sizing:border-box}
 :root{--bg:#f6f7f9;--card:#fff;--line:#e5e8ec;--text:#191f28;--sub:#6b7684;--faint:#98a1ad;--c:#12a150;--c-bg:#e8f7ee;--c-soft:#bfe6cd;--up:#e5484d;--down:#2f6bff;--warn:#f59e0b;--warn-bg:#fff8e6}
 body{margin:0;padding:0 0 40px;background:var(--bg);color:var(--text);font:15px/1.5 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -52,47 +52,70 @@ footer{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;col
 /* 마케터 채널별 (2026-12-10) */
 .ct{width:100%;font-size:13px}.ct th,.ct td{padding:7px 6px;border-bottom:1px solid var(--line)}.ct th{font-size:11.5px;background:none;padding-top:0}.ct td:first-child{font-weight:500}.ct tr.sum td{background:#fafbfc;font-weight:700;border-top:1px solid #d5d9df}.ct tbody tr:last-child td{border-bottom:1px solid var(--line)}.ct td.z{color:var(--faint)}.ct .up{color:var(--c)}.ct .dn{color:var(--up)}
 @media(max-width:1000px){.people,.people.two{grid-template-columns:1fr}}
+
+/* B 스쿼드 구성원 (2026-12-15) */
+.people.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pc .ph .w{font-size:12px;color:var(--sub);font-weight:500;margin-left:6px}
+.mt2 .na{font-size:22px;color:var(--faint);font-weight:700}
+.task{width:100%}.task td,.task th{white-space:normal;vertical-align:top}.task td:first-child{white-space:nowrap}.task .k{font-weight:500;color:var(--text)}
+.task .dd{font-weight:700;white-space:nowrap}.task .dd.soon{color:var(--up)}.task .dd.far{color:var(--sub)}
+.task .how{font-size:12px;color:var(--sub)}
+.tag{display:inline-block;font-size:11.5px;color:var(--sub);background:#f2f4f6;border-radius:99px;padding:1px 8px;margin-left:6px;font-weight:500}
+.sq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:1000px){.people.three,.sq{grid-template-columns:1fr}}
 </style>
+
 <header class="gnb"><div class="wrap gnb-top"><a class="gnb-logo" href="./" title="메인 홈으로"><strong>플랫폼전략팀</strong></a><div class="gnb-util"></div></div><nav class="wrap gnb-nav" data-current="perf" aria-label="주요 메뉴"></nav><script src="gnb.js"></script></header>
 <main>
-<div class="top"><h1>🎯 예스폼싸인 2027년 1분기 달성 현황 <small>B 스쿼드 · 싸인 단독 300건 · 예스폼 기여 900만원</small></h1><a class="back" href="perf.html">← 성과 측정</a></div>
-<div class="top"><div class="seg" id="seg"></div><a class="back" href="stats.html#p=sign" >에디터/싸인 지표 →</a></div>
+<div class="top"><h1>🎯 B 스쿼드 1분기 지표 <small>예스폼싸인·에디터 · 리드 유영경 · 싸인 단독 300건 · 예스폼 기여 900만원</small></h1><a class="back" href="perf.html">← 성과 측정</a></div>
+<div class="top"><div class="seg" id="seg"></div><a class="back" href="stats.html#p=sign">에디터/싸인 지표 →</a></div>
 <div class="meta" id="meta"></div>
 <div id="body"></div>
 <p id="fail" hidden></p>
 <footer>
-<span>목표 = 2027년 1분기 직무기술서 B 스쿼드(예스폼싸인·에디터) KPI. 기준값(→ 앞 숫자)은 8~11월 월 평균.</span>
-<span>유입 = GA4 싸인 활성 사용자 · 싸인 결제 = 싸인 관리자 결제통계 · 기여매출 = 관리자 기여통계(진행 중인 달은 일별 합계) · 무료체험 = 이메일 인증일 기준 체험 시작 ÷ 신규 가입 · 요금 안내 → 결제 = GA4 purchase ÷ view_pricing 사용자.</span>
-<span>마케터 유입: 소셜 로그인 경유는 이관준, 메일링은 양지혜에 포함. 직접 유입 · 외부 사이트 · 기타(½)는 유입·결제를 두 사람에게 반씩.</span>
-<span>결제율 = (싸인 단독 결제 + 예스폼 기여 결제 건수) ÷ GA4 싸인 활성 사용자. 기여 결제 목표 월 54건 = 300만원 ÷ 건당 56,000원. 마케터 유입 목표 월 15,500명(양지혜 8,500 · 이관준 7,000) = 필요 유입 15,400명 기준.</span>
-<span>전환율 진행도 = (이번 달 − 기준값) ÷ (목표 − 기준값). 월말 예측 = 유입·건수는 일평균 × 그달 날짜, 전환율은 현재 값 유지.</span>
-<a href="https://docs.google.com/spreadsheets/d/1_F9IZXwvDRehoAVdi3f-RFKoH1wa4a836IJfb09HyNA/edit?gid=353165163#gid=353165163" target="_blank" rel="noopener">목표 시트 ↗</a>
+<span>목표 = 「(초안) 예스폼 2027 조직도 직무기술서 및 KPI」 B 예스폼싸인·에디터 행. 월 목표 = 분기 목표 ÷ 3. 기준값(→ 앞 숫자)은 시트 값.</span>
+<span>싸인 결제 = 싸인 관리자 결제통계 · 기여매출·기여 결제 = 관리자 기여통계 · 유입 = GA4 싸인 활성 사용자 · 요금 화면 = GA4 view_pricing 사용자 · 결제(전환율) = GA4 purchase 사용자 · 직접 가입 = GA4 sign_up 사용자 · 블로그 방문자 = 네이버 블로그(yesform2) 일별 방문자 합계.</span>
+<span>결제율 = (싸인 단독 결제 + 예스폼 기여 결제 건수) ÷ 활성 사용자. 마케터 유입: 소셜 로그인 경유는 이관준, 메일링은 양지혜, 직접 유입 · 외부 사이트 · 기타(½)는 두 사람에게 반씩.</span>
+<span>진행도 = (이번 달 − 기준값) ÷ (목표 − 기준값). 월말 예측 = 건수·인원은 일평균 × 그달 날짜, 비율은 현재 값 유지.</span>
+<a href="https://docs.google.com/spreadsheets/d/1AATP5jkmX-XfTr2renFOj5tiKrRp-29tPjanXqaMOj8/edit?gid=1891730600#gid=1891730600" target="_blank" rel="noopener">직무기술서 시트 ↗</a>
 </footer>
 </main>
 <script>
-/* 목표 (2027년 1분기 직무기술서 B 스쿼드 · 2026-12-07, 2026-12-14 결제율에 예스폼 기여 포함·마케터 유입 목표 재산정) */
+/* 목표: 2027년 1분기 직무기술서 B 스쿼드 (Sheet 3, 2026-12-15 기준) */
 const GOAL = {
-  sign: 100, contrib: 3000000, qSign: 300, qContrib: 9000000, memUnit: 56000, memN: 54, // 기여 결제 건수 = 300만원 ÷ 56,000원
-  active: 15400, // 필요 유입 = (100 + 54)건 ÷ 1%
+  sign: 100, qSign: 300, contrib: 3000000, qContrib: 9000000, memUnit: 56000, memN: 54, pay: 154, qPay: 461, active: 20000, qActive: 60000,
   rates: {
-    payRate:   { o: '박채은', m: '유입 → 결제율 (싸인 + 기여)', base: .0069, goal: .01, d: 2, hist: ['0.64%', '0.79%', '0.82%'] },
-    trialRate: { o: '심현지', m: '신규 가입 → 무료체험 비율', base: .23, goal: .27, d: 0, hist: ['20%', '21%', '16%'] },
-    journey:   { o: '심현지', m: '요금 안내 → 결제 전환율', base: .086, goal: .09, d: 1, hist: ['4.7%', '8.0%', '7.7%'] },
+    payRate: { m: '결제율 (싸인 단독 + 예스폼 기여)', base: .0069, goal: .008, d: 2, n: T => T.payN, dn: T => T.active, nl: '결제', dl: '활성 사용자' },
+    reach:   { m: '유입 → 요금 화면 도달률', base: .058, goal: .065, d: 1, n: T => T.vp, dn: T => T.active, nl: '요금 화면', dl: '활성 사용자' },
+    join:    { m: '싸인 직접 가입률', base: .059, goal: .066, d: 1, n: T => T.su, dn: T => T.active, nl: '직접 가입', dl: '활성 사용자' },
+    journey: { m: '요금 안내 화면 → 결제 전환율', base: .086, goal: .11, d: 1, n: T => T.pu, dn: T => T.vp, nl: '결제', dl: '요금 화면' },
   },
-  // base = 맡은 채널 8~11월 월 평균 합계. 2026-12-10 담당 없음 병합(소셜 로그인 → 이관준, 메일링 → 양지혜, 기타는 반반), 2026-12-11 직접 유입·외부 사이트 반반 반영
-  mk: [ { o: '양지혜', k: 'mkY', m: '예스폼 지면 · 패밀리 사이트 · 메타 광고 · 메일링 · 외부 사이트 ½ · 직접 ½ · 기타 ½', goal: 8500 }, { o: '이관준', k: 'mkL', m: '검색광고 · 파워콘텐츠 · 자연검색 · 블로그 · 로그인 경유 · 외부 사이트 ½ · 직접 ½ · 기타 ½', goal: 7000 } ],
+  mk: [ { o: '이관준', k: 'mkL', goal: 9000, q: 27000, m: '검색광고 · 파워콘텐츠 · 자연검색 · 블로그 · 로그인 경유 · 외부 ½ · 직접 ½ · 기타 ½' },
+        { o: '양지혜', k: 'mkY', goal: 6000, q: 18000, m: '예스폼 지면 · 패밀리 사이트 · 메타 광고 · 메일링 · 외부 ½ · 직접 ½ · 기타 ½' } ],
+  blog: { goal: 5000, q: 15000 },
 };
-/* 채널별 8~11월 월 평균 (GA4 싸인 채널별 활성 사용자, 2026-12-10 계산) */
-const CH_BASE = { '예스폼 사이트 지면': 3726, '씽크존': 119, '외부 사이트': 530, '네이버 카페': 29, '메타 광고': 1, '메일링': 136,
-  '구글 검색광고': 1965, '네이버 검색광고·브랜드검색': 219, '네이버 블로그 광고': 1021, '네이버 검색': 538, '구글·빙·다음 검색': 220, '네이버 블로그': 703, '직접 유입': 1248, '소셜 로그인 경유': 148, '기타': 88 };
+/* 일정·과제 KPI (데이터 연동 없음, 시트 문구 그대로) */
+const TASKS = [
+  ['이인국', '실행 · 70%', '이메일 미인증 비율 24.3% → 20%', '1분기', '싸인 관리자 회원목록 · 가입출처 예스폼싸인 중 미인증 (수동 집계)'],
+  ['이인국', '', 'API 도입 검토, 개발 일정 산출', '1분기', '산출물'],
+  ['이인국', '', '장애 모니터링 시스템 구축 · 서비스 장애 0건', '1분기', '장애 기록'],
+  ['박채은', '주도 · 50%', '싸인 API 도입 검토, 경쟁사 기능 검토', '1분기', '산출물'],
+  ['민영진', '주도 · 10%', '에디터 고도화 배포 2/1 승인 · 기술 책임', '2/1', '배포 승인'],
+  ['윤다솜', '실행 · 40%', '에디터 고도화 프론트 개발 완료 · 배포 2/1', '2/1', '배포'],
+  ['윤다솜', '', '배포 후 결함 월 1건 이하', '1분기', '결함 기록 (월별)'],
+  ['윤다솜', '', 'QA 자동화 구축', '1분기', '산출물'],
+  ['이수진', '실행 · 30%', '화면 자가 검증(AI 활용) 시스템 구축', '1분기', '결과물: 자가검증 도구'],
+  ['이수진', '', '디자인 수정 피드백 분기 3건 이하', '1분기', '피드백 건수 (분기)'],
+  ['유기원', '실행 · 10%', '예스폼싸인 배포·운영 검토, 이인국 단독 배포 전환 지원', '3월', '3월 단독 운영'],
+];
 const Q1 = ['2027-01', '2027-02', '2027-03'];
 const CH_OWNER = { '예스폼 사이트 지면': 'mkY', '씽크존': 'mkY', '외부 사이트': 'half', '네이버 카페': 'mkY', '메타 광고': 'mkY', '메일링': 'mkY',
   '구글 검색광고': 'mkL', '네이버 검색광고·브랜드검색': 'mkL', '네이버 블로그 광고': 'mkL', '네이버 검색': 'mkL', '구글·빙·다음 검색': 'mkL', '네이버 블로그': 'mkL', '직접 유입': 'half', '소셜 로그인 경유': 'mkL', '기타': 'half' };
-const chOwner = c => CH_OWNER[c] || 'half'; // 기타(목록에 없는 새 채널 포함)는 양지혜·이관준 반반
+const CH_BASE = { '예스폼 사이트 지면': 3726, '씽크존': 119, '외부 사이트': 530, '네이버 카페': 29, '메타 광고': 1, '메일링': 136,
+  '구글 검색광고': 1965, '네이버 검색광고·브랜드검색': 219, '네이버 블로그 광고': 1021, '네이버 검색': 538, '구글·빙·다음 검색': 220, '네이버 블로그': 703, '직접 유입': 1248, '소셜 로그인 경유': 148, '기타': 88 };
+const chOwner = c => CH_OWNER[c] || 'half';
 const share = (c, k) => { const o = chOwner(c); return o === 'half' ? .5 : o === k ? 1 : 0; };
 const addTo = (o, c, v) => { o.mkY += v * share(c, 'mkY'); o.mkL += v * share(c, 'mkL'); };
-const fmtN = n => Number.isInteger(n) ? fmt(n) : n.toFixed(1);
-/* 관리자 결제내역 출처 → GA4 채널 이름 */
 function payCh(l) { l = String(l || '');
   if (/^예스폼|온라인도장/.test(l)) return '예스폼 사이트 지면';
   if (/씽크존|thinkzone/i.test(l)) return '씽크존';
@@ -110,11 +133,12 @@ function payCh(l) { l = String(l || '');
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = n => (n == null || isNaN(n)) ? '-' : Math.round(n).toLocaleString('ko-KR');
+const fmtN = n => Number.isInteger(n) ? fmt(n) : n.toFixed(1);
 const won = n => (n == null || isNaN(n)) ? '-' : (Math.abs(n) >= 10000 ? (Math.round(n / 10000 * 10) / 10).toLocaleString('ko-KR') + '만원' : fmt(n) + '원');
-const pr = (r, d = 1) => (r == null || isNaN(r)) ? '-' : (r * 100).toFixed(d) + '%';
+const pr = (r, d = 1) => (r == null || isNaN(r) || !isFinite(r)) ? '-' : (r * 100).toFixed(d) + '%';
 const cls = r => r >= 1 ? 'ok' : r >= .8 ? 'low' : 'bad';
 const ST = { ok: '달성 예상', low: '근접', bad: '미달 예상' };
-const bar = (r, mark) => `<div class="bar"><i class="${cls(r)}" style="width:${Math.min(100, Math.max(0, r * 100))}%"></i>${mark != null ? `<em style="left:${Math.min(100, mark * 100)}%"></em>` : ''}</div>`;
+const bar = (r, mark, c) => `<div class="bar"><i class="${c || cls(r)}" style="width:${Math.min(100, Math.max(0, r * 100))}%"></i>${mark != null ? `<em style="left:${Math.min(100, mark * 100)}%"></em>` : ''}</div>`;
 let D = null, M = null;
 const MLBL = m => `${+m.slice(5)}월`;
 const dim = m => new Date(+m.slice(0, 4), +m.slice(5), 0).getDate();
@@ -130,23 +154,27 @@ async function load() {
 }
 function monthStat(m) {
   const mo = D.months.find(x => x.m === m); if (!mo) return null;
-  const K = D.mkt.sign[m] || { ch: [], pay: [0, 0] }, S = mo.sign, ev = S.ev || {};
-  const by = { mkY: 0, mkL: 0 }, ch = {}; for (const r of K.ch) { addTo(by, r[0], r[1]); ch[r[0]] = (ch[r[0]] || 0) + r[1]; }
+  const K = D.mkt.sign[m] || { ch: [], pay: [0, 0], place: [] }, S = mo.sign, ev = S.ev || {};
+  const by = { mkY: 0, mkL: 0 }, ch = {}; for (const r of K.ch || []) { addTo(by, r[0], r[1]); ch[r[0]] = (ch[r[0]] || 0) + r[1]; }
   const payBy = { mkY: 0, mkL: 0 }, payCh_ = {}; for (const p of D.payments || []) if (String(p[0]).startsWith(m)) { const c = payCh(p[3]); addTo(payBy, c, 1); payCh_[c] = (payCh_[c] || 0) + 1; }
-  let trial = 0; for (const [d, v] of Object.entries((D.trial || {}).d || {})) if (d >= mo.start && d <= mo.end) trial += v[0] || 0;
-  const signPay = K.pay[0] || 0, vp = (ev.view_pricing || [0, 0])[1], pu = (ev.purchase || [0, 0])[1];
-  return { mo, active: S.active || 0, signup: S.signup || 0, signPay, signAmt: K.pay[1] || 0, memN: (S.contrib || [0, 0])[0], memRev: (S.contrib || [0, 0])[1], trial, vp, pu, by, payBy, ch, payCh: payCh_,
-    payN: signPay + ((S.contrib || [0, 0])[0] || 0), payRate: S.active ? (signPay + ((S.contrib || [0, 0])[0] || 0)) / S.active : 0, trialRate: S.signup ? trial / S.signup : 0, journey: vp ? pu / vp : 0 };
+  const B = (D.viral || {}).blog || {}, vis = Object.entries(B.vis || {}).filter(([d]) => d >= mo.start && d <= mo.end);
+  const visFrom = Object.keys(B.vis || {}).sort()[0] || null;
+  const bp = (K.place || []).find(r => r[0] === '싸인 공식 블로그') || [0, 0, 0, 0];
+  const posts = (B.posts || []).filter(p => p[0] >= mo.start && p[0] <= mo.end).length;
+  const signPay = (K.pay || [0])[0] || 0, cN = (S.contrib || [0, 0])[0] || 0;
+  return { mo, active: S.active || 0, signPay, signAmt: (K.pay || [0, 0])[1] || 0, memN: cN, memRev: (S.contrib || [0, 0])[1] || 0,
+    vp: (ev.view_pricing || [0, 0])[1], pu: (ev.purchase || [0, 0])[1], su: (ev.sign_up || [0, 0])[1], by, payBy, ch, payCh: payCh_,
+    payN: signPay + cN, blogVis: vis.reduce((a, [, v]) => a + v, 0), blogDays: vis.length, visFrom, blogUsers: bp[1] || 0, blogPay: bp[2] || 0, posts };
 }
 function rateBlock(key, T, full) {
-  const g = GOAL.rates[key], v = T[key], span = g.goal - g.base, prog = span > 0 ? (v - g.base) / span : 0;
-  const den = key === 'payRate' ? T.active : key === 'trialRate' ? T.signup : T.vp, num = key === 'payRate' ? T.payN : key === 'trialRate' ? T.trial : T.pu;
-  const c = v >= g.goal ? 'ok' : v >= g.goal * .9 ? 'low' : 'bad', small = !full && den < 300;
+  const g = GOAL.rates[key], num = g.n(T), den = g.dn(T), v = den ? num / den : 0, span = g.goal - g.base, prog = span > 0 ? (v - g.base) / span : 0;
+  const c = v >= g.goal ? 'ok' : v >= g.goal * .9 ? 'low' : 'bad';
+  const ref = ['2026-11'].concat(Q1).filter(m => m !== M && m < M).map(m => { const x = monthStat(m); if (!x) return ''; const dd = g.dn(x); return dd ? `${MLBL(m)} ${pr(g.n(x) / dd, g.d)}` : ''; }).filter(Boolean).join(' · ');
   return `<div class="mt2"><div class="ml">${g.m}<span class="st ${c}">${ST[c]}</span></div>
     <div class="mv">${pr(v, g.d)}<small>목표 ${pr(g.goal, g.d)}</small></div>
-    ${bar(Math.max(0, prog))}
+    ${bar(Math.max(0, prog), null, c)}
     <div class="g">기준 ${pr(g.base, g.d)} → 목표 ${pr(g.goal, g.d)} · 진행도 <b class="${c}">${prog >= 1 ? '100% (목표 넘음)' : pr(Math.max(0, prog), 0)}</b>${v < g.goal ? ` · 목표까지 +${((g.goal - v) * 100).toFixed(g.d)}%p` : ''}</div>
-    <div class="mh">${fmt(num)} / ${fmt(den)}${small ? ' · 표본 적음' : ''} · 9월 ${g.hist[0]} · 10월 ${g.hist[1]} · 11월 ${g.hist[2]}</div></div>`;
+    <div class="mh">${g.nl} ${fmt(num)} / ${g.dl} ${fmt(den)}${!full && den < 300 ? ' · 표본 적음' : ''}${ref ? ' · ' + ref : ''}</div></div>`;
 }
 function render() {
   document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === M));
@@ -154,26 +182,30 @@ function render() {
   const days = dim(M), done = +mo.end.slice(8), prog = Math.min(1, done / days), full = done >= days;
   const proj = v => full ? v : v / prog;
   $('#meta').innerHTML = `<span><b>${MLBL(M)}</b> ${mo.start.replace(/-/g, '.')} ~ ${mo.end.replace(/-/g, '.')} · ${full ? '한 달 마감' : `${done}/${days}일 경과`}</span><span>데이터 ${esc(D.range && D.range.end || mo.end)}까지 · 갱신 ${esc(D.updated || '')} · 매일 자동 갱신</span>`;
-  const qs = Q1.map(monthStat).filter(Boolean), qSign = qs.reduce((a, x) => a + x.signPay, 0), qRev = qs.reduce((a, x) => a + x.memRev, 0);
-  // ① 유영경: 스쿼드 목표
-  const goalRow = (l, v, g, show, sub, qv, qg, qf) => { const r = v / g, pj = proj(v), c = cls(pj / g);
-    return `<div class="mt2"><div class="ml">${l}<span class="st ${c}">${ST[c]}</span></div><div class="mv">${show}</div>${bar(r, full ? null : prog)}
-      <div class="g">달성 <b class="${c}">${pr(r, 0)}</b>${full ? '' : ` · 월말 예측 <b class="${c}">${l.includes('매출') ? won(pj) : fmt(pj) + '건'}</b> (${pr(pj / g, 0)})`}</div>
-      <div class="mh">${sub} · ${qs.length ? `1분기 누적 ${qf(qv)} / ${qf(qg)} (${pr(qv / qg, 0)})` : '1분기 누적은 1월부터'}</div></div>`; };
-  const yk = goalRow('싸인 단독 결제 · 월 100건', T.signPay, GOAL.sign, `${fmt(T.signPay)}<small>/ 100건</small>`, `결제 금액 ${won(T.signAmt)}`, qSign, GOAL.qSign, n => fmt(n) + '건')
-    + goalRow('예스폼 기여매출 · 월 300만원', T.memRev, GOAL.contrib, `${won(T.memRev)}<small>/ 300만원</small>`, `멤버십 ${fmt(T.memN)}건 · 건당 ${T.memN ? fmt(T.memRev / T.memN) : '-'}원(목표 56,000원)`, qRev, GOAL.qContrib, won);
-  let h = `<h2>담당자별 달성 <small>2027년 1분기 직무기술서 B 스쿼드 KPI</small></h2>`;
+  const qs = Q1.map(monthStat).filter(Boolean), qSum = f => qs.reduce((a, x) => a + f(x), 0);
+  const qTxt = (qv, qg, f) => qs.length ? `1분기 누적 ${f(qv)} / ${f(qg)} (${pr(qv / qg, 0)})` : '1분기 누적은 1월부터';
+  const goalRow = (l, v, g, show, sub, qv, qg, qf, unit) => { const r = v / g, pj = proj(v), c = cls(pj / g);
+    return `<div class="mt2"><div class="ml">${l}<span class="st ${c}">${ST[c]}</span></div><div class="mv">${show}</div>${bar(r, full ? null : prog, c)}
+      <div class="g">달성 <b class="${c}">${pr(r, 0)}</b>${full ? '' : ` · 월말 예측 <b class="${c}">${unit(pj)}</b> (${pr(pj / g, 0)})`}</div>
+      <div class="mh">${sub ? sub + ' · ' : ''}${qTxt(qv, qg, qf)}</div></div>`; };
+  const cnt = n => fmt(n) + '건';
+  let h = '';
   if (M === '2026-12') h += `<div class="alert">12월은 준비 기간이에요. 목표는 1월부터 적용돼요. 아래 숫자는 지금 수준이 1월 목표에 얼마나 가까운지 보는 참고값이에요.${full ? '' : ' 기여매출은 달이 끝나야 관리자 월간 값으로 확정돼요.'}</div>`;
-  h += `<div class="people">
-    <div class="pc"><div class="ph"><b>유영경</b><span class="lead">책임 · 40%</span></div>${yk}</div>
-    <div class="pc"><div class="ph"><b>박채은</b><span>주도 · 40%</span></div>${rateBlock('payRate', T, full)}
-      <div class="mt2"><div class="ml">결제율 목표를 달성하면</div><div class="g">이번 달 활성 사용자 ${fmt(T.active)}명 × 1% = <b>${fmt(T.active * .01)}건</b> (지금 ${fmt(T.payN)}건 = 싸인 ${fmt(T.signPay)} + 기여 ${fmt(T.memN)})${full ? '' : `<br>월말 활성 사용자 약 ${fmt(proj(T.active))}명 × 1% = <b>${fmt(proj(T.active) * .01)}건</b>`}</div></div></div>
-    <div class="pc"><div class="ph"><b>심현지</b><span>주도 · 30%</span></div>${rateBlock('trialRate', T, full)}${rateBlock('journey', T, full)}</div>
-  </div>`;
-  const mkSum = GOAL.mk.reduce((a, g) => a + g.goal, 0);
-  h += `<div class="eq">월 <b>154건</b>(싸인 단독 100 + 예스폼 기여 54) = 활성 사용자 <b>${fmt(GOAL.active)}명</b> × 결제율 <b>1%</b> · 마케터 유입 목표 ${GOAL.mk.map(g => `${g.o} ${fmt(g.goal)}`).join(' + ')} = <b>${fmt(mkSum)}명</b> · 1분기 462건 = ${fmt(GOAL.active * 3)}명 × 1%<br>지금: 활성 사용자 ${fmt(T.active)}명${full ? '' : `(월말 약 ${fmt(proj(T.active))}명)`} × ${pr(T.payRate, 2)} = ${fmt(T.payN)}건(싸인 ${fmt(T.signPay)} + 기여 ${fmt(T.memN)})${full ? '' : ` → 월말 약 ${fmt(proj(T.payN))}건`}</div>`;
-  // ② 마케터 유입 (지원) · 2026-12-10 카드 + 채널별
-  const qBy = k => qs.reduce((a, x) => a + x.by[k], 0);
+  // ① 스쿼드 목표 (유영경)
+  h += `<h2>스쿼드 목표 <small>유영경 · 책임 · 40% · 분기 461건 (월 154건)</small></h2><div class="sq">
+    <div class="pc">${goalRow('싸인 단독 결제 · 월 100건', T.signPay, GOAL.sign, `${fmt(T.signPay)}<small>/ 100건</small>`, `결제 금액 ${won(T.signAmt)}`, qSum(x => x.signPay), GOAL.qSign, cnt, cnt)}</div>
+    <div class="pc">${goalRow('예스폼 기여매출 · 월 300만원', T.memRev, GOAL.contrib, `${won(T.memRev)}<small>/ 300만원</small>`, `기여 결제 ${fmt(T.memN)}건 · 건당 ${T.memN ? fmt(T.memRev / T.memN) : '-'}원 (가정 56,000원)`, qSum(x => x.memRev), GOAL.qContrib, won, won)}</div>
+    <div class="pc">${goalRow('전체 결제 (단독 + 기여) · 월 154건', T.payN, GOAL.pay, `${fmt(T.payN)}<small>/ 154건</small>`, `싸인 ${fmt(T.signPay)} + 기여 ${fmt(T.memN)}`, qSum(x => x.payN), GOAL.qPay, cnt, cnt)}</div></div>`;
+  h += `<div class="eq">분기 <b>461건</b> (싸인 단독 300 + 기여 161) = 유입 <b>60,000명</b> (이관준 27,000 + 양지혜 18,000 + 한지연 15,000) × 결제율 <b>0.8%</b><br>지금: 활성 사용자 ${fmt(T.active)}명${full ? '' : ` (월말 약 ${fmt(proj(T.active))}명)`} × ${pr(T.active ? T.payN / T.active : 0, 2)} = ${fmt(T.payN)}건${full ? '' : ` → 월말 약 ${fmt(proj(T.payN))}건`}</div>`;
+  // ② 전환 (박채은 · 심현지)
+  h += `<h2>전환 <small>박채은 · 심현지</small></h2><div class="people two">
+    <div class="pc"><div class="ph"><b>박채은</b><span>주도 · 50%</span></div>${rateBlock('payRate', T, full)}${rateBlock('reach', T, full)}${rateBlock('join', T, full)}</div>
+    <div class="pc"><div class="ph"><b>심현지</b><span>주도 · 30%</span></div>${rateBlock('journey', T, full)}
+      <div class="mt2"><div class="ml">싸인 → 예스폼 이동 후 결제 전환율<span class="st low">측정 준비</span></div>
+        <div class="mv"><span class="na">-</span><small>목표 5.0%</small></div>
+        <div class="g">기준 2.4% → 목표 5.0% · 이번 달 예스폼 기여 결제 <b>${fmt(T.memN)}건</b> (${won(T.memRev)})</div>
+        <div class="mh">이동 인원(분모)이 대시보드 데이터에 없어 비율은 아직 계산하지 않아요.</div></div></div></div>`;
+  // ③ 유입 (이관준 · 양지혜 · 한지연)
   const mkCard = g => {
     const v = T.by[g.k], pj = proj(v), r = v / g.goal, c = cls(pj / g.goal);
     const f = x => share(x, g.k), chs = Object.keys({ ...CH_BASE, ...T.ch }).filter(x => f(x) > 0);
@@ -181,21 +213,32 @@ function render() {
     chs.sort((a, b) => (T.ch[b] || 0) * f(b) - (T.ch[a] || 0) * f(a) || (CH_BASE[b] || 0) * f(b) - (CH_BASE[a] || 0) * f(a));
     const row = x => { const k = f(x), u = (T.ch[x] || 0) * k, pc = (T.payCh[x] || 0) * k;
       return `<tr><td>${esc(x)}${k < 1 ? ' <span class="z">(½)</span>' : ''}</td><td class="${u ? 'r' : 'z'}">${fmt(u)}</td><td class="z">${v ? pr(u / v, 0) : '-'}</td>${full ? '' : `<td>${fmt(proj(u))}</td>`}<td class="${pc ? '' : 'z'}">${fmtN(pc)}건</td></tr>`; };
-    return `<div class="pc"><div class="ph"><b>${g.o}</b><span>지원 · 유입</span></div>
-      <div class="mt2"><div class="ml">싸인 유입 합계 · 월 ${fmt(g.goal)}명<span class="st ${c}">${ST[c]}</span></div>
-        <div class="mv">${fmt(v)}<small>/ ${fmt(g.goal)}명</small></div>${bar(r, full ? null : prog)}
+    return `<div class="pc"><div class="ph"><b>${g.o}</b><span>실행 · 20%</span></div>
+      <div class="mt2"><div class="ml">싸인 유입 · 월 ${fmt(g.goal)}명<span class="st ${c}">${ST[c]}</span></div>
+        <div class="mv">${fmt(v)}<small>/ ${fmt(g.goal)}명</small></div>${bar(r, full ? null : prog, c)}
         <div class="g">달성 <b class="${c}">${pr(r, 0)}</b>${full ? '' : ` · 월말 예측 <b class="${c}">${fmt(pj)}명</b> (${pr(pj / g.goal, 0)})`} · 귀속 싸인 결제 <b>${fmtN(pay)}건</b></div>
-        <div class="mh">${qs.length ? `1분기 누적 ${fmt(qBy(g.k))} / ${fmt(g.goal * 3)}명 (${pr(qBy(g.k) / (g.goal * 3), 0)})` : '1분기 누적은 1월부터'}</div></div>
-      <div class="mt2"><div class="ml">채널별 <span>${chs.length}개 채널</span></div>
+        <div class="mh">${qTxt(qSum(x => x.by[g.k]), g.q, fmt)}</div></div>
+      <details class="mt2"><summary class="ml" style="cursor:pointer">채널별 <span>${chs.length}개 채널 · 펼치기</span></summary>
         <table class="ct"><thead><tr><th class="l">채널</th><th>이번 달</th><th>비중</th>${full ? '' : '<th>월말 예측</th>'}<th>결제</th></tr></thead><tbody>
         ${chs.map(row).join('')}
-        <tr class="sum"><td>합계</td><td>${fmt(v)}</td><td>100%</td>${full ? '' : `<td>${fmt(pj)}</td>`}<td>${fmtN(pay)}건</td></tr></tbody></table></div></div>`; };
-  h += `<h2>마케터 유입 <small>B 스쿼드 지원 · GA4 채널별 활성 사용자 · 귀속 결제 = 관리자 결제내역 출처</small></h2><div class="people two">${GOAL.mk.map(mkCard).join('')}</div>`;
-  // ③ 다른 스쿼드 KPI (참고)
-  h += `<div class="ref"><b>다른 스쿼드 KPI (이 화면에서 측정하지 않음)</b><br>
-    유영경 · A 마이페이지 해지 방어율 15% · C 신규 SaaS 1분기 내 디자인 완료 · D 팀원 직무기술서·KPI 1/31, 월 1회 1:1 기록, 평가 초안 3/20<br>
-    박채은 · A 회원 가입률 3.1% → 5% · 서비스 유지보수 기한 준수율 90%<br>
-    심현지 · A 신규 프리미엄 결제 중 연정액 비율 80% · C 신규 SaaS 1분기 내 디자인 완료(2월부터) · 서비스 유지보수 기한 준수율 90%</div>`;
+        <tr class="sum"><td>합계</td><td>${fmt(v)}</td><td>100%</td>${full ? '' : `<td>${fmt(pj)}</td>`}<td>${fmtN(pay)}건</td></tr></tbody></table></details></div>`; };
+  const bg = GOAL.blog, bFull = T.blogDays >= days, bAvg = T.blogDays ? T.blogVis / T.blogDays : 0, bPj = bFull ? T.blogVis : bAvg * days, bc = cls(bPj / bg.goal);
+  const blogCard = `<div class="pc"><div class="ph"><b>한지연</b><span>실행 · 20%</span></div>
+    <div class="mt2"><div class="ml">싸인 공식 블로그 유입 · 월 ${fmt(bg.goal)}명<span class="st ${bc}">${ST[bc]}</span></div>
+      <div class="mv">${fmt(T.blogVis)}<small>/ ${fmt(bg.goal)}명</small></div>${bar(T.blogVis / bg.goal, full ? null : prog, bc)}
+      <div class="g">달성 <b class="${bc}">${pr(T.blogVis / bg.goal, 0)}</b>${bFull ? '' : ` · 월말 예측 <b class="${bc}">${fmt(bPj)}명</b> (${pr(bPj / bg.goal, 0)})`}</div>
+      <div class="mh">네이버 블로그 방문자 ${T.blogDays}일 합계 · 하루 평균 ${fmt(bAvg)}명${T.visFrom && T.visFrom > mo.start ? ` · ${+T.visFrom.slice(5, 7)}/${+T.visFrom.slice(8)}부터 수집` : ''} · ${qTxt(qSum(x => x.blogVis), bg.q, fmt)}</div></div>
+    <div class="mt2"><div class="ml">블로그 → 싸인 사이트</div>
+      <div class="g">GA4 유입 <b>${fmt(T.blogUsers)}명</b> · 결제 <b>${fmt(T.blogPay)}건</b> · 이번 달 발행 <b>${fmt(T.posts)}건</b> (주 2회 기준 월 약 8~9건)</div></div></div>`;
+  h += `<h2>유입 <small>이관준 · 양지혜 · 한지연 · 분기 60,000명 (월 20,000명)</small></h2><div class="people three">${GOAL.mk.map(mkCard).join('')}${blogCard}</div>`;
+  // ④ 일정·과제 KPI
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const DUE = { '1분기': '3/31', '3월': '3/1' };
+  const dday = s => { const [mm, dd] = (DUE[s] || s).split('/').map(Number), t = new Date(2027, mm - 1, dd), n = Math.round((t - today) / 864e5); return n > 0 ? `D-${n}` : n === 0 ? 'D-day' : `D+${-n}`; };
+  h += `<h2>개발·과제 KPI <small>이인국 · 박채은 · 민영진 · 윤다솜 · 이수진 · 유기원 · 화면에서 자동 측정하지 않음</small></h2>
+    <div class="panel"><table class="task"><thead><tr><th class="l">담당</th><th class="l">KPI</th><th class="l">기한</th><th class="l">확인 방법</th></tr></thead><tbody>
+    ${TASKS.map(t => { const dn = dday(t[3]), n = parseInt(dn.slice(2)) || 0; return `<tr><td>${t[1] ? `${t[0]}<span class="s">${t[1]}</span>` : `<span class="z" style="color:var(--faint);font-weight:400">${t[0]}</span>`}</td><td class="l k">${esc(t[2])}</td><td class="l"><span class="dd ${dn.startsWith('D-') && n <= 14 ? 'soon' : 'far'}">${t[3]} · ${dn}</span></td><td class="l how">${esc(t[4])}</td></tr>`; }).join('')}
+    </tbody></table></div>`;
   $('#body').innerHTML = h;
 }
 load();
