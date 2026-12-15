@@ -74,8 +74,8 @@ footer{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;col
 <p id="fail" hidden></p>
 <footer>
 <span>목표 = 「(초안) 예스폼 2027 조직도 직무기술서 및 KPI」 B 예스폼싸인·에디터 행. 월 목표 = 분기 목표 ÷ 3. 기준값(→ 앞 숫자)은 시트 값.</span>
-<span>싸인 결제 = 싸인 관리자 결제통계 · 기여매출·기여 결제 = 관리자 기여통계 · 유입 = GA4 싸인 활성 사용자 · 요금 화면 = GA4 view_pricing 사용자 · 결제(전환율) = GA4 purchase 사용자 · 직접 가입 = GA4 sign_up 사용자 · 블로그 방문자 = 네이버 블로그(yesform2) 일별 방문자 합계.</span>
-<span>결제율 = (싸인 단독 결제 + 예스폼 기여 결제 건수) ÷ 활성 사용자. 마케터 유입: 소셜 로그인 경유는 이관준, 메일링은 양지혜, 직접 유입 · 외부 사이트 · 기타(½)는 두 사람에게 반씩.</span>
+<span>싸인 결제 = 싸인 관리자 결제통계 · 기여매출·기여 결제 = 관리자 기여통계 · 유입 = GA4 싸인 활성 사용자 · 요금 화면 = GA4 view_pricing 사용자 · 결제(전환율) = GA4 purchase 사용자 · 블로그 방문자 = 네이버 블로그(yesform2) 일별 방문자 합계.</span>
+<span>직접 가입·이메일 미인증 = 싸인 관리자 회원목록 가입출처 「예스폼싸인」, 가입일 기준(그달 가입자 중 지금까지 인증 안 한 비율, 매일 갱신). 결제율 = (싸인 단독 결제 + 예스폼 기여 결제 건수) ÷ 활성 사용자. 마케터 유입: 소셜 로그인 경유는 이관준, 메일링은 양지혜, 직접 유입 · 외부 사이트 · 기타(½)는 두 사람에게 반씩.</span>
 <span>진행도 = (이번 달 − 기준값) ÷ (목표 − 기준값). 월말 예측 = 건수·인원은 일평균 × 그달 날짜, 비율은 현재 값 유지.</span>
 <a href="https://docs.google.com/spreadsheets/d/1AATP5jkmX-XfTr2renFOj5tiKrRp-29tPjanXqaMOj8/edit?gid=1891730600#gid=1891730600" target="_blank" rel="noopener">직무기술서 시트 ↗</a>
 </footer>
@@ -87,7 +87,7 @@ const GOAL = {
   rates: {
     payRate: { m: '결제율 (싸인 단독 + 예스폼 기여)', base: .0069, goal: .008, d: 2, n: T => T.payN, dn: T => T.active, nl: '결제', dl: '활성 사용자' },
     reach:   { m: '유입 → 요금 화면 도달률', base: .058, goal: .065, d: 1, n: T => T.vp, dn: T => T.active, nl: '요금 화면', dl: '활성 사용자' },
-    join:    { m: '싸인 직접 가입률', base: .059, goal: .066, d: 1, n: T => T.su, dn: T => T.active, nl: '직접 가입', dl: '활성 사용자' },
+    join:    { m: '싸인 직접 가입률', base: .059, goal: .066, d: 1, n: T => T.dj, dn: T => T.active, nl: '직접 가입', dl: '활성 사용자' },
     journey: { m: '요금 안내 화면 → 결제 전환율', base: .086, goal: .11, d: 1, n: T => T.pu, dn: T => T.vp, nl: '결제', dl: '요금 화면' },
   },
   mk: [ { o: '이관준', k: 'mkL', goal: 9000, q: 27000, m: '검색광고 · 파워콘텐츠 · 자연검색 · 블로그 · 로그인 경유 · 외부 ½ · 직접 ½ · 기타 ½' },
@@ -96,8 +96,7 @@ const GOAL = {
 };
 /* 일정·과제 KPI (데이터 연동 없음, 시트 문구 그대로) */
 const TASKS = [
-  ['이인국', '실행 · 70%', '이메일 미인증 비율 24.3% → 20%', '1분기', '싸인 관리자 회원목록 · 가입출처 예스폼싸인 중 미인증 (수동 집계)'],
-  ['이인국', '', 'API 도입 검토, 개발 일정 산출', '1분기', '산출물'],
+  ['이인국', '실행 · 70%', 'API 도입 검토, 개발 일정 산출', '1분기', '산출물'],
   ['이인국', '', '장애 모니터링 시스템 구축 · 서비스 장애 0건', '1분기', '장애 기록'],
   ['박채은', '주도 · 50%', '싸인 API 도입 검토, 경쟁사 기능 검토', '1분기', '산출물'],
   ['민영진', '주도 · 10%', '에디터 고도화 배포 2/1 승인 · 기술 책임', '2/1', '배포 승인'],
@@ -161,10 +160,11 @@ function monthStat(m) {
   const visFrom = Object.keys(B.vis || {}).sort()[0] || null;
   const bp = (K.place || []).find(r => r[0] === '싸인 공식 블로그') || [0, 0, 0, 0];
   const posts = (B.posts || []).filter(p => p[0] >= mo.start && p[0] <= mo.end).length;
+  const EA = ((D.trial || {}).ea || {}).d || null; let eaN = 0, eaY = 0; if (EA) for (const [d, v] of Object.entries(EA)) if (d >= mo.start && d <= mo.end) { eaN += v[0]; eaY += v[1]; }
   const signPay = (K.pay || [0])[0] || 0, cN = (S.contrib || [0, 0])[0] || 0;
   return { mo, active: S.active || 0, signPay, signAmt: (K.pay || [0, 0])[1] || 0, memN: cN, memRev: (S.contrib || [0, 0])[1] || 0,
     vp: (ev.view_pricing || [0, 0])[1], pu: (ev.purchase || [0, 0])[1], su: (ev.sign_up || [0, 0])[1], by, payBy, ch, payCh: payCh_,
-    payN: signPay + cN, blogVis: vis.reduce((a, [, v]) => a + v, 0), blogDays: vis.length, visFrom, blogUsers: bp[1] || 0, blogPay: bp[2] || 0, posts };
+    payN: signPay + cN, ea: !!EA, eaN, eaY, dj: EA ? eaN : (ev.sign_up || [0, 0])[1], blogVis: vis.reduce((a, [, v]) => a + v, 0), blogDays: vis.length, visFrom, blogUsers: bp[1] || 0, blogPay: bp[2] || 0, posts };
 }
 function rateBlock(key, T, full) {
   const g = GOAL.rates[key], num = g.n(T), den = g.dn(T), v = den ? num / den : 0, span = g.goal - g.base, prog = span > 0 ? (v - g.base) / span : 0;
@@ -175,6 +175,19 @@ function rateBlock(key, T, full) {
     ${bar(Math.max(0, prog), null, c)}
     <div class="g">기준 ${pr(g.base, g.d)} → 목표 ${pr(g.goal, g.d)} · 진행도 <b class="${c}">${prog >= 1 ? '100% (목표 넘음)' : pr(Math.max(0, prog), 0)}</b>${v < g.goal ? ` · 목표까지 +${((g.goal - v) * 100).toFixed(g.d)}%p` : ''}</div>
     <div class="mh">${g.nl} ${fmt(num)} / ${g.dl} ${fmt(den)}${!full && den < 300 ? ' · 표본 적음' : ''}${ref ? ' · ' + ref : ''}</div></div>`;
+}
+/* 이인국 · 이메일 미인증 비율 (낮을수록 좋음): 가입일 기준, 그달 싸인 직접 가입 중 지금까지 인증 안 한 비율 */
+const EA_G = { base: .243, goal: .20 };
+function eaBlock(T, full) {
+  if (!T.ea) return `<div class="mt2"><div class="ml">이메일 미인증 비율<span class="st low">측정 준비</span></div><div class="mv"><span class="na">-</span><small>목표 20.0%</small></div><div class="mh">관리자 회원목록 데이터가 아직 없어요.</div></div>`;
+  const un = T.eaN - T.eaY, v = T.eaN ? un / T.eaN : 0, prog = (EA_G.base - v) / (EA_G.base - EA_G.goal);
+  const c = v <= EA_G.goal ? 'ok' : v <= EA_G.goal * 1.1 ? 'low' : 'bad';
+  const ref = ['2026-09', '2026-10', '2026-11'].concat(Q1).filter(m => m < M).map(m => { const x = monthStat(m); return x && x.eaN ? `${MLBL(m)} ${pr((x.eaN - x.eaY) / x.eaN, 1)}` : ''; }).filter(Boolean).join(' · ');
+  return `<div class="mt2"><div class="ml">이메일 미인증 비율 (낮을수록 좋음)<span class="st ${c}">${c === 'ok' ? '달성 예상' : ST[c]}</span></div>
+    <div class="mv">${pr(v, 1)}<small>목표 20.0% 이하</small></div>
+    ${bar(Math.max(0, prog), null, c)}
+    <div class="g">기준 24.3% → 목표 20.0% · 진행도 <b class="${c}">${prog >= 1 ? '100% (목표 넘음)' : pr(Math.max(0, prog), 0)}</b>${v > EA_G.goal ? ` · 목표까지 −${((v - EA_G.goal) * 100).toFixed(1)}%p` : ''}</div>
+    <div class="mh">미인증 ${fmt(un)} / 직접 가입 ${fmt(T.eaN)}명 (인증 ${fmt(T.eaY)})${full ? '' : ' · 최근 가입자는 아직 인증 전일 수 있음'}${ref ? ' · ' + ref : ''}</div></div>`;
 }
 function render() {
   document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === M));
@@ -198,13 +211,14 @@ function render() {
     <div class="pc">${goalRow('전체 결제 (단독 + 기여) · 월 154건', T.payN, GOAL.pay, `${fmt(T.payN)}<small>/ 154건</small>`, `싸인 ${fmt(T.signPay)} + 기여 ${fmt(T.memN)}`, qSum(x => x.payN), GOAL.qPay, cnt, cnt)}</div></div>`;
   h += `<div class="eq">분기 <b>461건</b> (싸인 단독 300 + 기여 161) = 유입 <b>60,000명</b> (이관준 27,000 + 양지혜 18,000 + 한지연 15,000) × 결제율 <b>0.8%</b><br>지금: 활성 사용자 ${fmt(T.active)}명${full ? '' : ` (월말 약 ${fmt(proj(T.active))}명)`} × ${pr(T.active ? T.payN / T.active : 0, 2)} = ${fmt(T.payN)}건${full ? '' : ` → 월말 약 ${fmt(proj(T.payN))}건`}</div>`;
   // ② 전환 (박채은 · 심현지)
-  h += `<h2>전환 <small>박채은 · 심현지</small></h2><div class="people two">
+  h += `<h2>전환 · 인증 <small>박채은 · 심현지 · 이인국</small></h2><div class="people three">
     <div class="pc"><div class="ph"><b>박채은</b><span>주도 · 50%</span></div>${rateBlock('payRate', T, full)}${rateBlock('reach', T, full)}${rateBlock('join', T, full)}</div>
     <div class="pc"><div class="ph"><b>심현지</b><span>주도 · 30%</span></div>${rateBlock('journey', T, full)}
       <div class="mt2"><div class="ml">싸인 → 예스폼 이동 후 결제 전환율<span class="st low">측정 준비</span></div>
         <div class="mv"><span class="na">-</span><small>목표 5.0%</small></div>
         <div class="g">기준 2.4% → 목표 5.0% · 이번 달 예스폼 기여 결제 <b>${fmt(T.memN)}건</b> (${won(T.memRev)})</div>
-        <div class="mh">이동 인원(분모)이 대시보드 데이터에 없어 비율은 아직 계산하지 않아요.</div></div></div></div>`;
+        <div class="mh">이동 인원(분모)이 대시보드 데이터에 없어 비율은 아직 계산하지 않아요.</div></div></div>
+    <div class="pc"><div class="ph"><b>이인국</b><span>실행 · 70%</span></div>${eaBlock(T, full)}</div></div>`;
   // ③ 유입 (이관준 · 양지혜 · 한지연)
   const mkCard = g => {
     const v = T.by[g.k], pj = proj(v), r = v / g.goal, c = cls(pj / g.goal);
