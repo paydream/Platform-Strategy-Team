@@ -361,11 +361,11 @@
       "category": "웹 메인",
       "desc": "기존 「업무 브리핑」 모달(필수 업무/27년 법령 탭)을 하나의 시기별 타임라인으로 재구성. 신고·납부 기한, 법령 개정 일정, 연말연초 주요 업무를 날짜순으로 배치.",
       "created": "2026.11.16",
-      "updated": "2026.12.11",
+      "updated": "2026.12.15",
       "hidden": false,
       "final": {
-        "version": "20261120-141045-yesform-brief-timeline-v21-final",
-        "href": "archive/20261120-141045-yesform-brief-timeline-v21-final/index.html"
+        "version": "20261211-131951-261211",
+        "href": "archive/20261211-131951-261211/index.html"
       },
       "versions": [
         {
