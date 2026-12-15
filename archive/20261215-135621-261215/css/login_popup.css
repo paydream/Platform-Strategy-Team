@@ -1,0 +1,106 @@
+/* V2 */
+.loginLayerV2{position:fixed;top:0;left:0;z-index:10009;width:100%;height:100%;overflow:hidden;text-align:center;letter-spacing:-0.4px; display: flex;align-items: center; justify-content: center; } /* background:rgba(0,0,0,0.5); */
+.loginLayerV2 .popMsgV2{margin:0 auto; padding:19px 30px 30px; text-align:left; border-radius: 10px; background:#fff; position:relative; z-index:9999;box-shadow: 0 0 10px 0 rgba(0,0,0,0.4);}
+.loginLayerV2 .popMsgV2 .close{position:absolute; top: 0px; right: -50px;  color: #666; opacity: 1;}
+.loginLayerV2 .popMsgV2 .head{padding:11px 0 20px 7px; letter-spacing:-2px; font-size:24px; line-height:1; color:#000; border-bottom:solid 1px #0472e3; position:relative;} /*height:26px;*/
+.loginLayerV2 .popMsgV2 .head b{font-size: 24px; font-weight: bold;}
+.loginLayerV2 .popMsgV2 .head img{position:absolute; top:8px; right:0; z-index:0;  }
+.loginLayerV2 .popMsgV2 .body{padding:20px 10px; border-bottom:solid 1px #e2e2e2;}
+.loginLayerV2 .popMsgV2 .body .checkbox_sec{padding:0 0 6px 0px; display: flex; }
+.loginLayerV2 .popMsgV2 .body .checkbox_sec label{font-size: 14px;display: flex; align-items: center; }
+.loginLayerV2 .popMsgV2 .body .checkbox_sec span{display: inline-block; }
+.loginLayerV2 .popMsgV2 .body .input_sec{display: flex; gap: 7px}
+.loginLayerV2 .popMsgV2 .body .input_sec > div:first-child{    width: calc(100% - 100px);}
+/* .loginLayerV2 .popMsgV2 .body .input_sec{position:relative;} */
+.loginLayerV2 .popMsgV2 .body .input_sec label{display:block; margin-bottom:5px;}
+/* .loginLayerV2 .popMsgV2 .body .input_sec span{display:inline-block; width:60px; color:#4c657e; font-size: 14px;} */
+/* .loginLayerV2 .popMsgV2 .body .input_sec span.input{display:inline-block; width:187px; height:28px; border:solid 1px #ccc; border-radius:5px;} */
+/* .loginLayerV2 .popMsgV2 .body .input_sec span.input #pId{border: none;} */
+/* .loginLayerV2 .popMsgV2 .body .input_sec span.input input{width:175px; height:21px; margin:3.5px 0 0 5px; padding:0 !important; border:solid 1px #fff; font-size: 13.5px;} */
+/* .loginLayerV2 .popMsgV2 .body .input_sec span.input input#pId{border-color: #ccc;} */
+.loginLayerV2 .popMsgV2 .body .input_sec span.input input{width: 100%; max-width: 268px; height: 40px;}
+.loginLayerV2 .popMsgV2 .body .input_sec span.input:first-child{margin-bottom: 7px;}
+.loginLayerV2 .popMsgV2 .body .input_sec .btn-member--grd{ width: 100px; height: 87px; } /*position: absolute; top: 0; right: 0;*/
+.loginLayerV2 .popMsgV2 .body .input_sec .input-login{width:100px; height:87px; color:#fff; border:none; background:transparent; border-radius: 5px; cursor: pointer; font-size: 16px;}
+/* .loginLayerV2 .popMsgV2 .body .input_sec .input-login:hover{background:#005cbf;} */
+.loginLayerV2 .popMsgV2 .body .find_sec{padding-top:10px; font-size: 14px; color: #e2e2e2; text-align: center;}
+.loginLayerV2 .popMsgV2 .body .find_sec a{display:inline-block; margin:0 17px; color:#000; font-size: 12px;}
+.loginLayerV2 .popMsgV2 .body .find_sec a:last-child{font-weight: bold;}
+.loginLayerV2 .popMsgV2 .foot{text-align:center;}
+.loginLayerV2 .popMsgV2 .foot p{margin:15px 0; line-height:1.8; font-size: 12px; text-align: left;}
+.loginLayerV2 .popMsgV2 .foot p strong{color:#000; font-size:16px; font-weight: bold;}
+/* .loginLayerV2 .popMsgV2 .foot div{margin:0 -3.5px;} */
+
+.loginLayerV2 .popMsgV2 .sns { display: block; padding: 0px; text-align: center; font-size: 12px; margin: 0 auto; overflow: hidden; }
+.loginLayerV2 .popMsgV2 .sns a { float: left; text-decoration: none; }
+.loginLayerV2 .popMsgV2 .sns a:first-child  { margin-right: 4px; margin-bottom: 4px; }
+.loginLayerV2 .popMsgV2 .sns a:nth-child(2)  { margin-bottom: 4px; }
+.loginLayerV2 .popMsgV2 .login__snsBtn_txt{width: 396px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;}
+.loginLayerV2 .popMsgV2 .login__snsBtn_txt a{width: 49%; max-width: 193px; height: 40px;  border-radius: 5px; display: flex; align-items: center; color: #000; text-decoration: none; font-size: 13px; text-align: left;}
+.loginLayerV2 .popMsgV2 .login__snsBtn_txt a span{font-size: 14px; border-top: 1px solid#e2e2e2; border-right: 1px solid#e2e2e2; border-bottom: 1px solid#e2e2e2; height: 40px; width: 150px; line-height: 38px; padding-left: 15px; border-radius: 0 5px 5px 0;box-sizing: border-box;}
+.loginLayerV2 .popMsgV2 .login__snsBtn_txt p{width: 43px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 5px 0 0 5px;box-sizing: border-box;}
+.loginLayerV2 .popMsgV2 .ico_naver{border: 1px solid #25cc08; background-color: #25cc08;}
+.loginLayerV2 .popMsgV2 .ico_naver img{width: 20px;}
+.loginLayerV2 .popMsgV2 .ico_kakao{border: 1px solid #ffde00 ;background-color: #ffde00;}
+.loginLayerV2 .popMsgV2 .ico_kakao img{width: 25px;}
+.loginLayerV2 .popMsgV2 .ico_fb{border: 1px solid #4267b2 ;background-color: #4267b2;}
+.loginLayerV2 .popMsgV2 .ico_fb img{width: 30px;}
+
+/* 
+상세페이지 sns 로그인 폰트 바꾸면서 불필요해 보여서 주석걸음 _20221213
+.loginLayerV2 .popMsgV2 .head, .loginLayerV2 .popMsgV2 .head b,
+.loginLayerV2 .popMsgV2 .body .checkbox_sec span, .loginLayerV2 .popMsgV2 .body .input_sec span, 
+.loginLayerV2 .popMsgV2 .body .input_sec .input-login, .loginLayerV2 .popMsgV2 .body .find_sec a, 
+.loginLayerV2 .popMsgV2 .foot p strong, .loginLayerV2 .popMsgV2 .foot p, .loginLayerV2 .popMsgV2, .loginLayerV2 .popMsgV2 .body .find_sec, 
+.login__snsBtn_txt a span{font-family: "맑은 고딕", "Malgun Gothic", "돋움", Dotum, Helvetica, AppleGothic, Sans-serif !important;} */
+
+#LoginModal div > a{font-size: 14px;}
+
+/* 콘텐츠 등급 안내결제창 레이어 팝업(popup)_202208 */
+/* .modal202208{display: flex; justify-content: center; align-items: center; width: 100%; height: 100vh; background: rgba(0,0,0,0.5); position: fixed; top: 0; z-index: 9999;} */
+.yes_modal p, .yes_modal a, .yes_modal button, .yes_modal span, .yes_modal div{font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif !important;}
+.yes_modal  {text-align: center; position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); padding: 30px 55px; background: #fff; border-radius: 10px; box-sizing: border-box; }/*letter-spacing: -0.04em;*/
+.yes_modal .pop-title {font-size: 24px; padding-top: 3px; padding-bottom: 25px; font-weight: 500; text-align: center; color: #000; line-height: 1.4;}
+.yes_modal .pop-title img{vertical-align: sub; margin-right: 0.5rem;}
+.yes_modal .pop-con p  { font-size: 16px; color: #666;  line-height: 1.4; } /*letter-spacing: -0.04em;*/
+.yes_modal .ftBlue{color: #0472e3; font-weight: bold;}
+.yes_modal .italic{color: #000; font-weight: bold;}
+.yes_modal .icoPremium{height: 25px; font-size: 14px; line-height: 24px; border-radius: 5px; font-weight: bold; margin-right: 5px; display: inline-block; vertical-align: text-top; margin-top: 2px; box-sizing: border-box; background-repeat: no-repeat; background-position: center center; background-image: url("https://imgs.yesform.com/z_n/imgs/common/auth_premium_trans.png"); color: transparent; padding: 0 4px; }
+.yes_modal .icoCharged{height: 25px; font-size: 14px; line-height: 24px; border-radius: 5px; font-weight: bold; margin-right: 5px; display: inline-block; vertical-align: text-top; margin-top: 2px; box-sizing: border-box; background-repeat: no-repeat; background-position: center center; background-image: url("https://imgs.yesform.com/z_n/imgs/common/auth_charge_trans.png"); color: transparent; padding: 0 16px; }
+/* .yes_modal .icoPremium{padding: 0 15px; height: 25px; font-size: 14px; line-height: 24px; border: 1px solid #b2b2b2; border-radius: 5px; color: #d01e59; font-weight: bold; margin-right: 5px; display: inline-block; vertical-align: text-top; margin-top: 2px; box-sizing: border-box;} */
+/* .yes_modal .icoCharged{padding: 0 20px; height: 25px; font-size: 14px; line-height: 24px; border: 1px solid #b2b2b2; border-radius: 5px; color: #05b113; font-weight: bold; margin-right: 5px; display: inline-block; vertical-align: text-top; margin-top: 2px; box-sizing: border-box;} */
+.yes_modal .btn-area  { margin: 30px 0 10px;}
+.yes_modal button  {width: 220px; line-height: 48px; border: 1px solid #000; color: #fff;background-color: #0472e3; margin: 0 5px; border-radius: 5px; font-size: 16px; border: 0; outline: 0; cursor: pointer; box-sizing: border-box; font-weight: bold; }
+.yes_modal button:hover  {background-color: #005cbf;}
+.yes_modal button.rt_close_btn2 { position: absolute; top: 0px; right: -60px; width: 42px; height: 42px; margin: 0; padding: 0; background-color: transparent; border: 0;}
+.yes_modal .pop-line { font-size: 16px; font-weight: 800; border-top: 1px solid #afafaf; border-bottom: 1px solid #afafaf; display: inline-block; padding: 13px 28px; margin-top: 34px; }
+.yes_modal .pop-line span.bd{    margin: 0 8px; width: 1px; height: 12px; display: inline-block; background-color: #c4c4c4; }
+
+
+.yes_modal.notice_pop{padding: 40px 70px;}
+.yes_modal.notice_pop .pop-title{font-weight: 800; line-height: 1.2; padding: 0 0 24px;}
+.yes_modal.notice_pop .pop-con { font-size: 14px; line-height: 160%;}
+.yes_modal.notice_pop .btn-area{margin: 28px 0 5px;}
+.yes_modal.notice_pop .btn-area button {width: auto; padding: 25px 49px; line-height: 0; }
+.yes_modal.notice_pop .btn_close {position: absolute; bottom: -37px; left: 50%; transform: translate(-50%, -50%); color: #fff; font-size: 14px; } /*letter-spacing: .1px;*/
+
+
+/* 로그인 팝업 - 202312 */
+.yes_modal.v2{padding: 50px 50px 0;}
+.yes_modal.v2 .pop-title{font-weight: bold; padding-top: 0; padding-bottom: 26px; font-size: 20px;}
+.yes_modal.v2 .pop-con p{font-size: 14px; line-height: 24px;}
+.yes_modal.v2 .icoPremium{background-image: none; color: #d01e59; font-size: 20px; padding: 0; vertical-align: unset; }
+.yes_modal.v2 .icoCharged{background-image: none; color: #05b113; font-size: 20px; padding: 0; vertical-align: unset; }
+.yes_modal.v2 .ftBlue,
+.yes_modal.v2 .italic{color: unset;}
+.yes_modal.v2 .btn-area{margin: 26px 0 50px;}
+.yes_modal.v2 button{max-width: 200px; line-height: 50px; margin: 0;}
+.yes_modal.v2 button.cancel{color: #929292; background: #F3F3F3; display: none;}
+@media all and (max-width: 768px) {
+    .yes_modal.v2{padding: 50px 0px 0; width: max-content;}
+    .yes_modal.v2 .pop-con{padding: 0 50px;}
+    .yes_modal.v2 .btn-area{margin: 26px 0 0; border-radius: 0 0 10px 10px; overflow: hidden;}
+    .yes_modal.v2 button{border-radius: 0;}
+    .yes_modal.v2 button.cancel{display: inline-block;}
+    .yes_modal.v2 button.rt_close_btn2{display: none;}
+}

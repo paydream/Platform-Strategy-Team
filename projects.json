@@ -2,6 +2,51 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261214-170829-261214",
+      "title": "[예스폼] 마이페이지 - 정기결제",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.14",
+      "updated": "2026.12.15",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261214-170829-261214",
+          "label": "v1",
+          "title": "[예스폼] 마이페이지 - 정기결제",
+          "desc": "",
+          "created": "2026.12.14",
+          "folder": "archive/20261214-170829-261214",
+          "preview": "archive/20261214-170829-261214/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261214-170829-261214/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261215-135621-261215",
+          "label": "v2",
+          "title": "[예스폼] 마이페이지 - 정기결제",
+          "desc": "",
+          "created": "2026.12.15",
+          "folder": "archive/20261215-135621-261215",
+          "preview": "archive/20261215-135621-261215/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261215-135621-261215/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261214-111150-261214",
       "title": "[예스폼] 마이페이지 - 해지모달 디자인",
       "team": "design",
@@ -90,35 +135,6 @@
             {
               "label": "시안 01",
               "href": "archive/20261215-095342-261215/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261214-170829-261214",
-      "title": "[예스폼] 마이페이지 - 정기결제",
-      "team": "design",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.14",
-      "updated": "2026.12.14",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261214-170829-261214",
-          "label": "v1",
-          "title": "[예스폼] 마이페이지 - 정기결제",
-          "desc": "",
-          "created": "2026.12.14",
-          "folder": "archive/20261214-170829-261214",
-          "preview": "archive/20261214-170829-261214/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261214-170829-261214/index.html"
             }
           ]
         }
