@@ -237,6 +237,14 @@
   .nr-thumb-text{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:86px;height:38px;padding:3px 6px;border:1px solid var(--nr-border);border-radius:5px;background:#f6f8fc;color:#333d4b;font-size:11px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all}
   @media(max-width:640px){.nr-thumb-text{width:53px;height:32px;font-size:9.5px;padding:2px 3px}}
   .nr-head-thumbs{display:flex;gap:6px;align-items:center}
+  .nr-hb-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+  .nr-hb{padding:9px 11px;background:#f6f8fc;border:1px solid var(--nr-border);border-radius:8px;font-size:13px}
+  .nr-hb-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}.nr-hb-top strong{font-size:14px}
+  .nr-hb dl{margin:0}.nr-hb-row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-top:1px dashed #e1e6ef}.nr-hb-row:first-child{border-top:0}
+  .nr-hb-row dt{color:var(--sub);font-size:12px;white-space:nowrap}.nr-hb-row dd{margin:0;text-align:right;font-size:12px;color:#3a4660}
+  .nr-hb-row.is-pay dt{color:#3a4660;font-weight:600}.nr-hb-row.is-pay dd{font-size:15px}.nr-hb-row.is-pay b{color:var(--nr-blue)}
+  .nr-hb-na{color:#9aa4b5;font-size:12px}.nr-hb-note{margin:0 0 10px}
+  @media(max-width:640px){.nr-hb-two{grid-template-columns:1fr}}
   .nr-head-split{margin-top:2px;color:var(--sub);font-size:12px}
   .nr-head-split span{margin:0 4px;color:#c4cad3}
   .nr-btn-ref{margin-top:10px;background:#f7f8fa;border-radius:6px;padding:8px 10px}
@@ -915,20 +923,21 @@ function dashNotice(n, it) {
   if (!n) return meta + '<div class="empty">공지 데이터를 불러오지 못했습니다.</div>';
   const k = ntBtn(n), sources = nrSources(n);
   const hi = sources ? sources.get('main_header') || {u: 0, c: 0} : null, ht = sources ? sources.get('header_text') || {u: 0, c: 0} : null;
-  const h = hi ? {u: hi.u + ht.u, c: hi.c + ht.c} : null;
-  const headerRate = h && k.view.u ? ` · 전체 공지 조회자 대비 ${pct(h.u,k.view.u)}` : '';
-  const headerSplit = h ? `<div class="nr-head-split">이미지 배너 ${fmt(hi.u)}명 · ${fmt(hi.c)}회 <span aria-hidden="true">|</span> 텍스트 배너 ${fmt(ht.u)}명 · ${fmt(ht.c)}회 <small>(12/12 18:40부터)</small></div>` : '';
+  // 2026-12-15 사용자 지시: 헤더 배너(이미지)와 텍스트 배너를 묶지 않고 각각 결제까지 따로 관리
   const ad = nrAdmin(n);
-  const headerAdm = ad?.text ? `<div class="nr-head-capture">텍스트 배너 (관리자) 클릭 <b>${fmt(ad.text.clicks)}회</b> · 결제 <b>${fmt(ad.text.pays)}건 · ${fmt(ad.text.amount)}원</b></div>` : '';
-  const headSummary = `<div class="nr-compact-head"><div class="nr-head-thumbs">${nrThumb(NT_HEADER_CREATIVE,'nr-thumb-header')}${nrThumb(NT_HEADER_TEXT)}</div><div><strong>헤더 배너 (이미지·텍스트)</strong>${headerAdm}<div class="nr-head-split">공지 도달 (GA4) ${h ? `${fmt(h.u)}명 · ${fmt(h.c)}회${headerRate}` : '미집계'}</div>${headerSplit}</div></div>`;
+  const reach = (o, extra = '') => o ? `${fmt(o.u)}명 · ${fmt(o.c)}회${k.view.u ? ` · 공지 조회자 대비 ${pct(o.u,k.view.u)}` : ''}${extra}` : '미집계';
+  const hRow = (l, v, cls = '') => `<div class="nr-hb-row${cls}"><dt>${l}</dt><dd>${v}</dd></div>`;
+  const hdCard = `<section class="nr-hb"><div class="nr-hb-top">${nrThumb(NT_HEADER_CREATIVE,'nr-thumb-header')}<strong>헤더 배너</strong></div><dl>${hRow('결제', '<span class="nr-hb-na">집계 없음</span>', ' is-pay')}${hRow('클릭', '<span class="nr-hb-na">관리자 통계 없음</span>')}${hRow('공지 도달 (GA4)', reach(hi))}</dl></section>`;
+  const txCard = `<section class="nr-hb"><div class="nr-hb-top">${nrThumb(NT_HEADER_TEXT)}<strong>텍스트 배너</strong></div><dl>${hRow('결제 (관리자)', ad?.text ? `<b>${fmt(ad.text.pays)}건</b> · ${fmt(ad.text.amount)}원` : '<span class="nr-hb-na">관리자 미확인</span>', ' is-pay')}${hRow('클릭 (관리자)', ad?.text ? `${fmt(ad.text.clicks)}회` : '<span class="nr-hb-na">관리자 미확인</span>')}${hRow('공지 도달 (GA4)', reach(ht, ' <small>(12/12 18:40부터)</small>'))}</dl></section>`;
+  const headSummary = `<div class="nr-hb-two">${hdCard}${txCard}</div><p class="nr-note nr-hb-note">헤더 배너는 관리자 클릭·결제 통계가 없고, GA4는 공지 유입 위치별로 결제를 나누지 않아 결제를 따로 셀 수 없습니다. 텍스트 배너 결제는 관리자 기준(배너 클릭 후 결제, 누적)이며 아래 공지 본문 버튼 결제와 경로가 다를 수 있습니다.</p>`;
   const notice = headSummary + `<dl class="nr-grid">${nrStat('전체 공지 조회', k.view, `${fmt(k.view.c)}회 조회`)}${nrStat('본문 결제 버튼 클릭', k.click, `공지 조회 대비 ${pct(k.click.u,k.view.u)}`)}${nrStat('결제 화면 진입', k.settle, `공지 조회 대비 ${pct(k.settle.u,k.view.u)}`)}${nrStat('결제 완료', k.buy, `${fmt(k.buy.c)}건 · 공지 조회 대비 ${pct(k.buy.u,k.view.u)}`, true)}</dl>${nrProducts(k.prods,k.buy)}<p class="nr-note">공지 도달은 배너 클릭 수가 아닙니다. 전체 공지 지표에는 기타 유입도 포함되며, 결제는 본문 버튼 클릭 후 같은 세션 기준입니다.</p>`;
   const b = n.banner && !n.banner.error && Array.isArray(n.banner.events) && Array.isArray(n.banner.steps) ? n.banner : null;
-  const bNote = b ? '공지로 이동하는 헤더 배너(이미지·텍스트)는 01에서 집계합니다.' : '배너 전환 데이터를 불러오지 못했습니다. 확인된 운영 소재만 표시합니다.';
+  const bNote = b ? '공지로 이동하는 헤더 배너와 텍스트 배너는 01에서 각각 집계합니다.' : '배너 전환 데이터를 불러오지 못했습니다. 확인된 운영 소재만 표시합니다.';
   const names = new Map(NOTICE_SRC.map(([code,name]) => [code,name]));
   names.set('footer_notice', '푸터 공지 목록'); names.set('header_text', '헤더 텍스트 배너');
   const otherRows = [...(sources || [])].filter(([code]) => code !== 'main_header' && code !== 'header_text').sort((a,b) => b[1].u-a[1].u || b[1].c-a[1].c).map(([code, o]) => `<div class="notice-row"><dt>${esc(names.get(code) || (code.startsWith('utm_') ? '캠페인 ' + code.slice(4) : code))}</dt><dd>${fmt(o.u)}명 · ${fmt(o.c)}회</dd></div>`).join('');
   const extra = `<details class="nr-more"><summary>상세 지표 · 기타 공지 유입, 회원 등급, 버튼별 클릭</summary><section class="notice-detail nr-sources"><h2>기타 공지 유입</h2>${otherRows ? '<dl>' + otherRows + '</dl>' : '<p class="nod">집계된 기타 유입이 없습니다.</p>'}<p class="nr-note">헤더 이미지 배너 구분은 12/11 16:35(메인)부터, 메인 외 화면·헤더 텍스트 배너·푸터 공지 목록 구분은 12/12 18:40(GTM v58)부터입니다. 이전 클릭은 메인 기타·이전 페이지 기준 경로에 포함됩니다.</p></section>${noticeDetails(n)}<p class="nr-note">직행 배너 이벤트는 12/11 20:45부터, 동일 세션 추적은 두 경로 모두 12/11 21:44부터 적용됐습니다.</p></details>`;
-  return `<div class="notice-report">${meta}${nrSection('00','전체 활성 사용자 대비 노출',['예스폼 전체 활성 사용자','멤버십 안내 상단 배너 노출','개편 공지 조회'],nrReach(n))}${nrSection('01','공지 경유 결제 전환',['헤더 배너·기타 유입','개편 공지','본문 버튼','결제'],notice)}${nrSection('02','배너 경유 결제 전환',['이용요금·결제 직행 배너','결제'],nrBannerCards(b, ad) + `<p class="nr-note">${bNote}${ad ? ' 클릭·결제는 예스폼 관리자 배너·모달 통계 기준(12/11 등록 이후 횟수·건수)입니다. 결제 상품과 GA4 참고는 12/11 20:45 이후 GA4 사람 수 기준이라 관리자 값과 다를 수 있습니다.' : ' 관리자 통계를 읽지 못해 GA4 값으로 표시합니다.'}</p>`)}${extra}<dialog class="nr-dialog" aria-labelledby="nr-img-title"><figure><figcaption><span id="nr-img-title"></span><form method="dialog"><button class="btn">닫기</button></form></figcaption><img alt=""></figure></dialog></div>`;
+  return `<div class="notice-report">${meta}${nrSection('00','전체 활성 사용자 대비 노출',['예스폼 전체 활성 사용자','멤버십 안내 상단 배너 노출','개편 공지 조회'],nrReach(n))}${nrSection('01','공지 경유 결제 전환',['헤더 배너·텍스트 배너·기타 유입','개편 공지','본문 버튼','결제'],notice)}${nrSection('02','배너 경유 결제 전환',['이용요금·결제 직행 배너','결제'],nrBannerCards(b, ad) + `<p class="nr-note">${bNote}${ad ? ' 클릭·결제는 예스폼 관리자 배너·모달 통계 기준(12/11 등록 이후 횟수·건수)입니다. 결제 상품과 GA4 참고는 12/11 20:45 이후 GA4 사람 수 기준이라 관리자 값과 다를 수 있습니다.' : ' 관리자 통계를 읽지 못해 GA4 값으로 표시합니다.'}</p>`)}${extra}<dialog class="nr-dialog" aria-labelledby="nr-img-title"><figure><figcaption><span id="nr-img-title"></span><form method="dialog"><button class="btn">닫기</button></form></figcaption><img alt=""></figure></dialog></div>`;
 }
 document.addEventListener('click', e => {
   const button = e.target.closest?.('[data-nr-zoom]');
