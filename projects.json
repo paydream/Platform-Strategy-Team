@@ -31,6 +31,22 @@
               "href": "archive/20261215-095006-261215/sian03/index.html"
             }
           ]
+        },
+        {
+          "id": "20261215-095342-261215",
+          "label": "v2",
+          "title": "[예스폼] 이용요금 - 결제완료페이지",
+          "desc": "",
+          "created": "2026.12.15",
+          "folder": "archive/20261215-095342-261215",
+          "preview": "archive/20261215-095342-261215/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261215-095342-261215/index.html"
+            }
+          ]
         }
       ]
     },
