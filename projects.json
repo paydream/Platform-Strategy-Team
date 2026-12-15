@@ -71,7 +71,10 @@
       "created": "2026.12.14",
       "updated": "2026.12.15",
       "hidden": false,
-      "final": null,
+      "final": {
+        "version": "20261215-135621-261215",
+        "href": "archive/20261215-135621-261215/index.html"
+      },
       "versions": [
         {
           "id": "20261214-170829-261214",
