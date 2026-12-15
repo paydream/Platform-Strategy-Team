@@ -2,6 +2,39 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261215-095006-261215",
+      "title": "[예스폼] 이용요금 - 결제완료페이지",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.15",
+      "updated": "2026.12.15",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261215-095006-261215",
+          "label": "v1",
+          "title": "[예스폼] 이용요금 - 결제완료페이지",
+          "desc": "",
+          "created": "2026.12.15",
+          "folder": "archive/20261215-095006-261215",
+          "preview": "archive/20261215-095006-261215/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "sian01",
+              "href": "archive/20261215-095006-261215/sian01/index.html"
+            },
+            {
+              "label": "sian03",
+              "href": "archive/20261215-095006-261215/sian03/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261214-170829-261214",
       "title": "[예스폼] 마이페이지 - 정기결제",
       "team": "design",

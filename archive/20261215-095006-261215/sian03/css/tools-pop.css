@@ -1,0 +1,100 @@
+/* 업무 활용 — 작은 카드 + 마우스 오버 팝업 (12-14 시안01 → 시안02 로 옮김) */
+/* 업무 도구 카드 172 × 133 · 사이 10 · 흰색 · 테두리 #F3F3F3 · 둥글기 10 · 여백 20/16 */
+.tools{display:flex;gap:10px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:12px;width:172px;height:133px;padding:20px 16px;background:#fff;border:1px solid #EAEAEA;border-radius:10px}   /* 12-07 요청: 테두리 #F3F3F3 → #EAEAEA (흰 바탕에서 카드 경계가 보이게) */
+.tool__ic{flex:none;display:flex;align-items:center;justify-content:center;width:35px;height:35px}   /* 워크툴 32 를 35 칸에 — 다섯 카드 이름 줄 높이 맞춤 (12-07 요청) */
+.tool__sign{position:relative;flex:none;width:35px;height:35px}
+.tool__sign img{position:absolute;left:1px;top:2px;width:33px;height:33px}
+.tool__txt{display:flex;flex-direction:column;align-items:center;white-space:nowrap}
+.tool__txt strong{font-size:16px;line-height:26px;font-weight:600;color:#000}
+.tool__txt span{font-size:13px;line-height:18px;font-weight:500;color:#929292}
+.tool__txt strong{font-size:14px;line-height:20px}   /* 12-14 요청: 도구 이름 16 → 14 */
+
+/* ==========================================================================
+   12-14 도구 카드 마우스 오버 팝업 (젠스파크 방식)
+   · 카드 위 10 · 너비 240 · 흰색 · 테두리 #EAEAEA · 둥글기 12 · 그림자 · 위 미리보기 140 + 아래 설명
+   · 0.15초 뒤 살짝 떠오름 (빠르게 지나갈 때 깜빡임 방지) · 마지막 카드는 오른쪽 끝 맞춤
+   ========================================================================== */
+.tools > li{position:relative}
+.pop{display:none}
+@media (hover:hover){
+  .pop{display:block;position:absolute;z-index:20;bottom:calc(100% + 10px);left:50%;width:240px;padding:8px;background:#fff;border:1px solid #EAEAEA;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.12);
+    opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;pointer-events:none}
+  .pop--end{left:auto;right:0;transform:translateY(6px)}
+  .tools > li:hover .pop,.tools > li:focus-within .pop{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:.15s,.15s,0s}
+  .tools > li:hover .pop--end,.tools > li:focus-within .pop--end{transform:none}
+  .tool{transition:border-color .15s}
+  .tools > li:hover .tool{border-color:#0472E3}
+}
+.pop__t{margin:0;padding:10px 6px 4px;font-size:13px;line-height:19px;font-weight:500;color:#383B3E;word-break:keep-all}
+
+/* 미리보기 공통 — 140 · 연회색 면 #F3F5F8 · 둥글기 8 */
+.pv{position:relative;height:140px;overflow:hidden;border-radius:8px;background:#F3F5F8;font-size:8px;line-height:1.3;color:#383B3E}
+.pv-win{position:absolute;left:14px;right:14px;top:14px;bottom:-6px;background:#fff;border-radius:6px 6px 0 0;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow:hidden}
+.pv-bar{display:flex;align-items:center;gap:3px;height:18px;padding:0 8px;font-size:8px;font-weight:600;color:#fff}
+.pv-bar--g{background:#107C41}
+.pv-bar--d{background:#383B3E}
+.pv-bar--d i{width:5px;height:5px;border-radius:50%;background:#ED1C24}
+.pv-bar--d i:nth-child(2){background:#FBB03B}.pv-bar--d i:nth-child(3){background:#3FB74F}
+.pv-bar--d span{margin-left:6px}
+.pv-ln{display:block;height:3px;margin:5px 0 0;background:#E3E6EC;border-radius:2px}
+
+/* 엑셀 — 표 + 막대 */
+.pv-xls{display:flex;gap:8px;padding:8px}
+.pv-xls table{flex:1;border-collapse:collapse;font-size:7px}
+.pv-xls th,.pv-xls td{padding:3px 4px;border-bottom:1px solid #EEF0F3;text-align:right;white-space:nowrap}
+.pv-xls th{background:#E8F3EC;color:#107C41;font-weight:700}
+.pv-xls th:first-child,.pv-xls td:first-child{text-align:left}
+.pv-chart{flex:none;display:flex;align-items:flex-end;gap:3px;width:44px;height:62px;padding:0 2px;border-bottom:1px solid #D9D9D9}
+.pv-chart i{flex:1;background:#21A366;border-radius:2px 2px 0 0}
+.pv-chart i:nth-child(odd){background:#9BD3B3}
+
+/* PPT — 슬라이드 3장 부채꼴 */
+.pv-sl{position:absolute;top:28px;width:120px;height:72px;padding:8px;background:#fff;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.pv-sl b{display:block;font-size:8px;font-weight:700;color:#C43E1C}
+.pv-sl--l{left:12px;transform:rotate(-9deg)}
+.pv-sl--r{right:12px;transform:rotate(9deg)}
+.pv-sl--c{left:50%;top:32px;width:132px;height:78px;margin-left:-66px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(135deg,#D24726,#F08A5D);color:#fff}
+.pv-sl--c b{font-size:11px;color:#fff}
+.pv-sl--c span{font-size:7px;opacity:.85}
+
+/* 워크툴 — 브라우저 창 미니 대시보드 */
+.pv-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px 8px 4px}
+.pv-kpi div{padding:5px;border:1px solid #EEF0F3;border-radius:4px}
+.pv-kpi small{display:block;font-size:6px;color:#929292}
+.pv-kpi strong{font-size:9px;font-weight:700;color:#000}
+.pv-line{display:block;width:calc(100% - 16px);height:36px;margin:2px 8px 0}
+
+/* 계약서 · 예스폼싸인 — 종이 */
+.pv-paper{position:absolute;left:50%;top:14px;bottom:-8px;width:120px;margin-left:-60px;padding:12px 12px 0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.pv-ttl{display:block;margin-bottom:4px;text-align:center;font-size:9px;font-weight:700;color:#000}
+.pv-sign{display:flex;justify-content:space-between;margin-top:10px;font-size:6px;color:#666}
+.pv-done{display:flex;align-items:center;justify-content:center;gap:3px;margin-top:10px;padding:4px 0;border:1px dashed #0472E3;border-radius:3px;font-size:8px;font-weight:700;color:#0472E3}
+.pv-done i{font-style:normal}
+.pv-stamp{position:absolute;right:46px;bottom:18px;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:2px solid #DA034A;border-radius:50%;font-style:normal;font-size:6px;line-height:1.1;font-weight:700;color:#DA034A;text-align:center;transform:rotate(-12deg);background:rgba(255,255,255,.6)}
+.pv-tag{position:absolute;z-index:2;left:8px;top:8px;height:18px;padding:0 7px;border-radius:4px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);font-style:normal;font-size:9px;line-height:18px;font-weight:600;color:#0472E3}
+@media (hover:hover){
+  .pop--start{left:0;transform:translateY(6px)}
+  .tools > li:hover .pop--start,.tools > li:focus-within .pop--start{transform:none}
+}
+.pv-stamp{right:30px;bottom:8px}
+/* 12-14 도구 카드 호버: 테두리 파랑 대신 바탕을 hover 변수로 (칩 부품 hover 와 같은 #F2F2F5) */
+:root{--hover:#F6F7F8}   /* 12-14 요청 */
+.tool{transition:background-color .15s}
+@media (hover:hover){
+  .tools > li:hover .tool{border-color:#EAEAEA;background:var(--hover)}
+}
+
+/* 시안02 폭 1260 에 맞춤 — 카드 5장이 한 줄을 나눠 씀 (사이 16) */
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.tool{width:auto;text-decoration:none;color:inherit}
+.tools{gap:10px}
+/* 12-14 예스폼싸인 도장 = 받은 이미지 */
+.pv-stamp--img{width:36px;height:36px;border:0;border-radius:50%;background:none;padding:0;transform:rotate(-10deg);opacity:.92}
+.pv-stamp--img{width:38px;height:38px;padding:4px;background:#fff;border:1px solid #EAEAEA;border-radius:10px;box-shadow:0 3px 8px rgba(0,0,0,.08);transform:none;opacity:1;box-sizing:border-box}
+/* 12-14 업무 활용 카드 글자 위계: 이름 15 굵게 · 설명 12 연회색 */
+.tool__txt strong{font-size:15px;line-height:22px;font-weight:700;color:#000}
+.tool__txt span{font-size:12px;line-height:17px;font-weight:500;color:#A0A6AC}
+/* 12-14 한 장 시트: 업무 활용 상자 없앰 (이 파일이 style.css 뒤에 와서 여기서 덮음) */
+.d3 .tool{border-color:transparent;background:transparent;border-radius:12px}
+@media (hover:hover){ .d3 .tools > li:hover .tool{border-color:transparent;background:#F6F7F8} }
