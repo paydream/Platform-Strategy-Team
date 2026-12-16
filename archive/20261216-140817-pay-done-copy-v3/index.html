@@ -1,0 +1,677 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>결제 완료 기획 비교</title>
+<!-- 기획 결제 완료 (프리미엄 월) ↔ 시안01 (Figma 6493:11370) — 원본: 01_예스폼/기획/결제완료 -->
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><script>window.__search="";window.__nav=function(u){parent.postMessage({__yfnav:String(u)},"*")};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(/^(index|checkout)\.html/.test(h)){e.preventDefault();__nav(h)}},true);var J=function J(v){ var s = JSON.stringify(v).replace(/</g, '\\' + 'u003c'); return s.split(String.fromCharCode(8232)).join('\\' + 'u2028').split(String.fromCharCode(8233)).join('\\' + 'u2029'); };var shim=function shim(q, sub){
+  var s = 'window.__search=' + J(q) + ';'
+    + 'window.__nav=function(u){parent.postMessage({__yfnav:String(u)},"*")};'
+    + 'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href");if(/^(index|checkout)\\.html/.test(h)){e.preventDefault();__nav(h)}},true);';
+  if (sub) s += 'var J=' + J.toString() + ';var shim=' + shim.toString() + ';var inject=' + inject.toString() + ';var __SUB=' + J(sub) + ';'
+    + 'window.__setSrc=function(el,u){u=String(u);var i=u.indexOf("?");var n=i<0?u:u.slice(0,i);var e=__SUB[n];if(e==null)return;var q=i<0?"":u.slice(i);el.srcdoc=typeof e==="string"?inject(e,q,null):inject(e.h,q,e.s)};';
+  return '<script>' + s + '<\/script>';
+};var inject=function inject(html, q, sub){
+  var tag = shim(q, sub);
+  var m = /<head[^>]*>/i.exec(html) || /<html[^>]*>/i.exec(html) || /<!doctype[^>]*>/i.exec(html);
+  return m ? html.slice(0, m.index + m[0].length) + tag + html.slice(m.index + m[0].length) : tag + html;
+};var __SUB={"a.html":"\u003c!doctype html>\n\u003chtml lang=\"ko\">\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>멤버십 결제\u003c/title>\n\u003cmeta name=\"claude:viewport-fit-sides\" content=\"cover\">\n\u003clink rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap\">\n\u003cstyle>\n/* Layout: 헤더 → 좌측(요금제 → 결제수단 → 결제 전 확인 → 동의) + 우측 고정 결제 요약 → 약정 안내 모달 → 완료 */\n:root{\n  --bg:#f5f6f8; --surface:#ffffff; --sub:#f5f6f8; --fg:#191c22; --muted:#5d6472; --faint:#9aa1ad; --line:#e3e6ec;\n  --accent:#1f6fe5; --accent-soft:#e9f1ff; --accent-fg:#ffffff; --pink:#e5336f;\n  --save:#12804a; --save-soft:#e3f5ea; --warn:#b4561a; --warn-soft:#fdf0e6; --scrim:rgba(15,18,26,.5);\n  --font:\"Noto Sans KR\",\"Apple SD Gothic Neo\",\"Malgun Gothic\",system-ui,sans-serif;\n}\n@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]){\n  --bg:#12141a; --surface:#1b1e26; --sub:#20242d; --fg:#eef0f4; --muted:#a2a9b6; --faint:#6b7280; --line:#2c303b;\n  --accent:#6f9dff; --accent-soft:#232c45; --accent-fg:#0d1020; --pink:#ff7fa6;\n  --save:#5fd393; --save-soft:#173325; --warn:#f0a56d; --warn-soft:#3a2617; --scrim:rgba(0,0,0,.6); color-scheme:dark}}\n:root[data-theme=\"dark\"]{\n  --bg:#12141a; --surface:#1b1e26; --sub:#20242d; --fg:#eef0f4; --muted:#a2a9b6; --faint:#6b7280; --line:#2c303b;\n  --accent:#6f9dff; --accent-soft:#232c45; --accent-fg:#0d1020; --pink:#ff7fa6;\n  --save:#5fd393; --save-soft:#173325; --warn:#f0a56d; --warn-soft:#3a2617; --scrim:rgba(0,0,0,.6); color-scheme:dark}\n\n*{box-sizing:border-box}\n[hidden]{display:none !important} /* .sub-row 등 display 지정 요소도 숨김 처리 */\nbody{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6;\n  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}\nh1,h2,h3{text-wrap:balance;margin:0;line-height:1.35}\nbutton{font:inherit;cursor:pointer}\nbutton:focus-visible,a:focus-visible,input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}\n.num{font-variant-numeric:tabular-nums}\n\n/* 헤더 */\n.site-head{background:var(--surface);border-bottom:1px solid var(--line);\n  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));\n  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}\n.site-head-in{max-width:1080px;margin:0 auto;padding-block:16px;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}\n.brand{display:flex;align-items:center;gap:16px}\n.logo-img{height:44px;width:auto;display:block;border-radius:4px}\n.brand-sub{font-size:20px;font-weight:700}\n.acct-row{font-size:15px}\n.acct-row em{font-style:normal;color:var(--accent);font-weight:500}\n\n.wrap{max-width:1080px;margin:0 auto;padding-block:40px 112px}\n.demo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;background:var(--surface);margin-bottom:32px}\n.demo b{color:var(--fg)}\n.demo-top{max-width:1080px;margin:12px auto}\n.demo label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--fg);font-weight:500}\n.page-title{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-bottom:28px}\n.pband{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-8px 0 24px;background:#14224d;color:#fff;border-radius:12px;padding:14px 20px}\n.pband span{font-size:12px;font-weight:800;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px}\n.vatnote{display:block;font-size:12px;font-weight:500;color:var(--muted);text-align:right}/* 좌: 요금제 → 결제 정보 → 결제수단 → 결제 전 확인 / 우(고정): 결제 금액 → 동의 → 결제 버튼 */\n.layout{display:grid;grid-template-columns:minmax(0,1fr) 416px;gap:24px;align-items:start}\n@media (max-width:900px){.layout{grid-template-columns:1fr}.summary{position:static}}\n/* 모바일: 결제하기 버튼이 화면 아래에 떠 있다가, 원래 버튼이 보이면 사라짐 */\n.float-pay{display:none}\n@media (max-width:900px){\n  .float-pay{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);\n    padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transition:transform .2s,opacity .2s}\n  .float-pay[data-hide=\"true\"]{transform:translateY(100%);opacity:0;pointer-events:none}\n  .float-pay .pay-btn{margin-top:0}\n}\n\n.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}\n.col{display:flex;flex-direction:column;gap:16px}\n.box h2{font-size:17px;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:16px}\n.box h2 .n{width:24px;height:24px;border-radius:50%;background:var(--fg);color:var(--bg);font-size:12px;display:grid;place-items:center;flex:none}\n\n/* 선택한 요금제 (고정) */\n.chosen{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:16px 18px}\n.chosen .t{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px}\n.chosen .d{font-size:13px;color:var(--muted)}\n.chosen .ptag{font-size:11px;font-weight:700;color:var(--accent);background:var(--surface);border-radius:999px;padding:2px 8px}\n.change{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}\n.fixed{font-size:15px;font-weight:700}\n.fixed .d{font-weight:500;font-size:13px;color:var(--muted);margin-left:6px}\n.demo select{font:inherit;font-size:13px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}\n/* 요금제 선택 */\n.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}\n.opt{position:relative;display:block;cursor:pointer}\n.opt input{position:absolute;opacity:0;pointer-events:none}\n.opt>span{display:flex;flex-direction:column;gap:2px;height:100%;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}\n.opt input:checked+span{border-color:var(--accent);background:var(--accent-soft)}\n.opt input:disabled+span{opacity:.45;cursor:not-allowed}\n.opt .t{font-weight:800;font-size:16px}\n.opt .d{font-size:13px;color:var(--muted)}\n.opt .tag{position:absolute;top:-9px;right:12px;font-size:11px;font-weight:800;background:var(--accent);color:var(--accent-fg);border-radius:999px;padding:1px 8px}\n.sub-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}\n.sub-row .lab{font-size:14px;font-weight:700;min-width:64px}\n.cycle{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-width:260px}\n.cycle .opt>span{flex-direction:row;justify-content:space-between;align-items:center;padding:12px 14px}\n.save{font-size:12px;font-weight:700;color:var(--save);background:var(--save-soft);padding:1px 8px;border-radius:999px}\n.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}\n.stepper button{width:38px;height:38px;border:0;background:var(--sub);color:var(--fg);font-size:18px}\n.stepper output{min-width:56px;text-align:center;font-weight:700}\n.hint{font-size:13px;color:var(--muted)}\n@media (max-width:560px){.plans{grid-template-columns:1fr}}\n\n/* 결제수단 */\n.pays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}\n.pays .opt>span{align-items:center;justify-content:center;text-align:center;padding:14px 8px;min-height:66px}\n.pays .t{font-size:14px;font-weight:700}\n.pays .d{font-size:11px;color:var(--warn)}\n@media (max-width:560px){.pays{grid-template-columns:1fr 1fr}}\n\n/* 결제 전 확인 */\n.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}\n.check li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:14px;line-height:1.5}\n.check li svg{margin-top:2px;color:var(--accent)}\n.check b{font-weight:inherit}\n\n/* 동의 */\n.agree{display:flex;flex-direction:column;gap:10px}\n.agree label{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}\n.agree label.all{font-weight:800;font-size:15px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:2px}\n.agree input{width:18px;height:18px;accent-color:var(--accent);flex:none;margin:0}\n.agree .req{color:var(--accent);font-weight:700}\n.agree a{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}\n/* 동의: 대표 1줄 + 세부 항목 (시안 3과 같은 구조) */\n.sum-agree{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:12px;gap:0}\n.sum-agree label.all{font-size:14px;font-weight:700;padding-bottom:0;border-bottom:0;margin:0;align-items:flex-start}\n.sum-agree label.all input{width:18px;height:18px;margin-top:2px}\n.sum-agree .c-sub{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:10px 0 0;border-top:1px solid var(--line)}\n.sum-agree .c-sub label{font-size:12px;color:var(--muted);gap:10px}\n.sum-agree .c-sub input{margin-left:1.5px}\n.sum-agree .c-sub label>span{white-space:nowrap}\n@media (max-width:480px){.sum-agree .c-sub label>span{white-space:normal}}\n.sum-agree .c-sub input{width:15px;height:15px}\n.sum-agree .c-sub a{font-size:12px;text-decoration:underline;text-underline-offset:3px}\n/* 12개월 약정 안내 */\n.pledge{font-size:13px;line-height:1.6}\n.pledge ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}\n.pledge li{display:flex;gap:6px}\n.pledge li::before{content:\"*\";flex:none}\n.pledge-link{margin-top:8px;border:0;background:none;padding:0;font-size:13px;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:4px}\n/* 접히는 확인 사항 */\n.fold summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer}\n.fold summary::-webkit-details-marker{display:none}\n.fold summary h2{margin:0}\n.fold summary .chev{color:var(--muted);transition:transform .2s}\n.fold[open] summary .chev{transform:rotate(180deg)}\n.fold[open] summary{margin-bottom:16px}\n.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}\n\n/* 요약 */\n.summary{position:sticky;top:16px}\n/* 결제 금액 박스 */\n.summary .rows{gap:12px;padding:16px 0;border-top:0;border-bottom:1px solid var(--line);font-size:15px}\n.summary .rows:first-child{padding-top:4px}\n.summary .rows dd{font-weight:700}\n.summary .rows .minus{color:var(--pink)}\n.summary .total{border-top:0;padding-top:20px;align-items:center}\n.summary .total span:first-child{font-weight:700}\n.summary .total b{color:var(--fg);font-size:30px}\n.summary .total small{font-size:16px;font-weight:700;margin-left:1px}\n.vat-note{margin:12px 0 0;text-align:center;font-size:13px;color:var(--muted)}\n/* 요금제 칸의 이용 기간·약정 만료일 */\n.period{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:14px}\n.period div{display:flex;gap:12px}\n.period dt{min-width:64px;font-weight:700}\n.period dd{margin:0}\n.period .d{color:var(--muted);margin-left:6px;font-size:13px}\n.summary h2{margin-bottom:14px}\n.sum-plan{font-size:18px;font-weight:800}\n.sum-sub{font-size:13px;color:var(--muted);margin-bottom:16px}\n.rows{display:flex;flex-direction:column;gap:8px;font-size:14px;padding:14px 0;border-top:1px solid var(--line)}\n.rows div{display:flex;justify-content:space-between;gap:12px}\n.rows dt{color:var(--muted)}\n.rows dd{margin:0;text-align:right}\n.rows .disc{color:var(--save);font-weight:700}\n.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--fg);padding-top:14px}\n.total span:first-child{font-weight:800}\n.total b{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--accent)}\n.per{text-align:right;font-size:13px;color:var(--muted);margin-top:2px;min-height:1.6em}\n.pay-btn{width:100%;margin-top:18px;font-weight:800;font-size:16px;border:0;border-radius:12px;padding:15px;background:var(--accent);color:var(--accent-fg)}\n.pay-btn:disabled{background:var(--line);color:var(--faint);cursor:not-allowed}\n.renew{margin-top:12px;font-size:12px;color:var(--muted);text-align:center}\n\n/* 모달 */\ndialog{border:0;padding:0;border-radius:18px;background:var(--surface);color:var(--fg);width:min(500px,calc(100vw - 32px));max-height:calc(100dvh - 48px);box-shadow:0 24px 60px rgba(0,0,0,.25)}\ndialog::backdrop{background:var(--scrim)}\n.m-in{display:flex;flex-direction:column;max-height:calc(100dvh - 48px)}\n.m-body{padding:28px 24px 4px;overflow:auto;display:flex;flex-direction:column;gap:16px}\n.m-body h2{font-size:21px;font-weight:800}\n.m-body .lede{margin:-6px 0 0;color:var(--muted)}\n.m-foot{display:flex;gap:8px;padding:16px 24px 24px}\n.btn{flex:1;font-weight:700;font-size:15px;border-radius:10px;padding:12px 18px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}\n.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}\n.terms{border:1px solid var(--line);border-radius:12px;padding:4px 16px}\n.terms div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}\n.terms div:first-child{border-top:0}\n.terms dt{color:var(--muted);flex:none}\n.terms dd{margin:0;text-align:right;font-weight:700}\n.alert{display:flex;gap:10px;background:var(--warn-soft);border-radius:12px;padding:12px 14px;font-size:14px}\n.alert svg{flex:none;color:var(--warn);margin-top:2px}\n.ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto}\n.ic.ok{background:var(--save-soft);color:var(--save)}\n.ic.no{background:var(--warn-soft);color:var(--warn)}\n.center{text-align:center}\n\n/* 결제 진행 로딩 */\n.loading{max-width:520px;margin:64px auto 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}\n.loading h1{font-size:22px;font-weight:800}\n.loading p{margin:0;color:var(--muted)}\n.spin{width:48px;height:48px;border-radius:50%;border:4px solid var(--accent-soft);border-top-color:var(--accent);animation:sp .9s linear infinite}\n@keyframes sp{to{transform:rotate(360deg)}}\n@media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}\n/* 완료 */\n.done{max-width:520px;margin:24px auto 0;text-align:center;display:flex;flex-direction:column;gap:16px}\n.done h1{font-size:26px;font-weight:800}\n.done p{margin:0;color:var(--muted)}\n.done .terms{text-align:left}\n.done .acts{display:flex;gap:8px}\n.done.v2{max-width:640px;gap:28px}\n.done.v2 .lead{display:flex;flex-direction:column;align-items:center;gap:10px}\n.done.v2 .lead h1{font-size:24px;line-height:1.4}\n.done.v2 .lead p{font-size:14px}\n.dsec{text-align:left;display:flex;flex-direction:column;gap:12px}\n.dsec h2{margin:0;font-size:16px;font-weight:800}\n.quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}\n.quick a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);text-decoration:none;font-weight:700;font-size:14px}\n.quick a:hover{border-color:var(--accent)}\n/* 서식 바로가기: 호버 시 오른쪽에서 서식 미리보기가 종이처럼 밀려 들어옴 */\n.quick a{position:relative;overflow:hidden;min-height:112px;padding:14px 8px;justify-content:center;transition:border-color .2s}\n.qc{gap:8px!important}\n.qs{margin-top:-6px;font-size:11px;font-weight:600;color:var(--muted)}\n.slogo{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:15px;font-weight:800}\n.pg .sig{display:block;margin:6px;padding:4px 0;border:1px dashed #1f6fe5;border-radius:3px;color:#1f6fe5;text-align:center;font-weight:800}\n.qc{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .35s ease}\n.qn{font-size:15px;font-weight:800;white-space:nowrap}\n.qi img{width:36px;height:36px;display:block}.qi img.sm{width:30px;height:30px}\n.peek{position:absolute;top:12px;bottom:12px;right:0;width:52%;transform:translateX(105%);transition:transform .35s ease;pointer-events:none}\n.peek .bk{position:absolute;top:0;bottom:0;left:0;width:34%;background:#a7a7a7;border-radius:16px 0 0 16px}\n.peek .pg{position:absolute;top:0;bottom:0;left:20%;right:0;background:#fff;color:#39404c;box-shadow:-3px 0 8px rgba(15,18,26,.18);overflow:hidden;font-size:7px;line-height:1.45;font-weight:500;text-align:left}\n.pg .ph{display:block;background:#2f3b66;color:#fff;font-weight:700;padding:3px 5px}\n.pg .pt{display:block;font-weight:800;padding:4px 5px 2px}\n.pg .pr{display:block;padding:1px 5px;border-bottom:1px solid #e6e8ec;white-space:nowrap}\n.pg .ctitle{display:block;text-align:center;font-weight:800;font-size:8px;padding:8px 0 5px}\n.pg .ln{display:block;height:3px;margin:4px 6px;background:#e3e6ec;border-radius:2px}\n.pg .ln.s{width:55%}\n.pg .slide{display:block;margin:8px 5px;border:1px solid #e3e6ec;border-radius:3px;overflow:hidden}\n.pg .slide b{display:block;background:#d24726;color:#fff;padding:5px;font-size:7px}\n.pg .ck{display:block;padding:2px 5px}\n.pg .ck::before{content:\"\";display:inline-block;width:5px;height:5px;border:1px solid #9aa1ad;margin-right:3px;vertical-align:middle}\n.quick a:hover .peek,.quick a:focus-visible .peek{transform:none}\n.quick a:hover .qc,.quick a:focus-visible .qc{transform:translateX(-26%)}\n@media (prefers-reduced-motion:reduce){.qc,.peek,.quick a{transition:none}}\n.dsec.intr{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;gap:12px}\n.intr-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}\n.intr-h b{font-size:15px;font-weight:800}\n.intr-h span{font-size:13px;color:var(--muted)}\n.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}\n.chip{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--fg);background:var(--surface);cursor:pointer}\n.chip[aria-pressed=\"true\"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}\n.chip-save{font:inherit;font-size:13px;font-weight:800;border:0;border-radius:8px;padding:7px 18px;background:var(--accent);color:var(--accent-fg);cursor:pointer}\n.chip-save:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}\n.chip-save.done{background:var(--save-soft,#e3f5ea);color:var(--save,#12804a)}\n.intr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}\n.sec-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}\n.sec-row .more{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none}\n.ibox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}\n.intr-top b{font-size:15px;font-weight:800}\n.intr .more{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none}\n.iq{display:flex;flex-direction:column;gap:8px}\n.iq p{margin:0;font-size:13px;font-weight:700}\n.iq p em{font-style:normal;color:#e03131}\n.iq p span{font-weight:500;color:var(--muted)}\n.intr .chip{font-size:12px;padding:4px 11px}\n.iact{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line)}\n.ihint{font-size:12px;color:var(--muted)}\n.ibox{gap:0!important;padding:4px 22px 18px!important}\n.iq{padding:16px 0;gap:10px!important}\n.iq+.iq{border-top:1px dashed var(--line)}\n.iq p{display:flex;align-items:center;gap:8px;font-size:14px!important;font-weight:700}\n.iq .qn{font-style:normal;flex:none;font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 7px}\n.iq .qt{font-size:11px;font-weight:600!important;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}\n.intr .chips{gap:8px}\n.intr .chip{font-size:13px!important;font-weight:500;padding:6px 14px!important;background:#f3f5f8;border-color:transparent;color:#39404c;transition:background .15s,border-color .15s,color .15s}\n.intr .chip:hover{border-color:#c9ced8;background:#fff}\n.intr .chip[aria-pressed=\"true\"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}\n\n.chip:focus-visible,.chip-save:focus-visible,.sign:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n.sign{display:flex;align-items:center;gap:16px;padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);text-decoration:none}\n.sign:hover{border-color:var(--accent)}\n.sign .logo{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:20px;font-weight:800;background:var(--accent-soft);color:var(--accent);flex:none}\n.sg-t{display:flex;flex-direction:column;min-width:0}\n.sign .q{font-size:14px;color:var(--muted)}\n.sign .nm{font-size:19px;font-weight:800}\n.sign .go{margin-left:auto;font-size:15px;font-weight:700;color:var(--accent);white-space:nowrap}\n.quick a:focus-visible,.fam a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n.quick .qi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}\n.done.v2{max-width:820px}\n.sumbox{width:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:12px}\n.sumtbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}\n.sumtbl th,.sumtbl td{padding:13px 18px;border-top:1px solid var(--line)}\n.sumtbl tr:first-child th,.sumtbl tr:first-child td{border-top:0}\n.sumtbl th{text-align:left;font-weight:500;color:var(--muted);width:40%}\n.sumtbl td{text-align:right;font-weight:800}\n.sumacts{display:flex;gap:8px}\n.sumacts .btn{flex:1;text-decoration:none;text-align:center}\n.fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;width:100%}\n.fam a{min-height:220px;max-width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);text-decoration:none}\n.fam a:hover{border-color:var(--accent)}\n.fam .logo{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:24px;font-weight:800;background:var(--accent-soft);color:var(--accent)}\n.fam .q{font-size:15px;color:var(--muted);line-height:1.45}\n.fam .nm{font-size:21px;font-weight:800;line-height:1.35}\n.fam .go{font-size:15px;font-weight:700;color:var(--accent);white-space:nowrap}\n@media (max-width:640px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick .fam5{grid-column:1/-1}.fam a{padding:16px}.fam .nm{font-size:17px}.fam .logo{width:48px;height:48px;font-size:18px}}\n\u003c/style>\n\n\u003cheader class=\"site-head\">\n  \u003cdiv class=\"site-head-in\">\n    \u003cdiv class=\"brand\">\u003cimg class=\"logo-img\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAAAuCAYAAACoGw7VAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAASXSURBVHhe7ZdbbxNnEIbzT1qpN71OHMNl/gVVL3pX1H9DCwnYTg+iR1WCXgASCCGlqFKMQ4yEkqpEBXJRtU2IMY7tkGBAw75mBw2j2W+/3Thr1uwjjbLfMcqzb8bJFBVkQiE6IwrRGVGIzohCdEa8F6LbjSY1P/tiWHgeBxMvGnJvfFx+UxiPg4kVjeRKwbIenKmFu7JjIkVbKZZjVNYtZKJEWynm9I67hUyEaP6w0yJlaiFcrqOyTHXuRVsCdQ+29nCNiqdr1fDJJreifVLM6H2y9EtJy/PNxfDJJpeifVIsgXzsgXDr7ChaSPvKyfDJJleifVLMe1ASuce64zB0b1Vov+6+IzeifVKs91gph3C5x7XXl9aPJTr4K+c9OkmKXXsA7+E1fUbv96F3u0q9tQXaX8+5aC0jKnmuPRAYtSbP4XsloX+nSu3lM9S5MEuDrdVw1uadFy1FoDh1On2cUD3PL0qv8f6o+3149G1p2Dbav5TCmWhyl2iMkUo8+/RViNP7+HxU+bB3t0pPGvPU/rVEnWvuvzhALnq0JYPLSmDUC5Ap5oRb92PNxf6fNXr8U4ke/xwk+ocS9Zvu/gy8Rd+q14f11alT4czbYB6FPdY4Dtf+qARqoVKafgHyDn1O/9ag9Hnm4F6NngQ9ebc5PxS9/c0MPfvX3Z+Bl+hPT3xCH33w4VsFKRI9z2Mf0TjD+/G9LLQMnTpex1cpCc9Rawzm5N2816J7aZY6FwPRd+Zp53yJtqoz4YqbWNFSMp7lWMrWczwelWhLBubkvE6qK8VauNwbdWbwd426l2epe3eBdr6foa3FGeo2KuGqG6doKUAKk/O60oiWLw8VhSUDlSTFck2L5Hl5L/N8s0ZPr5epd+V120DL+P+cX5qBl2idMsiTYmQlFW29NNcZLUPLki/DtZZ0/eD38lB0f32BHn0XSK5MD//19sUpmpPG8iRyTYofheio9gGQSCmD0+qbYmsduF7gy38W6dnNY7R3byE4d5q2g5bx3/x0uOqHUzT/4JYs/RJ4bxLRUjLuk2O+x8KSYgkCrpQCCJfr1kuA6IObZeqsBi3j60Dy2WnarfunGYxNtJbM+MqWcrhcKU2aYsmLxnHav382aBmloGUEH4AJWgbj1TqkCIZl8Do/x4nGWO637payUZZwnVRLFItMk2LJi8YxatW/pPblk7Tz2+fhbDJSfRhqEbJcoqVgudfC+h76pelEoqQwPKdN8Rt6Tdq7Wh62jN5K/H+AUThFA/4hIQk/vE4j5qQUlsdjKYfP46uWFgXfz/dKdDJREGmh98almBkMBrT78A+v//5cxIqGEJYmC8IkPM9CeOwrNC1JWkjUuot+vx8+HY5Y0QwEQi7Kkjcu0cBqIZjT874pZlZWVsKnw+MtOo5xirZaiK4kKT4KJkI0sFKNSppisLS0RHNzc+FoNGQqGmuHqbiXpiWnTfHU1BRVKsn/VnaRqWieS1txopFc7s1JU3zUjEw0f1CyaOuDk+fSVpxoi42NDVpeXk5UONNqtcIbRsPIRBe4KURnRCE6IwrRGVGIzohCdEYUojOB6BUdFOCV9N/3swAAAABJRU5ErkJggg==\" alt=\"예스폼\" width=\"90\" height=\"46\">\u003cspan class=\"brand-sub\">MEMBERSHIP\u003c/span>\u003c/div>\n    \u003cdiv class=\"acct-row\">\u003cem>OOO\u003c/em> 님 무료 회원\u003c/div>\n  \u003c/div>\n\u003c/header>\n\n\u003cmain class=\"wrap\" id=\"main\">\n\n  \u003cdiv id=\"checkout\">\n    \u003ch1 class=\"page-title\">멤버십 결제\u003c/h1>\n    \u003cdiv class=\"pband\" id=\"pband\" hidden>\u003cspan>제휴 전용\u003c/span>\u003cb>{제휴사명} 전용 예스폼 프리미엄 멤버십 1년 이용권\u003c/b>\u003c/div>\n    \u003cdiv class=\"layout\">\n      \u003cdiv class=\"col\">\n        \u003csection class=\"box\" aria-labelledby=\"h1\">\n          \u003ch2 id=\"h1\">요금제\u003c/h2>\n          \u003cdiv class=\"chosen\">\n            \u003cdiv>\u003cdiv class=\"t\" id=\"cName\">\u003c/div>\u003cdiv class=\"d\" id=\"cDesc\">\u003c/div>\u003c/div>\n            \u003ca href=\"#\" class=\"change\">요금제 변경\u003c/a>\n          \u003c/div>\n          \u003cdiv class=\"sub-row\" id=\"cycleRow\">\n            \u003cspan class=\"lab\">자동결제 주기\u003c/span>\n            \u003cdiv class=\"cycle\">\n              \u003clabel class=\"opt\">\u003cinput type=\"radio\" name=\"cycle\" value=\"year\" checked>\u003cspan>\u003cspan class=\"t\" style=\"font-size:15px\">연 결제\u003c/span>\u003cspan class=\"save\">31% 할인\u003c/span>\u003c/span>\u003c/label>\n              \u003clabel class=\"opt\">\u003cinput type=\"radio\" name=\"cycle\" value=\"month\">\u003cspan>\u003cspan class=\"t\" style=\"font-size:15px\">월 결제\u003c/span>\u003cspan class=\"d\">12개월 약정\u003c/span>\u003c/span>\u003c/label>\n            \u003c/div>\n          \u003c/div>\n          \u003cdiv class=\"sub-row\" id=\"seatRow\" hidden>\n            \u003cspan class=\"lab\">이용 인원\u003c/span>\n            \u003cdiv class=\"stepper\">\u003cbutton type=\"button\" id=\"minus\" aria-label=\"인원 줄이기\">−\u003c/button>\u003coutput id=\"seats\" class=\"num\">3명\u003c/output>\u003cbutton type=\"button\" id=\"plus\" aria-label=\"인원 늘리기\">+\u003c/button>\u003c/div>\n            \u003cspan class=\"hint\">1인 월 4,000원\u003c/span>\n          \u003c/div>\n          \u003cdiv class=\"sub-row\" id=\"bizCycle\" hidden>\n            \u003cspan class=\"lab\">자동결제 주기\u003c/span>\n            \u003cspan class=\"fixed\">매월\u003c/span>\n          \u003c/div>\n          \u003cdl class=\"period\" id=\"period\">\u003c/dl>\n        \u003c/section>\n\n        \u003csection class=\"box\" aria-labelledby=\"h2\">\n          \u003ch2 id=\"h2\">결제수단\u003c/h2>\n          \u003cdiv class=\"pays\" id=\"pays\">\u003c/div>\n        \u003c/section>\n\n        \u003c!-- 결제 전 꼭 확인하세요: 시안 3의 약정 안내 문구로 대체, 월정액일 때만 노출 -->\n        \u003csection class=\"box\" id=\"pledgeBox\" aria-labelledby=\"hp\" hidden>\n          \u003ch2 id=\"hp\">결제 전 꼭 확인하세요\u003c/h2>\n          \u003cdiv class=\"pledge\" id=\"pledge\">\u003c/div>\n        \u003c/section>\n      \u003c/div>\n\n      \u003caside class=\"box summary\" aria-labelledby=\"hs\">\n        \u003ch2 id=\"hs\">결제 금액\u003c/h2>\n        \u003cdiv id=\"sRows\">\u003c/div>\n        \u003cdiv class=\"total\">\u003cspan>총 결제 금액\u003c/span>\u003cb class=\"num\" id=\"sTotal\">\u003c/b>\u003c/div>\n        \u003cdiv class=\"agree sum-agree\" id=\"agree\" role=\"group\" aria-label=\"약관 동의\">\u003c/div>\n        \u003cbutton type=\"button\" class=\"pay-btn\" id=\"payBtn\" disabled>결제하기\u003c/button>\n      \u003c/aside>\n    \u003c/div>\n  \u003c/div>\n\u003c/main>\n\n\u003cdiv class=\"float-pay\" id=\"floatPay\" data-hide=\"false\">\u003cbutton type=\"button\" class=\"pay-btn\" id=\"floatBtn\">결제하기\u003c/button>\u003c/div>\n\n\u003cdialog id=\"dlg\" aria-labelledby=\"mTitle\">\u003cdiv class=\"m-in\" id=\"mIn\">\u003c/div>\u003c/dialog>\n\n\u003cscript>\nconst won = n => n.toLocaleString('ko-KR') + '원';\nconst $ = s => document.querySelector(s);\nconst TODAY = new Date(2026, 10, 23);\nconst fmt = d => `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;\nconst addM = (n) => { const d = new Date(TODAY); d.setMonth(d.getMonth()+n); return d; };\nconst addD = (n) => { const d = new Date(TODAY); d.setDate(d.getDate()+n); return d; };\n\n// 금액은 VAT 별도 기준 (business는 기본 3인 금액, 1인 추가 시 월 4,000원 · 연 결제 없음)\nconst PRICE = {\n  basic:{ once:9000 },\n  premium:{ month:12000, year:100000 },\n  business:{ month:12000 },\n};\nconst BIZ_BASE = 3, BIZ_ADD = 4000;\nconst NAME = { basic:'베이직', premium:'프리미엄', business:'비즈니스', partner:'프리미엄 1년 이용권' };\n// 결제수단: 가능한 것만 노출 (베이직 단건결제 5종, 프리미엄·비즈니스 자동결제 3종)\nconst METHODS = {\n  once: [ { k:'card', t:'신용카드' }, { k:'naver', t:'네이버페이' }, { k:'kakao', t:'카카오페이' }, { k:'phone', t:'휴대폰' }, { k:'bank', t:'실시간 계좌이체' } ],\n  auto: [ { k:'card', t:'신용카드' }, { k:'naver', t:'네이버페이' }, { k:'kakao', t:'카카오페이' } ],\n};\n// 멤버십 페이지에서 넘어온 값 (?plan=business&seats=5). 없으면 시안용 선택값을 씀\nconst q = new URLSearchParams(__search);\nlet entryPlan = ['basic','premium','business','partner'].includes(q.get('plan')) ? q.get('plan') : 'premium';\nlet seats = Math.max(3, parseInt(q.get('seats'),10) || 3), method = 'card';\n// 이용요금 페이지 프리미엄 카드에서 고른 결제 주기(?cycle=month)를 그대로 반영\nif (q.get('cycle')==='month') document.querySelector('[name=cycle][value=month]').checked = true;\nconst DESC = { basic:'7일 이용권', premium:'서식과 계약을 꾸준히 쓸 때', business:'여러 명이 동시에 쓸 때', partner:'1회 결제 · 자동결제 없음' };\n\nfunction state(){\n  const plan = entryPlan;\n  // 제휴 전용(01_11): 프리미엄 1년 단건, 정가 110,000원(부가세 포함)에서 제휴사별 할인. 할인율은 제휴사마다 달라 OOO로 둠\n  if (plan === 'partner') return { plan, partner:true, cycle:'once', n:1, supply:100000, vat:10000, total:110000, auto:false };\n  const cycle = plan === 'basic' ? 'once' : plan === 'business' ? 'month' : document.querySelector('[name=cycle]:checked').value;\n  const n = plan === 'business' ? seats : 1;\n  const supply = plan === 'business' ? PRICE.business.month + (n - BIZ_BASE) * BIZ_ADD : PRICE[plan][cycle];\n  const vat = Math.round(supply * 0.1);\n  return { plan, cycle, n, supply, vat, total: supply + vat, auto: cycle !== 'once' };\n}\n\nconst CK = '\u003csvg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" aria-hidden=\"true\">\u003ccircle cx=\"10\" cy=\"10\" r=\"8.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\u003cpath d=\"M6.4 10.2l2.5 2.5 4.8-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\u003c/svg>';\nconst WARN = '\u003csvg width=\"18\" height=\"18\" viewBox=\"0 0 20 20\" aria-hidden=\"true\">\u003ccircle cx=\"10\" cy=\"10\" r=\"8.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\u003cpath d=\"M10 5.8v5.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"10\" cy=\"14\" r=\"1.1\" fill=\"currentColor\"/>\u003c/svg>';\n\nfunction render(){\n  const s = state();  // 요금제는 고정: 결제 주기는 프리미엄만 노출\n  $('#cName').textContent = NAME[s.plan];\n  $('#pband').hidden = !s.partner;\n  document.querySelector('.change').hidden = !!s.partner;\n  $('#cDesc').textContent = DESC[s.plan];\n  $('#cDesc').hidden = !DESC[s.plan];\n  $('#cycleRow').hidden = s.plan !== 'premium';\n  // 이용 기간 (모든 요금제) + 약정 만료일 (월정액만: 프리미엄 월 결제·비즈니스)\n  const until = s.cycle==='month' ? fmt(new Date(addM(1) - 864e5)) : (s.cycle==='year'||s.partner) ? fmt(new Date(addM(12) - 864e5)) : fmt(addD(6));\n  let per = `\u003cdiv>\u003cdt>이용 기간\u003c/dt>\u003cdd class=\"num\">${fmt(TODAY)} ~ ${until}\u003c/dd>\u003c/div>`;  if (s.cycle==='month') per += `\u003cdiv>\u003cdt>약정 만료일\u003c/dt>\u003cdd class=\"num\">${fmt(new Date(addM(12) - 864e5))}\u003c/dd>\u003c/div>`;\n  // 자동 결제일: 월 결제는 매월 N일, 연 결제는 매년 M월 N일\n  if (s.auto) per += `\u003cdiv>\u003cdt>자동 결제일\u003c/dt>\u003cdd>${s.cycle==='month' ? `매월 ${TODAY.getDate()}일` : `매년 ${TODAY.getMonth()+1}월 ${TODAY.getDate()}일`}\u003c/dd>\u003c/div>`;\n  // '요금제 변경'으로 돌아갈 때 고른 값(연/월, 인원)을 함께 넘김\n  document.querySelector('.change').href = `#?cycle=${s.plan==='premium' ? s.cycle : 'year'}&seats=${seats}`;\n  $('#period').innerHTML = per;\n  $('#seatRow').hidden = s.plan !== 'business';\n  $('#bizCycle').hidden = s.plan !== 'business'; // 비즈니스는 월 결제만: 자동결제 주기를 글자로 표시\n  $('#seats').textContent = seats + '명';\n  $('#minus').disabled = seats \u003c= BIZ_BASE;\n\n  const list = METHODS[s.auto ? 'auto' : 'once'];\n  if (!list.some(m=>m.k===method)) method = 'card';\n  $('#pays').innerHTML = list.map(m=>\n    `\u003clabel class=\"opt\">\u003cinput type=\"radio\" name=\"pay\" value=\"${m.k}\" ${m.k===method?'checked':''}>\u003cspan>\u003cspan class=\"t\">${m.t}\u003c/span>\u003c/span>\u003c/label>`).join('');\n\n  // 결제 전 꼭 확인하세요: 12개월 약정 안내 (월정액만, 펼친 상태)\n  const pledge = s.cycle==='month';\n  $('#pledgeBox').hidden = !pledge;\n  $('#pledge').innerHTML = pledge ? `\u003cul>\u003cli>${NAME[s.plan]} 월 결제 멤버십은 12개월 약정 상품입니다.\u003c/li>\n    \u003cli>약정 기간 중 해지하면(결제 실패로 약정이 끝나는 경우 포함) 이용한 서식의 판매가를 기준으로 정산하며, 이미 결제한 금액을 포함해 최대 월 이용요금의 12개월분까지 청구될 수 있습니다.\u003c/li>\u003c/ul>\n    ${s.plan==='premium'?'\u003cbutton type=\"button\" class=\"pledge-link\" id=\"toYear\">연 결제로 변경하고 31% 할인받기\u003c/button>':''}` : '';\n\n  // 약관 동의: 대표 동의 1줄 + 세부 항목 3개 (항상 펼침, 개정 이용약관 제16조의2~7 기준)\n  const prev = {}; document.querySelectorAll('#agree input[data-k]').forEach(i=>prev[i.dataset.k]=i.checked);\n  const terms = [\n    { k:'tos', t:'예스폼 이용약관(멤버십) 동의' },\n    { k:'term', t: pledge ? '12개월 약정·자동결제 및 청약철회 조건 동의' : s.auto ? '자동결제 및 청약철회 조건 동의' : '청약철회 조건 확인' },\n    { k:'pg', t:'결제대행 서비스 이용약관' },\n  ];\n  $('#agree').innerHTML = `\u003clabel class=\"all\">\u003cinput type=\"checkbox\" id=\"agAll\">\u003cspan>주문 내용을 확인했으며 결제에 동의합니다.\u003c/span>\u003c/label>\n    \u003cdiv class=\"c-sub\">` +\n    terms.map(x=>`\u003clabel>\u003cinput type=\"checkbox\" data-k=\"${x.k}\" ${prev[x.k]?'checked':''}>\u003cspan>\u003cspan class=\"req\">[필수]\u003c/span> ${x.t}\u003c/span>\u003ca href=\"#\" onclick=\"return false\">보기\u003c/a>\u003c/label>`).join('') +\n    `\u003c/div>`;\n  syncAgree();\n\n  // 요약\n  // 결제 금액: 정가 → (할인) → 할인 적용 금액 → 부가세 → 총 결제 금액. 할인은 프리미엄 연 결제만\n  const list2 = s.cycle==='year' ? PRICE.premium.month * 12 : s.supply;\n  const off = list2 - s.supply;\n  let amt = `\u003cdl class=\"rows\">\u003cdiv>\u003cdt>멤버십 정가\u003c/dt>\u003cdd class=\"num\">${won(list2)}\u003c/dd>\u003c/div>`;\n  if (off > 0) amt += `\u003cdiv>\u003cdt>할인 금액 (31%)\u003c/dt>\u003cdd class=\"num minus\">-${won(off)}\u003c/dd>\u003c/div>\u003c/dl>\u003cdl class=\"rows\">\u003cdiv>\u003cdt>할인 적용 금액\u003c/dt>\u003cdd class=\"num\">${won(s.supply)}\u003c/dd>\u003c/div>`;\n  amt += `\u003cdiv>\u003cdt>VAT\u003c/dt>\u003cdd class=\"num\">${won(s.vat)}\u003c/dd>\u003c/div>\u003c/dl>`;\n  if (s.partner) amt = `\u003cdl class=\"rows\">\u003cdiv>\u003cdt>멤버십 정가\u003c/dt>\u003cdd class=\"num\">110,000원\u003c/dd>\u003c/div>\u003cdiv>\u003cdt>제휴 할인 (OO%)\u003c/dt>\u003cdd class=\"num minus\">-OOO원\u003c/dd>\u003c/div>\u003c/dl>`;\n  $('#sRows').innerHTML = amt;\n  $('#sTotal').innerHTML = s.partner ? 'OOO\u003csmall>원\u003c/small>\u003cspan class=\"vatnote\">VAT 포함\u003c/span>' : `${s.total.toLocaleString('ko-KR')}\u003csmall>원\u003c/small>`;\n  const payLabel = s.partner ? 'OOO원 결제하기' : `${won(s.total)} 결제하기`;\n  $('#floatBtn').textContent = payLabel; $('#payBtn').textContent = payLabel;\n}\n\n// 결제 주기를 바꾸면 동의 내용(약정 여부)이 달라지므로 그 항목과 전체 동의만 다시 체크받음\nfunction resetTermAgree(){\n  const t = document.querySelector('#agree input[data-k=\"term\"]'); if (t) t.checked = false;\n}\nfunction syncAgree(){\n  const req = [...document.querySelectorAll('#agree input[data-k]')];\n  $('#agAll').checked = req.every(i=>i.checked);\n  $('#payBtn').disabled = !req.every(i=>i.checked);\n}\ndocument.addEventListener('change', e=>{\n  if (e.target.id === 'agAll'){ document.querySelectorAll('#agree input[data-k]').forEach(i=>i.checked=e.target.checked); syncAgree(); return; }\n  if (e.target.closest('#agree')){ syncAgree(); return; }\n  if (e.target.name === 'pay'){ method = e.target.value; return; }\n  if (e.target.name === 'cycle'){ resetTermAgree(); render(); }\n});\n// 약정 안내의 '연 결제로 변경' 링크\ndocument.addEventListener('click', e=>{\n  if (e.target.id === 'toYear'){ document.querySelector('[name=cycle][value=year]').checked = true; resetTermAgree(); render(); }\n});\n$('#minus').onclick =()=>{ if (seats>BIZ_BASE){ seats--; render(); } };\n$('#plus').onclick = ()=>{ seats++; render(); };\n\n// 결제하기\nfunction modal(html){ $('#mIn').innerHTML = html; dlg.showModal(); const t=$('#mIn h2'); if(t){t.id='mTitle';t.tabIndex=-1;t.focus({preventScroll:true});} }\n$('#payBtn').onclick = ()=>{\n  const s = state();\n  // 정산 미결제 회원은 이용요금 페이지에서 버튼을 누를 때 이미 안내하므로 여기서는 확인하지 않음\n  // 확인 모달은 약정 상품(프리미엄 월 결제·비즈니스)만. 연 결제·베이직은 바로 결제\n  if (s.cycle!=='month'){ done(); return; }\n  modal(`\u003cdiv class=\"m-body\">\n      \u003ch2>${s.cycle==='month'?'월 결제는 12개월 약정입니다':'연 결제는 자동으로 연장됩니다'}\u003c/h2>\n      \u003cp class=\"lede\">결제 전에 아래 내용을 한 번 더 확인해 주세요.\u003c/p>\n      \u003cdl class=\"terms\">\n        \u003cdiv>\u003cdt>요금제\u003c/dt>\u003cdd>${NAME[s.plan]}${s.plan==='business'?` · ${s.n}명`:''} · ${s.cycle==='month'?'월 결제':'연 결제'}\u003c/dd>\u003c/div>\n        \u003cdiv>\u003cdt>결제 금액\u003c/dt>\u003cdd class=\"num\">${won(s.total)} (VAT 포함)\u003c/dd>\u003c/div>\n        \u003cdiv>\u003cdt>약정 만료일\u003c/dt>\u003cdd class=\"num\">${fmt(new Date(addM(12)-864e5))}\u003c/dd>\u003c/div>\n        \u003cdiv>\u003cdt>자동 결제일\u003c/dt>\u003cdd>매월 ${TODAY.getDate()}일\u003c/dd>\u003c/div>\n      \u003c/dl>\n      \u003cdiv class=\"alert\">${WARN}\u003cspan>약정 기간 중 해지 시 별도 정산이 필요합니다.\u003c/span>\u003c/div>\n    \u003c/div>\n    \u003cdiv class=\"m-foot\">\u003cbutton type=\"button\" class=\"btn\" data-a=\"close\">취소\u003c/button>\u003cbutton type=\"button\" class=\"btn primary\" data-a=\"ok\">확인하고 결제하기\u003c/button>\u003c/div>`);\n};\n$('#mIn').addEventListener('click', e=>{\n  const a = e.target.closest('[data-a]')?.dataset.a;\n  if (a === 'close') dlg.close();\n  if (a === 'ok'){ dlg.close(); done(); }\n});\ndlg.addEventListener('click', e=>{ if (e.target === dlg) dlg.close(); });\n\n// 모바일 플로팅 버튼: 원래 결제하기 버튼이 화면에 보이면 숨김\nnew IntersectionObserver(([e])=>{ const fp = $('#floatPay'); if (fp) fp.dataset.hide = String(e.isIntersecting); }).observe($('#payBtn'));\n// 약관에 모두 동의했으면 바로 결제, 아니면 약관 동의 위치로 이동\n$('#floatBtn').onclick = ()=>{\n  if (!$('#payBtn').disabled){ $('#payBtn').click(); return; }\n  $('#agree').scrollIntoView({behavior:'smooth', block:'center'});\n};\n\n// 결제하기 → 로딩 화면 → 결제 완료 페이지 (B안과 같은 로딩)\nfunction done(){\n  // 로딩 화면으로 바꾸기 전에 결제 값을 먼저 저장 (바꾼 뒤에는 결제 주기 선택 버튼이 없어 state()가 실패함)\n  const s = state();\n  $('#floatPay')?.remove();\n  window.scrollTo(0,0);\n  $('#checkout').innerHTML = `\u003cdiv class=\"loading\">\u003cdiv class=\"spin\" role=\"img\" aria-label=\"결제 진행 중\">\u003c/div>\n    \u003ch1>결제를 진행하고 있습니다\u003c/h1>\u003cp>결제창에서 결제를 마치면 자동으로 넘어갑니다.\u003c/p>\u003c/div>`;\n  setTimeout(()=>showDone(s), 1600);\n}\nfunction showDone(s){\n  const until = s.cycle==='month' ? fmt(new Date(addM(1)-864e5)) : (s.cycle==='year'||s.partner) ? fmt(new Date(addM(12)-864e5)) : fmt(addD(6));\n  const QI = p => `\u003csvg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">${p}\u003c/svg>`;\n  // [이름, 아이콘, 호버 시 열리는 서식 미리보기]\n  const rows = a => a.map(x=>`\u003cspan class=\"pr\">${x}\u003c/span>`).join('');\n  const lines = n => Array.from({length:n},(_,i)=>`\u003cspan class=\"ln${i%3===2?' s':''}\">\u003c/span>`).join('');\n  const QUICK = [\n    ['엑셀', '\u003cimg src=\"data:image/png;base64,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\" alt=\"\">', `\u003cspan class=\"ph\">급여관리 프로그램\u003c/span>\u003cspan class=\"pt\">설정\u003c/span>${rows(['지급항목','기본급','식대','차량운전보조금','연장근로수당','야간근로수당','휴일근로수당','주휴수당','상여금','성과급'])}`],\n    ['PPT', '\u003cimg class=\"sm\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAABNdJREFUeAHtm8tvG1UUxr87TmI3NImReKQRAVMeJWFjZ1W6oI7EIoRFU4ToshZiQUsk7BUbpLh/AMSReAmB4i4pCMyiYlXqsACxqS0EASlIGUpECqpwXEdK6pq53DNpJmMTJzPjmfFE45/kedx5JOe759xz584doEOHDh18DIMHKL02EYH0bxgSi4BJ4fDRo6JUkreOdhVZKrMGh2iLAKXpiXiAsVPgiHKwKMDD+uP9jz3aeIkQgBXFeXkhzAJLvZuHTbgmQOn8ZDQQ4Gc5Z4lGgxvZRYBGZPHLA8oFlvpQRgs4LoBquMRnORA3eo0BAfRkWxHCMQFKyXhYqvWmRW2/AZOYFGAbIcL7aZjEEQEoxiXG5kWMR2ABiwIQsvCGcTPeIMFmytOTaQnsqlXjWyQiTFrms+eSRi+wVQBhfEa4/AzaDpvls+fTRs60TYDy9PNZK/HuIDNGRLBFAHJ7sToL77GvCC0LsGW8F9y+KTN87lzTymkpC5SSExGpxpZhMy1kgWaInqQS2y07dDUWXI2Hw7XNUBQGqPxTmZeYdSfq6zsMlxA9z8C8WI83HqjzgCvHh9JuunNPTw+OHXscwWBPXbkDHnAXnmKpDzL6Eq36rhwfTLgdy9VqFbJ8He7BRKOYrHsO0fvvSbSBSmUdt29X4RLC+Gpdqra9J3gASOq9wI8CiIGXqubtfhRAZESmPSt0mbnu3rFnEBp8uOnxO+tl1Cq3sFb4Dt6GRykMaKjNlACDk2dw5IWX9z1vc/UP/PjmK1hf+hkeJQyuhsFXjoRA6Mgwxt77XKwfgmdhLE4rUx6gZ0PU8o3Ll7T9rr5+3PfsBA4J47f2BzDyVgaF11+CN1EitLQsALn58idv15UtZWbUmg+PnVD3+554Gt6Fqd1920Ng9fJn2jZ5gYfDIEIL2wWgUNBTW78Fr0KZwFYBqPEbPvOqtk/tBKVFz9J9Z8ByG0DxTY2cep/D/QgODePQ4HCdB9z89mtD9/r7xk0EAgFt/8+Vv+AGQYlbbwQpvvfqE2yojeQ78DJlhZctC9AMcvnrn36ElUsfe9v9BbFccc2yAJWln/BbZmf4QI130eB53WgdMi0sC0CGlq59j4MLl2npz6dBAVdft/tYAIkpeXUNn7LBsUBrnwrA85QBaMtUI1i6RgMdXN3eWF3BwYVnt7e09wJiWFy8OKDpK+7z4P0P1PUEnYXLI7mC9uLBhyGwU/uEzwRQc/9FfYnfBEiP5IqyvkQTgPOtjoHbUOy7E/8U+8WLjaWaAM/9sDrHmLsiiL+Hgf4BOA8XKY+P73bkf/MDvjkxdIoriqHX40R3d3ckFAwlYBImXqvf09uriuA8SmK32lf/D9jAr1NjNBHS8Mwsd1Eo7i80O2qb/ItTsSwD89g8ob2NJ2zLAqO5QkKomYFn2N94wvYA/GUqKkZJpDTaCIOSfCpXnDN2rgMIEeLi1tS1jsBVuBwAP/1krmg4mznSERKul7+bdrJwBUpzSnoTPGbGeMLxHCS8ISJ0psHDBJwhS9PlG3t4RnHtg4kdIXi89dBQOzaZTWBu+7neKm35ZGbxdOwkOJti4NThEj8W3vsKMhjqJzOcsfzol4UF2IQnPppafDH2yPb0esa5uhaGygrnZUlipdEvCr+jQ4cOHTrYz3+cBI478/iNUQAAAABJRU5ErkJggg==\" alt=\"\">', `\u003cspan class=\"slide\">\u003cb>2027 사업계획서\u003c/b>${lines(3)}\u003c/span>\u003cspan class=\"slide\">\u003cb>시장 분석\u003c/b>${lines(2)}\u003c/span>`],\n    ['워크툴', '\u003cimg class=\"sm\" src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAABMFJREFUeAHtm0tMG1cUhs/4RYMxbXdRSSRYIB5V1CBVxFErlVdVtRsbFtm0gNRFFwjaJa8F8QLBkhbYdBEhULtoJR6bSFWBOpWi2CRSHCHxWIUoYZ1ExHZCsCf3jLnWeO4de5zxIDG+nzTyzJ3D9Zz//Pd4bGMAgUAgEJQvUqEAv9/fJktSgOwGyVYL5wFJisnpdMwBEIpEIgd5Q/VOtLW1fZQ8Pr4JsvwLnGPSADPeiopQOBx+wTvPFeA0+f9I8lfBDhBHXPB42nkiOHjxp5W3R/IIySX+5s0E7xTjALLma8mafww2JCXL7Q8ikbB6zKUNSjscE5IsQz6+fxmH4FFS2f/X+wH8/nEVN+7HLyW48XlG49vbMvy2wZ/X9ZUXnNcqMxf5KAkn/7wCK3Bmmnk4Z0wbdOny5Zvk4aLeJD89fwU3SPIeso9b4/GJ4qPtCk9O3M+dEvzgl8BDJMbt008yQjx8mjuf+5sqcH3hBcklKZvjkptYlhTiyVuwgIuHz579qh5ge0CBtf91/DUzFjh1g5rvrrD9lboh5wI+u8CMOf3sWImo1Q44oMwpWoBVH1sd7ANa/rrPrvfb22lmLBVNMGPpGOsyq3AVGQ9/fOgFL2mSdCms+Crhz+pKJu7WXRmqiC7fXskc/00EuXWXne/kThykCrL2r2aETUXicPJ/As4KZlFeu35dBhsTvXcvJ2fRA6DMEQJAmcM0wf39fVs3wYaGBtEE1QgBoMwRAkCZIwSAMkcIAGfA7u4uLC8vc88dHh7izYmydXR0KGMYu7e3B2eB5QIsLCxAMBhUEuURjUaz+62trcojxgYCAZidnQWrKfoDEaMcHR3B8PAwbGxs5I1bWVnJ7vf09OScm5ubU8QYGhqCmpoasAJLHICWxwrS5LGy2uQQTG5ra0vZxwSpAzC2u7tb2UeBent7dR1klpILoLV8f38/LC0tcSvIsz+CsdPT0zA2NqYc41zYH6xYEiUTAC0/MDAAU1NTyrHP58tJgkc++yMo3ubmZlY8XBIjIyMldUNJBNBaHi94bW0ta2MeevbXgudQBOwDSKmXhGkB1tfXcy4IK4nJF2paevbXY3BwMLuU6JIo1GCNYFoArD7aH8GLwwtF+xeikP15oFA4P2VnZwfMYlqApqambMJYGXQDtbYeRu2vBkWenJyE0dFR5Rifs7m5GcxiWoCuri7F8o2NjcoxFSFfxy7W/hiPPWZxcTH7N/icnZ2dYJaSNEHa9GijQrBj690BGrU/rXpfX192nvHxcd2X1feh5B+KUgfQC6Z9gSZKGxg9hx2eB1Yd7a6eZ35+XllyZrD8Q1GaFFYNwQQwEfpmyIj9MVZddbwfQIeZTZ6HZW+GtFalyRixv7rqOAfeTBl5ZXkfLH03iBXGBOgNUTHdHxscVt1IkzTDmX0xgsljFenNS3V1tW4Xx1ir3v1pe4D4ZgjKHCEAZ+wA7EtMO8AIIEnSKtgUWZYLC5BKpdbAphABQtoxRgBytxUmLpgBm0GSnyG5HWjHuU3Q7XaHiAgxsA+xZDIZ4p3gClBXV/eCiNBuBydg5ROJRHtLS4vxH0yoIZ/41BIhJsiG/0N8Ln5DQJI+IA+rTqdztb6+/g4IBAKBQMDlHTKjBvMcWUd6AAAAAElFTkSuQmCC\" alt=\"\">', `\u003cspan class=\"ph\">업무 체크리스트\u003c/span>${['주간 보고 작성','거래처 견적 발송','세금계산서 발행','회의록 정리','급여 명세 확인','계약 갱신 확인'].map(x=>`\u003cspan class=\"ck\">${x}\u003c/span>`).join('')}`],\n    ['계약서', '\u003cimg src=\"data:image/png;base64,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\" alt=\"\">', `\u003cspan class=\"ctitle\">근로계약서\u003c/span>${lines(10)}`],\n    ['예스폼싸인', '\u003cspan class=\"slogo\">싸\u003c/span>', `\u003cspan class=\"ctitle\">전자계약서\u003c/span>${lines(6)}\u003cspan class=\"sig\">서명 완료\u003c/span>`, '전자계약'],\n  ];\n  // 관심 분야 · 예스폼싸인은 바로가기 5번째 카드로 (패밀리 사이트 섹션 없음)\n  const Q1 = ['HR 관리·채용','회계·경리·재무 실무','현장·공사·부동산 관리','법무·계약·지식재산','공공행정·생활·서비스','총무·경영지원·일반사무','AI·IT','생산·구매·자재·SCM 관리','영업·마케팅·사업기획'];\n  const Q2 = ['IT·SW·정보통신','제조·화학·에너지','법률·회계·노무','유통·무역·소매','건설·시공','부동산·중개·임대','의료·바이오·헬스케어','금융·보험·증권','교육·학교·학원','광고·홍보·미디어','문화·예술·종교','생활·여가','공공·행정·비영리'];\n  // 결제 요약 표: 결제 금액 / 다음 결제일 (베이직은 자동결제가 없어 이용 기간으로 표시)\n  const grade = s.partner ? '프리미엄 1년 이용권' : NAME[s.plan] + (s.plan==='business' ? ` · ${s.n}명` : '') + ` ${s.cycle==='once'?'7일 이용권':s.cycle==='month'?'월 결제':'연 결제'}`;\n  const sumRows = [['멤버십 등급', grade], ['결제 금액', s.partner ? 'OOO원' : won(s.total)],\n    s.auto ? ['다음 결제일', fmt(s.cycle==='month'?addM(1):addM(12))] : ['이용 기간', `${fmt(TODAY)} ~ ${until}`]];\n  $('#checkout').innerHTML = `\u003cdiv class=\"done v2\">\n    \u003cdiv class=\"lead\">\n      \u003cdiv class=\"ic ok\">${CK.replace(/16/g,'28')}\u003c/div>\n      \u003ch1>결제가 완료되었습니다!\u003cbr>이제 예스폼에서 업무를 더 빠르게 끝내 보세요\u003c/h1>\n    \u003c/div>\n    \u003cdiv class=\"sumbox\">\n      \u003ctable class=\"sumtbl\">\u003ctbody>${sumRows.map(([k,v])=>`\u003ctr>\u003cth scope=\"row\">${k}\u003c/th>\u003ctd class=\"num\">${v}\u003c/td>\u003c/tr>`).join('')}\u003c/tbody>\u003c/table>\n      \u003cdiv class=\"sumacts\">\n        \u003ca class=\"btn\" href=\"#\" onclick=\"return false\">메인으로 가기\u003c/a>\n        \u003ca class=\"btn primary\" href=\"#\" onclick=\"return false\">결제 내역 확인하기\u003c/a>\n      \u003c/div>\n    \u003c/div>\n    \u003csection class=\"dsec\" aria-labelledby=\"qT\">\n      \u003ch2 id=\"qT\">지금 바로 업무에 활용해 보세요\u003c/h2>\n      \u003cdiv class=\"quick\">${QUICK.map(([t,ic,pv,sub])=>`\u003ca href=\"#\" onclick=\"return false\"${sub?' class=\"fam5\"':''}>\u003cspan class=\"qc\">\u003cspan class=\"qi\">${ic}\u003c/span>\u003cspan class=\"qn\">${t}\u003c/span>${sub?`\u003cspan class=\"qs\">${sub}\u003c/span>`:''}\u003c/span>\u003cspan class=\"peek\" aria-hidden=\"true\">\u003cspan class=\"bk\">\u003c/span>\u003cspan class=\"pg\">${pv}\u003c/span>\u003c/span>\u003c/a>`).join('')}\u003c/div>\n    \u003c/section>\n    \u003csection class=\"dsec\" aria-labelledby=\"iT\">\n      \u003cdiv class=\"sec-row\">\u003ch2 id=\"iT\">맞춤 서식 추천을 위해 알려 주세요\u003c/h2>\u003ca class=\"more\" href=\"#\" onclick=\"return false\">관심사 더 설정하고 정확하게 추천받기 →\u003c/a>\u003c/div>\n      \u003cdiv class=\"intr ibox\">\n      \u003cdiv class=\"iq\">\u003cp>\u003ci class=\"qn\">Q1\u003c/i>어떤 분야의 문서·서식을 주로 찾으시나요?\u003cspan class=\"qt\">복수 선택 가능\u003c/span>\u003c/p>\u003cdiv class=\"chips\" data-multi=\"1\">${Q1.map(t=>`\u003cbutton type=\"button\" class=\"chip\" aria-pressed=\"false\">${t}\u003c/button>`).join('')}\u003c/div>\u003c/div>\n      \u003cdiv class=\"iq\">\u003cp>\u003ci class=\"qn\">Q2\u003c/i>현재 어떤 산업(업종)에 종사하고 계신가요?\u003c/p>\u003cdiv class=\"chips\" data-multi=\"0\">${Q2.map(t=>`\u003cbutton type=\"button\" class=\"chip\" aria-pressed=\"false\">${t}\u003c/button>`).join('')}\u003c/div>\u003c/div>\n      \u003cdiv class=\"iact\">\u003cspan class=\"ihint\" id=\"intrHint\">두 질문에 모두 답하면 저장할 수 있습니다.\u003c/span>\u003cbutton type=\"button\" class=\"chip-save\" id=\"intrSave\" disabled>저장하기\u003c/button>\u003c/div>\n      \u003c/div>\n    \u003c/section>\n \u003c/div>`;\n  // 관심사 필수 2문항: 분야는 복수 선택, 산업은 하나만. 둘 다 고르면 [저장] 활성\n  const save = $('#intrSave');\n  $('#checkout .intr').addEventListener('click', e=>{\n    const c = e.target.closest('.chip'); if (!c) return;\n    const grp = c.parentElement, on = c.getAttribute('aria-pressed')==='true';\n    if (grp.dataset.multi==='0') grp.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));\n    c.setAttribute('aria-pressed', String(!on));\n    const ok = [...document.querySelectorAll('#checkout .intr .chips')].every(g=>g.querySelector('.chip[aria-pressed=\"true\"]'));\n    save.disabled = !ok; save.textContent = '저장하기'; save.classList.remove('done'); $('#intrHint').textContent = ok ? '선택한 관심사에 맞춰 서식을 추천해 드립니다.' : '두 질문에 모두 답하면 저장할 수 있습니다.';\n  });\n  save.addEventListener('click', ()=>{ save.textContent = '저장 완료!'; save.classList.add('done'); });\n}\nrender();\n// ?done=1 이면 결제 완료 페이지만 바로 보여줌 (결제 완료 단독 확인용)\nif (q.get('done')==='1'){ const s0 = state(); $('#floatPay')?.remove(); showDone(s0); }\n\u003c/script>\n"};window.__setSrc=function(el,u){u=String(u);var i=u.indexOf("?");var n=i<0?u:u.slice(0,i);var e=__SUB[n];if(e==null)return;var q=i<0?"":u.slice(i);el.srcdoc=typeof e==="string"?inject(e,q,null):inject(e.h,q,e.s)};</script><title>결제 완료 페이지</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;display=swap">
+<style>
+/* Layout: 위쪽 요금제 선택 바 → 아래 결제 완료 페이지 미리보기 */
+:root{--bar:#1b1e26;--bar-fg:#eef0f4;--bar-muted:#a2a9b6;--chip:#2c303b;--chip-fg:#d4d8e0;--accent:#1f5eff;--bg:#f5f6f8;
+  --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12141a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);font-family:var(--font);display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bar)}
+.bar{flex:none;background:var(--bar);color:var(--bar-fg);display:flex;align-items:center;justify-content:center;gap:10px 16px;flex-wrap:wrap;font-size:13px;
+  padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.bar>span{color:var(--bar-muted);font-weight:700}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:6px;padding:7px 11px;background:var(--chip);color:var(--chip-fg);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.chips button:focus-visible{outline:2px solid #6f95ff;outline-offset:2px}
+#view{flex:1;width:100%;border:0;display:block;background:var(--bg)}
+</style>
+
+<style>.chips [hidden]{display:none!important}</style>
+<div class="bar" role="group" aria-label="요금제 선택">
+  <span>결제한 요금제</span>
+  <div class="chips">
+    <button type="button" id="pBasic" data-v="basic" aria-pressed="false" hidden>베이직</button>
+    <button type="button" id="pYear" data-v="year" aria-pressed="false" hidden>프리미엄 연</button>
+    <button type="button" id="pSian01" data-v="sian01" aria-pressed="true">시안01</button>
+    <button type="button" id="pSian03" data-v="sian03" aria-pressed="false">시안02</button>
+    <button type="button" id="pBiz" data-v="business" aria-pressed="false" hidden>비즈니스</button>
+  </div>
+</div>
+<iframe id="view" title="결제 완료 페이지 미리보기" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;멤버십 결제&lt;/title&gt;
+&lt;meta name=&quot;claude:viewport-fit-sides&quot; content=&quot;cover&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;display=swap&quot;&gt;
+&lt;style&gt;
+/* Layout: 헤더 → 좌측(요금제 → 결제수단 → 결제 전 확인 → 동의) + 우측 고정 결제 요약 → 약정 안내 모달 → 완료 */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sub:#f5f6f8; --fg:#191c22; --muted:#5d6472; --faint:#9aa1ad; --line:#e3e6ec;
+  --accent:#1f6fe5; --accent-soft:#e9f1ff; --accent-fg:#ffffff; --pink:#e5336f;
+  --save:#12804a; --save-soft:#e3f5ea; --warn:#b4561a; --warn-soft:#fdf0e6; --scrim:rgba(15,18,26,.5);
+  --font:&quot;Noto Sans KR&quot;,&quot;Apple SD Gothic Neo&quot;,&quot;Malgun Gothic&quot;,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme=&quot;light&quot;]){
+  --bg:#12141a; --surface:#1b1e26; --sub:#20242d; --fg:#eef0f4; --muted:#a2a9b6; --faint:#6b7280; --line:#2c303b;
+  --accent:#6f9dff; --accent-soft:#232c45; --accent-fg:#0d1020; --pink:#ff7fa6;
+  --save:#5fd393; --save-soft:#173325; --warn:#f0a56d; --warn-soft:#3a2617; --scrim:rgba(0,0,0,.6); color-scheme:dark}}
+:root[data-theme=&quot;dark&quot;]{
+  --bg:#12141a; --surface:#1b1e26; --sub:#20242d; --fg:#eef0f4; --muted:#a2a9b6; --faint:#6b7280; --line:#2c303b;
+  --accent:#6f9dff; --accent-soft:#232c45; --accent-fg:#0d1020; --pink:#ff7fa6;
+  --save:#5fd393; --save-soft:#173325; --warn:#f0a56d; --warn-soft:#3a2617; --scrim:rgba(0,0,0,.6); color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none !important} /* .sub-row 등 display 지정 요소도 숨김 처리 */
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.35}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* 헤더 */
+.site-head{background:var(--surface);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.site-head-in{max-width:1080px;margin:0 auto;padding-block:16px;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:16px}
+.logo-img{height:44px;width:auto;display:block;border-radius:4px}
+.brand-sub{font-size:20px;font-weight:700}
+.acct-row{font-size:15px}
+.acct-row em{font-style:normal;color:var(--accent);font-weight:500}
+
+.wrap{max-width:1080px;margin:0 auto;padding-block:40px 112px}
+.demo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;background:var(--surface);margin-bottom:32px}
+.demo b{color:var(--fg)}
+.demo-top{max-width:1080px;margin:12px auto}
+.demo label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--fg);font-weight:500}
+.page-title{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-bottom:28px}
+.pband{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-8px 0 24px;background:#14224d;color:#fff;border-radius:12px;padding:14px 20px}
+.pband span{font-size:12px;font-weight:800;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px}
+.vatnote{display:block;font-size:12px;font-weight:500;color:var(--muted);text-align:right}/* 좌: 요금제 → 결제 정보 → 결제수단 → 결제 전 확인 / 우(고정): 결제 금액 → 동의 → 결제 버튼 */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 416px;gap:24px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.summary{position:static}}
+/* 모바일: 결제하기 버튼이 화면 아래에 떠 있다가, 원래 버튼이 보이면 사라짐 */
+.float-pay{display:none}
+@media (max-width:900px){
+  .float-pay{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);
+    padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));transition:transform .2s,opacity .2s}
+  .float-pay[data-hide=&quot;true&quot;]{transform:translateY(100%);opacity:0;pointer-events:none}
+  .float-pay .pay-btn{margin-top:0}
+}
+
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.col{display:flex;flex-direction:column;gap:16px}
+.box h2{font-size:17px;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.box h2 .n{width:24px;height:24px;border-radius:50%;background:var(--fg);color:var(--bg);font-size:12px;display:grid;place-items:center;flex:none}
+
+/* 선택한 요금제 (고정) */
+.chosen{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:16px 18px}
+.chosen .t{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px}
+.chosen .d{font-size:13px;color:var(--muted)}
+.chosen .ptag{font-size:11px;font-weight:700;color:var(--accent);background:var(--surface);border-radius:999px;padding:2px 8px}
+.change{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.fixed{font-size:15px;font-weight:700}
+.fixed .d{font-weight:500;font-size:13px;color:var(--muted);margin-left:6px}
+.demo select{font:inherit;font-size:13px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
+/* 요금제 선택 */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt&gt;span{display:flex;flex-direction:column;gap:2px;height:100%;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.opt input:checked+span{border-color:var(--accent);background:var(--accent-soft)}
+.opt input:disabled+span{opacity:.45;cursor:not-allowed}
+.opt .t{font-weight:800;font-size:16px}
+.opt .d{font-size:13px;color:var(--muted)}
+.opt .tag{position:absolute;top:-9px;right:12px;font-size:11px;font-weight:800;background:var(--accent);color:var(--accent-fg);border-radius:999px;padding:1px 8px}
+.sub-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.sub-row .lab{font-size:14px;font-weight:700;min-width:64px}
+.cycle{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-width:260px}
+.cycle .opt&gt;span{flex-direction:row;justify-content:space-between;align-items:center;padding:12px 14px}
+.save{font-size:12px;font-weight:700;color:var(--save);background:var(--save-soft);padding:1px 8px;border-radius:999px}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stepper button{width:38px;height:38px;border:0;background:var(--sub);color:var(--fg);font-size:18px}
+.stepper output{min-width:56px;text-align:center;font-weight:700}
+.hint{font-size:13px;color:var(--muted)}
+@media (max-width:560px){.plans{grid-template-columns:1fr}}
+
+/* 결제수단 */
+.pays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pays .opt&gt;span{align-items:center;justify-content:center;text-align:center;padding:14px 8px;min-height:66px}
+.pays .t{font-size:14px;font-weight:700}
+.pays .d{font-size:11px;color:var(--warn)}
+@media (max-width:560px){.pays{grid-template-columns:1fr 1fr}}
+
+/* 결제 전 확인 */
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.check li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:14px;line-height:1.5}
+.check li svg{margin-top:2px;color:var(--accent)}
+.check b{font-weight:inherit}
+
+/* 동의 */
+.agree{display:flex;flex-direction:column;gap:10px}
+.agree label{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+.agree label.all{font-weight:800;font-size:15px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.agree input{width:18px;height:18px;accent-color:var(--accent);flex:none;margin:0}
+.agree .req{color:var(--accent);font-weight:700}
+.agree a{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+/* 동의: 대표 1줄 + 세부 항목 (시안 3과 같은 구조) */
+.sum-agree{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:12px;gap:0}
+.sum-agree label.all{font-size:14px;font-weight:700;padding-bottom:0;border-bottom:0;margin:0;align-items:flex-start}
+.sum-agree label.all input{width:18px;height:18px;margin-top:2px}
+.sum-agree .c-sub{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:10px 0 0;border-top:1px solid var(--line)}
+.sum-agree .c-sub label{font-size:12px;color:var(--muted);gap:10px}
+.sum-agree .c-sub input{margin-left:1.5px}
+.sum-agree .c-sub label&gt;span{white-space:nowrap}
+@media (max-width:480px){.sum-agree .c-sub label&gt;span{white-space:normal}}
+.sum-agree .c-sub input{width:15px;height:15px}
+.sum-agree .c-sub a{font-size:12px;text-decoration:underline;text-underline-offset:3px}
+/* 12개월 약정 안내 */
+.pledge{font-size:13px;line-height:1.6}
+.pledge ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.pledge li{display:flex;gap:6px}
+.pledge li::before{content:&quot;*&quot;;flex:none}
+.pledge-link{margin-top:8px;border:0;background:none;padding:0;font-size:13px;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+/* 접히는 확인 사항 */
+.fold summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary h2{margin:0}
+.fold summary .chev{color:var(--muted);transition:transform .2s}
+.fold[open] summary .chev{transform:rotate(180deg)}
+.fold[open] summary{margin-bottom:16px}
+.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+
+/* 요약 */
+.summary{position:sticky;top:16px}
+/* 결제 금액 박스 */
+.summary .rows{gap:12px;padding:16px 0;border-top:0;border-bottom:1px solid var(--line);font-size:15px}
+.summary .rows:first-child{padding-top:4px}
+.summary .rows dd{font-weight:700}
+.summary .rows .minus{color:var(--pink)}
+.summary .total{border-top:0;padding-top:20px;align-items:center}
+.summary .total span:first-child{font-weight:700}
+.summary .total b{color:var(--fg);font-size:30px}
+.summary .total small{font-size:16px;font-weight:700;margin-left:1px}
+.vat-note{margin:12px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+/* 요금제 칸의 이용 기간·약정 만료일 */
+.period{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:14px}
+.period div{display:flex;gap:12px}
+.period dt{min-width:64px;font-weight:700}
+.period dd{margin:0}
+.period .d{color:var(--muted);margin-left:6px;font-size:13px}
+.summary h2{margin-bottom:14px}
+.sum-plan{font-size:18px;font-weight:800}
+.sum-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+.rows{display:flex;flex-direction:column;gap:8px;font-size:14px;padding:14px 0;border-top:1px solid var(--line)}
+.rows div{display:flex;justify-content:space-between;gap:12px}
+.rows dt{color:var(--muted)}
+.rows dd{margin:0;text-align:right}
+.rows .disc{color:var(--save);font-weight:700}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--fg);padding-top:14px}
+.total span:first-child{font-weight:800}
+.total b{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--accent)}
+.per{text-align:right;font-size:13px;color:var(--muted);margin-top:2px;min-height:1.6em}
+.pay-btn{width:100%;margin-top:18px;font-weight:800;font-size:16px;border:0;border-radius:12px;padding:15px;background:var(--accent);color:var(--accent-fg)}
+.pay-btn:disabled{background:var(--line);color:var(--faint);cursor:not-allowed}
+.renew{margin-top:12px;font-size:12px;color:var(--muted);text-align:center}
+
+/* 모달 */
+dialog{border:0;padding:0;border-radius:18px;background:var(--surface);color:var(--fg);width:min(500px,calc(100vw - 32px));max-height:calc(100dvh - 48px);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:var(--scrim)}
+.m-in{display:flex;flex-direction:column;max-height:calc(100dvh - 48px)}
+.m-body{padding:28px 24px 4px;overflow:auto;display:flex;flex-direction:column;gap:16px}
+.m-body h2{font-size:21px;font-weight:800}
+.m-body .lede{margin:-6px 0 0;color:var(--muted)}
+.m-foot{display:flex;gap:8px;padding:16px 24px 24px}
+.btn{flex:1;font-weight:700;font-size:15px;border-radius:10px;padding:12px 18px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.terms{border:1px solid var(--line);border-radius:12px;padding:4px 16px}
+.terms div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.terms div:first-child{border-top:0}
+.terms dt{color:var(--muted);flex:none}
+.terms dd{margin:0;text-align:right;font-weight:700}
+.alert{display:flex;gap:10px;background:var(--warn-soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.alert svg{flex:none;color:var(--warn);margin-top:2px}
+.ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto}
+.ic.ok{background:var(--save-soft);color:var(--save)}
+.ic.no{background:var(--warn-soft);color:var(--warn)}
+.center{text-align:center}
+
+/* 결제 진행 로딩 */
+.loading{max-width:520px;margin:64px auto 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.loading h1{font-size:22px;font-weight:800}
+.loading p{margin:0;color:var(--muted)}
+.spin{width:48px;height:48px;border-radius:50%;border:4px solid var(--accent-soft);border-top-color:var(--accent);animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
+/* 완료 */
+.done{max-width:520px;margin:24px auto 0;text-align:center;display:flex;flex-direction:column;gap:16px}
+.done h1{font-size:26px;font-weight:800}
+.done p{margin:0;color:var(--muted)}
+.done .terms{text-align:left}
+.done .acts{display:flex;gap:8px}
+.done.v2{max-width:640px;gap:28px}
+.done.v2 .lead{display:flex;flex-direction:column;align-items:center;gap:10px}
+.done.v2 .lead h1{font-size:24px;line-height:1.4}
+.done.v2 .lead p{font-size:14px}
+.dsec{text-align:left;display:flex;flex-direction:column;gap:12px}
+.dsec h2{margin:0;font-size:16px;font-weight:800}
+.quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);text-decoration:none;font-weight:700;font-size:14px}
+.quick a:hover{border-color:var(--accent)}
+/* 서식 바로가기: 호버 시 오른쪽에서 서식 미리보기가 종이처럼 밀려 들어옴 */
+.quick a{position:relative;overflow:hidden;min-height:112px;padding:14px 8px;justify-content:center;transition:border-color .2s}
+.qc{gap:8px!important}
+.qs{margin-top:-6px;font-size:11px;font-weight:600;color:var(--muted)}
+.slogo{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:15px;font-weight:800}
+.pg .sig{display:block;margin:6px;padding:4px 0;border:1px dashed #1f6fe5;border-radius:3px;color:#1f6fe5;text-align:center;font-weight:800}
+.qc{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .35s ease}
+.qn{font-size:15px;font-weight:800;white-space:nowrap}
+.qi img{width:36px;height:36px;display:block}.qi img.sm{width:30px;height:30px}
+.peek{position:absolute;top:12px;bottom:12px;right:0;width:52%;transform:translateX(105%);transition:transform .35s ease;pointer-events:none}
+.peek .bk{position:absolute;top:0;bottom:0;left:0;width:34%;background:#a7a7a7;border-radius:16px 0 0 16px}
+.peek .pg{position:absolute;top:0;bottom:0;left:20%;right:0;background:#fff;color:#39404c;box-shadow:-3px 0 8px rgba(15,18,26,.18);overflow:hidden;font-size:7px;line-height:1.45;font-weight:500;text-align:left}
+.pg .ph{display:block;background:#2f3b66;color:#fff;font-weight:700;padding:3px 5px}
+.pg .pt{display:block;font-weight:800;padding:4px 5px 2px}
+.pg .pr{display:block;padding:1px 5px;border-bottom:1px solid #e6e8ec;white-space:nowrap}
+.pg .ctitle{display:block;text-align:center;font-weight:800;font-size:8px;padding:8px 0 5px}
+.pg .ln{display:block;height:3px;margin:4px 6px;background:#e3e6ec;border-radius:2px}
+.pg .ln.s{width:55%}
+.pg .slide{display:block;margin:8px 5px;border:1px solid #e3e6ec;border-radius:3px;overflow:hidden}
+.pg .slide b{display:block;background:#d24726;color:#fff;padding:5px;font-size:7px}
+.pg .ck{display:block;padding:2px 5px}
+.pg .ck::before{content:&quot;&quot;;display:inline-block;width:5px;height:5px;border:1px solid #9aa1ad;margin-right:3px;vertical-align:middle}
+.quick a:hover .peek,.quick a:focus-visible .peek{transform:none}
+.quick a:hover .qc,.quick a:focus-visible .qc{transform:translateX(-26%)}
+@media (prefers-reduced-motion:reduce){.qc,.peek,.quick a{transition:none}}
+.dsec.intr{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;gap:12px}
+.intr-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.intr-h b{font-size:15px;font-weight:800}
+.intr-h span{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--fg);background:var(--surface);cursor:pointer}
+.chip[aria-pressed=&quot;true&quot;]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.chip-save{font:inherit;font-size:13px;font-weight:800;border:0;border-radius:8px;padding:7px 18px;background:var(--accent);color:var(--accent-fg);cursor:pointer}
+.chip-save:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.chip-save.done{background:var(--save-soft,#e3f5ea);color:var(--save,#12804a)}
+.intr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sec-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sec-row .more{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none}
+.ibox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.intr-top b{font-size:15px;font-weight:800}
+.intr .more{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none}
+.iq{display:flex;flex-direction:column;gap:8px}
+.iq p{margin:0;font-size:13px;font-weight:700}
+.iq p em{font-style:normal;color:#e03131}
+.iq p span{font-weight:500;color:var(--muted)}
+.intr .chip{font-size:12px;padding:4px 11px}
+.iact{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.ihint{font-size:12px;color:var(--muted)}
+.ibox{gap:0!important;padding:4px 22px 18px!important}
+.iq{padding:16px 0;gap:10px!important}
+.iq+.iq{border-top:1px dashed var(--line)}
+.iq p{display:flex;align-items:center;gap:8px;font-size:14px!important;font-weight:700}
+.iq .qn{font-style:normal;flex:none;font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 7px}
+.iq .qt{font-size:11px;font-weight:600!important;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.intr .chips{gap:8px}
+.intr .chip{font-size:13px!important;font-weight:500;padding:6px 14px!important;background:#f3f5f8;border-color:transparent;color:#39404c;transition:background .15s,border-color .15s,color .15s}
+.intr .chip:hover{border-color:#c9ced8;background:#fff}
+.intr .chip[aria-pressed=&quot;true&quot;]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+
+.chip:focus-visible,.chip-save:focus-visible,.sign:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sign{display:flex;align-items:center;gap:16px;padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);text-decoration:none}
+.sign:hover{border-color:var(--accent)}
+.sign .logo{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:20px;font-weight:800;background:var(--accent-soft);color:var(--accent);flex:none}
+.sg-t{display:flex;flex-direction:column;min-width:0}
+.sign .q{font-size:14px;color:var(--muted)}
+.sign .nm{font-size:19px;font-weight:800}
+.sign .go{margin-left:auto;font-size:15px;font-weight:700;color:var(--accent);white-space:nowrap}
+.quick a:focus-visible,.fam a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.quick .qi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.done.v2{max-width:820px}
+.sumbox{width:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.sumtbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+.sumtbl th,.sumtbl td{padding:13px 18px;border-top:1px solid var(--line)}
+.sumtbl tr:first-child th,.sumtbl tr:first-child td{border-top:0}
+.sumtbl th{text-align:left;font-weight:500;color:var(--muted);width:40%}
+.sumtbl td{text-align:right;font-weight:800}
+.sumacts{display:flex;gap:8px}
+.sumacts .btn{flex:1;text-decoration:none;text-align:center}
+.fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;width:100%}
+.fam a{min-height:220px;max-width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);text-decoration:none}
+.fam a:hover{border-color:var(--accent)}
+.fam .logo{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:24px;font-weight:800;background:var(--accent-soft);color:var(--accent)}
+.fam .q{font-size:15px;color:var(--muted);line-height:1.45}
+.fam .nm{font-size:21px;font-weight:800;line-height:1.35}
+.fam .go{font-size:15px;font-weight:700;color:var(--accent);white-space:nowrap}
+@media (max-width:640px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick .fam5{grid-column:1/-1}.fam a{padding:16px}.fam .nm{font-size:17px}.fam .logo{width:48px;height:48px;font-size:18px}}
+&lt;/style&gt;
+
+&lt;header class=&quot;site-head&quot;&gt;&lt;script&gt;window.__search=&quot;?plan=premium&amp;cycle=year&amp;seats=3&amp;done=1&quot;;window.__nav=function(u){parent.postMessage({__yfnav:String(u)},&quot;*&quot;)};document.addEventListener(&quot;click&quot;,function(e){var a=e.target.closest&amp;&amp;e.target.closest(&quot;a[href]&quot;);if(!a)return;var h=a.getAttribute(&quot;href&quot;);if(/^(index|checkout)\.html/.test(h)){e.preventDefault();__nav(h)}},true);&lt;/script&gt;
+  &lt;div class=&quot;site-head-in&quot;&gt;
+    &lt;div class=&quot;brand&quot;&gt;&lt;img class=&quot;logo-img&quot; src=&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAAAuCAYAAACoGw7VAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAASXSURBVHhe7ZdbbxNnEIbzT1qpN71OHMNl/gVVL3pX1H9DCwnYTg+iR1WCXgASCCGlqFKMQ4yEkqpEBXJRtU2IMY7tkGBAw75mBw2j2W+/3Thr1uwjjbLfMcqzb8bJFBVkQiE6IwrRGVGIzohCdEa8F6LbjSY1P/tiWHgeBxMvGnJvfFx+UxiPg4kVjeRKwbIenKmFu7JjIkVbKZZjVNYtZKJEWynm9I67hUyEaP6w0yJlaiFcrqOyTHXuRVsCdQ+29nCNiqdr1fDJJreifVLM6H2y9EtJy/PNxfDJJpeifVIsgXzsgXDr7ChaSPvKyfDJJleifVLMe1ASuce64zB0b1Vov+6+IzeifVKs91gph3C5x7XXl9aPJTr4K+c9OkmKXXsA7+E1fUbv96F3u0q9tQXaX8+5aC0jKnmuPRAYtSbP4XsloX+nSu3lM9S5MEuDrdVw1uadFy1FoDh1On2cUD3PL0qv8f6o+3149G1p2Dbav5TCmWhyl2iMkUo8+/RViNP7+HxU+bB3t0pPGvPU/rVEnWvuvzhALnq0JYPLSmDUC5Ap5oRb92PNxf6fNXr8U4ke/xwk+ocS9Zvu/gy8Rd+q14f11alT4czbYB6FPdY4Dtf+qARqoVKafgHyDn1O/9ag9Hnm4F6NngQ9ebc5PxS9/c0MPfvX3Z+Bl+hPT3xCH33w4VsFKRI9z2Mf0TjD+/G9LLQMnTpex1cpCc9Rawzm5N2816J7aZY6FwPRd+Zp53yJtqoz4YqbWNFSMp7lWMrWczwelWhLBubkvE6qK8VauNwbdWbwd426l2epe3eBdr6foa3FGeo2KuGqG6doKUAKk/O60oiWLw8VhSUDlSTFck2L5Hl5L/N8s0ZPr5epd+V120DL+P+cX5qBl2idMsiTYmQlFW29NNcZLUPLki/DtZZ0/eD38lB0f32BHn0XSK5MD//19sUpmpPG8iRyTYofheio9gGQSCmD0+qbYmsduF7gy38W6dnNY7R3byE4d5q2g5bx3/x0uOqHUzT/4JYs/RJ4bxLRUjLuk2O+x8KSYgkCrpQCCJfr1kuA6IObZeqsBi3j60Dy2WnarfunGYxNtJbM+MqWcrhcKU2aYsmLxnHav382aBmloGUEH4AJWgbj1TqkCIZl8Do/x4nGWO637payUZZwnVRLFItMk2LJi8YxatW/pPblk7Tz2+fhbDJSfRhqEbJcoqVgudfC+h76pelEoqQwPKdN8Rt6Tdq7Wh62jN5K/H+AUThFA/4hIQk/vE4j5qQUlsdjKYfP46uWFgXfz/dKdDJREGmh98almBkMBrT78A+v//5cxIqGEJYmC8IkPM9CeOwrNC1JWkjUuot+vx8+HY5Y0QwEQi7Kkjcu0cBqIZjT874pZlZWVsKnw+MtOo5xirZaiK4kKT4KJkI0sFKNSppisLS0RHNzc+FoNGQqGmuHqbiXpiWnTfHU1BRVKsn/VnaRqWieS1txopFc7s1JU3zUjEw0f1CyaOuDk+fSVpxoi42NDVpeXk5UONNqtcIbRsPIRBe4KURnRCE6IwrRGVGIzohCdEYUojOB6BUdFOCV9N/3swAAAABJRU5ErkJggg==&quot; alt=&quot;예스폼&quot; width=&quot;90&quot; height=&quot;46&quot;&gt;&lt;span class=&quot;brand-sub&quot;&gt;MEMBERSHIP&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;acct-row&quot;&gt;&lt;em&gt;OOO&lt;/em&gt; 님 무료 회원&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main class=&quot;wrap&quot; id=&quot;main&quot;&gt;
+
+  &lt;div id=&quot;checkout&quot;&gt;
+    &lt;h1 class=&quot;page-title&quot;&gt;멤버십 결제&lt;/h1&gt;
+    &lt;div class=&quot;pband&quot; id=&quot;pband&quot; hidden&gt;&lt;span&gt;제휴 전용&lt;/span&gt;&lt;b&gt;{제휴사명} 전용 예스폼 프리미엄 멤버십 1년 이용권&lt;/b&gt;&lt;/div&gt;
+    &lt;div class=&quot;layout&quot;&gt;
+      &lt;div class=&quot;col&quot;&gt;
+        &lt;section class=&quot;box&quot; aria-labelledby=&quot;h1&quot;&gt;
+          &lt;h2 id=&quot;h1&quot;&gt;요금제&lt;/h2&gt;
+          &lt;div class=&quot;chosen&quot;&gt;
+            &lt;div&gt;&lt;div class=&quot;t&quot; id=&quot;cName&quot;&gt;&lt;/div&gt;&lt;div class=&quot;d&quot; id=&quot;cDesc&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;a href=&quot;#&quot; class=&quot;change&quot;&gt;요금제 변경&lt;/a&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;sub-row&quot; id=&quot;cycleRow&quot;&gt;
+            &lt;span class=&quot;lab&quot;&gt;자동결제 주기&lt;/span&gt;
+            &lt;div class=&quot;cycle&quot;&gt;
+              &lt;label class=&quot;opt&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cycle&quot; value=&quot;year&quot; checked&gt;&lt;span&gt;&lt;span class=&quot;t&quot; style=&quot;font-size:15px&quot;&gt;연 결제&lt;/span&gt;&lt;span class=&quot;save&quot;&gt;31% 할인&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+              &lt;label class=&quot;opt&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cycle&quot; value=&quot;month&quot;&gt;&lt;span&gt;&lt;span class=&quot;t&quot; style=&quot;font-size:15px&quot;&gt;월 결제&lt;/span&gt;&lt;span class=&quot;d&quot;&gt;12개월 약정&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;sub-row&quot; id=&quot;seatRow&quot; hidden&gt;
+            &lt;span class=&quot;lab&quot;&gt;이용 인원&lt;/span&gt;
+            &lt;div class=&quot;stepper&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;minus&quot; aria-label=&quot;인원 줄이기&quot;&gt;−&lt;/button&gt;&lt;output id=&quot;seats&quot; class=&quot;num&quot;&gt;3명&lt;/output&gt;&lt;button type=&quot;button&quot; id=&quot;plus&quot; aria-label=&quot;인원 늘리기&quot;&gt;+&lt;/button&gt;&lt;/div&gt;
+            &lt;span class=&quot;hint&quot;&gt;1인 월 4,000원&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;sub-row&quot; id=&quot;bizCycle&quot; hidden&gt;
+            &lt;span class=&quot;lab&quot;&gt;자동결제 주기&lt;/span&gt;
+            &lt;span class=&quot;fixed&quot;&gt;매월&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;dl class=&quot;period&quot; id=&quot;period&quot;&gt;&lt;/dl&gt;
+        &lt;/section&gt;
+
+        &lt;section class=&quot;box&quot; aria-labelledby=&quot;h2&quot;&gt;
+          &lt;h2 id=&quot;h2&quot;&gt;결제수단&lt;/h2&gt;
+          &lt;div class=&quot;pays&quot; id=&quot;pays&quot;&gt;&lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- 결제 전 꼭 확인하세요: 시안 3의 약정 안내 문구로 대체, 월정액일 때만 노출 --&gt;
+        &lt;section class=&quot;box&quot; id=&quot;pledgeBox&quot; aria-labelledby=&quot;hp&quot; hidden&gt;
+          &lt;h2 id=&quot;hp&quot;&gt;결제 전 꼭 확인하세요&lt;/h2&gt;
+          &lt;div class=&quot;pledge&quot; id=&quot;pledge&quot;&gt;&lt;/div&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+
+      &lt;aside class=&quot;box summary&quot; aria-labelledby=&quot;hs&quot;&gt;
+        &lt;h2 id=&quot;hs&quot;&gt;결제 금액&lt;/h2&gt;
+        &lt;div id=&quot;sRows&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;total&quot;&gt;&lt;span&gt;총 결제 금액&lt;/span&gt;&lt;b class=&quot;num&quot; id=&quot;sTotal&quot;&gt;&lt;/b&gt;&lt;/div&gt;
+        &lt;div class=&quot;agree sum-agree&quot; id=&quot;agree&quot; role=&quot;group&quot; aria-label=&quot;약관 동의&quot;&gt;&lt;/div&gt;
+        &lt;button type=&quot;button&quot; class=&quot;pay-btn&quot; id=&quot;payBtn&quot; disabled&gt;결제하기&lt;/button&gt;
+      &lt;/aside&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+
+&lt;div class=&quot;float-pay&quot; id=&quot;floatPay&quot; data-hide=&quot;false&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;pay-btn&quot; id=&quot;floatBtn&quot;&gt;결제하기&lt;/button&gt;&lt;/div&gt;
+
+&lt;dialog id=&quot;dlg&quot; aria-labelledby=&quot;mTitle&quot;&gt;&lt;div class=&quot;m-in&quot; id=&quot;mIn&quot;&gt;&lt;/div&gt;&lt;/dialog&gt;
+
+&lt;script&gt;
+const won = n =&gt; n.toLocaleString('ko-KR') + '원';
+const $ = s =&gt; document.querySelector(s);
+const TODAY = new Date(2026, 10, 23);
+const fmt = d =&gt; `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+const addM = (n) =&gt; { const d = new Date(TODAY); d.setMonth(d.getMonth()+n); return d; };
+const addD = (n) =&gt; { const d = new Date(TODAY); d.setDate(d.getDate()+n); return d; };
+
+// 금액은 VAT 별도 기준 (business는 기본 3인 금액, 1인 추가 시 월 4,000원 · 연 결제 없음)
+const PRICE = {
+  basic:{ once:9000 },
+  premium:{ month:12000, year:100000 },
+  business:{ month:12000 },
+};
+const BIZ_BASE = 3, BIZ_ADD = 4000;
+const NAME = { basic:'베이직', premium:'프리미엄', business:'비즈니스', partner:'프리미엄 1년 이용권' };
+// 결제수단: 가능한 것만 노출 (베이직 단건결제 5종, 프리미엄·비즈니스 자동결제 3종)
+const METHODS = {
+  once: [ { k:'card', t:'신용카드' }, { k:'naver', t:'네이버페이' }, { k:'kakao', t:'카카오페이' }, { k:'phone', t:'휴대폰' }, { k:'bank', t:'실시간 계좌이체' } ],
+  auto: [ { k:'card', t:'신용카드' }, { k:'naver', t:'네이버페이' }, { k:'kakao', t:'카카오페이' } ],
+};
+// 멤버십 페이지에서 넘어온 값 (?plan=business&amp;seats=5). 없으면 시안용 선택값을 씀
+const q = new URLSearchParams(__search);
+let entryPlan = ['basic','premium','business','partner'].includes(q.get('plan')) ? q.get('plan') : 'premium';
+let seats = Math.max(3, parseInt(q.get('seats'),10) || 3), method = 'card';
+// 이용요금 페이지 프리미엄 카드에서 고른 결제 주기(?cycle=month)를 그대로 반영
+if (q.get('cycle')==='month') document.querySelector('[name=cycle][value=month]').checked = true;
+const DESC = { basic:'7일 이용권', premium:'서식과 계약을 꾸준히 쓸 때', business:'여러 명이 동시에 쓸 때', partner:'1회 결제 · 자동결제 없음' };
+
+function state(){
+  const plan = entryPlan;
+  // 제휴 전용(01_11): 프리미엄 1년 단건, 정가 110,000원(부가세 포함)에서 제휴사별 할인. 할인율은 제휴사마다 달라 OOO로 둠
+  if (plan === 'partner') return { plan, partner:true, cycle:'once', n:1, supply:100000, vat:10000, total:110000, auto:false };
+  const cycle = plan === 'basic' ? 'once' : plan === 'business' ? 'month' : document.querySelector('[name=cycle]:checked').value;
+  const n = plan === 'business' ? seats : 1;
+  const supply = plan === 'business' ? PRICE.business.month + (n - BIZ_BASE) * BIZ_ADD : PRICE[plan][cycle];
+  const vat = Math.round(supply * 0.1);
+  return { plan, cycle, n, supply, vat, total: supply + vat, auto: cycle !== 'once' };
+}
+
+const CK = '&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;8.2&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;path d=&quot;M6.4 10.2l2.5 2.5 4.8-5&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;';
+const WARN = '&lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;8.2&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;path d=&quot;M10 5.8v5.2&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;circle cx=&quot;10&quot; cy=&quot;14&quot; r=&quot;1.1&quot; fill=&quot;currentColor&quot;/&gt;&lt;/svg&gt;';
+
+function render(){
+  const s = state();  // 요금제는 고정: 결제 주기는 프리미엄만 노출
+  $('#cName').textContent = NAME[s.plan];
+  $('#pband').hidden = !s.partner;
+  document.querySelector('.change').hidden = !!s.partner;
+  $('#cDesc').textContent = DESC[s.plan];
+  $('#cDesc').hidden = !DESC[s.plan];
+  $('#cycleRow').hidden = s.plan !== 'premium';
+  // 이용 기간 (모든 요금제) + 약정 만료일 (월정액만: 프리미엄 월 결제·비즈니스)
+  const until = s.cycle==='month' ? fmt(new Date(addM(1) - 864e5)) : (s.cycle==='year'||s.partner) ? fmt(new Date(addM(12) - 864e5)) : fmt(addD(6));
+  let per = `&lt;div&gt;&lt;dt&gt;이용 기간&lt;/dt&gt;&lt;dd class=&quot;num&quot;&gt;${fmt(TODAY)} ~ ${until}&lt;/dd&gt;&lt;/div&gt;`;  if (s.cycle==='month') per += `&lt;div&gt;&lt;dt&gt;약정 만료일&lt;/dt&gt;&lt;dd class=&quot;num&quot;&gt;${fmt(new Date(addM(12) - 864e5))}&lt;/dd&gt;&lt;/div&gt;`;
+  // 자동 결제일: 월 결제는 매월 N일, 연 결제는 매년 M월 N일
+  if (s.auto) per += `&lt;div&gt;&lt;dt&gt;자동 결제일&lt;/dt&gt;&lt;dd&gt;${s.cycle==='month' ? `매월 ${TODAY.getDate()}일` : `매년 ${TODAY.getMonth()+1}월 ${TODAY.getDate()}일`}&lt;/dd&gt;&lt;/div&gt;`;
+  // '요금제 변경'으로 돌아갈 때 고른 값(연/월, 인원)을 함께 넘김
+  document.querySelector('.change').href = `#?cycle=${s.plan==='premium' ? s.cycle : 'year'}&amp;seats=${seats}`;
+  $('#period').innerHTML = per;
+  $('#seatRow').hidden = s.plan !== 'business';
+  $('#bizCycle').hidden = s.plan !== 'business'; // 비즈니스는 월 결제만: 자동결제 주기를 글자로 표시
+  $('#seats').textContent = seats + '명';
+  $('#minus').disabled = seats &lt;= BIZ_BASE;
+
+  const list = METHODS[s.auto ? 'auto' : 'once'];
+  if (!list.some(m=&gt;m.k===method)) method = 'card';
+  $('#pays').innerHTML = list.map(m=&gt;
+    `&lt;label class=&quot;opt&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;pay&quot; value=&quot;${m.k}&quot; ${m.k===method?'checked':''}&gt;&lt;span&gt;&lt;span class=&quot;t&quot;&gt;${m.t}&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;`).join('');
+
+  // 결제 전 꼭 확인하세요: 12개월 약정 안내 (월정액만, 펼친 상태)
+  const pledge = s.cycle==='month';
+  $('#pledgeBox').hidden = !pledge;
+  $('#pledge').innerHTML = pledge ? `&lt;ul&gt;&lt;li&gt;${NAME[s.plan]} 월 결제 멤버십은 12개월 약정 상품입니다.&lt;/li&gt;
+    &lt;li&gt;약정 기간 중 해지하면(결제 실패로 약정이 끝나는 경우 포함) 이용한 서식의 판매가를 기준으로 정산하며, 이미 결제한 금액을 포함해 최대 월 이용요금의 12개월분까지 청구될 수 있습니다.&lt;/li&gt;&lt;/ul&gt;
+    ${s.plan==='premium'?'&lt;button type=&quot;button&quot; class=&quot;pledge-link&quot; id=&quot;toYear&quot;&gt;연 결제로 변경하고 31% 할인받기&lt;/button&gt;':''}` : '';
+
+  // 약관 동의: 대표 동의 1줄 + 세부 항목 3개 (항상 펼침, 개정 이용약관 제16조의2~7 기준)
+  const prev = {}; document.querySelectorAll('#agree input[data-k]').forEach(i=&gt;prev[i.dataset.k]=i.checked);
+  const terms = [
+    { k:'tos', t:'예스폼 이용약관(멤버십) 동의' },
+    { k:'term', t: pledge ? '12개월 약정·자동결제 및 청약철회 조건 동의' : s.auto ? '자동결제 및 청약철회 조건 동의' : '청약철회 조건 확인' },
+    { k:'pg', t:'결제대행 서비스 이용약관' },
+  ];
+  $('#agree').innerHTML = `&lt;label class=&quot;all&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;agAll&quot;&gt;&lt;span&gt;주문 내용을 확인했으며 결제에 동의합니다.&lt;/span&gt;&lt;/label&gt;
+    &lt;div class=&quot;c-sub&quot;&gt;` +
+    terms.map(x=&gt;`&lt;label&gt;&lt;input type=&quot;checkbox&quot; data-k=&quot;${x.k}&quot; ${prev[x.k]?'checked':''}&gt;&lt;span&gt;&lt;span class=&quot;req&quot;&gt;[필수]&lt;/span&gt; ${x.t}&lt;/span&gt;&lt;a href=&quot;#&quot; onclick=&quot;return false&quot;&gt;보기&lt;/a&gt;&lt;/label&gt;`).join('') +
+    `&lt;/div&gt;`;
+  syncAgree();
+
+  // 요약
+  // 결제 금액: 정가 → (할인) → 할인 적용 금액 → 부가세 → 총 결제 금액. 할인은 프리미엄 연 결제만
+  const list2 = s.cycle==='year' ? PRICE.premium.month * 12 : s.supply;
+  const off = list2 - s.supply;
+  let amt = `&lt;dl class=&quot;rows&quot;&gt;&lt;div&gt;&lt;dt&gt;멤버십 정가&lt;/dt&gt;&lt;dd class=&quot;num&quot;&gt;${won(list2)}&lt;/dd&gt;&lt;/div&gt;`;
+  if (off &gt; 0) amt += `&lt;div&gt;&lt;dt&gt;할인 금액 (31%)&lt;/dt&gt;&lt;dd class=&quot;num minus&quot;&gt;-${won(off)}&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;&lt;dl class=&quot;rows&quot;&gt;&lt;div&gt;&lt;dt&gt;할인 적용 금액&lt;/dt&gt;&lt;dd class=&quot;num&quot;&gt;${won(s.supply)}&lt;/dd&gt;&lt;/div&gt;`;
+  amt += `&lt;div&gt;&lt;dt&gt;VAT&lt;/dt&gt;&lt;dd class=&quot;num&quot;&gt;${won(s.vat)}&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;`;
+  if (s.partner) amt = `&lt;dl class=&quot;rows&quot;&gt;&lt;div&gt;&lt;dt&gt;멤버십 정가&lt;/dt&gt;&lt;dd class=&quot;num&quot;&gt;110,000원&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;제휴 할인 (OO%)&lt;/dt&gt;&lt;dd class=&quot;num minus&quot;&gt;-OOO원&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;`;
+  $('#sRows').innerHTML = amt;
+  $('#sTotal').innerHTML = s.partner ? 'OOO&lt;small&gt;원&lt;/small&gt;&lt;span class=&quot;vatnote&quot;&gt;VAT 포함&lt;/span&gt;' : `${s.total.toLocaleString('ko-KR')}&lt;small&gt;원&lt;/small&gt;`;
+  const payLabel = s.partner ? 'OOO원 결제하기' : `${won(s.total)} 결제하기`;
+  $('#floatBtn').textContent = payLabel; $('#payBtn').textContent = payLabel;
+}
+
+// 결제 주기를 바꾸면 동의 내용(약정 여부)이 달라지므로 그 항목과 전체 동의만 다시 체크받음
+function resetTermAgree(){
+  const t = document.querySelector('#agree input[data-k=&quot;term&quot;]'); if (t) t.checked = false;
+}
+function syncAgree(){
+  const req = [...document.querySelectorAll('#agree input[data-k]')];
+  $('#agAll').checked = req.every(i=&gt;i.checked);
+  $('#payBtn').disabled = !req.every(i=&gt;i.checked);
+}
+document.addEventListener('change', e=&gt;{
+  if (e.target.id === 'agAll'){ document.querySelectorAll('#agree input[data-k]').forEach(i=&gt;i.checked=e.target.checked); syncAgree(); return; }
+  if (e.target.closest('#agree')){ syncAgree(); return; }
+  if (e.target.name === 'pay'){ method = e.target.value; return; }
+  if (e.target.name === 'cycle'){ resetTermAgree(); render(); }
+});
+// 약정 안내의 '연 결제로 변경' 링크
+document.addEventListener('click', e=&gt;{
+  if (e.target.id === 'toYear'){ document.querySelector('[name=cycle][value=year]').checked = true; resetTermAgree(); render(); }
+});
+$('#minus').onclick =()=&gt;{ if (seats&gt;BIZ_BASE){ seats--; render(); } };
+$('#plus').onclick = ()=&gt;{ seats++; render(); };
+
+// 결제하기
+function modal(html){ $('#mIn').innerHTML = html; dlg.showModal(); const t=$('#mIn h2'); if(t){t.id='mTitle';t.tabIndex=-1;t.focus({preventScroll:true});} }
+$('#payBtn').onclick = ()=&gt;{
+  const s = state();
+  // 정산 미결제 회원은 이용요금 페이지에서 버튼을 누를 때 이미 안내하므로 여기서는 확인하지 않음
+  // 확인 모달은 약정 상품(프리미엄 월 결제·비즈니스)만. 연 결제·베이직은 바로 결제
+  if (s.cycle!=='month'){ done(); return; }
+  modal(`&lt;div class=&quot;m-body&quot;&gt;
+      &lt;h2&gt;${s.cycle==='month'?'월 결제는 12개월 약정입니다':'연 결제는 자동으로 연장됩니다'}&lt;/h2&gt;
+      &lt;p class=&quot;lede&quot;&gt;결제 전에 아래 내용을 한 번 더 확인해 주세요.&lt;/p&gt;
+      &lt;dl class=&quot;terms&quot;&gt;
+        &lt;div&gt;&lt;dt&gt;요금제&lt;/dt&gt;&lt;dd&gt;${NAME[s.plan]}${s.plan==='business'?` · ${s.n}명`:''} · ${s.cycle==='month'?'월 결제':'연 결제'}&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;결제 금액&lt;/dt&gt;&lt;dd class=&quot;num&quot;&gt;${won(s.total)} (VAT 포함)&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;약정 만료일&lt;/dt&gt;&lt;dd class=&quot;num&quot;&gt;${fmt(new Date(addM(12)-864e5))}&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;자동 결제일&lt;/dt&gt;&lt;dd&gt;매월 ${TODAY.getDate()}일&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+      &lt;div class=&quot;alert&quot;&gt;${WARN}&lt;span&gt;약정 기간 중 해지 시 별도 정산이 필요합니다.&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;m-foot&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-a=&quot;close&quot;&gt;취소&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn primary&quot; data-a=&quot;ok&quot;&gt;확인하고 결제하기&lt;/button&gt;&lt;/div&gt;`);
+};
+$('#mIn').addEventListener('click', e=&gt;{
+  const a = e.target.closest('[data-a]')?.dataset.a;
+  if (a === 'close') dlg.close();
+  if (a === 'ok'){ dlg.close(); done(); }
+});
+dlg.addEventListener('click', e=&gt;{ if (e.target === dlg) dlg.close(); });
+
+// 모바일 플로팅 버튼: 원래 결제하기 버튼이 화면에 보이면 숨김
+new IntersectionObserver(([e])=&gt;{ const fp = $('#floatPay'); if (fp) fp.dataset.hide = String(e.isIntersecting); }).observe($('#payBtn'));
+// 약관에 모두 동의했으면 바로 결제, 아니면 약관 동의 위치로 이동
+$('#floatBtn').onclick = ()=&gt;{
+  if (!$('#payBtn').disabled){ $('#payBtn').click(); return; }
+  $('#agree').scrollIntoView({behavior:'smooth', block:'center'});
+};
+
+// 결제하기 → 로딩 화면 → 결제 완료 페이지 (B안과 같은 로딩)
+function done(){
+  // 로딩 화면으로 바꾸기 전에 결제 값을 먼저 저장 (바꾼 뒤에는 결제 주기 선택 버튼이 없어 state()가 실패함)
+  const s = state();
+  $('#floatPay')?.remove();
+  window.scrollTo(0,0);
+  $('#checkout').innerHTML = `&lt;div class=&quot;loading&quot;&gt;&lt;div class=&quot;spin&quot; role=&quot;img&quot; aria-label=&quot;결제 진행 중&quot;&gt;&lt;/div&gt;
+    &lt;h1&gt;결제를 진행하고 있습니다&lt;/h1&gt;&lt;p&gt;결제창에서 결제를 마치면 자동으로 넘어갑니다.&lt;/p&gt;&lt;/div&gt;`;
+  setTimeout(()=&gt;showDone(s), 1600);
+}
+function showDone(s){
+  const until = s.cycle==='month' ? fmt(new Date(addM(1)-864e5)) : (s.cycle==='year'||s.partner) ? fmt(new Date(addM(12)-864e5)) : fmt(addD(6));
+  const QI = p =&gt; `&lt;svg width=&quot;22&quot; height=&quot;22&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;${p}&lt;/svg&gt;`;
+  // [이름, 아이콘, 호버 시 열리는 서식 미리보기]
+  const rows = a =&gt; a.map(x=&gt;`&lt;span class=&quot;pr&quot;&gt;${x}&lt;/span&gt;`).join('');
+  const lines = n =&gt; Array.from({length:n},(_,i)=&gt;`&lt;span class=&quot;ln${i%3===2?' s':''}&quot;&gt;&lt;/span&gt;`).join('');
+  const QUICK = [
+    ['엑셀', '&lt;img src=&quot;data:image/png;base64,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&quot; alt=&quot;&quot;&gt;', `&lt;span class=&quot;ph&quot;&gt;급여관리 프로그램&lt;/span&gt;&lt;span class=&quot;pt&quot;&gt;설정&lt;/span&gt;${rows(['지급항목','기본급','식대','차량운전보조금','연장근로수당','야간근로수당','휴일근로수당','주휴수당','상여금','성과급'])}`],
+    ['PPT', '&lt;img class=&quot;sm&quot; src=&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAABNdJREFUeAHtm8tvG1UUxr87TmI3NImReKQRAVMeJWFjZ1W6oI7EIoRFU4ToshZiQUsk7BUbpLh/AMSReAmB4i4pCMyiYlXqsACxqS0EASlIGUpECqpwXEdK6pq53DNpJmMTJzPjmfFE45/kedx5JOe759xz584doEOHDh18DIMHKL02EYH0bxgSi4BJ4fDRo6JUkreOdhVZKrMGh2iLAKXpiXiAsVPgiHKwKMDD+uP9jz3aeIkQgBXFeXkhzAJLvZuHTbgmQOn8ZDQQ4Gc5Z4lGgxvZRYBGZPHLA8oFlvpQRgs4LoBquMRnORA3eo0BAfRkWxHCMQFKyXhYqvWmRW2/AZOYFGAbIcL7aZjEEQEoxiXG5kWMR2ABiwIQsvCGcTPeIMFmytOTaQnsqlXjWyQiTFrms+eSRi+wVQBhfEa4/AzaDpvls+fTRs60TYDy9PNZK/HuIDNGRLBFAHJ7sToL77GvCC0LsGW8F9y+KTN87lzTymkpC5SSExGpxpZhMy1kgWaInqQS2y07dDUWXI2Hw7XNUBQGqPxTmZeYdSfq6zsMlxA9z8C8WI83HqjzgCvHh9JuunNPTw+OHXscwWBPXbkDHnAXnmKpDzL6Eq36rhwfTLgdy9VqFbJ8He7BRKOYrHsO0fvvSbSBSmUdt29X4RLC+Gpdqra9J3gASOq9wI8CiIGXqubtfhRAZESmPSt0mbnu3rFnEBp8uOnxO+tl1Cq3sFb4Dt6GRykMaKjNlACDk2dw5IWX9z1vc/UP/PjmK1hf+hkeJQyuhsFXjoRA6Mgwxt77XKwfgmdhLE4rUx6gZ0PU8o3Ll7T9rr5+3PfsBA4J47f2BzDyVgaF11+CN1EitLQsALn58idv15UtZWbUmg+PnVD3+554Gt6Fqd1920Ng9fJn2jZ5gYfDIEIL2wWgUNBTW78Fr0KZwFYBqPEbPvOqtk/tBKVFz9J9Z8ByG0DxTY2cep/D/QgODePQ4HCdB9z89mtD9/r7xk0EAgFt/8+Vv+AGQYlbbwQpvvfqE2yojeQ78DJlhZctC9AMcvnrn36ElUsfe9v9BbFccc2yAJWln/BbZmf4QI130eB53WgdMi0sC0CGlq59j4MLl2npz6dBAVdft/tYAIkpeXUNn7LBsUBrnwrA85QBaMtUI1i6RgMdXN3eWF3BwYVnt7e09wJiWFy8OKDpK+7z4P0P1PUEnYXLI7mC9uLBhyGwU/uEzwRQc/9FfYnfBEiP5IqyvkQTgPOtjoHbUOy7E/8U+8WLjaWaAM/9sDrHmLsiiL+Hgf4BOA8XKY+P73bkf/MDvjkxdIoriqHX40R3d3ckFAwlYBImXqvf09uriuA8SmK32lf/D9jAr1NjNBHS8Mwsd1Eo7i80O2qb/ItTsSwD89g8ob2NJ2zLAqO5QkKomYFn2N94wvYA/GUqKkZJpDTaCIOSfCpXnDN2rgMIEeLi1tS1jsBVuBwAP/1krmg4mznSERKul7+bdrJwBUpzSnoTPGbGeMLxHCS8ISJ0psHDBJwhS9PlG3t4RnHtg4kdIXi89dBQOzaZTWBu+7neKm35ZGbxdOwkOJti4NThEj8W3vsKMhjqJzOcsfzol4UF2IQnPppafDH2yPb0esa5uhaGygrnZUlipdEvCr+jQ4cOHTrYz3+cBI478/iNUQAAAABJRU5ErkJggg==&quot; alt=&quot;&quot;&gt;', `&lt;span class=&quot;slide&quot;&gt;&lt;b&gt;2027 사업계획서&lt;/b&gt;${lines(3)}&lt;/span&gt;&lt;span class=&quot;slide&quot;&gt;&lt;b&gt;시장 분석&lt;/b&gt;${lines(2)}&lt;/span&gt;`],
+    ['워크툴', '&lt;img class=&quot;sm&quot; src=&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAABMFJREFUeAHtm0tMG1cUhs/4RYMxbXdRSSRYIB5V1CBVxFErlVdVtRsbFtm0gNRFFwjaJa8F8QLBkhbYdBEhULtoJR6bSFWBOpWi2CRSHCHxWIUoYZ1ExHZCsCf3jLnWeO4de5zxIDG+nzTyzJ3D9Zz//Pd4bGMAgUAgEJQvUqEAv9/fJktSgOwGyVYL5wFJisnpdMwBEIpEIgd5Q/VOtLW1fZQ8Pr4JsvwLnGPSADPeiopQOBx+wTvPFeA0+f9I8lfBDhBHXPB42nkiOHjxp5W3R/IIySX+5s0E7xTjALLma8mafww2JCXL7Q8ikbB6zKUNSjscE5IsQz6+fxmH4FFS2f/X+wH8/nEVN+7HLyW48XlG49vbMvy2wZ/X9ZUXnNcqMxf5KAkn/7wCK3Bmmnk4Z0wbdOny5Zvk4aLeJD89fwU3SPIeso9b4/GJ4qPtCk9O3M+dEvzgl8BDJMbt008yQjx8mjuf+5sqcH3hBcklKZvjkptYlhTiyVuwgIuHz579qh5ge0CBtf91/DUzFjh1g5rvrrD9lboh5wI+u8CMOf3sWImo1Q44oMwpWoBVH1sd7ANa/rrPrvfb22lmLBVNMGPpGOsyq3AVGQ9/fOgFL2mSdCms+Crhz+pKJu7WXRmqiC7fXskc/00EuXWXne/kThykCrL2r2aETUXicPJ/As4KZlFeu35dBhsTvXcvJ2fRA6DMEQJAmcM0wf39fVs3wYaGBtEE1QgBoMwRAkCZIwSAMkcIAGfA7u4uLC8vc88dHh7izYmydXR0KGMYu7e3B2eB5QIsLCxAMBhUEuURjUaz+62trcojxgYCAZidnQWrKfoDEaMcHR3B8PAwbGxs5I1bWVnJ7vf09OScm5ubU8QYGhqCmpoasAJLHICWxwrS5LGy2uQQTG5ra0vZxwSpAzC2u7tb2UeBent7dR1klpILoLV8f38/LC0tcSvIsz+CsdPT0zA2NqYc41zYH6xYEiUTAC0/MDAAU1NTyrHP58tJgkc++yMo3ubmZlY8XBIjIyMldUNJBNBaHi94bW0ta2MeevbXgudQBOwDSKmXhGkB1tfXcy4IK4nJF2paevbXY3BwMLuU6JIo1GCNYFoArD7aH8GLwwtF+xeikP15oFA4P2VnZwfMYlqApqambMJYGXQDtbYeRu2vBkWenJyE0dFR5Rifs7m5GcxiWoCuri7F8o2NjcoxFSFfxy7W/hiPPWZxcTH7N/icnZ2dYJaSNEHa9GijQrBj690BGrU/rXpfX192nvHxcd2X1feh5B+KUgfQC6Z9gSZKGxg9hx2eB1Yd7a6eZ35+XllyZrD8Q1GaFFYNwQQwEfpmyIj9MVZddbwfQIeZTZ6HZW+GtFalyRixv7rqOAfeTBl5ZXkfLH03iBXGBOgNUTHdHxscVt1IkzTDmX0xgsljFenNS3V1tW4Xx1ir3v1pe4D4ZgjKHCEAZ+wA7EtMO8AIIEnSKtgUWZYLC5BKpdbAphABQtoxRgBytxUmLpgBm0GSnyG5HWjHuU3Q7XaHiAgxsA+xZDIZ4p3gClBXV/eCiNBuBydg5ROJRHtLS4vxH0yoIZ/41BIhJsiG/0N8Ln5DQJI+IA+rTqdztb6+/g4IBAKBQMDlHTKjBvMcWUd6AAAAAElFTkSuQmCC&quot; alt=&quot;&quot;&gt;', `&lt;span class=&quot;ph&quot;&gt;업무 체크리스트&lt;/span&gt;${['주간 보고 작성','거래처 견적 발송','세금계산서 발행','회의록 정리','급여 명세 확인','계약 갱신 확인'].map(x=&gt;`&lt;span class=&quot;ck&quot;&gt;${x}&lt;/span&gt;`).join('')}`],
+    ['계약서', '&lt;img src=&quot;data:image/png;base64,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&quot; alt=&quot;&quot;&gt;', `&lt;span class=&quot;ctitle&quot;&gt;근로계약서&lt;/span&gt;${lines(10)}`],
+    ['예스폼싸인', '&lt;span class=&quot;slogo&quot;&gt;싸&lt;/span&gt;', `&lt;span class=&quot;ctitle&quot;&gt;전자계약서&lt;/span&gt;${lines(6)}&lt;span class=&quot;sig&quot;&gt;서명 완료&lt;/span&gt;`, '전자계약'],
+  ];
+  // 관심 분야 · 예스폼싸인은 바로가기 5번째 카드로 (패밀리 사이트 섹션 없음)
+  const Q1 = ['HR 관리·채용','회계·경리·재무 실무','현장·공사·부동산 관리','법무·계약·지식재산','공공행정·생활·서비스','총무·경영지원·일반사무','AI·IT','생산·구매·자재·SCM 관리','영업·마케팅·사업기획'];
+  const Q2 = ['IT·SW·정보통신','제조·화학·에너지','법률·회계·노무','유통·무역·소매','건설·시공','부동산·중개·임대','의료·바이오·헬스케어','금융·보험·증권','교육·학교·학원','광고·홍보·미디어','문화·예술·종교','생활·여가','공공·행정·비영리'];
+  // 결제 요약 표: 결제 금액 / 다음 결제일 (베이직은 자동결제가 없어 이용 기간으로 표시)
+  const grade = s.partner ? '프리미엄 1년 이용권' : NAME[s.plan] + (s.plan==='business' ? ` · ${s.n}명` : '') + ` ${s.cycle==='once'?'7일 이용권':s.cycle==='month'?'월 결제':'연 결제'}`;
+  const sumRows = [['멤버십 등급', grade], ['결제 금액', s.partner ? 'OOO원' : won(s.total)],
+    s.auto ? ['다음 결제일', fmt(s.cycle==='month'?addM(1):addM(12))] : ['이용 기간', `${fmt(TODAY)} ~ ${until}`]];
+  $('#checkout').innerHTML = `&lt;div class=&quot;done v2&quot;&gt;
+    &lt;div class=&quot;lead&quot;&gt;
+      &lt;div class=&quot;ic ok&quot;&gt;${CK.replace(/16/g,'28')}&lt;/div&gt;
+      &lt;h1&gt;결제가 완료되었습니다!&lt;br&gt;이제 예스폼에서 업무를 더 빠르게 끝내 보세요&lt;/h1&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;sumbox&quot;&gt;
+      &lt;table class=&quot;sumtbl&quot;&gt;&lt;tbody&gt;${sumRows.map(([k,v])=&gt;`&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;${k}&lt;/th&gt;&lt;td class=&quot;num&quot;&gt;${v}&lt;/td&gt;&lt;/tr&gt;`).join('')}&lt;/tbody&gt;&lt;/table&gt;
+      &lt;div class=&quot;sumacts&quot;&gt;
+        &lt;a class=&quot;btn&quot; href=&quot;#&quot; onclick=&quot;return false&quot;&gt;메인으로 가기&lt;/a&gt;
+        &lt;a class=&quot;btn primary&quot; href=&quot;#&quot; onclick=&quot;return false&quot;&gt;결제 내역 확인하기&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;section class=&quot;dsec&quot; aria-labelledby=&quot;qT&quot;&gt;
+      &lt;h2 id=&quot;qT&quot;&gt;지금 바로 업무에 활용해 보세요&lt;/h2&gt;
+      &lt;div class=&quot;quick&quot;&gt;${QUICK.map(([t,ic,pv,sub])=&gt;`&lt;a href=&quot;#&quot; onclick=&quot;return false&quot;${sub?' class=&quot;fam5&quot;':''}&gt;&lt;span class=&quot;qc&quot;&gt;&lt;span class=&quot;qi&quot;&gt;${ic}&lt;/span&gt;&lt;span class=&quot;qn&quot;&gt;${t}&lt;/span&gt;${sub?`&lt;span class=&quot;qs&quot;&gt;${sub}&lt;/span&gt;`:''}&lt;/span&gt;&lt;span class=&quot;peek&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;bk&quot;&gt;&lt;/span&gt;&lt;span class=&quot;pg&quot;&gt;${pv}&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;`).join('')}&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;dsec&quot; aria-labelledby=&quot;iT&quot;&gt;
+      &lt;div class=&quot;sec-row&quot;&gt;&lt;h2 id=&quot;iT&quot;&gt;맞춤 서식 추천을 위해 알려 주세요&lt;/h2&gt;&lt;a class=&quot;more&quot; href=&quot;#&quot; onclick=&quot;return false&quot;&gt;관심사 더 설정하고 정확하게 추천받기 →&lt;/a&gt;&lt;/div&gt;
+      &lt;div class=&quot;intr ibox&quot;&gt;
+      &lt;div class=&quot;iq&quot;&gt;&lt;p&gt;&lt;i class=&quot;qn&quot;&gt;Q1&lt;/i&gt;어떤 분야의 문서·서식을 주로 찾으시나요?&lt;span class=&quot;qt&quot;&gt;복수 선택 가능&lt;/span&gt;&lt;/p&gt;&lt;div class=&quot;chips&quot; data-multi=&quot;1&quot;&gt;${Q1.map(t=&gt;`&lt;button type=&quot;button&quot; class=&quot;chip&quot; aria-pressed=&quot;false&quot;&gt;${t}&lt;/button&gt;`).join('')}&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;iq&quot;&gt;&lt;p&gt;&lt;i class=&quot;qn&quot;&gt;Q2&lt;/i&gt;현재 어떤 산업(업종)에 종사하고 계신가요?&lt;/p&gt;&lt;div class=&quot;chips&quot; data-multi=&quot;0&quot;&gt;${Q2.map(t=&gt;`&lt;button type=&quot;button&quot; class=&quot;chip&quot; aria-pressed=&quot;false&quot;&gt;${t}&lt;/button&gt;`).join('')}&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;iact&quot;&gt;&lt;span class=&quot;ihint&quot; id=&quot;intrHint&quot;&gt;두 질문에 모두 답하면 저장할 수 있습니다.&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;chip-save&quot; id=&quot;intrSave&quot; disabled&gt;저장하기&lt;/button&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+ &lt;/div&gt;`;
+  // 관심사 필수 2문항: 분야는 복수 선택, 산업은 하나만. 둘 다 고르면 [저장] 활성
+  const save = $('#intrSave');
+  $('#checkout .intr').addEventListener('click', e=&gt;{
+    const c = e.target.closest('.chip'); if (!c) return;
+    const grp = c.parentElement, on = c.getAttribute('aria-pressed')==='true';
+    if (grp.dataset.multi==='0') grp.querySelectorAll('.chip').forEach(x=&gt;x.setAttribute('aria-pressed','false'));
+    c.setAttribute('aria-pressed', String(!on));
+    const ok = [...document.querySelectorAll('#checkout .intr .chips')].every(g=&gt;g.querySelector('.chip[aria-pressed=&quot;true&quot;]'));
+    save.disabled = !ok; save.textContent = '저장하기'; save.classList.remove('done'); $('#intrHint').textContent = ok ? '선택한 관심사에 맞춰 서식을 추천해 드립니다.' : '두 질문에 모두 답하면 저장할 수 있습니다.';
+  });
+  save.addEventListener('click', ()=&gt;{ save.textContent = '저장 완료!'; save.classList.add('done'); });
+}
+render();
+// ?done=1 이면 결제 완료 페이지만 바로 보여줌 (결제 완료 단독 확인용)
+if (q.get('done')==='1'){ const s0 = state(); $('#floatPay')?.remove(); showDone(s0); }
+&lt;/script&gt;
+"></iframe>
+
+<script>
+let cur = 'sian01';   /* 12-07: [프리미엄 월] 탭 삭제 · [시안01] [시안02] [시안03] 만 보임 (베이직 · 프리미엄 연 · 비즈니스 기획 탭은 hidden — 지우면 다시 보임) */
+const view = document.getElementById('view');
+function load(){
+  if (/^sian0[123]$/.test(cur)) {   /* 시안01 = Figma 결제완료 6493:11370 → sian01/ · 시안02 = 아래쪽 새 디자인 → sian02/ · 시안03 = 좌우 2단 새 레이아웃 → sian03/ */
+    document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.v===cur)));
+    view.removeAttribute('srcdoc'); view.src = cur + '/index.html'; return;
+  }
+  view.removeAttribute('src');
+  const plan = cur==='year'||cur==='month' ? 'premium' : cur;
+  const cycle = cur==='month' ? 'month' : 'year';
+  document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.v===cur)));
+  __setSrc(view, `a.html?plan=${plan}&cycle=${cycle}&seats=3&done=1`);
+}
+document.querySelector('.chips').addEventListener('click', e=>{ const b = e.target.closest('button'); if (!b) return; cur = b.dataset.v; load(); });
+load();
+</script>
+
+</body></html>
