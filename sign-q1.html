@@ -218,20 +218,20 @@ function rateBlock(key, T, full) {
     <div class="g">기준 ${pr(g.base, g.d)}${v < g.goal ? ` · 목표까지 <b class="${c}">+${((g.goal - v) * 100).toFixed(g.d)}%p</b>` : ''}</div>
     <div class="mh">${g.nl} ${fmt(num)} / ${g.dl} ${fmt(den)}${ref ? ' · ' + ref : ''}</div></div>`;
 }
-/* 이인국 · 싸인 가입자 대비 이메일 인증률 (stats.html 싸인 월간 「싸인 무료 체험 ÷ 신규 가입」과 같은 값)
-   분자: 그달 이메일 인증(무료체험 시작) 회원 D.trial.d[0] · 분모: 그달 가입출처 싸인 가입 D.trial.ea.d[0] (= stats 신규 가입)
-   기준 86.6% = 9~11월 인증 1,624 ÷ 가입 1,876. 목표 90.9% = 직무기술서 미인증 개선폭(24.3% → 20%, −4.3%p)을 인증률에 그대로 적용 (2026-12-16) */
-const EA_G = { base: .866, goal: .909 };
+/* 이인국 · 싸인 가입자 대비 이메일 미인증률 (낮을수록 좋음) = 1 − stats.html 싸인 월간 「싸인 무료 체험 ÷ 신규 가입」
+   분모: 그달 가입출처 싸인 가입 D.trial.ea.d[0] (= stats 신규 가입) · 미인증: 분모 − 그달 이메일 인증(무료체험 시작) D.trial.d[0]
+   기준 13.4% = 9~11월 미인증 252 ÷ 가입 1,876. 목표 10% 이하 (2026-12-16 확정) */
+const EA_G = { base: .134, goal: .10 };
 function eaBlock(T, full) {
-  if (!T.ea || !T.tr) return `<div class="mt2"><div class="ml">싸인 가입자 대비 이메일 인증률<span class="st low">측정 준비</span></div><div class="mv"><span class="na">-</span><small>목표 ${pr(EA_G.goal, 1)}</small></div></div>`;
-  const v = T.eaN ? T.trS / T.eaN : 0;
-  const c = v >= EA_G.goal ? 'ok' : v >= EA_G.goal * .9 ? 'low' : 'bad';
-  const ref = ['2026-09', '2026-10', '2026-11'].concat(Q1).filter(m => m < M).map(m => { const x = monthStat(m); return x && x.eaN ? `${MLBL(m)} ${pr(x.trS / x.eaN, 1)}` : ''; }).filter(Boolean).join(' · ');
-  return `<div class="mt2"><div class="ml">싸인 가입자 대비 이메일 인증률<span class="st ${c}">${ST[c]}</span></div>
-    <div class="mv">${pr(v, 1)}<small>목표 ${pr(EA_G.goal, 1)}</small></div>
-    ${bar(v / EA_G.goal, null, c)}
-    <div class="g">기준 ${pr(EA_G.base, 1)}${v < EA_G.goal ? ` · 목표까지 <b class="${c}">+${((EA_G.goal - v) * 100).toFixed(1)}%p</b>` : ''}</div>
-    <div class="mh">이메일 인증 ${fmt(T.trS)} / 신규 가입 ${fmt(T.eaN)}명${ref ? ' · ' + ref : ''}</div></div>`;
+  if (!T.ea || !T.tr) return `<div class="mt2"><div class="ml">싸인 가입자 대비 이메일 미인증률<span class="st low">측정 준비</span></div><div class="mv"><span class="na">-</span><small>목표 ${pr(EA_G.goal, 0)} 이하</small></div></div>`;
+  const un = Math.max(0, T.eaN - T.trS), v = T.eaN ? un / T.eaN : 0;
+  const c = v <= EA_G.goal ? 'ok' : v <= EA_G.goal * 1.1 ? 'low' : 'bad';
+  const ref = ['2026-09', '2026-10', '2026-11'].concat(Q1).filter(m => m < M).map(m => { const x = monthStat(m); return x && x.eaN ? `${MLBL(m)} ${pr(Math.max(0, x.eaN - x.trS) / x.eaN, 1)}` : ''; }).filter(Boolean).join(' · ');
+  return `<div class="mt2"><div class="ml">싸인 가입자 대비 이메일 미인증률<span class="st ${c}">${ST[c]}</span></div>
+    <div class="mv">${pr(v, 1)}<small>목표 ${pr(EA_G.goal, 0)} 이하</small></div>
+    ${bar(v ? EA_G.goal / v : 1, null, c)}
+    <div class="g">기준 ${pr(EA_G.base, 1)}${v > EA_G.goal ? ` · 목표까지 <b class="${c}">−${((v - EA_G.goal) * 100).toFixed(1)}%p</b>` : ''}</div>
+    <div class="mh">미인증 ${fmt(un)} / 신규 가입 ${fmt(T.eaN)}명${ref ? ' · ' + ref : ''}</div></div>`;
 }
 function render() {
   document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === M));
