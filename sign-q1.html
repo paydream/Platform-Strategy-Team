@@ -98,16 +98,12 @@ footer{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;col
 
 <header class="gnb"><div class="wrap gnb-top"><a class="gnb-logo" href="./" title="메인 홈으로"><strong>플랫폼전략팀</strong></a><div class="gnb-util"></div></div><nav class="wrap gnb-nav" data-current="perf" aria-label="주요 메뉴"></nav><script src="gnb.js"></script></header>
 <main>
-<div class="top"><h1>🎯 B 스쿼드 1분기 지표 <small>예스폼싸인·에디터 · 리드 유영경 · 싸인 단독 300건 · 예스폼 기여 900만원</small></h1><a class="back" href="perf.html">← 성과 측정</a></div>
-<div class="top"><div class="seg" id="seg"></div><a class="back" href="stats.html#p=sign">에디터/싸인 지표 →</a></div>
+<div class="top"><h1>🎯 B 스쿼드 1분기 지표 <small>예스폼싸인·에디터</small></h1></div>
+<div class="top"><div class="seg" id="seg"></div></div>
 <div class="meta" id="meta"></div>
 <div id="body"></div>
 <p id="fail" hidden></p>
 <footer>
-<span>목표 = 「(초안) 예스폼 2027 조직도 직무기술서 및 KPI」 B 예스폼싸인·에디터 행. 월 목표 = 분기 목표 ÷ 3. 기준값(→ 앞 숫자)은 시트 값.</span>
-<span>싸인 결제 = 싸인 관리자 결제통계 · 기여매출·기여 결제 = 관리자 기여통계 · 유입 = GA4 싸인 활성 사용자 · 요금 화면 = GA4 view_pricing 사용자 · 결제(전환율) = GA4 purchase 사용자 · 블로그 방문자 = 네이버 블로그(yesform2) 일별 방문자 합계.</span>
-<span>직접 가입·이메일 미인증 = 싸인 관리자 회원목록 가입출처 「예스폼싸인」, 가입일 기준(그달 가입자 중 지금까지 인증 안 한 비율, 매일 갱신). 결제율 = (싸인 단독 결제 + 예스폼 기여 결제 건수) ÷ 활성 사용자. 마케터 유입: 소셜 로그인 경유는 이관준, 메일링은 양지혜, 직접 유입 · 외부 사이트 · 기타(½)는 두 사람에게 반씩.</span>
-<span>진행도 = (이번 달 − 기준값) ÷ (목표 − 기준값). 월말 예측 = 건수·인원은 일평균 × 그달 날짜, 비율은 현재 값 유지.</span>
 <a href="https://docs.google.com/spreadsheets/d/1AATP5jkmX-XfTr2renFOj5tiKrRp-29tPjanXqaMOj8/edit?gid=1891730600#gid=1891730600" target="_blank" rel="noopener">직무기술서 시트 ↗</a>
 </footer>
 </main>
@@ -211,53 +207,44 @@ function rateBlock(key, T, full) {
   return `<div class="mt2"><div class="ml">${g.m}<span class="st ${c}">${ST[c]}</span></div>
     <div class="mv">${pr(v, g.d)}<small>목표 ${pr(g.goal, g.d)}</small></div>
     ${bar(Math.max(0, prog), null, c)}
-    <div class="g">기준 ${pr(g.base, g.d)} → 목표 ${pr(g.goal, g.d)} · 진행도 <b class="${c}">${prog >= 1 ? '100% (목표 넘음)' : pr(Math.max(0, prog), 0)}</b>${v < g.goal ? ` · 목표까지 +${((g.goal - v) * 100).toFixed(g.d)}%p` : ''}</div>
-    <div class="mh">${g.nl} ${fmt(num)} / ${g.dl} ${fmt(den)}${!full && den < 300 ? ' · 표본 적음' : ''}${ref ? ' · ' + ref : ''}</div></div>`;
+    <div class="g">기준 ${pr(g.base, g.d)}${v < g.goal ? ` · 목표까지 <b class="${c}">+${((g.goal - v) * 100).toFixed(g.d)}%p</b>` : ''}</div>
+    <div class="mh">${g.nl} ${fmt(num)} / ${g.dl} ${fmt(den)}${ref ? ' · ' + ref : ''}</div></div>`;
 }
 /* 이인국 · 이메일 미인증 비율 (낮을수록 좋음): 가입일 기준, 그달 싸인 직접 가입 중 지금까지 인증 안 한 비율 */
 const EA_G = { base: .243, goal: .20 };
 function eaBlock(T, full) {
-  if (!T.ea) return `<div class="mt2"><div class="ml">이메일 미인증 비율<span class="st low">측정 준비</span></div><div class="mv"><span class="na">-</span><small>목표 20.0%</small></div><div class="mh">관리자 회원목록 데이터가 아직 없어요.</div></div>`;
+  if (!T.ea) return `<div class="mt2"><div class="ml">이메일 미인증 비율<span class="st low">측정 준비</span></div><div class="mv"><span class="na">-</span><small>목표 20.0% 이하</small></div></div>`;
   const un = T.eaN - T.eaY, v = T.eaN ? un / T.eaN : 0, prog = (EA_G.base - v) / (EA_G.base - EA_G.goal);
   const c = v <= EA_G.goal ? 'ok' : v <= EA_G.goal * 1.1 ? 'low' : 'bad';
   const ref = ['2026-09', '2026-10', '2026-11'].concat(Q1).filter(m => m < M).map(m => { const x = monthStat(m); return x && x.eaN ? `${MLBL(m)} ${pr((x.eaN - x.eaY) / x.eaN, 1)}` : ''; }).filter(Boolean).join(' · ');
-  return `<div class="mt2"><div class="ml">이메일 미인증 비율 (낮을수록 좋음)<span class="st ${c}">${c === 'ok' ? '달성 예상' : ST[c]}</span></div>
+  return `<div class="mt2"><div class="ml">이메일 미인증 비율<span class="st ${c}">${ST[c]}</span></div>
     <div class="mv">${pr(v, 1)}<small>목표 20.0% 이하</small></div>
     ${bar(Math.max(0, prog), null, c)}
-    <div class="g">기준 24.3% → 목표 20.0% · 진행도 <b class="${c}">${prog >= 1 ? '100% (목표 넘음)' : pr(Math.max(0, prog), 0)}</b>${v > EA_G.goal ? ` · 목표까지 −${((v - EA_G.goal) * 100).toFixed(1)}%p` : ''}</div>
-    <div class="mh">미인증 ${fmt(un)} / 직접 가입 ${fmt(T.eaN)}명 (인증 ${fmt(T.eaY)})${full ? '' : ' · 최근 가입자는 아직 인증 전일 수 있음'}${ref ? ' · ' + ref : ''}</div></div>`;
+    <div class="g">기준 24.3%${v > EA_G.goal ? ` · 목표까지 <b class="${c}">−${((v - EA_G.goal) * 100).toFixed(1)}%p</b>` : ''}</div>
+    <div class="mh">미인증 ${fmt(un)} / 직접 가입 ${fmt(T.eaN)}명${ref ? ' · ' + ref : ''}</div></div>`;
 }
 function render() {
   document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === M));
   const T = monthStat(M), mo = T.mo;
   const days = dim(M), done = +mo.end.slice(8), prog = Math.min(1, done / days), full = done >= days;
   const proj = v => full ? v : v / prog;
-  $('#meta').innerHTML = `<span><b>${MLBL(M)}</b> ${mo.start.replace(/-/g, '.')} ~ ${mo.end.replace(/-/g, '.')} · ${full ? '한 달 마감' : `${done}/${days}일 경과`}</span><span>데이터 ${esc(D.range && D.range.end || mo.end)}까지 · 갱신 ${esc(D.updated || '')} · 매일 자동 갱신</span>`;
+  $('#meta').innerHTML = `<span><b>${MLBL(M)}</b> ${mo.start.slice(5).replace('-', '.')} ~ ${mo.end.slice(5).replace('-', '.')} · ${full ? '마감' : `${done}/${days}일`}</span><span>갱신 ${esc(D.updated || '')}</span>`;
   const qs = Q1.map(monthStat).filter(Boolean), qSum = f => qs.reduce((a, x) => a + f(x), 0);
-  const qTxt = (qv, qg, f) => qs.length ? `1분기 누적 ${f(qv)} / ${f(qg)} (${pr(qv / qg, 0)})` : '1분기 누적은 1월부터';
+  const qTxt = (qv, qg, f) => qs.length ? `1분기 누적 ${f(qv)} / ${f(qg)} (${pr(qv / qg, 0)})` : '';
+  const mhd = (...a) => { const t = a.filter(Boolean).join(' · '); return t ? `<div class="mh">${t}</div>` : ''; };
   const goalRow = (l, v, g, show, sub, qv, qg, qf, unit) => { const r = v / g, pj = proj(v), c = cls(pj / g);
     return `<div class="mt2"><div class="ml">${l}<span class="st ${c}">${ST[c]}</span></div><div class="mv">${show}</div>${bar(r, full ? null : prog, c)}
       <div class="g">달성 <b class="${c}">${pr(r, 0)}</b>${full ? '' : ` · 월말 예측 <b class="${c}">${unit(pj)}</b> (${pr(pj / g, 0)})`}</div>
-      <div class="mh">${sub ? sub + ' · ' : ''}${qTxt(qv, qg, qf)}</div></div>`; };
+      ${mhd(sub, qTxt(qv, qg, qf))}</div>`; };
   const cnt = n => fmt(n) + '건';
   let h = '';
-  if (M === '2026-12') h += `<div class="alert">12월은 준비 기간이에요. 목표는 1월부터 적용돼요. 아래 숫자는 지금 수준이 1월 목표에 얼마나 가까운지 보는 참고값이에요.${full ? '' : ' 기여매출은 달이 끝나야 관리자 월간 값으로 확정돼요.'}</div>`;
+  if (M === '2026-12') h += `<div class="alert">12월은 준비 기간 · 목표는 1월부터 적용</div>`;
   // ① 스쿼드 목표 (유영경)
-  h += `<h2>스쿼드 목표 <small>유영경 · 책임 · 40% · 분기 461건 (월 154건)</small></h2><div class="sq">
-    <div class="pc">${goalRow('싸인 단독 결제 · 월 100건', T.signPay, GOAL.sign, `${fmt(T.signPay)}<small>/ 100건</small>`, `결제 금액 ${won(T.signAmt)}`, qSum(x => x.signPay), GOAL.qSign, cnt, cnt)}</div>
-    <div class="pc">${goalRow('예스폼 기여매출 · 월 300만원', T.memRev, GOAL.contrib, `${won(T.memRev)}<small>/ 300만원</small>`, `기여 결제 ${fmt(T.memN)}건 · 건당 ${T.memN ? fmt(T.memRev / T.memN) : '-'}원 (가정 56,000원)`, qSum(x => x.memRev), GOAL.qContrib, won, won)}</div>
-    <div class="pc">${goalRow('전체 결제 (단독 + 기여) · 월 154건', T.payN, GOAL.pay, `${fmt(T.payN)}<small>/ 154건</small>`, `싸인 ${fmt(T.signPay)} + 기여 ${fmt(T.memN)}`, qSum(x => x.payN), GOAL.qPay, cnt, cnt)}</div></div>`;
-  h += `<div class="eq">분기 <b>461건</b> (싸인 단독 300 + 기여 161) = 유입 <b>60,000명</b> (이관준 27,000 + 양지혜 18,000 + 한지연 15,000) × 결제율 <b>0.8%</b><br>지금: 활성 사용자 ${fmt(T.active)}명${full ? '' : ` (월말 약 ${fmt(proj(T.active))}명)`} × ${pr(T.active ? T.payN / T.active : 0, 2)} = ${fmt(T.payN)}건${full ? '' : ` → 월말 약 ${fmt(proj(T.payN))}건`}</div>`;
-  // ② 전환 (박채은 · 심현지)
-  h += `<h2>전환 · 인증 <small>박채은 · 심현지 · 이인국</small></h2><div class="people three">
-    <div class="pc"><div class="ph"><b>박채은</b><span>주도 · 50%</span></div>${rateBlock('payRate', T, full)}${rateBlock('reach', T, full)}${rateBlock('join', T, full)}</div>
-    <div class="pc"><div class="ph"><b>심현지</b><span>주도 · 30%</span></div>${rateBlock('journey', T, full)}
-      <div class="mt2"><div class="ml">싸인 → 예스폼 이동 후 결제 전환율<span class="st low">측정 준비</span></div>
-        <div class="mv"><span class="na">-</span><small>목표 5.0%</small></div>
-        <div class="g">기준 2.4% → 목표 5.0% · 이번 달 예스폼 기여 결제 <b>${fmt(T.memN)}건</b> (${won(T.memRev)})</div>
-        <div class="mh">이동 인원(분모)이 대시보드 데이터에 없어 비율은 아직 계산하지 않아요.</div></div></div>
-    <div class="pc"><div class="ph"><b>이인국</b><span>실행 · 70%</span></div>${eaBlock(T, full)}</div></div>`;
-  // ③ 유입 (이관준 · 양지혜 · 한지연)
+  h += `<h2>스쿼드 목표 <small>유영경 · 분기 461건</small></h2><div class="sq">
+    <div class="pc">${goalRow('싸인 단독 결제', T.signPay, GOAL.sign, `${fmt(T.signPay)}<small>/ 100건</small>`, `결제 금액 ${won(T.signAmt)}`, qSum(x => x.signPay), GOAL.qSign, cnt, cnt)}</div>
+    <div class="pc">${goalRow('예스폼 기여매출', T.memRev, GOAL.contrib, `${won(T.memRev)}<small>/ 300만원</small>`, `기여 결제 ${fmt(T.memN)}건`, qSum(x => x.memRev), GOAL.qContrib, won, won)}</div>
+    <div class="pc">${goalRow('전체 결제 (단독 + 기여)', T.payN, GOAL.pay, `${fmt(T.payN)}<small>/ 154건</small>`, `싸인 ${fmt(T.signPay)} + 기여 ${fmt(T.memN)}`, qSum(x => x.payN), GOAL.qPay, cnt, cnt)}</div></div>`;
+  // ② 유입 (이관준 · 양지혜 · 한지연)
   const mkCard = g => {
     const v = T.by[g.k], pj = proj(v), r = v / g.goal, c = cls(pj / g.goal);
     const f = x => share(x, g.k), chs = Object.keys({ ...CH_BASE, ...T.ch }).filter(x => f(x) > 0);
@@ -266,25 +253,33 @@ function render() {
     const row = x => { const k = f(x), u = (T.ch[x] || 0) * k, pc = (T.payCh[x] || 0) * k;
       return `<tr><td>${esc(x)}${k < 1 ? ' <span class="z">(½)</span>' : ''}</td><td class="${u ? 'r' : 'z'}">${fmt(u)}</td><td class="z">${v ? pr(u / v, 0) : '-'}</td>${full ? '' : `<td>${fmt(proj(u))}</td>`}<td class="${pc ? '' : 'z'}">${fmtN(pc)}건</td></tr>`; };
     return `<div class="pc"><div class="ph"><b>${g.o}</b><span>실행 · 20%</span></div>
-      <div class="mt2"><div class="ml">싸인 유입 · 월 ${fmt(g.goal)}명<span class="st ${c}">${ST[c]}</span></div>
+      <div class="mt2"><div class="ml">싸인 유입<span class="st ${c}">${ST[c]}</span></div>
         <div class="mv">${fmt(v)}<small>/ ${fmt(g.goal)}명</small></div>${bar(r, full ? null : prog, c)}
-        <div class="g">달성 <b class="${c}">${pr(r, 0)}</b>${full ? '' : ` · 월말 예측 <b class="${c}">${fmt(pj)}명</b> (${pr(pj / g.goal, 0)})`} · 귀속 싸인 결제 <b>${fmtN(pay)}건</b></div>
-        <div class="mh">${qTxt(qSum(x => x.by[g.k]), g.q, fmt)}</div></div>
-      <details class="mt2 chd" open><summary class="ml" style="cursor:pointer">채널별 <span>${chs.length}개 채널 · <i class="tg"></i></span></summary>
+        <div class="g">달성 <b class="${c}">${pr(r, 0)}</b>${full ? '' : ` · 월말 예측 <b class="${c}">${fmt(pj)}명</b> (${pr(pj / g.goal, 0)})`} · 싸인 결제 <b>${fmtN(pay)}건</b></div>
+        ${mhd(qTxt(qSum(x => x.by[g.k]), g.q, fmt))}</div>
+      <details class="mt2 chd" open><summary class="ml" style="cursor:pointer">채널별 <span><i class="tg"></i></span></summary>
         <table class="ct"><thead><tr><th class="l">채널</th><th>이번 달</th><th>비중</th>${full ? '' : '<th>월말 예측</th>'}<th>결제</th></tr></thead><tbody>
         ${chs.map(row).join('')}
         <tr class="sum"><td>합계</td><td>${fmt(v)}</td><td>100%</td>${full ? '' : `<td>${fmt(pj)}</td>`}<td>${fmtN(pay)}건</td></tr></tbody></table></details></div>`; };
   const bg = GOAL.blog, bFull = T.blogDays >= days, bAvg = T.blogDays ? T.blogVis / T.blogDays : 0, bPj = bFull ? T.blogVis : bAvg * days, bc = cls(bPj / bg.goal);
   const blogCard = `<div class="pc"><div class="ph"><b>한지연</b><span>실행 · 20%</span></div>
-    <div class="mt2"><div class="ml">싸인 공식 블로그 유입 · 월 ${fmt(bg.goal)}명<span class="st ${bc}">${ST[bc]}</span></div>
+    <div class="mt2"><div class="ml">싸인 공식 블로그 유입<span class="st ${bc}">${ST[bc]}</span></div>
       <div class="mv">${fmt(T.blogVis)}<small>/ ${fmt(bg.goal)}명</small></div>${bar(T.blogVis / bg.goal, full ? null : prog, bc)}
       <div class="g">달성 <b class="${bc}">${pr(T.blogVis / bg.goal, 0)}</b>${bFull ? '' : ` · 월말 예측 <b class="${bc}">${fmt(bPj)}명</b> (${pr(bPj / bg.goal, 0)})`}</div>
-      <div class="mh">네이버 블로그 방문자 ${T.blogDays}일 합계 · 하루 평균 ${fmt(bAvg)}명${T.visFrom && T.visFrom > mo.start ? ` · ${+T.visFrom.slice(5, 7)}/${+T.visFrom.slice(8)}부터 수집` : ''} · ${qTxt(qSum(x => x.blogVis), bg.q, fmt)}</div></div>
+      ${mhd(`하루 평균 ${fmt(bAvg)}명`, T.visFrom && T.visFrom > mo.start ? `${+T.visFrom.slice(5, 7)}/${+T.visFrom.slice(8)}부터 집계` : '', qTxt(qSum(x => x.blogVis), bg.q, fmt))}</div>
     <div class="mt2"><div class="ml">블로그 → 싸인 사이트</div>
-      <div class="g">GA4 유입 <b>${fmt(T.blogUsers)}명</b> · 결제 <b>${fmt(T.blogPay)}건</b> · 이번 달 발행 <b>${fmt(T.posts)}건</b> (주 2회 기준 월 약 8~9건)</div></div></div>`;
-  h += `<h2>유입 <small>이관준 · 양지혜 · 한지연 · 분기 60,000명 (월 20,000명)</small></h2><div class="people three">${GOAL.mk.map(mkCard).join('')}${blogCard}</div>`;
+      <div class="g">유입 <b>${fmt(T.blogUsers)}명</b> · 결제 <b>${fmt(T.blogPay)}건</b> · 발행 <b>${fmt(T.posts)}건</b></div></div></div>`;
+  h += `<h2>유입 <small>분기 60,000명</small></h2><div class="people three">${GOAL.mk.map(mkCard).join('')}${blogCard}</div>`;
+  // ③ 전환 · 인증 (박채은 · 심현지 · 이인국)
+  h += `<h2>전환 · 인증</h2><div class="people three">
+    <div class="pc"><div class="ph"><b>박채은</b><span>주도 · 50%</span></div>${rateBlock('payRate', T, full)}${rateBlock('reach', T, full)}${rateBlock('join', T, full)}</div>
+    <div class="pc"><div class="ph"><b>심현지</b><span>주도 · 30%</span></div>${rateBlock('journey', T, full)}
+      <div class="mt2"><div class="ml">싸인 → 예스폼 이동 후 결제 전환율<span class="st low">측정 준비</span></div>
+        <div class="mv"><span class="na">-</span><small>목표 5.0%</small></div>
+        <div class="g">기준 2.4% · 예스폼 기여 결제 <b>${fmt(T.memN)}건</b></div></div></div>
+    <div class="pc"><div class="ph"><b>이인국</b><span>실행 · 70%</span></div>${eaBlock(T, full)}</div></div>`;
   // ④ 개발·과제 KPI (담당자 카드)
-  h += `<h2>개발·과제 KPI <small>${KPI_PEOPLE.map(P => P.o).join(' · ')} · 세부 목표·메모는 담당자 직접 작성</small></h2>
+  h += `<h2>개발·과제 KPI</h2>
     <div class="people three" id="kpiP">${KPI_PEOPLE.map(kCard).join('')}</div>`;
   $('#body').innerHTML = h;
 }
@@ -317,14 +312,14 @@ function goalItem(P, k, g) {
 }
 function memoItem(m) {
   if (UI.edit === 'm|' + m.id) { const dk = 'm|' + m.id, t = UI.draft[dk] ? draftOf(dk, 't') : m.t;
-    return `<li><form class="mf" data-f="medit" data-dk="${dk}" data-id="${m.id}"><textarea name="t" maxlength="2000" required data-focus>${esc(t)}</textarea><div class="mfb"><span>⌘/Ctrl + Enter 저장</span><span><button type="button" class="btn gh" data-a="cancel">취소</button> <button class="btn">저장</button></span></div></form></li>`; }
+    return `<li><form class="mf" data-f="medit" data-dk="${dk}" data-id="${m.id}"><textarea name="t" maxlength="2000" required data-focus>${esc(t)}</textarea><div class="mfb"><span></span><span><button type="button" class="btn gh" data-a="cancel">취소</button> <button class="btn">저장</button></span></div></form></li>`; }
   return `<li data-id="${m.id}"><div class="mh3"><time datetime="${esc(m.at)}">${mdhm(m.at)}${m.up ? ' · 수정됨' : ''}</time><button type="button" class="ib" data-a="medit">수정</button><button type="button" class="ib" data-a="mdel">삭제</button></div><div class="mtx">${esc(m.t)}</div></li>`;
 }
 function kCard(P) {
   const d = KN.people[P.id] || {}, gs = d.goals || [], ms = (d.memos || []).slice().sort((a, b) => b.at < a.at ? -1 : 1);
   const done = gs.filter(g => g.st === 'done').length, r = gs.length ? done / gs.length : 0;
   const sum = KN_OK === false ? '<span class="kerr">목표·메모를 불러오지 못했어요. 새로고침해 주세요.</span>' : KN_OK == null ? '불러오는 중…'
-    : gs.length ? `세부 목표 <b>${done}/${gs.length}</b> 완료<span class="mb"><i style="width:${Math.round(r * 100)}%"></i></span>${d.at ? `<span>최근 작성 ${mdOf(d.at)}</span>` : ''}` : `세부 목표 없음${d.at ? ` · 최근 작성 ${mdOf(d.at)}` : ''}`;
+    : gs.length ? `세부 목표 <b>${done}/${gs.length}</b> 완료<span class="mb"><i style="width:${Math.round(r * 100)}%"></i></span>` : '';
   const ord = (a, b) => (a.st === 'done') - (b.st === 'done') || (a.due || '9999').localeCompare(b.due || '9999') || (a.at < b.at ? -1 : 1);
   const kq = k => { const dd = kDday(k.due), mine = gs.filter(g => g.k === k.id).sort(ord), adding = UI.add === `${P.id}|${k.id}`;
     return `<div class="kq"><div class="kt">${esc(k.t)}</div>
@@ -333,10 +328,10 @@ function kCard(P) {
       ${adding ? goalForm(P, k, null) : KN_OK ? `<button type="button" class="ga" data-a="add" data-k="${k.id}">+ 목표 추가</button>` : ''}</div>`; };
   const mk = 'n|' + P.id, recent = ms.slice(0, 3), older = ms.slice(3);
   return `<div class="pc kc" data-p="${P.id}"><div class="ph"><b>${P.o}</b><span>${P.r}</span></div>
-    <div class="ksum">${sum}</div>${UI.err[P.id] ? `<div class="kerr" role="alert">${esc(UI.err[P.id])}</div>` : ''}
+    ${sum ? `<div class="ksum">${sum}</div>` : ''}${UI.err[P.id] ? `<div class="kerr" role="alert">${esc(UI.err[P.id])}</div>` : ''}
     ${P.kpi.map(kq).join('')}
     <div class="km"><div class="ml"><b>메모</b><span>${ms.length ? ms.length + '개' : ''}</span></div>
-      ${KN_OK ? `<form class="mf" data-f="memo" data-dk="${mk}"><textarea name="t" maxlength="2000" placeholder="진행 상황 · 이슈 · 다음 할 일" required>${esc(draftOf(mk, 't'))}</textarea><div class="mfb"><span>⌘/Ctrl + Enter 추가</span><button class="btn">메모 추가</button></div></form>` : ''}
+      ${KN_OK ? `<form class="mf" data-f="memo" data-dk="${mk}"><textarea name="t" maxlength="2000" placeholder="진행 상황 · 이슈 · 다음 할 일" required>${esc(draftOf(mk, 't'))}</textarea><div class="mfb"><span></span><button class="btn">메모 추가</button></div></form>` : ''}
       ${recent.length ? `<ul class="mlst">${recent.map(memoItem).join('')}</ul>` : ''}
       ${older.length ? `<details${UI.open[P.id] || older.some(m => UI.edit === 'm|' + m.id) ? ' open' : ''}><summary>이전 메모 ${older.length}개</summary><ul class="mlst">${older.map(memoItem).join('')}</ul></details>` : ''}</div></div>`;
 }
