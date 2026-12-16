@@ -2,6 +2,83 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261211-164136-design",
+      "title": "워크툴 이벤트",
+      "team": "planning",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.11",
+      "updated": "2026.12.16",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261211-164136-design",
+          "label": "v1",
+          "title": "워크툴 이벤트",
+          "desc": "",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-164136-design",
+          "preview": "archive/20261211-164136-design/워크툴 맞춤 제작 이벤트 페이지.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "워크툴 맞춤 제작 이벤트 페이지",
+              "href": "archive/20261211-164136-design/워크툴 맞춤 제작 이벤트 페이지.html"
+            }
+          ]
+        },
+        {
+          "id": "20261214-163120-1214",
+          "label": "v2",
+          "title": "워크툴 이벤트",
+          "desc": "",
+          "created": "2026.12.14",
+          "folder": "archive/20261214-163120-1214",
+          "preview": "archive/20261214-163120-1214/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261214-163120-1214/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261215-145307-1215",
+          "label": "v3",
+          "title": "워크툴 이벤트",
+          "desc": "",
+          "created": "2026.12.15",
+          "folder": "archive/20261215-145307-1215",
+          "preview": "archive/20261215-145307-1215/워크툴 맞춤 제작 이벤트.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "워크툴 맞춤 제작 이벤트",
+              "href": "archive/20261215-145307-1215/워크툴 맞춤 제작 이벤트.html"
+            }
+          ]
+        },
+        {
+          "id": "20261216-171034-1216",
+          "label": "v4",
+          "title": "워크툴 이벤트",
+          "desc": "",
+          "created": "2026.12.16",
+          "folder": "archive/20261216-171034-1216",
+          "preview": "archive/20261216-171034-1216/워크툴 맞춤 제작 이벤트_1216.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "워크툴 맞춤 제작 이벤트_1216",
+              "href": "archive/20261216-171034-1216/워크툴 맞춤 제작 이벤트_1216.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261211-163016-design",
       "title": "프리미엄 혜택 소개(제휴사)",
       "team": "planning",
@@ -329,67 +406,6 @@
             {
               "label": "헤더변경",
               "href": "archive/20261215-170438-1215/헤더변경.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261211-164136-design",
-      "title": "워크툴 이벤트",
-      "team": "planning",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.11",
-      "updated": "2026.12.15",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261211-164136-design",
-          "label": "v1",
-          "title": "워크툴 이벤트",
-          "desc": "",
-          "created": "2026.12.11",
-          "folder": "archive/20261211-164136-design",
-          "preview": "archive/20261211-164136-design/워크툴 맞춤 제작 이벤트 페이지.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "워크툴 맞춤 제작 이벤트 페이지",
-              "href": "archive/20261211-164136-design/워크툴 맞춤 제작 이벤트 페이지.html"
-            }
-          ]
-        },
-        {
-          "id": "20261214-163120-1214",
-          "label": "v2",
-          "title": "워크툴 이벤트",
-          "desc": "",
-          "created": "2026.12.14",
-          "folder": "archive/20261214-163120-1214",
-          "preview": "archive/20261214-163120-1214/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261214-163120-1214/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261215-145307-1215",
-          "label": "v3",
-          "title": "워크툴 이벤트",
-          "desc": "",
-          "created": "2026.12.15",
-          "folder": "archive/20261215-145307-1215",
-          "preview": "archive/20261215-145307-1215/워크툴 맞춤 제작 이벤트.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "워크툴 맞춤 제작 이벤트",
-              "href": "archive/20261215-145307-1215/워크툴 맞춤 제작 이벤트.html"
             }
           ]
         }
