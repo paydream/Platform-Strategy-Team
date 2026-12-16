@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>경쟁사 프로모션 이력 정리 · 6개사 (2025~2026)</title>
+<title>2026년 경쟁사 프로모션 비교 · 6개사</title>
 <style>
   :root {
     --fg: #0f172a; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc;
@@ -126,15 +126,104 @@
   .bars .brow { grid-template-columns: 96px 1fr 46px; }
   .prc { width: 100%; border-collapse: collapse; font-size: 12px; }
   .prc td, .prc th { padding: 4px 6px; }
+  .report-page-head { display:none; }
+  .page:has(#compare:not([hidden])) { max-width:1200px; padding:28px 36px 38px; }
+  .page:has(#compare:not([hidden])) .report-page-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 16px; }
+  .page:has(#compare:not([hidden])) .history-page-head { display:none; }
+  .report-page-head h1 { font-size:clamp(22px,3vw,29px); letter-spacing:-.045em; }
+  .report-page-head time { font-size:13px; color:#475569; font-variant-numeric:tabular-nums; }
+  .page:has(#compare:not([hidden])) .tabs { margin:12px 0 0; }
+  #compare { --report-muted:#475569; --report-navy:#17375e; --report-line:#dbe3ee; font-size:14px; }
+  #compare h2 { font-size:clamp(18px,2vw,23px); margin:0; line-height:1.4; letter-spacing:-.035em; }
+  #compare p { margin:0; }
+  .report-summary { margin-top:20px; background:#f1f5fb; border:1px solid #d7e2f0; border-radius:14px; padding:20px 22px; }
+  .report-eyebrow,.report-kicker { color:#315680; font-size:12px; font-weight:800; letter-spacing:.025em; }
+  #compare .report-summary h2 { margin:5px 0; color:#142b49; font-size:clamp(21px,2.5vw,29px); }
+  #compare .report-summary p { color:var(--report-muted); font-size:13px; line-height:1.55; }
+  .report-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:16px; }
+  .report-cards > div { background:#fff; border:1px solid #dfe7f1; padding:13px 14px; border-radius:9px; }
+  .report-cards span { display:block; color:#315680; font-size:12px; font-weight:750; }
+  .report-cards strong { display:block; margin:3px 0 4px; color:#162c48; font-size:clamp(17px,1.7vw,20px); font-variant-numeric:tabular-nums; letter-spacing:-.03em; }
+  .report-block { margin:26px 0 0; }
+  .report-section-head { display:flex; align-items:end; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; }
+  #compare .report-description { color:var(--report-muted); margin:4px 0 9px; font-size:13px; }
+  .report-lower-key { color:#943a20; font-weight:700; font-size:12px; padding:3px 8px; border-radius:5px; background:#fff2eb; }
+  .report-scroll { border:1px solid var(--report-line); border-radius:10px; overflow:auto; }
+  .report-scroll:focus-visible,.report-company:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
+  .report-table { min-width:710px; }
+  .report-table th,.report-table td { padding:9px 13px; border-bottom:1px solid #e4eaf2; vertical-align:middle; }
+  .report-table thead th { background:#eef2f8; color:#334861; font-size:13px; }
+  .report-table tbody th { background:#fff; font-size:14px; color:#1e293b; }
+  .report-table tbody tr:last-child :is(th,td) { border-bottom:0; }
+  .report-table .report-base :is(th,td) { background:#e9f5f1; color:#10574f; }
+  .report-base-tag { background:#d0e9e2; color:#165849; font-size:10px; padding:2px 5px; border-radius:4px; margin-left:4px; vertical-align:1px; }
+  .report-table .report-amount { text-align:right; width:10%; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .report-table td.report-amount { font-size:16px; color:#26384f; font-weight:650; }
+  .report-table td.lower { color:#943a20; background:#fff2eb; font-weight:800; }
+  .report-table td.muted { color:#64748b; }
+  .report-unit { font-size:12px; font-weight:500; margin-left:3px; }
+  .report-rule { color:#26384f; font-size:13px; }
+  .report-rule b { font-weight:750; }
+  .report-rule small { display:block; font-size:12px; color:var(--report-muted); margin-top:1px; }
+  .report-company { display:inline-flex; align-items:center; gap:6px; cursor:pointer; border:0; color:inherit; background:none; padding:0; font:inherit; font-weight:750; }
+  .report-company:hover { color:#174b87; text-decoration:underline; }
+  .report-arrow { color:#475569; font-size:16px; line-height:1; }
+  .report-dot { display:inline-block; width:7px; height:7px; background:var(--dot); border-radius:50%; flex:none; }
+  .report-notes { padding:10px 2px 0; color:var(--report-muted); font-size:12px; }
+  #compare .report-notes p + p { margin-top:4px; }
+  .report-notes b,.report-source b { color:#334155; margin-right:4px; }
+  .report-heat { min-width:900px; table-layout:fixed; border-collapse:separate; border-spacing:4px; padding:4px; }
+  .report-heat th,.report-heat td { border:0; padding:0; }
+  .report-heat thead th { text-align:center; font-size:12px; color:#334861; padding-bottom:2px; }
+  .report-heat thead .report-dec { background:#eaf1fa; border-radius:5px; }
+  .report-heat th:first-child { width:88px; text-align:left; background:#fff; }
+  .report-heat tbody th { font-size:12px; color:#26384f; }
+  .report-heat th .report-dot { margin:0 5px 1px 2px; }
+  .report-heat .c { height:49px; border-radius:5px; font-size:13px; }
+  .report-heat .c small { opacity:1; }
+  .report-heat .p3,.report-legend .p3 { color:#10294a; }
+  .report-heat .u,.report-legend .u { background:repeating-linear-gradient(135deg,#fff 0 5px,#dbe3ef 5px 6px); color:#475569; }
+  .report-heat .n,.report-legend .n { background:#fff; border:1px dashed #c5d0df; color:#475569; }
+  .report-heat .g { color:#475569; }
+  .report-legend { display:flex; flex-wrap:wrap; gap:5px 12px; margin-top:8px; color:var(--report-muted); font-size:12px; }
+  .report-legend span { white-space:nowrap; }
+  .report-legend i { display:inline-block; width:12px; height:10px; border-radius:3px; margin-right:4px; }
+  .report-action { margin-top:24px; background:#f1f5fb; border-left:3px solid #315680; padding:13px 16px; border-radius:0 8px 8px 0; }
+  #compare .report-action h2 { font-size:17px; margin:0 0 4px; }
+  #compare .report-source { font-size:12px; color:var(--report-muted); margin-top:16px; }
+  #compare .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  @media (max-width:950px) {
+    .page:has(#compare:not([hidden])) { padding:20px 18px 26px; }
+    .report-table th:first-child,.report-heat th:first-child { position:sticky; left:0; z-index:1; box-shadow:1px 0 0 #dbe3ee; }
+  }
+  @media (max-width:650px) {
+    .page:has(#compare:not([hidden])) .tabs { flex-wrap:nowrap; overflow-x:auto; }
+    .page:has(#compare:not([hidden])) .tabs button { white-space:nowrap; }
+    .report-summary { padding:15px; }
+    .report-cards { grid-template-columns:1fr; }
+    .report-cards > div { padding:9px 11px; }
+    .report-block { margin-top:20px; }
+    .report-table th,.report-table td { padding-left:8px; padding-right:8px; }
+  }
+  @media print {
+    .page:has(#compare:not([hidden])) { padding:0; print-color-adjust:exact; }
+    .page:has(#compare:not([hidden])) section[role=tabpanel][hidden] { display:none !important; }
+    .page:has(#compare:not([hidden])) #compare { page-break-before:auto; }
+    #compare .report-block, #compare .report-summary, #compare .report-action { break-inside:avoid; }
+    #compare .report-scroll { overflow:visible; }
+    .report-heat,.report-table { min-width:0; }
+  }
+
 </style>
 </head>
 <body>
 <div class="page">
-  <h1>경쟁사 프로모션 이력 정리 <span class="num" style="font-weight:400;color:var(--muted);font-size:16px">6개사 · 2025~2026</span></h1>
-  <div class="sub">기준일 2026-12-16 · 각 사 공지·블로그·행사 페이지·요금 계산기·웹 보관본 기준 · 건당가는 부가세 별도로 맞춤 · 할인율은 그 행사가 없을 때 가격 대비 실질 건당가 · 예스폼싸인 50건 1,000원 · 100건 700원 · 500건 400원</div>
+  <div class="report-page-head"><h1>2026년 경쟁사 프로모션 비교</h1><time datetime="2026-12-16">2026.12.16 기준</time></div>
+  <h1 class="history-page-head">경쟁사 프로모션 이력 정리 <span class="num" style="font-weight:400;color:var(--muted);font-size:16px">6개사 · 2025~2026</span></h1>
+  <div class="sub history-page-head">기준일 2026-12-16 · 각 사 공지·블로그·행사 페이지·요금 계산기·웹 보관본 기준 · 건당가는 부가세 별도로 맞춤 · 할인율은 그 행사가 없을 때 가격 대비 실질 건당가 · 예스폼싸인 50건 1,000원 · 100건 700원 · 500건 400원</div>
 
   <nav class="tabs" role="tablist" aria-label="회사별 보기">
-    <button role="tab" data-t="compare" aria-selected="true">한눈에 비교</button>
+    <button role="tab" aria-controls="compare" data-t="compare" aria-selected="true">한눈에 비교</button>
     <button role="tab" data-t="glosign" aria-selected="false"><span class="dot" style="background:var(--c-glo)"></span>글로싸인</button>
     <button role="tab" data-t="esignon" aria-selected="false"><span class="dot" style="background:var(--c-esi)"></span>이싸인온</button>
     <button role="tab" data-t="modusign" aria-selected="false"><span class="dot" style="background:var(--c-modu)"></span>모두싸인</button>
@@ -144,101 +233,75 @@
   </nav>
 
   <section role="tabpanel" id="compare">
-  <h2 style="margin-top:14px">회사별 요약 <small>건당가는 50건 · 100건 · 500건 순, 원, 부가세 별도 · <span style="color:var(--red)">빨간 숫자</span> = 예스폼싸인보다 쌈</small></h2>
-  <table class="co-sum">
-    <thead><tr><th>회사</th><th>과금 방식</th><th>정가 건당가</th><th>2026 행사 최저가</th><th>지금(12월) 진행 중</th><th class="r">2026 행사 달</th><th>행사 방식</th></tr></thead>
-    <tbody>
-      <tr class="me"><td class="nm"><i style="background:var(--ys)"></i>예스폼싸인</td><td>건당 선불<span class="s">부가세 별도</span></td><td class="num ys" style="white-space:nowrap">1,000 · 700 · 400</td><td class="t-meta">-</td><td class="t-meta">-</td><td class="r t-meta">-</td><td class="t-meta">-</td></tr>
-      <tr><td class="nm"><i style="background:var(--c-glo)"></i>글로싸인 <button class="jump" data-go="glosign">→</button></td><td>건당 선불<span class="s">부가세 표기 없음</span></td><td class="num">1,000 · 800 · 500</td><td class="num"><b class="win">500 · 400 · 250</b><span class="s">2.0 오픈 1+1 (4/23~5/22)</span></td><td>연말결산 SALE ~12/31<span class="s num"><b class="win">800 · 560 · 300</b></span></td><td class="r num"><b>12 / 12</b></td><td>건수 추가 · 1+1 · 연말 정가 인하</td></tr>
-      <tr><td class="nm"><i style="background:var(--c-esi)"></i>이싸인온 <button class="jump" data-go="esignon">→</button></td><td>연 선불 (Business)<span class="s">부가세 별도</span></td><td class="num">1,100 · 1,000 · 770<span class="s">연 40% 상시 할인가</span></td><td class="num"><b class="win">550 · 500 · 385</b><span class="s">신규 1+1 (4/1~5/8, 8월)</span></td><td>신규 15% · 인사팀 20% ~12/31<span class="s num"><b class="win">935</b> · 850 · 655</span></td><td class="r num"><b>12 / 12</b></td><td>매달 신규 쿠폰 10~30% · 1+1 연 2회</td></tr>
-      <tr><td class="nm"><i style="background:var(--c-eform)"></i>이폼사인 <button class="jump" data-go="eformsign">→</button></td><td>건당 선불(충전형) + 월 구독<span class="s">부가세 별도</span></td><td class="num"><b class="win">800</b> · 800 · 800<span class="s">2025년 600원 → 인상</span></td><td class="num"><b class="win">800 · 667</b> · 615<span class="s">첫 충전 문서 증정 (4/27~7/31)</span></td><td>신규 사업자 크레딧 ~12/31<span class="s">크레딧은 옵션 전용 · 문서 할인 없음</span></td><td class="r num"><b>8 / 12</b></td><td>문서 증정 · 크레딧 · 정부 바우처</td></tr>
-      <tr><td class="nm"><i style="background:var(--c-modu)"></i>모두싸인 <button class="jump" data-go="modusign">→</button></td><td>월·연 구독 + 추가 충전<span class="s">부가세 포함 표기 → 별도 환산</span></td><td class="num">1,727 · 1,636 · 1,634<span class="s">충전 50·100건 · TEAM PRO 500 연</span></td><td class="num">1,727 · 1,636 · 1,471<span class="s">업종 신규 연 요금 10%</span></td><td>인사팀 신규 연 요금 10% ~12/31</td><td class="r num"><b>7 / 12</b></td><td>업종별 신규 10% 쿠폰 (광고 최대 55%)</td></tr>
-      <tr><td class="nm"><i style="background:var(--c-wid)"></i>위드싸인 <button class="jump" data-go="widsign">→</button></td><td>건당 선불 (구간 단가)<span class="s">부가세 별도</span></td><td class="num">1,400 · 800 · 500</td><td class="t-meta">행사 없음</td><td class="t-meta">없음</td><td class="r num"><b>0 / 12</b></td><td>행사 공지 없이 구간 단가만</td></tr>
-      <tr><td class="nm"><i style="background:var(--c-ok)"></i>싸인오케이 <button class="jump" data-go="signok">→</button></td><td>월·연 구독 (2025.7~)<span class="s">부가세 포함 표시 → 별도 환산</span></td><td class="num">1,100 · 1,100 · 1,000<span class="s">월 60건 · 연 120건 · 연 540건</span></td><td class="num">1,100 · <b class="win">630</b> · 744<span class="s">신규 연간 선착순 50명 (8/14~)</span></td><td>환승 이벤트 · 신규 할인가<span class="s">할인율 미표기 (8월 글 기준 20%)</span></td><td class="r num"><b>5 / 12</b><span class="s">추정 2달 별도</span></td><td>사은품 · 신규 할인 · 3개월 100원</td></tr>
-    </tbody>
-  </table>
-
-  <h2>월별 최대 할인율 <small>진할수록 할인 큼 · 회색은 가격 할인 없이 사은품·체험·바우처 · 빗금은 미확인 · 이싸인온 2026년은 상시 연 요금 대비</small></h2>
-  <div class="heat w">
-    <div></div><div class="h">1월</div><div class="h">2월</div><div class="h">3월</div><div class="h">4월</div><div class="h">5월</div><div class="h">6월</div><div class="h">7월</div><div class="h">8월</div><div class="h">9월</div><div class="h">10월</div><div class="h">11월</div><div class="h">12월</div>
-    <div class="blk">2025</div>
-    <div class="y"><span class="dot" style="background:var(--c-glo)"></span>글로싸인</div>
-    <div class="c u">미확인</div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c g">2%<small>상품권</small></div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c p3">-30%<small>신규 할인</small></div><div class="c p5">-50%<small>1+1</small></div><div class="c p4">≤50%<small>상담 시</small></div><div class="c p4">≤50%<small>상담 시</small></div><div class="c p4">≤50%<small>상담 시</small></div>
-    <div class="y"><span class="dot" style="background:var(--c-esi)"></span>이싸인온</div>
-    <div class="c p5">-50%<small>신규 요금제</small></div><div class="c g">환승<small>상시 시작</small></div><div class="c p5">-50%<small>신규 1+1</small></div><div class="c p2">-20%<small>가입 쿠폰</small></div><div class="c p5">-50%<small>신규 할인</small></div><div class="c p2">-20%<small>가입 쿠폰</small></div><div class="c p2">-20%<small>쿠폰·상품권</small></div><div class="c p2">-20%<small>가입 쿠폰</small></div><div class="c p2">-20%<small>가입 쿠폰</small></div><div class="c p3">-30%<small>전 고객 쿠폰</small></div><div class="c p2">-20%<small>가입 쿠폰</small></div><div class="c p5">-52%<small>연 40%+20%</small></div>
-    <div class="y"><span class="dot" style="background:var(--c-eform)"></span>이폼사인</div>
-    <div class="c u">미확인</div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c g">바우처<small>정부 80%</small></div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c g">커피<small>참여 이벤트</small></div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c u">미확인</div>
-    <div class="y"><span class="dot" style="background:var(--c-modu)"></span>모두싸인</div>
-    <div class="c p2">-17%*<small>HR 패키지</small></div><div class="c p2">-17%*<small>HR 패키지</small></div><div class="c u">미확인</div><div class="c p1">-10%<small>영업 쿠폰</small></div><div class="c p1">-10%<small>영업 쿠폰</small></div><div class="c p1">-10%<small>영업 쿠폰</small></div><div class="c p1">-10%<small>HR 쿠폰</small></div><div class="c p1">-10%<small>HR 쿠폰</small></div><div class="c p1">-10%<small>HR·영업</small></div><div class="c p1">-10%<small>HR·영업</small></div><div class="c p1">-10%<small>HR·영업</small></div><div class="c p1">-10%<small>HR·영업</small></div>
-    <div class="y"><span class="dot" style="background:var(--c-wid)"></span>위드싸인</div>
-    <div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div>
-    <div class="y"><span class="dot" style="background:var(--c-ok)"></span>싸인오케이</div>
-    <div class="c g">사은품<small>운세 쿠폰</small></div><div class="c u">미확인</div><div class="c g">10%<small>사은품</small></div><div class="c g">27%<small>자동충전 사은품</small></div><div class="c g">10%<small>사은품</small></div><div class="c g">10%<small>사은품</small></div><div class="c g">8%<small>구독 전환·사은품</small></div><div class="c g">8%<small>사은품</small></div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c p5">-99%<small>3개월 100원</small></div><div class="c p5">-99%<small>3개월 100원</small></div>
-    <div class="blk">2026</div>
-    <div class="y"><span class="dot" style="background:var(--c-glo)"></span>글로싸인</div>
-    <div class="c p2">-17%<small>건수 추가</small></div><div class="c g">12%<small>상품권</small></div><div class="c g">10%<small>상담 리워드</small></div><div class="c p5">-50%<small>4/23~ 1+1</small></div><div class="c p5">-50%<small>~5/22 1+1</small></div><div class="c p3">-33%<small>건수 추가</small></div><div class="c p3">-33%<small>건수 추가</small></div><div class="c p3">-33%<small>건수 추가</small></div><div class="c p2">-17%<small>건수 추가</small></div><div class="c p2">-17%<small>건수 추가</small></div><div class="c p2">-17%<small>건수 추가</small></div><div class="c p4">-40%<small>연말 SALE</small></div>
-    <div class="y"><span class="dot" style="background:var(--c-esi)"></span>이싸인온</div>
-    <div class="c p3">-30%<small>근로계약 신규</small></div><div class="c p3">-30%<small>근로계약 신규</small></div><div class="c g">커피<small>후기 이벤트</small></div><div class="c p5">-50%<small>신규 1+1</small></div><div class="c p5">-50%<small>~5/8 1+1</small></div><div class="c p2">-20%<small>신규 쿠폰</small></div><div class="c p1">-10%<small>쿠폰·상품권</small></div><div class="c p5">-50%<small>신규 1+1</small></div><div class="c p1">-15%<small>상담 쿠폰</small></div><div class="c p1">-15%<small>상담 쿠폰</small></div><div class="c p1">-15%<small>신규 쿠폰</small></div><div class="c p2">-20%<small>인사팀 신규</small></div>
-    <div class="y"><span class="dot" style="background:var(--c-eform)"></span>이폼사인</div>
-    <div class="c u">미확인</div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c p2">-23%<small>4/27~ 문서 증정</small></div><div class="c p2">-23%<small>문서 증정</small></div><div class="c p2">-23%<small>문서 증정</small></div><div class="c p2">-23%<small>문서 증정</small></div><div class="c u">미확인</div><div class="c g">크레딧<small>옵션 전용</small></div><div class="c g">크레딧<small>옵션 전용</small></div><div class="c g">크레딧<small>옵션 전용</small></div><div class="c g">크레딧<small>연말 혜택</small></div>
-    <div class="y"><span class="dot" style="background:var(--c-modu)"></span>모두싸인</div>
-    <div class="c p1">-10%<small>HR·영업</small></div><div class="c p1">-10%<small>HR 쿠폰</small></div><div class="c p1">-10%<small>~3/16</small></div><div class="c p1">-10%<small>복지 쿠폰</small></div><div class="c p1">-10%<small>복지 쿠폰</small></div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c p1">-10%<small>HR 연말</small></div><div class="c p1">-10%<small>HR 연말</small></div>
-    <div class="y"><span class="dot" style="background:var(--c-wid)"></span>위드싸인</div>
-    <div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div><div class="c n">없음</div>
-    <div class="y"><span class="dot" style="background:var(--c-ok)"></span>싸인오케이</div>
-    <div class="c g">8%*<small>사은품</small></div><div class="c g">8%<small>사은품</small></div><div class="c g">8%<small>사은품</small></div><div class="c g">8%<small>사은품</small></div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c p4">-43%<small>선착순 신규</small></div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c p2">-20%*<small>신규 할인가</small></div><div class="c g">환승<small>게시 중</small></div>
-  </div>
-  <div class="legend">
-    <span><i style="background:var(--b5)"></i>-50% 이상</span><span><i style="background:var(--b4)"></i>-40%대</span><span><i style="background:var(--b3)"></i>-30%대</span><span><i style="background:var(--b2)"></i>-17~29%</span><span><i style="background:var(--b1)"></i>-15% 이하</span>
-    <span><i style="background:var(--gift)"></i>사은품·체험 (숫자는 환원율)</span><span><i style="background:repeating-linear-gradient(135deg,#fff 0 3px,#cbd5e1 3px 4px)"></i>미확인</span><span><i style="background:repeating-linear-gradient(135deg,#fff 0 3px,#f1f5f9 3px 4px);border:1px solid #e2e8f0"></i>행사 공지 없음</span><span>* 추정</span>
-  </div>
-
-  <h2>지금(2026.12.16) 일반 신규 고객 건당가 <small>점선 = 예스폼싸인 · 진행 중 행사가 있으면 행사가 · 흐린 막대는 월 구독을 다 쓸 때(참고)</small></h2>
-  <div class="bars">
-    <div>
-      <h3>50건</h3>
-      <div class="brow"><span class="lb ys">예스폼싸인<small>정가</small></span><span class="tr"><i style="width:55.6%;background:var(--ys)"></i></span><span class="vl ys">1,000</span></div>
-      <div class="brow"><span class="lb">글로싸인<small>연말 SALE</small></span><span class="tr"><i style="width:44.4%;background:var(--c-glo)"></i><span class="ys-line" style="left:55.6%"></span></span><span class="vl win">800</span></div>
-      <div class="brow"><span class="lb">이싸인온<small>신규 15%</small></span><span class="tr"><i style="width:51.9%;background:var(--c-esi)"></i><span class="ys-line" style="left:55.6%"></span></span><span class="vl win">935</span></div>
-      <div class="brow"><span class="lb">이폼사인<small>충전형 정가</small></span><span class="tr"><i style="width:44.4%;background:var(--c-eform)"></i><span class="ys-line" style="left:55.6%"></span></span><span class="vl win">800</span></div>
-      <div class="brow"><span class="lb">모두싸인<small>충전 50건·구독 필요</small></span><span class="tr"><i style="width:95.9%;background:var(--c-modu)"></i><span class="ys-line" style="left:55.6%"></span></span><span class="vl">1,727</span></div>
-      <div class="brow"><span class="lb">위드싸인<small>10~99건 단가</small></span><span class="tr"><i style="width:77.8%;background:var(--c-wid)"></i><span class="ys-line" style="left:55.6%"></span></span><span class="vl">1,400</span></div>
-      <div class="brow"><span class="lb">싸인오케이<small>월 60건 요금제</small></span><span class="tr"><i style="width:61.1%;background:var(--c-ok)"></i><span class="ys-line" style="left:55.6%"></span></span><span class="vl">1,100</span></div>
-      <div class="brow ref"><span class="lb">이폼사인 구독<small>Personal 월 50건 1만</small></span><span class="tr"><i style="width:11.1%;background:var(--c-eform)"></i><span class="ys-line" style="left:55.6%"></span></span><span class="vl win">200</span></div>
-    </div>
-    <div>
-      <h3>100건</h3>
-      <div class="brow"><span class="lb ys">예스폼싸인<small>정가</small></span><span class="tr"><i style="width:38.9%;background:var(--ys)"></i></span><span class="vl ys">700</span></div>
-      <div class="brow"><span class="lb">글로싸인<small>연말 SALE</small></span><span class="tr"><i style="width:31.1%;background:var(--c-glo)"></i><span class="ys-line" style="left:38.9%"></span></span><span class="vl win">560</span></div>
-      <div class="brow"><span class="lb">이싸인온<small>신규 15%</small></span><span class="tr"><i style="width:47.2%;background:var(--c-esi)"></i><span class="ys-line" style="left:38.9%"></span></span><span class="vl">850</span></div>
-      <div class="brow"><span class="lb">이폼사인<small>충전형 정가</small></span><span class="tr"><i style="width:44.4%;background:var(--c-eform)"></i><span class="ys-line" style="left:38.9%"></span></span><span class="vl">800</span></div>
-      <div class="brow"><span class="lb">모두싸인<small>충전 100건·구독 필요</small></span><span class="tr"><i style="width:90.9%;background:var(--c-modu)"></i><span class="ys-line" style="left:38.9%"></span></span><span class="vl">1,636</span></div>
-      <div class="brow"><span class="lb">위드싸인<small>100~299건 단가</small></span><span class="tr"><i style="width:44.4%;background:var(--c-wid)"></i><span class="ys-line" style="left:38.9%"></span></span><span class="vl">800</span></div>
-      <div class="brow"><span class="lb">싸인오케이<small>연 120건 요금제</small></span><span class="tr"><i style="width:61.1%;background:var(--c-ok)"></i><span class="ys-line" style="left:38.9%"></span></span><span class="vl">1,100</span></div>
-      <div class="brow ref"><span class="lb">이폼사인 구독<small>Business 월 100건 4만</small></span><span class="tr"><i style="width:22.2%;background:var(--c-eform)"></i><span class="ys-line" style="left:38.9%"></span></span><span class="vl win">400</span></div>
-    </div>
-    <div>
-      <h3>500건</h3>
-      <div class="brow"><span class="lb ys">예스폼싸인<small>정가</small></span><span class="tr"><i style="width:22.2%;background:var(--ys)"></i></span><span class="vl ys">400</span></div>
-      <div class="brow"><span class="lb">글로싸인<small>연말 SALE</small></span><span class="tr"><i style="width:16.7%;background:var(--c-glo)"></i><span class="ys-line" style="left:22.2%"></span></span><span class="vl win">300</span></div>
-      <div class="brow"><span class="lb">이싸인온<small>신규 15%</small></span><span class="tr"><i style="width:36.4%;background:var(--c-esi)"></i><span class="ys-line" style="left:22.2%"></span></span><span class="vl">655</span></div>
-      <div class="brow"><span class="lb">이폼사인<small>충전형 정가</small></span><span class="tr"><i style="width:44.4%;background:var(--c-eform)"></i><span class="ys-line" style="left:22.2%"></span></span><span class="vl">800</span></div>
-      <div class="brow"><span class="lb">모두싸인<small>TEAM PRO 500 연</small></span><span class="tr"><i style="width:90.8%;background:var(--c-modu)"></i><span class="ys-line" style="left:22.2%"></span></span><span class="vl">1,634</span></div>
-      <div class="brow"><span class="lb">위드싸인<small>500~1,199건 단가</small></span><span class="tr"><i style="width:27.8%;background:var(--c-wid)"></i><span class="ys-line" style="left:22.2%"></span></span><span class="vl">500</span></div>
-      <div class="brow"><span class="lb">싸인오케이<small>연 540건 요금제</small></span><span class="tr"><i style="width:55.6%;background:var(--c-ok)"></i><span class="ys-line" style="left:22.2%"></span></span><span class="vl">1,000</span></div>
-      <div class="brow ref"><span class="lb">이폼사인 구독<small>Business 월 500건 사용</small></span><span class="tr"><i style="width:31.1%;background:var(--c-eform)"></i><span class="ys-line" style="left:22.2%"></span></span><span class="vl">560</span></div>
+  <div class="report-summary" aria-labelledby="report-summary-title">
+    <div class="report-eyebrow">2026년 경쟁사 6개사 비교</div>
+    <h2 id="report-summary-title">12월 일반 신규 기준, 100·500건은 글로싸인만 더 낮음</h2>
+    <p>예스폼싸인 건당 정가와 비교했습니다. 이폼사인 월 구독 단가는 별도로 표시했습니다.</p>
+    <div class="report-cards">
+      <div><span>50건 · 가격 경쟁</span><strong>경쟁사 3곳이 더 낮음</strong><p>글로싸인·이폼사인 800원, 이싸인온 935원<br>예스폼싸인 1,000원</p></div>
+      <div><span>100·500건 · 연말 할인</span><strong>글로싸인 560원 · 300원</strong><p>예스폼싸인 700원·400원 대비 각각 20%·25% 낮음</p></div>
+      <div><span>연중 주요 행사</span><strong>두 회사 1+1 동시 진행</strong><p>글로싸인·이싸인온의 행사가 겹친 기간은 4/23~5/8, 양사 최대 할인율은 50%</p></div>
     </div>
   </div>
-  <div class="t-meta" style="margin-top:6px">모두싸인·싸인오케이는 부가세 포함 표시가를 1.1로 나눠 맞춤. 싸인오케이는 서명 참여자 1명당 1건이 빠져 2인 계약이면 2건. 이폼사인 구독은 남은 건수가 다음 달로 넘어가지 않음.</div>
 
-  <h2>예스폼싸인 대응 포인트</h2>
-  <ul class="pts">
-    <li><b>가격 공세는 두 곳:</b> 글로싸인·이싸인온만 2026년 12개월 내내 가격 행사(최대 -50%). 4~5월에 두 회사 1+1이 겹침(4/23~5/8)</li>
-    <li><b>50건:</b> 이폼사인 충전형 정가 800원이 늘 우리보다 쌈. 글로싸인·이싸인온 행사가도 우리 1,000원 아래. 이폼사인 Personal 구독은 월 50건 1만원(200원)</li>
-    <li><b>100건:</b> 글로싸인 행사(400~696원), 이싸인온 1+1(500원), 싸인오케이 선착순(630원), 이폼사인 봄 증정(667원)이 우리 700원보다 쌈</li>
-    <li><b>500건:</b> 우리 400원보다 싼 곳은 글로싸인 행사(250·300원)와 이싸인온 1+1(385원)뿐. 위드싸인 500원, 이폼사인 615~800원, 싸인오케이 744~1,000원, 모두싸인 1,471원~</li>
-    <li><b>가격을 올린 곳:</b> 모두싸인(TEAM 연 360→240건, 추가 충전 1,900→2,200원), 이폼사인(충전 600→800원), 싸인오케이(2025.7 구독형 전환). 이 고객층에는 가격 비교 메시지가 통할 여지</li>
-  </ul>
+  <section class="report-block" aria-labelledby="report-price">
+    <div class="report-section-head"><div><span class="report-kicker">01 · 현재 가격</span><h2 id="report-price">12월 일반 신규 고객 건당가</h2></div><span class="report-lower-key">예스폼싸인보다 낮은 단가</span></div>
+    <p class="report-description">2026.12.16 기준 · 단위: 원, 부가세 별도 기준 · 적용이 확인된 일반 신규 할인 반영</p>
+    <div class="report-scroll" tabindex="0" role="region" aria-label="12월 일반 신규 고객 건당가 표">
+    <table class="report-table report-prices" aria-labelledby="report-price"><thead><tr><th scope="col">회사</th><th scope="col" class="report-amount">50건</th><th scope="col" class="report-amount">100건</th><th scope="col" class="report-amount">500건</th><th scope="col">적용 요금제 및 조건</th></tr></thead><tbody>
+      <tr class="report-base"><th scope="row">예스폼싸인 <span class="report-base-tag">기준</span></th><td class="report-amount">1,000</td><td class="report-amount">700</td><td class="report-amount">400</td><td class="report-rule"><b>건당 선불 정가</b></td></tr>
+      <tr><th scope="row"><button class="report-company" data-go="glosign" aria-label="글로싸인 상세 보기"><span class="report-dot" style="--dot:var(--c-glo)"></span>글로싸인 <span class="report-arrow" aria-hidden="true">›</span></button></th><td class="report-amount lower">800<span class="sr-only"> (예스폼싸인보다 낮음)</span></td><td class="report-amount lower">560<span class="sr-only"> (예스폼싸인보다 낮음)</span></td><td class="report-amount lower">300<span class="sr-only"> (예스폼싸인보다 낮음)</span></td><td class="report-rule"><b>연말결산 세일 · 12/31까지</b><small>건당 선불 · 신규·기존 고객 · 행사 전 1,000 / 800 / 500원</small></td></tr>
+      <tr><th scope="row"><button class="report-company" data-go="esignon" aria-label="이싸인온 상세 보기"><span class="report-dot" style="--dot:var(--c-esi)"></span>이싸인온 <span class="report-arrow" aria-hidden="true">›</span></button></th><td class="report-amount lower">935<span class="sr-only"> (예스폼싸인보다 낮음)</span></td><td class="report-amount">850</td><td class="report-amount">655</td><td class="report-rule"><b>일반 신규 15% · 12/31까지</b><small>Business 연 선불 · 상시 연 요금 1,100 / 1,000 / 770원</small></td></tr>
+      <tr><th scope="row"><button class="report-company" data-go="eformsign" aria-label="이폼사인 상세 보기"><span class="report-dot" style="--dot:var(--c-eform)"></span>이폼사인 <span class="report-arrow" aria-hidden="true">›</span></button></th><td class="report-amount lower">800<span class="sr-only"> (예스폼싸인보다 낮음)</span></td><td class="report-amount">800</td><td class="report-amount">800</td><td class="report-rule"><b>충전형 정가</b><small>신규 사업자 옵션 크레딧 별도 · 12/31까지</small></td></tr>
+      <tr><th scope="row"><button class="report-company" data-go="modusign" aria-label="모두싸인 상세 보기"><span class="report-dot" style="--dot:var(--c-modu)"></span>모두싸인 <span class="report-arrow" aria-hidden="true">›</span></button></th><td class="report-amount">1,727</td><td class="report-amount">1,636</td><td class="report-amount">1,634</td><td class="report-rule"><b>50·100건 추가 충전 / 500건 TEAM PRO 연 구독</b><small>인사팀 신규 연 10%는 조건부 · 12/31까지</small></td></tr>
+      <tr><th scope="row"><button class="report-company" data-go="widsign" aria-label="위드싸인 상세 보기"><span class="report-dot" style="--dot:var(--c-wid)"></span>위드싸인 <span class="report-arrow" aria-hidden="true">›</span></button></th><td class="report-amount">1,400</td><td class="report-amount">800</td><td class="report-amount">500</td><td class="report-rule"><b>건당 선불 · 구간 단가</b><small>가격 행사 공지 없음</small></td></tr>
+      <tr><th scope="row"><button class="report-company" data-go="signok" aria-label="싸인오케이 상세 보기"><span class="report-dot" style="--dot:var(--c-ok)"></span>싸인오케이 <span class="report-arrow" aria-hidden="true">›</span></button></th><td class="report-amount">1,100</td><td class="report-amount">1,100</td><td class="report-amount">1,000</td><td class="report-rule"><b>월 60건 / 연 120건 / 연 540건 구독</b><small>환승·신규 할인율 현재 미공개 · 정가 기준</small></td></tr>
+    </tbody></table></div>
+    <div class="report-notes">
+      <p><b>별도 참고</b> 이폼사인 월 구독을 모두 사용하면 50건 200원, 100건 400원, 500건 560원입니다. 월 제공량은 이월되지 않습니다.</p>
+      <p><b>비교 기준</b> 이싸인온 인사팀 신규 20%, 모두싸인 인사팀 신규 연 10%는 일반 신규 가격에 미반영했습니다. 모두싸인 50·100건 추가 충전에는 구독이 필요하며, 싸인오케이는 서명 참여자 1명당 1건을 차감합니다.</p>
+    </div>
+  </section>
+
+  <section class="report-block" aria-labelledby="report-min">
+    <div class="report-section-head"><div><span class="report-kicker">02 · 연중 최저가</span><h2 id="report-min">2026년 주요 프로모션 건당가</h2></div><span class="report-lower-key">예스폼싸인보다 낮은 단가</span></div>
+    <p class="report-description">확인된 주요 행사의 실질 단가 · 단위: 원, 부가세 별도 기준 · ‘—’는 할인 미적용 또는 확인된 가격 행사 없음</p>
+    <div class="report-scroll" tabindex="0" role="region" aria-label="2026년 주요 프로모션 건당가 표">
+    <table class="report-table report-minimum" aria-labelledby="report-min"><thead><tr><th scope="col">회사</th><th scope="col" class="report-amount">50건</th><th scope="col" class="report-amount">100건</th><th scope="col" class="report-amount">500건</th><th scope="col" class="report-amount">행사 확인</th><th scope="col">행사 및 조건</th></tr></thead><tbody>
+      <tr class="report-base"><th scope="row">예스폼싸인 <span class="report-base-tag">기준</span></th><td class="report-amount">1,000</td><td class="report-amount">700</td><td class="report-amount">400</td><td class="report-amount muted">—</td><td class="report-rule"><b>건당 선불 정가</b></td></tr>
+      <tr><th scope="row"><button class="report-company" data-go="glosign" aria-label="글로싸인 상세 보기"><span class="report-dot" style="--dot:var(--c-glo)"></span>글로싸인 <span class="report-arrow" aria-hidden="true">›</span></button></th><td class="report-amount lower">500<span class="sr-only"> (예스폼싸인보다 낮음)</span></td><td class="report-amount lower">400<span class="sr-only"> (예스폼싸인보다 낮음)</span></td><td class="report-amount lower">250<span class="sr-only"> (예스폼싸인보다 낮음)</span></td><td class="report-amount"><b>12</b><span class="report-unit">개월</span></td><td class="report-rule">2.0 오픈 1+1 · 4/23~5/22</td></tr>
+      <tr><th scope="row"><button class="report-company" data-go="esignon" aria-label="이싸인온 상세 보기"><span class="report-dot" style="--dot:var(--c-esi)"></span>이싸인온 <span class="report-arrow" aria-hidden="true">›</span></button></th><td class="report-amount lower">550<span class="sr-only"> (예스폼싸인보다 낮음)</span></td><td class="report-amount lower">500<span class="sr-only"> (예스폼싸인보다 낮음)</span></td><td class="report-amount lower">385<span class="sr-only"> (예스폼싸인보다 낮음)</span></td><td class="report-amount"><b>12</b><span class="report-unit">개월</span></td><td class="report-rule">신규 1+1 · 4/1~5/8, 8/1~8/31</td></tr>
+      <tr><th scope="row"><button class="report-company" data-go="eformsign" aria-label="이폼사인 상세 보기"><span class="report-dot" style="--dot:var(--c-eform)"></span>이폼사인 <span class="report-arrow" aria-hidden="true">›</span></button></th><td class="report-amount muted">—</td><td class="report-amount lower">667<span class="sr-only"> (예스폼싸인보다 낮음)</span></td><td class="report-amount">615</td><td class="report-amount"><b>8</b><span class="report-unit">개월</span></td><td class="report-rule">첫 충전 문서 증정 · 4/27~7/31<small>50건은 문서 증정 대상 아님</small></td></tr>
+      <tr><th scope="row"><button class="report-company" data-go="modusign" aria-label="모두싸인 상세 보기"><span class="report-dot" style="--dot:var(--c-modu)"></span>모두싸인 <span class="report-arrow" aria-hidden="true">›</span></button></th><td class="report-amount muted">—</td><td class="report-amount muted">—</td><td class="report-amount">1,471</td><td class="report-amount"><b>7</b><span class="report-unit">개월</span></td><td class="report-rule">업종별 신규 대상 연 요금 10% 쿠폰<small>50·100건 추가 충전은 할인 대상 아님</small></td></tr>
+      <tr><th scope="row"><button class="report-company" data-go="widsign" aria-label="위드싸인 상세 보기"><span class="report-dot" style="--dot:var(--c-wid)"></span>위드싸인 <span class="report-arrow" aria-hidden="true">›</span></button></th><td class="report-amount muted">—</td><td class="report-amount muted">—</td><td class="report-amount muted">—</td><td class="report-amount"><b>0</b><span class="report-unit">개월</span></td><td class="report-rule">가격 행사 공지 없음</td></tr>
+      <tr><th scope="row"><button class="report-company" data-go="signok" aria-label="싸인오케이 상세 보기"><span class="report-dot" style="--dot:var(--c-ok)"></span>싸인오케이 <span class="report-arrow" aria-hidden="true">›</span></button></th><td class="report-amount muted">—</td><td class="report-amount lower">630<span class="sr-only"> (예스폼싸인보다 낮음)</span></td><td class="report-amount">744</td><td class="report-amount"><b>5</b><span class="report-unit">개월</span></td><td class="report-rule">신규 연간 구독 선착순 50명 · 8/14 시작<small>추정 2개월 별도</small></td></tr>
+    </tbody></table></div>
+    <div class="report-notes"><p><b>집계 기준</b> 행사 확인 월에는 사은품·체험 등 비가격 혜택도 포함합니다. 별도 자격이 필요한 정부 지원, 비공개 견적 및 재충전 조건부 혜택은 건당가에서 제외했습니다.</p></div>
+  </section>
+
+  <section class="report-block" aria-labelledby="report-months">
+    <div class="report-section-head"><div><span class="report-kicker">03 · 월별 추이</span><h2 id="report-months">2026년 월별 최대 할인율</h2></div></div>
+    <p class="report-description">행사 미적용 단가 대비 최대 할인율 · 이싸인온은 상시 연 요금 대비 · 진한 색일수록 할인 폭이 큼</p>
+    <div class="report-scroll report-heat-scroll" tabindex="0" role="region" aria-label="2026년 월별 최대 할인율 표">
+    <table class="report-heat" aria-labelledby="report-months"><thead><tr><th scope="col">회사</th><th scope="col">1월</th><th scope="col">2월</th><th scope="col">3월</th><th scope="col">4월</th><th scope="col">5월</th><th scope="col">6월</th><th scope="col">7월</th><th scope="col">8월</th><th scope="col">9월</th><th scope="col">10월</th><th scope="col">11월</th><th scope="col" class="report-dec">12월</th></tr></thead><tbody>
+      <tr><th scope="row"><span class="report-dot" style="--dot:var(--c-glo)"></span>글로싸인</th><td><span class="c p2">-17%<small>건수 추가</small></span></td><td><span class="c g">12%<small>상품권</small></span></td><td><span class="c g">10%<small>상담 리워드</small></span></td><td><span class="c p5">-50%<small>4/23~ 1+1</small></span></td><td><span class="c p5">-50%<small>~5/22 1+1</small></span></td><td><span class="c p3">-33%<small>건수 추가</small></span></td><td><span class="c p3">-33%<small>건수 추가</small></span></td><td><span class="c p3">-33%<small>건수 추가</small></span></td><td><span class="c p2">-17%<small>건수 추가</small></span></td><td><span class="c p2">-17%<small>건수 추가</small></span></td><td><span class="c p2">-17%<small>건수 추가</small></span></td><td><span class="c p4">-40%<small>연말 SALE</small></span></td></tr>
+      <tr><th scope="row"><span class="report-dot" style="--dot:var(--c-esi)"></span>이싸인온</th><td><span class="c p3">-30%<small>근로계약 신규</small></span></td><td><span class="c p3">-30%<small>근로계약 신규</small></span></td><td><span class="c g">커피<small>후기 이벤트</small></span></td><td><span class="c p5">-50%<small>신규 1+1</small></span></td><td><span class="c p5">-50%<small>~5/8 1+1</small></span></td><td><span class="c p2">-20%<small>신규 쿠폰</small></span></td><td><span class="c p1">-10%<small>쿠폰·상품권</small></span></td><td><span class="c p5">-50%<small>신규 1+1</small></span></td><td><span class="c p1">-15%<small>상담 쿠폰</small></span></td><td><span class="c p1">-15%<small>상담 쿠폰</small></span></td><td><span class="c p1">-15%<small>신규 쿠폰</small></span></td><td><span class="c p2">-20%<small>인사팀 신규</small></span></td></tr>
+      <tr><th scope="row"><span class="report-dot" style="--dot:var(--c-eform)"></span>이폼사인</th><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c p2">-23%<small>4/27~ 문서 증정</small></span></td><td><span class="c p2">-23%<small>문서 증정</small></span></td><td><span class="c p2">-23%<small>문서 증정</small></span></td><td><span class="c p2">-23%<small>문서 증정</small></span></td><td><span class="c u">미확인</span></td><td><span class="c g">크레딧<small>옵션 전용</small></span></td><td><span class="c g">크레딧<small>옵션 전용</small></span></td><td><span class="c g">크레딧<small>옵션 전용</small></span></td><td><span class="c g">크레딧<small>연말 혜택</small></span></td></tr>
+      <tr><th scope="row"><span class="report-dot" style="--dot:var(--c-modu)"></span>모두싸인</th><td><span class="c p1">-10%<small>HR·영업</small></span></td><td><span class="c p1">-10%<small>HR 쿠폰</small></span></td><td><span class="c p1">-10%<small>~3/16</small></span></td><td><span class="c p1">-10%<small>복지 쿠폰</small></span></td><td><span class="c p1">-10%<small>복지 쿠폰</small></span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c p1">-10%<small>HR 연말</small></span></td><td><span class="c p1">-10%<small>HR 연말</small></span></td></tr>
+      <tr><th scope="row"><span class="report-dot" style="--dot:var(--c-wid)"></span>위드싸인</th><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td></tr>
+      <tr><th scope="row"><span class="report-dot" style="--dot:var(--c-ok)"></span>싸인오케이</th><td><span class="c g">8%*<small>사은품</small></span></td><td><span class="c g">8%<small>사은품</small></span></td><td><span class="c g">8%<small>사은품</small></span></td><td><span class="c g">8%<small>사은품</small></span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c p4">-43%<small>선착순 신규</small></span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c p2">-20%*<small>신규 할인가</small></span></td><td><span class="c g">환승<small>게시 중</small></span></td></tr>
+    </tbody></table></div>
+    <div class="report-legend" aria-label="범례">
+      <span><i class="p5"></i>할인율 50% 이상</span><span><i class="p4"></i>40%대</span><span><i class="p3"></i>30%대</span><span><i class="p2"></i>17~29%</span><span><i class="p1"></i>15% 이하</span>
+      <span><i class="g"></i>비가격 혜택 (숫자는 환원율)</span><span><i class="u"></i>미확인</span><span><i class="n"></i>행사 공지 없음</span><span>* 추정</span>
+    </div>
+  </section>
+
+  <section class="report-action" aria-labelledby="report-action-title">
+    <h2 id="report-action-title">예스폼싸인 대응 제안</h2>
+    <p><b>50건:</b> 경쟁사 3곳이 낮은 구간이므로 첫 구매 혜택부터 검토합니다.<br><b>100·500건:</b> 글로싸인 연말 행사 종료 후 일반 신규 단가를 다시 비교합니다.</p>
+  </section>
+  <p class="report-source"><b>출처 및 환산</b> 각 사 공지·블로그·행사 페이지·요금 계산기·웹 보관본. 회사명을 누르면 상세 이력과 출처를 볼 수 있습니다. 모두싸인·싸인오케이는 원본 비교표의 부가세 환산 기준을 따랐으며, 글로싸인은 부가세 별도 여부 미표기로 게시 단가를 사용했습니다.</p>
   </section>
   <section role="tabpanel" id="glosign" hidden>
   <div class="ptitle">글로싸인 프로모션 이력 <span class="num" style="font-weight:400;color:var(--muted);font-size:14px">2025~2026</span></div>
@@ -907,6 +970,7 @@
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         document.getElementById(t.getAttribute('data-t')).hidden = !on;
       });
+      document.title = id === 'compare' ? '2026년 경쟁사 프로모션 비교 · 6개사' : '경쟁사 프로모션 이력 정리 · 6개사 (2025~2026)';
       if (push) { try { history.replaceState(null, '', '#' + id); } catch (e) {} }
     }
     tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-t'), true); }); });

@@ -50,6 +50,10 @@
   .mktbtn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:10px;background:#0b6b35;color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;margin-top:4px}
   .mktbtn:hover{filter:brightness(1.08)}
   .mkts{display:flex;gap:8px;flex-wrap:wrap}.mktbtn.q1{background:#1f3864} /* 1분기 성과 버튼 (2026-12-02) */
+  .mktbtn.compet{background:#fff;border:1px solid #b7c8e3;color:#234579}
+  .mktbtn.compet:hover{background:#edf3fd;border-color:#819bc5;filter:none}
+  .mktbtn.compet:focus-visible{outline:2px solid #2f6bff;outline-offset:2px}
+  .mktbtn.compet svg{width:15px;height:15px;flex:none}
   /* 상단 정리 (2026-11-27): 제목 한 줄 + 에디터·싸인 큰 탭 + 선택한 제품 목표만 */
   .thead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:24px}
   .thead .btabs{margin-top:0}
@@ -700,7 +704,7 @@ function render() {
   </section>` : `<h1 class="sr-only">에디터/싸인 지표</h1>
   ${stale()}
   <section class="thead"><div class="btabs" role="tablist" aria-label="제품">${[['sign', '예스폼싸인', '싸'], ['editor', '예스폼 에디터', '에']].map(([p, n, ic]) => `<button class="btab" role="tab" data-p="${p}" aria-selected="${ptab === p}"><i class="bi" aria-hidden="true">${ic}</i><span class="bt2"><b>${n}</b><span>${tabSum(p)}</span></span><em class="chk">보는 중</em></button>`).join('')}</div>
-    ${prod === 'sign' ? '<span class="mkts"><a class="mktbtn" href="auto.html?id=sign-marketing">📣 싸인 마케팅 →</a><a class="mktbtn q1" href="sign-q1.html">🎯 1분기 성과 →</a></span>' : ''}</section>
+    ${prod === 'sign' ? '<span class="mkts"><a class="mktbtn" href="auto.html?id=sign-marketing">📣 싸인 마케팅 →</a><a class="mktbtn q1" href="sign-q1.html">🎯 1분기 성과 →</a><a class="mktbtn compet" href="project.html?id=20261216-102636-glosign-promotion" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5h14M5 13V9m5 4V5m5 8V7"/></svg>경쟁사 프로모션 비교 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a></span>' : ''}</section>
   ${archiveKey ? '' : goalPanel(prod)}`}
   ${archiveControls()}
   ${MKT ? `<div class="mctrl">${hasP() ? `<div class="seg vseg" role="tablist" aria-label="보기">${VIEWS.filter(([v])=>v!=='week'||wSelectable().length).map(([v, l]) => `<button role="tab" data-v="${v}" aria-selected="${v === view}">${l.replace(' (직전 7일)', '')}</button>`).join('')}</div>` : ''}<div class="seg sub ${view}" role="tablist" aria-label="기간">${sub}</div></div>` : `<div class="ctrl">
