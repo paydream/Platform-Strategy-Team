@@ -403,6 +403,7 @@
   .notes li{margin-left:16px;margin-top:3px}
   @media (max-width:960px){.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.funnel{grid-template-columns:1fr!important}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.step:not(:first-child)::before{display:none}}
   @media (max-width:520px){.kpis{grid-template-columns:1fr}.hero h1{font-size:22px}.headline .s{font-size:17px}.ptab{font-size:15px;padding:9px 14px}.kpi .v{font-size:28px}.top-right .hbtn:first-child{display:none}}
+  .archive-ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;margin:0 0 10px;color:var(--sub);font-size:13px}.archive-ctrl select,.archive-ctrl input{font:inherit;border:1px solid #d3dce4;border-radius:8px;background:#fff;color:#243542;padding:6px 10px}.archive-ctrl [role=status]{font-size:12px}
 </style>
 </head>
 <body>
@@ -530,14 +531,14 @@ const srcTi = (kind, name) => { const t = SRC_TIP[kind] && SRC_TIP[kind][name]; 
   addEventListener('scroll', hide, true); addEventListener('resize', hide);
 })();
 const KEY = 'pst_stats_pw';
-let D = null, month = null, prod = 'sign', ptab = 'sign', view = 'day', pkey = { day: null, week: null };
+let D = null, LIVE = null, archiveKey = '', archivePending = false, month = null, prod = 'sign', ptab = 'sign', view = 'day', pkey = { day: null, week: null };
 // 보기별 비교 기준 (render에서 설정)
 let CMP = { short: '전월', label: '전월 대비', avg: true, note: '전월 비교는 일평균 기준' }, SEL = { s: '', e: '' };
 const dayAvg = col => { const i = D.dailyCols.indexOf(col), r = D.daily.filter(x => x[0] >= SEL.s && x[0] <= SEL.e); return r.length ? r.reduce((a, x) => a + (x[i] || 0), 0) / r.length : null; };
 const addDay = (s, n) => new Date(Date.parse(s + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 // 주간: 하루씩 밀린 7일 구간들. 비교 = 7일 앞 구간, 고를 수 있는 건 비교 구간이 있는 것만
 const wFind = e => D.periods.week.find(x => x.e === e) || null;
-const wPick = () => D.periods.week.filter(x => wFind(addDay(x.e, -7)));
+const wPick = () => (D.periods?.week || []).filter(x => (!D.archiveMonth || x.e>=D.range.start) && wFind(addDay(x.e, -7)));
 const wAligned = n => { const last = D.periods.week[D.periods.week.length - 1].e, out = []; for (let i = 0; i < n; i++) { const w = wFind(addDay(last, -7 * i)); if (w) out.push(w); } return out; };
 const VIEWS = [['day', '데일리'], ['week', '주간 (직전 7일)'], ['month', '월간']];
 const WD = '일월화수목금토';
@@ -557,9 +558,45 @@ async function unlock(pw, silent) {
     const r = await fetch('/api/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw }), cache: 'no-store' });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) { $('#gate').hidden = false; sessionStorage.removeItem(KEY); err.textContent = silent ? '' : (j.error || `오류가 났습니다 (${r.status})`); return; }
-    sessionStorage.setItem(KEY, pw); D = j; payConv(); start();
+    sessionStorage.setItem(KEY, pw); LIVE = D = j; payConv();
+    const h = new URLSearchParams(location.hash.slice(1)), saved = h.get('archive') || h.get('m');
+    if (archiveOptions().includes(saved)) await switchArchive(saved, true);
+    else start();
   } catch (e) { $('#gate').hidden = false; err.textContent = '서버에 연결하지 못했습니다.'; }
   finally { btn.disabled = false; }
+}
+const archiveOptions = () => (LIVE?.archiveMonths || []).filter(m=>/^\d{4}-(0[1-9]|1[0-2])$/.test(m)).sort().reverse();
+const archiveHash = () => archiveKey ? '&archive=' + archiveKey : '';
+const archiveBounds = () => D.archiveMonth ? D.range : null;
+const dSelectable = () => D.periods.day.filter(x=>!archiveBounds() || x.k>=D.range.start);
+const wSelectable = () => wPick();
+const archiveControls = () => {
+  const months = archiveOptions(); if (!months.length) return '';
+  return '<div class="archive-ctrl"><label for="pastStats">지난 지표</label><select id="pastStats"><option value="">최근 3개월</option>'
+    + months.map(m=>`<option value="${m}"${m===archiveKey?' selected':''}>${m.slice(0,4)}년 ${+m.slice(5)}월</option>`).join('')
+    + '</select><span id="pastStatus" role="status"></span></div>';
+};
+async function switchArchive(next, initial = false) {
+  if (archivePending || (!initial && next===archiveKey) || (next && !archiveOptions().includes(next))) return;
+  archivePending=true;
+  const msg=$('#pastStatus'), select=$('#pastStats'); if (select) select.disabled=true; if (msg) msg.textContent='불러오는 중…';
+  try {
+    let data=LIVE;
+    if (next) {
+      const r=await fetch('/api/stats',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({id:'marketing-'+next,password:sessionStorage.getItem(KEY)||'site'})});
+      data=await r.json().catch(()=>null);
+      if (!r.ok || data?.archiveMonth!==next || !data.months?.length) throw new Error('지난 지표를 불러오지 못했습니다.');
+    }
+    const h=new URLSearchParams(location.hash.slice(1));
+    if (!initial) { h.delete('k'); h.delete('m'); h.set('v',next?'month':'day'); }
+    if (next) { h.set('archive',next); if (!h.get('v') || h.get('v')==='month') h.set('m',next); }
+    else { h.delete('archive'); h.delete('m'); }
+    history.replaceState(null,'','#'+h.toString()); archiveKey=next; D=data; TPS=null; if (next) payConv(); start();
+  } catch {
+    if (initial) { archiveKey=''; D=LIVE; start(); }
+    const e=$('#pastStatus'); if(e) e.textContent='지난 지표를 불러오지 못했어요.';
+    const p=$('#pastStats'); if(p) p.value=archiveKey;
+  } finally { archivePending=false; const p=$('#pastStats'); if(p) p.disabled=false; }
 }
 $('#gateForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#pw').value.trim(); if (v) unlock(v); });
 $('#logout').onclick = () => { sessionStorage.removeItem(KEY); location.href = '/__logout'; }; // 사이트 전체 잠그기
@@ -602,6 +639,7 @@ function upd() {
   return `매일 오전 9시·오후 5시 자동 갱신 · 마지막 갱신 ${k.getUTCMonth() + 1}.${k.getUTCDate()} ${String(k.getUTCHours()).padStart(2, '0')}:${String(k.getUTCMinutes()).padStart(2, '0')}`;
 }
 function stale() {
+  if (archiveKey) return '';
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const lag = Math.round((Date.parse(today) - Date.parse(D.range.end)) / 864e5);
   return lag > 2 ? `<div class="stale" role="status">데이터가 ${D0(D.range.end)}에 멈춰 있어요. 자동 갱신이 ${lag - 1}일째 안 됐어요 (GA4·싸인 관리자 로그인 만료 가능성).</div>` : '';
@@ -618,9 +656,9 @@ function start() {
   prod = ptab === 'editor' ? 'editor' : 'sign';
   month = D.months.some(x => x.m === h.get('m')) || (h.get('m') === 'q3' && Q3()) ? h.get('m') : D.months[D.months.length - 1].m;
   const v = h.get('v');
-  view = hasP() ? (v === 'day' || v === 'week' || v === 'month' ? v : h.get('m') ? 'month' : 'day') : 'month'; // 첫 화면: 데일리
+  view = hasP() ? (v === 'day' || (v === 'week' && wSelectable().length) || v === 'month' ? v : h.get('m') ? 'month' : 'day') : 'month'; // 첫 화면: 데일리
   if (hasP()) {
-    const dk = D.periods.day.slice(-7).map(x => x.k), wk = wPick().map(x => x.k);
+    const dk = (archiveKey ? dSelectable() : D.periods.day.slice(-7)).map(x => x.k), wk = wSelectable().map(x => x.k);
     pkey.day = view === 'day' && dk.includes(h.get('k')) ? h.get('k') : dk[dk.length - 1];
     pkey.week = view === 'week' && wk.includes(h.get('k')) ? h.get('k') : wk[wk.length - 1];
   }
@@ -633,7 +671,7 @@ function render() {
   document.body.className = prod + (document.body.classList.contains('embed') ? ' embed' : '') + (MKT ? ' mktm' : '');
   let ctx, sub;
   if (view === 'month') {
-    history.replaceState(null, '', `#p=${ptab}&v=month&m=${month}${MKT ? '&t=' + mtab : ''}`);
+    history.replaceState(null, '', `#p=${ptab}&v=month&m=${month}${MKT ? '&t=' + mtab : ''}${archiveHash()}`);
     const q = Q3(); if (month === 'q3' && !q) month = D.months[D.months.length - 1].m;
     const i = D.months.findIndex(x => x.m === month), m = month === 'q3' ? q : D.months[i], pm = month === 'q3' ? null : D.months[i - 1] || null;
     CMP = month === 'q3' ? { short: '이전 3개월', label: '', avg: false, note: '', col: '이전 3개월 대비', none: true } : { short: '전월', label: '전월 대비', avg: true, note: pm ? '전월 비교는 일평균 기준' : '', col: '전월 대비' };
@@ -642,8 +680,8 @@ function render() {
     sub = D.months.map(x => `<button role="tab" data-m="${x.m}" aria-selected="${x.m === month}">${mLabel(x)}</button>`).join('') + (q ? `<button role="tab" data-m="q3" aria-selected="${month === 'q3'}">${q3Label(q)}</button>` : '');
   } else {
     const L = D.periods[view], k = pkey[view], i = L.findIndex(x => x.k === k), m = L[i];
-    const pm = view === 'day' ? L[i - 7] || null : wFind(addDay(m.e, -7));
-    history.replaceState(null, '', `#p=${ptab}&v=${view}&k=${k}${MKT ? '&t=' + mtab : ''}`);
+    const pm = view === 'day' ? L.find(x=>x.k===addDay(m.e,-7)) || null : wFind(addDay(m.e, -7));
+    history.replaceState(null, '', `#p=${ptab}&v=${view}&k=${k}${MKT ? '&t=' + mtab : ''}${archiveHash()}`);
     CMP = view === 'day'
       ? { short: '지난주 같은 요일', label: `지난주 ${wday(m.s)}요일 대비`, avg: false, note: pm ? `지난주 같은 요일(${MD(pm.s)})과 비교` : '', col: '지난주 대비' }
       : { short: '이전 7일', label: '이전 7일 대비', avg: false, note: pm ? `이전 7일(${dRange(pm.s, pm.e)})과 비교` : '', col: '이전 7일 대비' };
@@ -651,7 +689,7 @@ function render() {
     ctx = { m, pm, cd: 1, pd: 1, mk: m.mkt[prod], pmk: pm ? pm.mkt[prod] : null, label };
     SEL = { s: m.s, e: m.e };
     sub = view === 'day'
-      ? L.slice(-7).map(x => `<button role="tab" data-k="${x.k}" aria-selected="${x.k === k}">${+x.k.slice(5, 7)}.${+x.k.slice(8)}<small>${wday(x.k)}</small></button>`).join('')
+      ? (archiveKey ? dSelectable().filter(x=>x.k<=k).slice(-7) : L.slice(-7)).map(x => `<button role="tab" data-k="${x.k}" aria-selected="${x.k === k}">${+x.k.slice(5, 7)}.${+x.k.slice(8)}<small>${wday(x.k)}</small></button>`).join('')
       : wAligned(4).filter(x => wFind(addDay(x.e, -7))).reverse().map((x, j, a) => `<button role="tab" data-k="${x.k}" aria-selected="${x.k === k}">${j === a.length - 1 ? '직전 7일' : dRange(x.s, x.e)}</button>`).join('');
   }
   $('#app').innerHTML = `
@@ -663,19 +701,22 @@ function render() {
   ${stale()}
   <section class="thead"><div class="btabs" role="tablist" aria-label="제품">${[['sign', '예스폼싸인', '싸'], ['editor', '예스폼 에디터', '에']].map(([p, n, ic]) => `<button class="btab" role="tab" data-p="${p}" aria-selected="${ptab === p}"><i class="bi" aria-hidden="true">${ic}</i><span class="bt2"><b>${n}</b><span>${tabSum(p)}</span></span><em class="chk">보는 중</em></button>`).join('')}</div>
     ${prod === 'sign' ? '<span class="mkts"><a class="mktbtn" href="auto.html?id=sign-marketing">📣 싸인 마케팅 →</a><a class="mktbtn q1" href="sign-q1.html">🎯 1분기 성과 →</a></span>' : ''}</section>
-  ${goalPanel(prod)}`}
-  ${MKT ? `<div class="mctrl">${hasP() ? `<div class="seg vseg" role="tablist" aria-label="보기">${VIEWS.map(([v, l]) => `<button role="tab" data-v="${v}" aria-selected="${v === view}">${l.replace(' (직전 7일)', '')}</button>`).join('')}</div>` : ''}<div class="seg sub ${view}" role="tablist" aria-label="기간">${sub}</div></div>` : `<div class="ctrl">
+  ${archiveKey ? '' : goalPanel(prod)}`}
+  ${archiveControls()}
+  ${MKT ? `<div class="mctrl">${hasP() ? `<div class="seg vseg" role="tablist" aria-label="보기">${VIEWS.filter(([v])=>v!=='week'||wSelectable().length).map(([v, l]) => `<button role="tab" data-v="${v}" aria-selected="${v === view}">${l.replace(' (직전 7일)', '')}</button>`).join('')}</div>` : ''}<div class="seg sub ${view}" role="tablist" aria-label="기간">${sub}</div></div>` : `<div class="ctrl">
     <div></div>
-    ${hasP() ? `<div class="seg vseg" role="tablist" aria-label="보기">${VIEWS.map(([v, l]) => `<button role="tab" data-v="${v}" aria-selected="${v === view}">${l}</button>`).join('')}</div>` : ''}
+    ${hasP() ? `<div class="seg vseg" role="tablist" aria-label="보기">${VIEWS.filter(([v])=>v!=='week'||wSelectable().length).map(([v, l]) => `<button role="tab" data-v="${v}" aria-selected="${v === view}">${l}</button>`).join('')}</div>` : ''}
   </div>
-  <div class="subsel">${view === 'week' ? wPicker() : ''}<div class="seg sub ${view}" role="tablist" aria-label="기간">${sub}</div></div>`}
+  <div class="subsel">${view === 'week' ? wPicker() : archiveKey && view === 'day' ? `<label class="archive-ctrl">날짜 <input type="date" id="pastDay" min="${D.range.start}" max="${D.range.end}" value="${pkey.day}"></label>` : ''}<div class="seg sub ${view}" role="tablist" aria-label="기간">${sub}</div></div>`}
   ${prod === 'editor' ? editorView(ctx) : ptab === 'signmkt' ? signMktView(ctx) : signView(ctx)}
   <div style="height:60px"></div>`;
   document.querySelectorAll('.ptab, .btab').forEach(b => b.onclick = () => { ptab = b.dataset.p; prod = ptab === 'editor' ? 'editor' : 'sign'; render(); });
   document.querySelectorAll('[data-mt]').forEach(b => b.onclick = () => { mtab = b.dataset.mt; render(); });
   document.querySelectorAll('.seg button[data-m]').forEach(b => b.onclick = () => { month = b.dataset.m; render(); });
   document.querySelectorAll('.seg button[data-k]').forEach(b => b.onclick = () => { pkey[view] = b.dataset.k; render(); });
-  const ws = $('#wStart'); if (ws) ws.onchange = () => { const w = ws.value && wFind(addDay(ws.value, 6)); if (w && wFind(addDay(w.e, -7))) { pkey.week = w.k; render(); } else { ws.value = wFind(pkey.week).s; } };
+  const as = $('#pastStats'); if (as) as.onchange=()=>switchArchive(as.value);
+  const ds = $('#pastDay'); if(ds) ds.onchange=()=>{if(dSelectable().some(x=>x.k===ds.value)){pkey.day=ds.value;render();}else ds.value=pkey.day;};
+  const ws = $('#wStart'); if (ws) ws.onchange = () => { const w = ws.value && wFind(addDay(ws.value, 6)); if (w && wSelectable().some(x=>x.e===w.e)) { pkey.week = w.k; render(); } else { ws.value = wFind(pkey.week).s; } };
   document.querySelectorAll('.vseg button[data-v]').forEach(b => b.onclick = () => { view = b.dataset.v; render(); });
   const on = document.querySelector('.seg.sub button[aria-selected="true"]'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   drawChart();
@@ -903,7 +944,7 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
   if (pList.length) { const gg = srcGroup(pList), k = gg.length > 3 && gg[3][1][0] >= 2 ? 4 : 3, rest = gg.slice(k).reduce((a, x) => a + x[1][0], 0);
     bullets.push(`결제 출처: <b>${gg.slice(0, k).map(([nm, [n]]) => `${esc(shortSrc(nm))} ${n}건`).join(' · ')}</b>${rest ? ` 외 ${rest}건` : ''}`); }
   if (payTop && payTop[2] > 0) bullets.push(`결제가 가장 많이 나온 곳은 <b>${esc(payTop[0])}</b> (${fmt(payTop[2])}건 · ${won(payTop[3])})`);
-  bullets.push(`많이 들어온 채널은 <b>${esc(ch[0][0])}</b> (${fmt(ch[0][1])}명, ${pctTxt(pct(ch[0][1], chTot))})`);
+  if (ch.length) bullets.push(`많이 들어온 채널은 <b>${esc(ch[0][0])}</b> (${fmt(ch[0][1])}명, ${pctTxt(pct(ch[0][1], chTot))})`);
   const NK = REP ? noteKey() : null, NT = NK && NOTES ? (NOTES.months[NK] || {}) : {};
   const hasIns = !!(NT.insight && NT.insight.trim());
   const insBody = !REP ? `<ul>${bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
@@ -928,7 +969,7 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
     <div class="kpis">
       ${kpi('활성 사용자', S.active, '명', dAct, `GA4 순 사용자 · 관리자 방문자 ${fmt(S.visit)}명(일별 합계)`)}
       ${kpi('신규 가입', S.signup, '명', dSign, `활성 사용자의 ${pctTxt(pct(S.signup, S.active))}`)}
-      ${TR ? kpi('싸인 무료 체험', TR[0], '명', TRP ? diff(TR[0], TRP[0], cd, pd) : null, `${TCV ? '' : `체험 후 결제 ${fmt(TR[2])}명 (${pctTxt(pct(TR[2], TR[0]))}) · 지금까지`}${SEL.e >= D.range.end ? `${TCV ? '' : '<br>'}지금 체험 중 ${fmt(D.trial.now)}명 · 사용 ${fmt(D.trial.nowUsed)}명` : ''}`) : ''}
+      ${TR ? kpi('싸인 무료 체험', TR[0], '명', TRP ? diff(TR[0], TRP[0], cd, pd) : null, `${TCV ? '' : `체험 후 결제 ${fmt(TR[2])}명 (${pctTxt(pct(TR[2], TR[0]))}) · 지금까지`}${!archiveKey && SEL.e >= D.range.end ? `${TCV ? '' : '<br>'}지금 체험 중 ${fmt(D.trial.now)}명 · 사용 ${fmt(D.trial.nowUsed)}명` : ''}`) : ''}
       ${TCV ? kpi('무료체험 → 결제 전환', TCV[0], '명', TCVP ? diff(TCV[0], TCVP[0], cd, pd) : null, `이 기간 결제 ${fmt(pay[0])}건 중 체험 회원 ${fmt(TCV[1])}건 (${pctTxt(pct(TCV[1], pay[0]))})${TR ? `<br>체험 시작 기준 ${fmt(TR[2])}/${fmt(TR[0])}명 (${pctTxt(pct(TR[2], TR[0]))}) · 지금까지` : ''}`) : ''}
     </div></section>
 
@@ -1661,7 +1702,7 @@ function drawChart() {
   const svg = $('#chart'); if (!svg) return;
   const cb = svg.parentElement;
   const tip = cb.querySelector('.tip') || cb.appendChild(Object.assign(document.createElement('div'), { className: 'tip' }));
-  const cols = D.dailyCols, from = view === 'month' || !hasP() ? '' : view === 'day' ? D.periods.day.slice(-7)[0].s : [addDay(D.range.end, -34), addDay(SEL.s, -7)].sort()[0], rows = D.daily.filter(r => r[0] >= from), idx = k => cols.indexOf(k);
+  const cols = D.dailyCols, from = view === 'month' || !hasP() ? '' : view === 'day' ? (archiveKey ? D.range.start : D.periods.day.slice(-7)[0].s) : [addDay(D.range.end, -34), addDay(SEL.s, -7)].sort()[0], rows = D.daily.filter(r => r[0] >= from), idx = k => cols.indexOf(k);
   const series = prod === 'editor'
     ? [['활성 사용자', 'editorActive', '#2f6bff'], ['신규 사용자', 'editorNew', '#9db8ff']]
     : [['활성 사용자', 'signActive', '#12a150'], ['신규 가입', 'signSignup', '#f59e0b']];

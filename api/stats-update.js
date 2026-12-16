@@ -21,7 +21,12 @@ module.exports = async (req, res) => {
   try { b = L.body(req); } catch { return res.status(400).json({ error: '요청 형식이 올바르지 않습니다.' }); }
   if (!same(String(b.key ?? ''), process.env.STATS_UPDATE_KEY)) { await wait(800); return res.status(401).json({ error: '갱신 키가 맞지 않습니다.' }); }
   const id = String(b.id || '');
-  if (!IDS.includes(id)) return res.status(404).json({ error: '없는 통계입니다.' });
+  const archiveMonth = /^marketing-(\d{4}-(?:0[1-9]|1[0-2]))$/.exec(id)?.[1];
+  if (id === 'marketing' && b.archiveIndex === true) {
+    try { return res.status(200).json({ months: await F.archiveMonths() }); }
+    catch (e) { return res.status(500).json({ error: L.ghError(e) }); }
+  }
+  if (!IDS.includes(id) && !archiveMonth) return res.status(404).json({ error: '없는 통계입니다.' });
   const d = b.data;
   const okShape = id === 'membership-notice'
     ? d && d.source?.property === '255821535' && d.source?.rowid === '1082'
@@ -31,10 +36,24 @@ module.exports = async (req, res) => {
     : id === 'perf' ? d && Array.isArray(d.events) : id === 'clarity' ? d && Array.isArray(d.runs) : d && Array.isArray(d.months) && d.months.length;
   if (!d || typeof d !== 'object' || !okShape || !d.range || !/^\d{4}-\d{2}-\d{2}$/.test(d.range.end || ''))
     return res.status(400).json({ error: '데이터 형식이 올바르지 않습니다.' });
+  if (archiveMonth) {
+    const start = archiveMonth + '-01';
+    const end = new Date(Date.UTC(+archiveMonth.slice(0,4),+archiveMonth.slice(5,7),0)).toISOString().slice(0,10);
+    const today = new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+    if (start < '2026-08-01' || end >= today || d.archiveMonth !== archiveMonth || d.range.start !== start || d.range.end !== end
+      || d.months.length !== 1 || d.months[0].m !== archiveMonth || d.months[0].end !== end || !Array.isArray(d.daily)
+      || !Array.isArray(d.periods?.day) || !Array.isArray(d.periods?.week)) return res.status(400).json({ error:'완료된 월별 보관 파일의 형식이 올바르지 않습니다.' });
+    const days = new Set(d.daily.map(x=>x[0])), detailed = new Set(d.periods.day.map(x=>x.k)), weeks = new Set(d.periods.week.map(x=>x.e));
+    for (let dt=Date.parse(start);dt<=Date.parse(end);dt+=86400000) {
+      const day=new Date(dt).toISOString().slice(0,10);
+      if (!days.has(day)||!detailed.has(day)||(dt-6*86400000>=Date.parse('2026-08-01')&&!weeks.has(day)))
+        return res.status(400).json({error:'월별 보관에 빠진 날짜가 있습니다.'});
+    }
+  }
   if (JSON.stringify(d).length > 700000) return res.status(413).json({ error: '데이터가 너무 큽니다.' });
   const meta = { updated: String(d.updated || '').slice(0, 10), updatedAt: d.updatedAt || new Date().toISOString(), range: { start: d.range.start, end: d.range.end } };
   try {
-    const sha = await F.writeData(id, d, meta);
+    const sha = await F.writeData(id, d, meta, Boolean(archiveMonth));
     return res.status(200).json({ ok: true, id, meta, sha });
   } catch (e) { return res.status(500).json({ error: L.ghError(e) }); }
 };

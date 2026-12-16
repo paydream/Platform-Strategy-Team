@@ -33,10 +33,16 @@ async function readFile(id) {
 }
 async function readMeta(id) { const f = await readFile(id); return f ? f.meta : null; }
 async function readData(id) { const f = await readFile(id); return f ? open(f) : null; }
-async function writeData(id, data, meta) {
+async function archiveMonths() {
+  const files = await L.gh(`/repos/${L.REPO}/contents/data/stats?ref=${encodeURIComponent(L.BRANCH)}`);
+  if (!Array.isArray(files)) throw new Error('월별 보관 목록 확인 실패');
+  return files.map(f=>/^marketing-(\d{4}-(?:0[1-9]|1[0-2]))\.enc\.json$/.exec(f.name || '')?.[1]).filter(Boolean).sort();
+}
+async function writeData(id, data, meta, createOnly = false) {
   const body = seal(data, meta);
   for (let a = 0; a < 3; a++) {
     const cur = await L.readJson(pathOf(id), null);
+    if (createOnly && cur.data && cur.sha) return cur.sha;
     try {
       const sha = await L.writeJson(pathOf(id), body, cur.sha, `통계 자동 갱신: ${id} ${meta.range ? meta.range.end : ''}`.trim());
       cache.set(id, { t: Date.now(), f: { ...body, sha } });
@@ -44,4 +50,4 @@ async function writeData(id, data, meta) {
     } catch (e) { if (a === 2 || (e.status !== 409 && e.status !== 422)) throw e; }
   }
 }
-module.exports = { readMeta, readData, writeData, pathOf, seal, open };
+module.exports = { readMeta, readData, archiveMonths, writeData, pathOf, seal, open };

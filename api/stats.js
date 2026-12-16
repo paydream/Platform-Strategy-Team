@@ -123,7 +123,14 @@ module.exports = async (req, res) => {
     return res.status(401).json({ error: '비밀번호가 맞지 않습니다.' });
   }
   if (b.check) return res.status(200).json({ ok: true }); // 사이드바에서 비밀번호만 확인
-  const item = LIST.find(x => x.id === (b.id || 'marketing'));
+  const requestId = String(b.id || 'marketing');
+  if (/^marketing-(\d{4}-(?:0[1-9]|1[0-2]))$/.test(requestId)) {
+    try {
+      const archived = await F.readData(requestId);
+      return archived ? res.status(200).json(archived) : res.status(404).json({ error:'보관된 지표가 없습니다.' });
+    } catch { return res.status(503).json({ error:'지난 지표를 불러오지 못했습니다.' }); }
+  }
+  const item = LIST.find(x => x.id === requestId);
   if (!item) return res.status(404).json({ error: '없는 통계입니다.' });
   if ((item.id === 'perf' || item.id === 'membership-notice') && !perfOk(req)) return res.status(401).json({ error: '성과 측정 비밀번호가 필요합니다. 페이지를 새로고침해 주세요.' });
   let data = null;
