@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경쟁사 프로모션 이력 정리 · 글로싸인 · 이싸인온 (2025~2026)</title>
+<style>
+  :root {
+    --fg: #0f172a; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc;
+    --b5: #1e40af; --b4: #2563eb; --b3: #60a5fa; --b2: #bfdbfe; --b1: #dbeafe;
+    --v5: #5b21b6; --v4: #7c3aed; --v3: #a78bfa; --v2: #ddd6fe; --v1: #ede9fe;
+    --gift: #f1f5f9; --red: #dc2626; --ys: #0f766e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--fg); font: 13px/1.5 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; }
+  .page { max-width: 1080px; margin: 0 auto; padding: 28px 36px 28px; }
+  h1 { font-size: 22px; letter-spacing: -0.02em; margin: 0; }
+  .ptitle { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0 0; }
+  .sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  h2 { font-size: 14px; margin: 26px 0 10px; letter-spacing: -0.01em; }
+  h2 small { font-weight: 400; color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .tabs { position: sticky; top: 0; z-index: 5; background: #fff; display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 18px 0 6px; padding-top: 6px; }
+  .tabs button { appearance: none; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); padding: 9px 14px 10px; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--fg); }
+  .tabs .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .jump { appearance: none; border: 1px solid var(--line); background: #fff; border-radius: 999px; font: inherit; font-size: 11px; color: var(--muted); padding: 2px 10px; cursor: pointer; margin-left: 6px; }
+  .jump:hover { color: var(--fg); border-color: #94a3b8; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+  .kpi { background: var(--soft); border-radius: 10px; padding: 12px 14px; }
+  .kpi .l { font-size: 11px; color: var(--muted); }
+  .kpi .v { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .kpi .d { font-size: 11px; color: var(--muted); }
+
+  .heat { display: grid; grid-template-columns: 52px repeat(12, 1fr); gap: 3px; }
+  .heat.w { grid-template-columns: 92px repeat(12, 1fr); }
+  .heat .h { font-size: 11px; color: var(--muted); text-align: center; padding-bottom: 2px; }
+  .heat .y { font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; line-height: 1.2; }
+  .heat .y small { display: block; font-weight: 500; color: var(--muted); font-size: 11px; }
+  .heat .gap { grid-column: 1 / -1; height: 6px; }
+  .c { height: 46px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; text-align: center; padding: 0 2px; }
+  .c small { font-size: 10px; font-weight: 500; opacity: .85; }
+  .p5 { background: var(--b5); color: #fff; } .p4 { background: var(--b4); color: #fff; } .p3 { background: var(--b3); color: #fff; }
+  .p2 { background: var(--b2); color: #1e3a8a; } .p1 { background: var(--b1); color: #1e3a8a; }
+  .q5 { background: var(--v5); color: #fff; } .q4 { background: var(--v4); color: #fff; } .q3 { background: var(--v3); color: #fff; }
+  .q2 { background: var(--v2); color: #4c1d95; } .q1 { background: var(--v1); color: #4c1d95; }
+  .g { background: var(--gift); color: var(--muted); }
+  .u { background: repeating-linear-gradient(135deg, #fff 0 5px, var(--line) 5px 6px); color: var(--muted); font-weight: 500; font-size: 11px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 10px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { font-size: 11px; color: var(--muted); font-weight: 600; text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.r, th.r { text-align: right; }
+  .t-name { font-weight: 600; white-space: nowrap; }
+  .t-meta { color: var(--muted); font-size: 11px; }
+  .pr { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pr b { display: block; font-weight: 600; }
+  .pr span { font-size: 11px; color: var(--muted); }
+  .win { color: var(--red); }
+  .win span { color: var(--red); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .b-big { background: var(--b5); color: #fff; } .b-mid { background: var(--b3); color: #fff; } .b-sm { background: var(--b1); color: #1e3a8a; } .b-g { background: var(--gift); color: var(--muted); }
+  .e-big { background: var(--v5); color: #fff; } .e-mid { background: var(--v3); color: #fff; } .e-sm { background: var(--v1); color: #4c1d95; } .e-base { background: #fff; color: var(--v5); border: 1px solid var(--v3); }
+  tr.top td { background: #eff6ff; }
+  tr.etop td { background: #f5f3ff; }
+  tr.yr td { background: var(--soft); font-weight: 700; font-size: 12px; padding: 5px 8px; }
+
+  .two { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; }
+  .rank { counter-reset: r; margin: 0; padding: 0; list-style: none; }
+  .rank li { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .rank li::before { counter-increment: r; content: counter(r); font-weight: 700; color: var(--b4); font-size: 16px; line-height: 1.2; }
+  .rank.e li::before { color: var(--v4); }
+  .rank .n { font-weight: 600; }
+  .rank .m { font-size: 11px; color: var(--muted); }
+  .ys { color: var(--ys); font-weight: 700; }
+  .cmp td:first-child { font-weight: 600; }
+  .bar { height: 6px; border-radius: 3px; background: var(--line); position: relative; margin-top: 4px; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--red); }
+
+  .score th, .score td { padding: 8px 10px; }
+  .score td:first-child { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .score th.co { font-size: 12px; color: var(--fg); }
+  .co i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+
+  .bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .bars h3 { font-size: 12px; margin: 0 0 6px; }
+  .brow { display: grid; grid-template-columns: 104px 1fr 50px; gap: 6px; align-items: center; font-size: 11px; padding: 3px 0; }
+  .brow .lb { color: var(--fg); line-height: 1.25; }
+  .brow .lb small { display: block; color: var(--muted); font-size: 10px; }
+  .brow .tr { height: 14px; background: var(--soft); border-radius: 3px; position: relative; }
+  .brow .tr i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+  .brow .vl { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .brow.ref { opacity: .6; }
+  .ys-line { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 1.5px dashed var(--ys); }
+
+  .plan { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 10px; }
+  .plan div { border: 1px dashed #94a3b8; border-radius: 8px; padding: 6px 8px; font-size: 11px; color: var(--muted); }
+  .plan div b { display: block; color: var(--fg); font-size: 12px; }
+  .plan .hot { border: 1.5px solid var(--b4); }
+  .plan.e .hot { border-color: var(--v4); }
+  .box { background: var(--soft); border-radius: 10px; padding: 12px 14px; }
+  .box h4 { margin: 0 0 6px; font-size: 12px; }
+  ul.pts { margin: 0; padding-left: 18px; }
+  ul.pts li { margin: 3px 0; }
+
+  .foot { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .foot a { color: var(--muted); }
+  .foot ol { margin: 4px 0 0; padding-left: 16px; }
+  [hidden] { display: none !important; }
+  @media print { .page { padding: 12px; } .tabs { display: none; } section[role=tabpanel] { display: block !important; page-break-before: always; } @page { size: A4 landscape; margin: 10mm; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>경쟁사 프로모션 이력 정리 <span class="num" style="font-weight:400;color:var(--muted);font-size:16px">글로싸인 · 이싸인온 · 2025~2026</span></h1>
+  <div class="sub">기준일 2026-12-16 · 각 사 공지·블로그·행사 페이지·요금 계산기 기준 · 할인율은 그 행사가 없을 때 가격 대비 실질 건당가 · 예스폼싸인 비교가 50건 1,000원 · 100건 700원 · 500건 400원 (부가세 별도)</div>
+
+  <nav class="tabs" role="tablist" aria-label="회사별 보기">
+    <button role="tab" data-t="compare" aria-selected="true">한눈에 비교</button>
+    <button role="tab" data-t="glosign" aria-selected="false"><span class="dot" style="background:var(--b4)"></span>글로싸인</button>
+    <button role="tab" data-t="esignon" aria-selected="false"><span class="dot" style="background:var(--v4)"></span>이싸인온</button>
+  </nav>
+
+  <section role="tabpanel" id="compare">
+  <h2 style="margin-top:14px">회사별 요약 <small>건당가는 50건 · 100건 · 500건 순, 원</small></h2>
+  <table class="score">
+    <thead><tr><th style="width:130px"></th><th class="co" style="width:150px"><i style="background:var(--ys)"></i>예스폼싸인</th><th class="co"><i style="background:var(--b4)"></i>글로싸인 <button class="jump" data-go="glosign">상세 →</button></th><th class="co"><i style="background:var(--v4)"></i>이싸인온 <button class="jump" data-go="esignon">상세 →</button></th></tr></thead>
+    <tbody>
+      <tr><td>정가 건당가</td><td class="num ys" style="white-space:nowrap">1,000 · 700 · 400</td><td class="num">1,000 · 800 · 500</td><td class="num">1,100 · 1,000 · 770 <span class="t-meta">Business 연 상시가</span></td></tr>
+      <tr><td>지금(12월) 행사가</td><td class="t-meta">정가</td><td class="num"><b class="win">800 · 560 · 300</b> <span class="t-meta">연말결산 SALE ~12/31</span></td><td class="num"><b class="win">935</b> · 850 · 655 <span class="t-meta">신규 15% ~12/31</span><br><b class="win">880</b> · 800 · 616 <span class="t-meta">처음 도입 인사팀 20% ~12/31</span></td></tr>
+      <tr><td>2026 행사 최저가</td><td class="t-meta">-</td><td class="num"><b class="win">500 · 400 · 250</b> <span class="t-meta">2.0 오픈 1+1 (4/23~5/22)</span></td><td class="num"><b class="win">550 · 500 · 385</b> <span class="t-meta">신규 1+1 (4/1~5/8, 8월)</span></td></tr>
+      <tr><td>2026 행사 있던 달</td><td class="t-meta">-</td><td class="num"><b>12 / 12</b></td><td class="num"><b>12 / 12</b></td></tr>
+      <tr><td>할인 방식</td><td class="t-meta">-</td><td>분기별 건수 추가 · 4월 말 1+1 · 12월 정가 인하(사용기간 연장)</td><td>연 결제 40% 상시화 + 매달 신규 쿠폰 10~30% · 신규 1+1 연 2회</td></tr>
+      <tr><td>주 대상</td><td class="t-meta">-</td><td>대부분 신규·기존 모두</td><td>대부분 신규 · 업종·직무 타겟 (근로계약, 뷰티, 인사팀, API)</td></tr>
+      <tr><td>상시 혜택</td><td class="t-meta">-</td><td class="t-meta">확인된 상시 혜택 없음</td><td>환승(타사 남은 기간·건수 그대로, 최대 연 1,000건) · 가입 쿠폰 · 30일 30건 무료</td></tr>
+      <tr><td>사용 기간 · 부가세</td><td>부가세 별도</td><td>12개월 (12월 행사 18·24개월, 추가분 6개월) · 부가세 표기 없음</td><td>연 요금 365일 · 부가세 별도</td></tr>
+    </tbody>
+  </table>
+
+  <h2>월별 최대 할인율 나란히 <small>진할수록 할인 큼 · 회색은 가격 할인 없이 사은품·체험 · 이싸인온 2026년은 상시 연 요금(연 결제 40% 할인가) 대비</small></h2>
+  <div class="heat w">
+    <div></div><div class="h">1월</div><div class="h">2월</div><div class="h">3월</div><div class="h">4월</div><div class="h">5월</div><div class="h">6월</div><div class="h">7월</div><div class="h">8월</div><div class="h">9월</div><div class="h">10월</div><div class="h">11월</div><div class="h">12월</div>
+    <div class="y"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--b4)"></span><span>글로싸인<small>2025</small></span></div>
+    <div class="c u">미확인</div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c u">미확인</div>
+    <div class="c g">2%<small>상품권</small></div>
+    <div class="c u">미확인</div><div class="c u">미확인</div>
+    <div class="c p3">-30%<small>신규 할인</small></div>
+    <div class="c p5">-50%<small>1+1</small></div>
+    <div class="c p4">≤50%<small>상담 시</small></div><div class="c p4">≤50%<small>상담 시</small></div><div class="c p4">≤50%<small>상담 시</small></div>
+    <div class="y"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--v4)"></span><span>이싸인온<small>2025</small></span></div>
+    <div class="c q5">-50%<small>신규 요금제</small></div>
+    <div class="c g">환승<small>상시 시작</small></div>
+    <div class="c q5">-50%<small>신규 1+1</small></div>
+    <div class="c q2">-20%<small>가입 쿠폰</small></div>
+    <div class="c q5">-50%<small>신규 할인</small></div>
+    <div class="c q2">-20%<small>가입 쿠폰</small></div>
+    <div class="c q2">-20%<small>쿠폰·상품권</small></div>
+    <div class="c q2">-20%<small>가입 쿠폰</small></div>
+    <div class="c q2">-20%<small>가입 쿠폰</small></div>
+    <div class="c q3">-30%<small>전 고객 쿠폰</small></div>
+    <div class="c q2">-20%<small>가입 쿠폰</small></div>
+    <div class="c q5">-52%<small>연 40%+20%</small></div>
+    <div class="gap"></div>
+    <div class="y"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--b4)"></span><span>글로싸인<small>2026</small></span></div>
+    <div class="c p2">-17%<small>건수 추가</small></div>
+    <div class="c g">12%<small>상품권</small></div>
+    <div class="c g">10%<small>상담 리워드</small></div>
+    <div class="c p5">-50%<small>4/23~ 1+1</small></div>
+    <div class="c p5">-50%<small>~5/22 1+1</small></div>
+    <div class="c p3">-33%<small>건수 추가</small></div><div class="c p3">-33%<small>건수 추가</small></div><div class="c p3">-33%<small>건수 추가</small></div>
+    <div class="c p2">-17%<small>건수 추가</small></div><div class="c p2">-17%<small>건수 추가</small></div><div class="c p2">-17%<small>건수 추가</small></div>
+    <div class="c p4">-40%<small>연말 SALE</small></div>
+    <div class="y"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--v4)"></span><span>이싸인온<small>2026</small></span></div>
+    <div class="c q3">-30%<small>근로계약 신규</small></div>
+    <div class="c q3">-30%<small>근로계약 신규</small></div>
+    <div class="c g">커피<small>후기 이벤트</small></div>
+    <div class="c q5">-50%<small>신규 1+1</small></div>
+    <div class="c q5">-50%<small>~5/8 1+1</small></div>
+    <div class="c q2">-20%<small>신규 쿠폰</small></div>
+    <div class="c q1">-10%<small>쿠폰·상품권</small></div>
+    <div class="c q5">-50%<small>신규 1+1</small></div>
+    <div class="c q1">-15%<small>상담 쿠폰</small></div>
+    <div class="c q1">-15%<small>상담 쿠폰</small></div>
+    <div class="c q1">-15%<small>신규 쿠폰</small></div>
+    <div class="c q2">-20%<small>인사팀 신규</small></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--b5)"></i><i style="background:var(--v5);margin-left:-3px"></i>-50% 이상</span>
+    <span><i style="background:var(--b4)"></i>-40%대</span>
+    <span><i style="background:var(--b3)"></i><i style="background:var(--v3);margin-left:-3px"></i>-30%대</span>
+    <span><i style="background:var(--b2)"></i><i style="background:var(--v2);margin-left:-3px"></i>-17~29%</span>
+    <span><i style="background:var(--v1)"></i>-15% 이하</span>
+    <span><i style="background:var(--gift)"></i>사은품·환승 등</span>
+    <span><i style="background:repeating-linear-gradient(135deg,#fff 0 3px,#cbd5e1 3px 4px)"></i>미확인</span>
+  </div>
+
+  <h2>지금(2026.12.16) 같은 건수 실구매 건당가 <small>점선 = 예스폼싸인 · <span style="color:var(--red)">빨간 숫자</span> = 우리보다 쌈 · 흐린 막대는 참고</small></h2>
+  <div class="bars">
+    <div>
+      <h3>50건</h3>
+      <div class="brow"><span class="lb ys">예스폼싸인<small>정가</small></span><span class="tr"><i style="width:83.3%;background:var(--ys)"></i></span><span class="vl ys">1,000</span></div>
+      <div class="brow"><span class="lb">글로싸인<small>연말 SALE</small></span><span class="tr"><i style="width:66.7%;background:var(--b4)"></i><span class="ys-line" style="left:83.3%"></span></span><span class="vl win">800</span></div>
+      <div class="brow"><span class="lb">이싸인온<small>상시 연 요금</small></span><span class="tr"><i style="width:91.7%;background:var(--v3)"></i><span class="ys-line" style="left:83.3%"></span></span><span class="vl">1,100</span></div>
+      <div class="brow"><span class="lb">이싸인온<small>신규 15% 쿠폰</small></span><span class="tr"><i style="width:77.9%;background:var(--v4)"></i><span class="ys-line" style="left:83.3%"></span></span><span class="vl win">935</span></div>
+      <div class="brow"><span class="lb">이싸인온<small>인사팀 신규 20%</small></span><span class="tr"><i style="width:73.3%;background:var(--v5)"></i><span class="ys-line" style="left:83.3%"></span></span><span class="vl win">880</span></div>
+      <div class="brow ref"><span class="lb">이싸인온 Standard<small>참고 · 기능 축소</small></span><span class="tr"><i style="width:45.8%;background:var(--v2)"></i><span class="ys-line" style="left:83.3%"></span></span><span class="vl">550</span></div>
+    </div>
+    <div>
+      <h3>100건</h3>
+      <div class="brow"><span class="lb ys">예스폼싸인<small>정가</small></span><span class="tr"><i style="width:63.6%;background:var(--ys)"></i></span><span class="vl ys">700</span></div>
+      <div class="brow"><span class="lb">글로싸인<small>연말 SALE</small></span><span class="tr"><i style="width:50.9%;background:var(--b4)"></i><span class="ys-line" style="left:63.6%"></span></span><span class="vl win">560</span></div>
+      <div class="brow"><span class="lb">이싸인온<small>상시 연 요금</small></span><span class="tr"><i style="width:90.9%;background:var(--v3)"></i><span class="ys-line" style="left:63.6%"></span></span><span class="vl">1,000</span></div>
+      <div class="brow"><span class="lb">이싸인온<small>신규 15% 쿠폰</small></span><span class="tr"><i style="width:77.3%;background:var(--v4)"></i><span class="ys-line" style="left:63.6%"></span></span><span class="vl">850</span></div>
+      <div class="brow"><span class="lb">이싸인온<small>인사팀 신규 20%</small></span><span class="tr"><i style="width:72.7%;background:var(--v5)"></i><span class="ys-line" style="left:63.6%"></span></span><span class="vl">800</span></div>
+      <div class="brow ref"><span class="lb">이싸인온 Standard<small>참고 · 기능 축소</small></span><span class="tr"><i style="width:45.5%;background:var(--v2)"></i><span class="ys-line" style="left:63.6%"></span></span><span class="vl">500</span></div>
+    </div>
+    <div>
+      <h3>500건</h3>
+      <div class="brow"><span class="lb ys">예스폼싸인<small>정가</small></span><span class="tr"><i style="width:47.1%;background:var(--ys)"></i></span><span class="vl ys">400</span></div>
+      <div class="brow"><span class="lb">글로싸인<small>연말 SALE</small></span><span class="tr"><i style="width:35.3%;background:var(--b4)"></i><span class="ys-line" style="left:47.1%"></span></span><span class="vl win">300</span></div>
+      <div class="brow"><span class="lb">이싸인온<small>상시 연 요금</small></span><span class="tr"><i style="width:90.6%;background:var(--v3)"></i><span class="ys-line" style="left:47.1%"></span></span><span class="vl">770</span></div>
+      <div class="brow"><span class="lb">이싸인온<small>신규 15% 쿠폰</small></span><span class="tr"><i style="width:77.1%;background:var(--v4)"></i><span class="ys-line" style="left:47.1%"></span></span><span class="vl">655</span></div>
+      <div class="brow"><span class="lb">이싸인온<small>인사팀 신규 20%</small></span><span class="tr"><i style="width:72.5%;background:var(--v5)"></i><span class="ys-line" style="left:47.1%"></span></span><span class="vl">616</span></div>
+      <div class="brow ref"><span class="lb">이싸인온 Standard<small>참고 · 기능 축소</small></span><span class="tr"><i style="width:45.3%;background:var(--v2)"></i><span class="ys-line" style="left:47.1%"></span></span><span class="vl win">385</span></div>
+    </div>
+  </div>
+  <div class="t-meta" style="margin-top:6px">이싸인온은 Business 연 요금 기준(계산기 2026.12.16). Standard는 휴대폰 본인확인·대량 전송·예약 전송이 빠진 하위 요금제이고 쿠폰 대상이 아님.</div>
+
+  <div class="two">
+    <div>
+      <h2>2026 행사 중 우리보다 쌌던 횟수 <small>글로싸인 가격 행사 6건 · 이싸인온 8건</small></h2>
+      <table class="cmp">
+        <thead><tr><th>구간</th><th class="r">예스폼싸인</th><th class="r">글로싸인 최저</th><th>글로싸인</th><th class="r">이싸인온 최저</th><th>이싸인온</th></tr></thead>
+        <tbody>
+          <tr><td>50건</td><td class="r num ys">1,000원</td><td class="r num win">500원</td><td class="num">6 / 6<div class="bar"><i style="width:100%"></i></div></td><td class="r num win">550원</td><td class="num">8 / 8<div class="bar"><i style="width:100%"></i></div></td></tr>
+          <tr><td>100건</td><td class="r num ys">700원</td><td class="r num win">400원</td><td class="num">6 / 6<div class="bar"><i style="width:100%"></i></div></td><td class="r num win">500원</td><td class="num">2 / 8<div class="bar"><i style="width:25%"></i></div></td></tr>
+          <tr><td>500건</td><td class="r num ys">400원</td><td class="r num win">250원</td><td class="num">2 / 6<div class="bar"><i style="width:33.3%"></i></div></td><td class="r num win">385원</td><td class="num">2 / 8<div class="bar"><i style="width:25%"></i></div></td></tr>
+        </tbody>
+      </table>
+      <div class="t-meta" style="margin-top:6px">이싸인온 8건: 근로계약 30% · 4월 1+1 · 예약전송 20% · 8월 1+1 · 뷰티 15% · 상담 15% · 신규 15% · 인사팀 20%. 100·500건은 1+1 두 번만 우리보다 쌈 (30% 쿠폰 100건 700원은 같음).</div>
+    </div>
+    <div>
+      <h2>예스폼싸인 대응 포인트</h2>
+      <ul class="pts">
+        <li><b>4~5월이 격전기:</b> 2026년 두 회사 모두 1+1 (글로싸인 4/23~5/22, 이싸인온 4/1~5/8 · 4/23~5/8 겹침). 이싸인온은 8월에 1+1을 한 번 더 함</li>
+        <li><b>50건:</b> 두 회사 행사가가 거의 항상 우리 1,000원보다 쌈. 이싸인온 상시가(1,100원)만 우리보다 비쌈</li>
+        <li><b>100·500건:</b> 이싸인온은 1+1 때만 우리보다 쌈(500원 · 385원). 글로싸인은 100건이 늘 쌈, 500건은 1+1·12월 SALE 때만 쌈</li>
+        <li><b>신규 유치 방식:</b> 이싸인온은 업종·직무 타겟(1~2월 근로계약, 8월 뷰티, 12월 인사팀)과 상시 환승 혜택 → 12~2월 근로계약 시즌 대응 필요</li>
+        <li><b>12월:</b> 글로싸인 -40%·사용기간 24개월, 이싸인온 인사팀 -20%(자사 표기 최대 60%)가 동시에 진행 중</li>
+      </ul>
+    </div>
+  </div>
+  </section>
+  <section role="tabpanel" id="glosign" hidden>
+  <div class="ptitle">글로싸인 프로모션 이력 <span class="num" style="font-weight:400;color:var(--muted);font-size:14px">2025~2026</span></div>
+  <div class="sub">기준일 2026-12-16 · 글로싸인 공식 블로그·네이버 블로그·행사 페이지 배너 기준 · 할인율은 글로싸인 정가 건당가(50건 1,000원 · 100건 800원 · 500건 500원) 대비 행사 중 실질 건당가</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="l">2026년 행사 없던 달</div><div class="v">0개월</div><div class="d">1~12월 매달 행사, 매월 1일 시작</div></div>
+    <div class="kpi"><div class="l">최대 할인율</div><div class="v">-50%</div><div class="d">1+1 · 2025.9 / 2026.4.23~5.22</div></div>
+    <div class="kpi"><div class="l">최대 정가 인하</div><div class="v">-40%</div><div class="d">2026.12 · 500건 25만 → 15만원</div></div>
+    <div class="kpi"><div class="l">500건 최저 실질 건당가</div><div class="v">250원</div><div class="d">예스폼싸인 <span class="ys">400원</span></div></div>
+  </div>
+
+  <h2>월별 최대 할인율 <small>그 달 행사에서 가장 할인율이 큰 구간 기준 · 회색은 가격 할인 없이 사은품·리워드만(환원율)</small></h2>
+  <div class="heat">
+    <div></div><div class="h">1월</div><div class="h">2월</div><div class="h">3월</div><div class="h">4월</div><div class="h">5월</div><div class="h">6월</div><div class="h">7월</div><div class="h">8월</div><div class="h">9월</div><div class="h">10월</div><div class="h">11월</div><div class="h">12월</div>
+    <div class="y">2025</div>
+    <div class="c u">미확인</div><div class="c u">미확인</div><div class="c u">미확인</div><div class="c u">미확인</div>
+    <div class="c g">2%<small>500건↑ 상품권</small></div>
+    <div class="c u">미확인</div><div class="c u">미확인</div>
+    <div class="c p3">-30%<small>신규 할인</small></div>
+    <div class="c p5">-50%<small>1+1</small></div>
+    <div class="c p4">최대 50%<small>상담 시</small></div><div class="c p4">최대 50%<small>상담 시</small></div><div class="c p4">최대 50%<small>상담 시</small></div>
+    <div class="y">2026</div>
+    <div class="c p2">-17%<small>건수 추가</small></div>
+    <div class="c g">12%<small>상품권</small></div>
+    <div class="c g">10%<small>상담 리워드</small></div>
+    <div class="c p5">-50%<small>4/23~ 1+1</small></div>
+    <div class="c p5">-50%<small>~5/22 1+1</small></div>
+    <div class="c p3">-33%<small>건수 추가</small></div><div class="c p3">-33%<small>건수 추가</small></div><div class="c p3">-33%<small>건수 추가</small></div>
+    <div class="c p2">-17%<small>건수 추가</small></div><div class="c p2">-17%<small>건수 추가</small></div><div class="c p2">-17%<small>건수 추가</small></div>
+    <div class="c p4">-40%<small>연말 SALE</small></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--b5)"></i>-50%</span><span><i style="background:var(--b4)"></i>-40%</span><span><i style="background:var(--b3)"></i>-30~33%</span><span><i style="background:var(--b2)"></i>-17%</span><span><i style="background:var(--gift)"></i>사은품·리워드(환원율)</span><span><i style="background:repeating-linear-gradient(135deg,#fff 0 3px,#cbd5e1 3px 4px)"></i>행사 여부 미확인</span>
+  </div>
+
+  <h2>행사별 상세 <small>가격(실질 건당가, 할인율) · <span style="color:var(--red)">빨간색</span> = 예스폼싸인 같은 구간보다 쌈 (예스폼싸인 50건 1,000원 · 100건 700원 · 500건 400원)</small></h2>
+  <table>
+    <thead><tr><th>기간</th><th>행사</th><th>대상</th><th class="r">50건</th><th class="r">100건</th><th class="r">500건</th><th>최대</th><th>부가 혜택·조건</th></tr></thead>
+    <tbody>
+      <tr><td class="num">2025.5.1~5.31</td><td class="t-name">대량 구매 사은품</td><td>전체</td>
+        <td class="r pr"><b>50,000원</b><span>정가</span></td><td class="r pr"><b>80,000원</b><span>정가</span></td><td class="r pr"><b>250,000원</b><span>정가</span></td>
+        <td><span class="badge b-g">2%</span></td><td>500건↑ 상품권 5천원, 1,000건↑ 1만원</td></tr>
+      <tr><td class="num">2025.8.1~8.31</td><td class="t-name">여름 할인</td><td>신규</td>
+        <td class="r pr win"><b>35,000원</b><span>700원 · -30%</span></td><td class="r pr win"><b>56,000원</b><span>560원 · -30%</span></td><td class="r pr win"><b>175,000원</b><span>350원 · -30%</span></td>
+        <td><span class="badge b-mid">-30%</span></td><td>구매량별 음료 증정</td></tr>
+      <tr class="top"><td class="num">2025.9.1~9.30</td><td class="t-name">건별 1+1</td><td>신규 또는 인사·법무·영업팀</td>
+        <td class="r pr win"><b>50,000원 → 100건</b><span>500원 · -50%</span></td><td class="r pr win"><b>80,000원 → 200건</b><span>400원 · -50%</span></td><td class="r pr win"><b>250,000원 → 1,000건</b><span>250원 · -50%</span></td>
+        <td><span class="badge b-big">-50%</span></td><td>추가분 사용기간 6개월</td></tr>
+      <tr><td class="num">2025.10.1~12.31</td><td class="t-name">4분기 BIG DEAL</td><td>상담 고객</td>
+        <td class="r pr" colspan="3"><b>상담 견적</b><span>건별 최대 50% 할인 안내 (구간별 가격 미공개)</span></td>
+        <td><span class="badge b-big">≤50%</span></td><td>API 도입 상품권 5만원 등</td></tr>
+      <tr><td class="num">2026.1.1~1.31</td><td class="t-name">신년 건수 추가</td><td>신규·기존</td>
+        <td class="r pr win"><b>50,000원 → 60건</b><span>833원 · -17%</span></td><td class="r pr win"><b>80,000원 → 120건</b><span>667원 · -17%</span></td><td class="r pr"><b>250,000원 → 600건</b><span>417원 · -17%</span></td>
+        <td><span class="badge b-sm">-17%</span></td><td>추가분 6개월 · 신규 커피</td></tr>
+      <tr><td class="num">2026.2.1~2.28</td><td class="t-name">2월 미션</td><td>전체</td>
+        <td class="r pr"><b>50,000원</b><span>커피 쿠폰</span></td><td class="r pr"><b>80,000원</b><span>상품권 1만원 (12.5%)</span></td><td class="r pr"><b>250,000원</b><span>상품권 3만원 (12%)</span></td>
+        <td><span class="badge b-g">12%</span></td><td>실사용 5건 커피 · 누적 1,000건↑ 5만원</td></tr>
+      <tr><td class="num">2026.3~5월</td><td class="t-name">봄 상담 리워드</td><td>신규·기존</td>
+        <td class="r pr" colspan="3"><b>정가</b><span>상담 후 결제 시 결제액 10% 상품권</span></td>
+        <td><span class="badge b-g">10%</span></td><td>상담만 해도 네이버페이</td></tr>
+      <tr><td class="num">2026.4월 중순~<br><span class="t-meta">종료일 미표기</span></td><td class="t-name">봄 특가 부스터</td><td>신규·기존</td>
+        <td class="r pr win"><b>50,000원 → 55건</b><span>909원 · -9%</span></td><td class="r pr win"><b>80,000원 → 115건</b><span>696원 · -13%</span></td><td class="r pr"><b>250,000원 → 600건</b><span>417원 · -17%</span></td>
+        <td><span class="badge b-sm">-17%</span></td><td>50만원↑ N페이 3만원 · 유효기간 6개월→1년</td></tr>
+      <tr class="top"><td class="num">2026.4.23~5.22</td><td class="t-name">2.0 오픈 1+1</td><td>건별 결제 고객</td>
+        <td class="r pr win"><b>50,000원 → 100건</b><span>500원 · -50%</span></td><td class="r pr win"><b>80,000원 → 200건</b><span>400원 · -50%</span></td><td class="r pr win"><b>250,000원 → 1,000건</b><span>250원 · -50%</span></td>
+        <td><span class="badge b-big">-50%</span></td><td>결제 시 맥북 응모권 · 같은 시기 일용직 200건 무료(선착순 50개사, 마감)</td></tr>
+      <tr><td class="num">2026.6~8월</td><td class="t-name">여름 건수 추가</td><td>모든 고객</td>
+        <td class="r pr win"><b>50,000원 → 70건</b><span>714원 · -29%</span></td><td class="r pr win"><b>80,000원 → 150건</b><span>533원 · -33%</span></td><td class="r pr"><b>250,000원 → 600건</b><span>417원 · -17%</span></td>
+        <td><span class="badge b-mid">-33%</span></td><td>신규 스타벅스 1만원</td></tr>
+      <tr><td class="num">2026.9.1~11.30</td><td class="t-name">가을 건수 추가</td><td>전체</td>
+        <td class="r pr win"><b>50,000원 → 60건</b><span>833원 · -17%</span></td><td class="r pr win"><b>80,000원 → 120건</b><span>667원 · -17%</span></td><td class="r pr"><b>250,000원 → 550건</b><span>455원 · -9%</span></td>
+        <td><span class="badge b-sm">-17%</span></td><td>매월 선착순: 100건 커피, 500건 상품권 1만원, 500건↑ 5만원 · 추가분 6개월</td></tr>
+      <tr class="top"><td class="num">2026.12.1~12.31</td><td class="t-name">연말결산 SALE</td><td>신규·기존</td>
+        <td class="r pr win"><b>40,000원</b><span>800원 · -20% · 12개월</span></td><td class="r pr win"><b>56,000원</b><span>560원 · -30% · 18개월</span></td><td class="r pr win"><b>150,000원</b><span>300원 · -40% · 24개월</span></td>
+        <td><span class="badge b-big">-40%</span></td><td>누적 실결제 30만원↑ 상위 3곳 백화점 상품권</td></tr>
+    </tbody>
+  </table>
+
+  <div class="two">
+    <div>
+      <h2>가장 크게 한 프로모션</h2>
+      <ol class="rank">
+        <li><div><div class="n">건별 1+1 (2회)</div><div class="m">2025.9.1~9.30 · 2026.4.23~5.22 (2.0 오픈 기념, 맥북 응모)<br>모든 구간 같은 건수 추가 → 500건 실질 250원</div></div><span class="badge b-big">-50%</span></li>
+        <li><div><div class="n">2026 연말결산 SALE</div><div class="m">2026.12.1~12.31 · 정가 자체를 내린 행사 중 최대<br>500건 15만원 + 사용기간 24개월(2배), 신규·기존 모두</div></div><span class="badge b-big">-40%</span></li>
+        <li><div><div class="n">2026 여름 건수 추가</div><div class="m">2026.6~8월 3개월 · 100건 +50건(533원), 50건 +20건(714원)</div></div><span class="badge b-mid">-33%</span></li>
+        <li><div><div class="n">2025 여름 신규 할인</div><div class="m">2025.8.1~8.31 · 신규만 · 500건 175,000원(350원)</div></div><span class="badge b-mid">-30%</span></li>
+      </ol>
+      <div class="t-meta" style="margin-top:6px">특수 행사: 2026.4.24 일용직 업종 200건 무료(정상가 28만원, 선착순 50개사, 마감) · 2025.10~12 상담 시 최대 50%(구간별 가격 미공개)</div>
+    </div>
+    <div>
+      <h2>예스폼싸인과 비교 <small>2026년 가격 행사 6건 기준</small></h2>
+      <table class="cmp">
+        <thead><tr><th>구간</th><th class="r">예스폼싸인</th><th class="r">글로싸인 정가</th><th class="r">행사 최저</th><th>우리가 더 비쌌던 행사</th></tr></thead>
+        <tbody>
+          <tr><td>50건</td><td class="r num ys">1,000원</td><td class="r num">1,000원</td><td class="r num win">500원</td><td class="num">6 / 6<div class="bar"><i style="width:100%"></i></div></td></tr>
+          <tr><td>100건</td><td class="r num ys">700원</td><td class="r num">800원</td><td class="r num win">400원</td><td class="num">6 / 6<div class="bar"><i style="width:100%"></i></div></td></tr>
+          <tr><td>500건</td><td class="r num ys">400원</td><td class="r num">500원</td><td class="r num win">250원</td><td class="num">2 / 6<div class="bar"><i style="width:33.3%"></i></div></td></tr>
+        </tbody>
+      </table>
+      <div class="t-meta" style="margin-top:6px">가격 행사 6건: 1월 신년 · 봄 부스터 · 2.0 오픈 1+1 · 여름 · 가을 · 12월 SALE. 500건은 1+1과 12월 SALE 때만 밀림.</div>
+    </div>
+  </div>
+
+  <h2>2027 예상 일정과 대응 포인트 <small>2026년 패턴 기준 추정</small></h2>
+  <div class="plan">
+    <div><b>1월</b>신년 건수 추가 · 1/1 시작</div>
+    <div><b>2월</b>사은품 미션</div>
+    <div class="hot"><b>3~5월</b>봄 · 4월 말 대형 행사(1+1) 가능</div>
+    <div><b>6~8월</b>여름 건수 추가</div>
+    <div><b>9~11월</b>가을 건수 추가</div>
+    <div class="hot"><b>12월</b>연말 가격 할인 · 사용기간 연장</div>
+  </div>
+  <ul class="pts">
+    <li><b>50·100건:</b> 글로싸인 행사가 1년 내내 이어져 사실상 연중 열세. 기준선 100건 533원, 50건 714원(2026 여름 행사 수준)</li>
+    <li><b>500건:</b> 평소엔 우리 400원이 우위. 4월 말~5월(1+1 250원)과 12월(300원)에 집중 대응</li>
+    <li><b>12월:</b> 글로싸인은 가격과 함께 사용기간을 18·24개월로 늘림 → 예스폼싸인 1년 사용기간 연장 검토</li>
+    <li><b>일정:</b> 글로싸인은 매월 1일 시작 → 우리 행사는 전월 넷째 주까지 준비</li>
+  </ul>
+
+  <div class="foot">
+    <div>
+      <b>참고</b>
+      <ol>
+        <li>할인율 = 정가 건당가 대비 실질 건당가. 건수 추가분은 사용기간이 6개월로 짧은 경우가 많아 실제 체감 할인은 더 작을 수 있음</li>
+        <li>사은품 환원율은 상품권 액면가 ÷ 결제액. 커피 쿠폰은 금액 미표기로 제외</li>
+        <li>글로싸인 공지에 부가세 포함 여부 표기 없음 (예스폼싸인은 부가세 별도). 포함가라면 차이는 더 큼</li>
+        <li>2025년 1~4월·6~7월은 행사 여부 미확인. 2026 여름(6~8월)은 2026.6.18 웹 보관본 배너, 가을(9.1~11.30)은 행사 페이지 배너 기준</li>
+      </ol>
+    </div>
+    <div>
+      <b>출처</b>
+      <ol>
+        <li><a href="https://blog.glosign.com/post/온라인-전자서명-글로싸인-상품권-증정-이벤트-알아보기">2025.5 상품권</a> · <a href="https://blog.glosign.com/post/전자서명-할인-이벤트-글로싸인-8월-여름-프로모션-총정리">2025.8 여름 할인</a> · <a href="https://blog.glosign.com/post/글로싸인-전자계약-1-1-프로모션-더-빠르고-저렴하게-계약할-기회">2025.9 1+1</a> · <a href="https://blog.glosign.com/post/글로싸인-4분기-big-deal-마지막-프로모션-놓치면-후회">2025 4분기</a></li>
+        <li><a href="https://blog.glosign.com/post/글로싸인-2026-신년-프로모션-400원-대로-계약하기">2026.1 신년</a> · <a href="https://blog.glosign.com/post/비대면-전자계약시스템-도입-비용-절감-팁-글로싸인-2월-한정-프로모션-정리까지">2026.2 미션</a> · <a href="https://blog.naver.com/glosign-esignature/224196898159">2026.3~5 상담</a> · <a href="https://blog.glosign.com/post/전자계약-비용-고민-글로싸인-봄-특가-부스터로-시작하세요">봄 부스터</a></li>
+        <li><a href="https://blog.naver.com/glosign-esignature/224262066693">2.0 오픈 1+1</a> · <a href="https://blog.naver.com/glosign-esignature/224263452563">일용직 200건</a> · <a href="https://web.archive.org/web/20260618060225/https://blog.glosign.com/26summer">2026 여름</a> · <a href="https://blog.glosign.com/260405ev">2026 가을</a> · <a href="https://blog.naver.com/glosign-esignature/224482035544">2026.12 SALE</a></li>
+        <li><a href="https://www.yesformsign.com/payment/">예스폼싸인 요금 안내</a></li>
+      </ol>
+    </div>
+  </div>
+  </section>
+
+  <section role="tabpanel" id="esignon" hidden>
+  <div class="ptitle">이싸인온 프로모션 이력 <span class="num" style="font-weight:400;color:var(--muted);font-size:14px">2025~2026</span></div>
+  <div class="sub">이싸인온 공지사항·노션 행사 공지·행사 페이지 웹 보관본·요금 계산기 기준 · Business 연 요금 기준 · 부가세 별도 · 할인율은 2025년은 당시 정상가, 2026년은 상시 연 요금(연 결제 40% 할인가) 대비</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="l">2026년 행사 없던 달</div><div class="v">0개월</div><div class="d">매달 신규 쿠폰·1+1·사은품</div></div>
+    <div class="kpi"><div class="l">상시 할인</div><div class="v">연 40%</div><div class="d">2025.12 연말 할인 → 2026년 내내 유지</div></div>
+    <div class="kpi"><div class="l">최대 할인율</div><div class="v">-50%</div><div class="d">신규 1+1 · 2025.3 / 2026.4.1~5.8 / 2026.8</div></div>
+    <div class="kpi"><div class="l">500건 최저 실질 건당가</div><div class="v">385원</div><div class="d">2026 신규 1+1 · 예스폼싸인 <span class="ys">400원</span></div></div>
+  </div>
+
+  <h2>월별 최대 할인율 <small>신규 고객이 받을 수 있는 가장 큰 할인 · 회색은 가격 할인 없이 사은품·환승</small></h2>
+  <div class="heat">
+    <div></div><div class="h">1월</div><div class="h">2월</div><div class="h">3월</div><div class="h">4월</div><div class="h">5월</div><div class="h">6월</div><div class="h">7월</div><div class="h">8월</div><div class="h">9월</div><div class="h">10월</div><div class="h">11월</div><div class="h">12월</div>
+    <div class="y">2025</div>
+    <div class="c q5">-50%<small>신규 요금제</small></div>
+    <div class="c g">환승<small>상시 시작</small></div>
+    <div class="c q5">-50%<small>신규 1+1</small></div>
+    <div class="c q2">-20%<small>가입 쿠폰</small></div>
+    <div class="c q5">-50%<small>신규 할인</small></div>
+    <div class="c q2">-20%<small>가입 쿠폰</small></div>
+    <div class="c q2">-20%<small>쿠폰·상품권</small></div>
+    <div class="c q2">-20%<small>가입 쿠폰</small></div>
+    <div class="c q2">-20%<small>가입 쿠폰</small></div>
+    <div class="c q3">-30%<small>전 고객 쿠폰</small></div>
+    <div class="c q2">-20%<small>가입 쿠폰</small></div>
+    <div class="c q5">-52%<small>연 40%+20%</small></div>
+    <div class="y">2026</div>
+    <div class="c q3">-30%<small>근로계약 신규</small></div>
+    <div class="c q3">-30%<small>근로계약 신규</small></div>
+    <div class="c g">커피<small>후기 이벤트</small></div>
+    <div class="c q5">-50%<small>신규 1+1</small></div>
+    <div class="c q5">-50%<small>~5/8 1+1</small></div>
+    <div class="c q2">-20%<small>신규 쿠폰</small></div>
+    <div class="c q1">-10%<small>쿠폰·상품권</small></div>
+    <div class="c q5">-50%<small>신규 1+1</small></div>
+    <div class="c q1">-15%<small>상담 쿠폰</small></div>
+    <div class="c q1">-15%<small>상담 쿠폰</small></div>
+    <div class="c q1">-15%<small>신규 쿠폰</small></div>
+    <div class="c q2">-20%<small>인사팀 신규</small></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--v5)"></i>-50% 이상</span><span><i style="background:var(--v3)"></i>-30%대</span><span><i style="background:var(--v2)"></i>-20%</span><span><i style="background:var(--v1)"></i>-10~15%</span><span><i style="background:var(--gift)"></i>사은품·환승</span>
+    <span>2026년 값은 상시 연 요금 대비 추가 할인 (정가 대비로는 연 40%가 더해짐)</span>
+  </div>
+
+  <h2>행사별 상세 <small>가격(실질 건당가, 할인율) · <span style="color:var(--red)">빨간색</span> = 예스폼싸인 같은 구간보다 쌈</small></h2>
+  <table>
+    <thead><tr><th>기간</th><th>행사</th><th>대상</th><th class="r">50건</th><th class="r">100건</th><th class="r">500건</th><th>최대</th><th>부가 혜택·조건</th></tr></thead>
+    <tbody>
+      <tr class="yr"><td colspan="8">2025 · 정상가 기준 (3월 50건 9만 · 100건 16만 · 500건 55만 → 5월 100건 15만 · 500건 48만)</td></tr>
+      <tr><td class="num">2025.1<br><span class="t-meta">기간 미표기</span></td><td class="t-name">새해 이벤트</td><td>신규 / 기존</td>
+        <td class="r pr" colspan="3"><b>신규 50% 할인 요금제 · 기존 30% 쿠폰</b><span>구간별 가격 미공개 (행사 페이지 종료 목록)</span></td>
+        <td><span class="badge e-big">-50%</span></td><td></td></tr>
+      <tr><td class="num">2025.2.1~ 상시</td><td class="t-name">환승 이벤트</td><td>타사 유료 고객</td>
+        <td class="r pr" colspan="3"><b>타사 남은 기간·건수 그대로 제공</b><span>Business 연 100건 결제 시 · 최대 연 1,000건 · 기업당 1회</span></td>
+        <td><span class="badge b-g">환승</span></td><td>다른 행사와 중복 가능 · 2월 '2싸인온의 달' 행사(내용 미확인)</td></tr>
+      <tr class="etop"><td class="num">2025.3.1~3.31</td><td class="t-name">봄맞이 신규 1+1</td><td>신규</td>
+        <td class="r pr win"><b>90,000원 → 100건</b><span>900원 · -50%</span></td><td class="r pr"><b>160,000원 → 200건</b><span>800원 · -50%</span></td><td class="r pr"><b>550,000원 → 1,000건</b><span>550원 · -50%</span></td>
+        <td><span class="badge e-big">-50%</span></td><td>쿠폰 중복 불가 · 365일 사용</td></tr>
+      <tr><td class="num">2025.3.1~3.31</td><td class="t-name">봄맞이 33% 쿠폰</td><td>전 고객</td>
+        <td class="r pr"><b>60,300원</b><span>1,206원 · -33%</span></td><td class="r pr"><b>107,200원</b><span>1,072원 · -33%</span></td><td class="r pr"><b>368,500원</b><span>737원 · -33%</span></td>
+        <td><span class="badge e-mid">-33%</span></td><td>코드 SPRINGDAY · 등록 후 60일</td></tr>
+      <tr><td class="num">2025.3.4~3.13</td><td class="t-name">대량전송 후기</td><td>이용 고객</td>
+        <td class="r pr" colspan="3"><b>정가</b><span>후기 작성 시 롤케이크 기프티콘</span></td>
+        <td><span class="badge b-g">사은품</span></td><td></td></tr>
+      <tr><td class="num">2025.4.1~4.15</td><td class="t-name">식목일 45건 쿠폰</td><td>이용 고객</td>
+        <td class="r pr" colspan="3"><b>정가</b><span>45건 무료 쿠폰 (APRIL45, 등록 후 45일)</span></td>
+        <td><span class="badge b-g">45건</span></td><td></td></tr>
+      <tr><td class="num">2025.4.4~4.22</td><td class="t-name">클라우드바우처</td><td>중소기업</td>
+        <td class="r pr" colspan="3"><b>정부 지원 80%</b><span>이싸인온 자체 할인 아님</span></td>
+        <td><span class="badge b-g">바우처</span></td><td>구매 담당자 설문 시 2만원 상품</td></tr>
+      <tr class="etop"><td class="num">2025.5.7~5.31</td><td class="t-name">신규 최대 50%</td><td>신규</td>
+        <td class="r pr"><b>-</b><span>구간 없음</span></td><td class="r pr"><b>80,000원</b><span>800원 · -47%</span></td><td class="r pr"><b>240,000원</b><span>480원 · -50%</span></td>
+        <td><span class="badge e-big">-50%</span></td><td>200건 16만 · 1,000건 48만 · 쿠폰 중복 불가</td></tr>
+      <tr><td class="num">2025.7.1~7.31</td><td class="t-name">구매 금액별 상품권</td><td>Business 결제</td>
+        <td class="r pr" colspan="3"><b>정가</b><span>50만원↑ 상품권 2만원 · 100만원↑ 5만원 (부가세 포함 1회 결제)</span></td>
+        <td><span class="badge b-g">≤5%</span></td><td></td></tr>
+      <tr><td class="num">2025.10.1~10.31</td><td class="t-name">한가위 30% 쿠폰</td><td>전 고객</td>
+        <td class="r pr"><b>-</b><span>5월 표에 구간 없음</span></td><td class="r pr"><b>105,000원</b><span>1,050원 · -30%</span></td><td class="r pr"><b>336,000원</b><span>672원 · -30%</span></td>
+        <td><span class="badge e-mid">-30%</span></td><td>코드 2025LUNAR · 등록 후 60일 · 5월 정상가로 환산</td></tr>
+      <tr><td class="num">2025.11</td><td class="t-name">11월 프로모션</td><td>-</td>
+        <td class="r pr" colspan="3"><b>내용 미확인</b><span>행사 페이지에 '11월 프로모션 종료까지' 표시만 남음</span></td>
+        <td><span class="badge b-g">미확인</span></td><td></td></tr>
+      <tr class="etop"><td class="num">2025.12.1~12.31</td><td class="t-name">2025년 마지막 할인</td><td>전 고객</td>
+        <td class="r pr" colspan="3"><b>Business 연 요금 40% 할인 (구매 화면 자동 적용)</b><span>신규는 가입 20% 쿠폰 중복 → 실질 -52% · 이 40%가 2026년에도 계속</span></td>
+        <td><span class="badge e-big">-52%</span></td><td>환승과 중복 가능</td></tr>
+
+      <tr class="yr"><td colspan="8">2026 · 상시 연 요금 기준 (Business 연, 2026.12.16 계산기)</td></tr>
+      <tr><td class="num">2025.12~ 상시</td><td class="t-name">연 결제 40% 할인</td><td>전 고객</td>
+        <td class="r pr"><b>55,000원</b><span>1,100원 · 기준</span></td><td class="r pr"><b>100,000원</b><span>1,000원 · 기준</span></td><td class="r pr"><b>385,000원</b><span>770원 · 기준</span></td>
+        <td><span class="badge e-base">기준가</span></td><td>요금표에 '연 결제 40% 할인'으로 고정 · 10건 13,000원 (2026.2·5월 보관본과 같음)</td></tr>
+      <tr><td class="num">2026.1~2.28</td><td class="t-name">근로계약 신규 30%</td><td>신규 · 인사/총무/경영지원</td>
+        <td class="r pr win"><b>38,500원</b><span>770원 · -30%</span></td><td class="r pr"><b>70,000원</b><span>700원 · -30%</span></td><td class="r pr"><b>269,500원</b><span>539원 · -30%</span></td>
+        <td><span class="badge e-mid">-30%</span></td><td>채팅 인증 후 쿠폰 · 등록 기한 2/28 · 등록 후 30일</td></tr>
+      <tr><td class="num">2026.3.9~3.20</td><td class="t-name">대량전송 후기</td><td>이용 고객</td>
+        <td class="r pr" colspan="3"><b>상시가</b><span>후기 작성 시 스타벅스 기프티콘</span></td>
+        <td><span class="badge b-g">사은품</span></td><td></td></tr>
+      <tr class="etop"><td class="num">2026.4.1~5.8</td><td class="t-name">신규 1+1</td><td>신규</td>
+        <td class="r pr win"><b>55,000원 → 100건</b><span>550원 · -50%</span></td><td class="r pr win"><b>100,000원 → 200건</b><span>500원 · -50%</span></td><td class="r pr win"><b>385,000원 → 1,000건</b><span>385원 · -50%</span></td>
+        <td><span class="badge e-big">-50%</span></td><td>채팅 문의 후 구매 · 가입 10% 쿠폰 중복 불가</td></tr>
+      <tr><td class="num">2026.5.11~6.30</td><td class="t-name">예약전송 오픈 20%</td><td>신규</td>
+        <td class="r pr win"><b>44,000원</b><span>880원 · -20%</span></td><td class="r pr"><b>80,000원</b><span>800원 · -20%</span></td><td class="r pr"><b>308,000원</b><span>616원 · -20%</span></td>
+        <td><span class="badge e-sm">-20%</span></td><td>가입 시 자동 발급 · 행사 페이지엔 20%+10% 쿠폰 2종</td></tr>
+      <tr><td class="num">2026.7.1~7.31</td><td class="t-name">100만원↑ 상품권</td><td>전 고객</td>
+        <td class="r pr" colspan="3"><b>상시가</b><span>100만원 이상 구매 시 담당자 상품권 5만원</span></td>
+        <td><span class="badge b-g">≤5%</span></td><td>신규는 가입 10% 쿠폰</td></tr>
+      <tr class="etop"><td class="num">2026.8.1~8.31</td><td class="t-name">신규 연 요금제 1+1</td><td>신규</td>
+        <td class="r pr win"><b>55,000원 → 100건</b><span>550원 · -50%</span></td><td class="r pr win"><b>100,000원 → 200건</b><span>500원 · -50%</span></td><td class="r pr win"><b>385,000원 → 1,000건</b><span>385원 · -50%</span></td>
+        <td><span class="badge e-big">-50%</span></td><td>8월 한정 · 채팅 문의 후 구매</td></tr>
+      <tr><td class="num">2026.8.1~8.31</td><td class="t-name">뷰티 업종 15%</td><td>뷰티 업종</td>
+        <td class="r pr win"><b>46,750원</b><span>935원 · -15%</span></td><td class="r pr"><b>85,000원</b><span>850원 · -15%</span></td><td class="r pr"><b>327,250원</b><span>655원 · -15%</span></td>
+        <td><span class="badge e-sm">-15%</span></td><td>코드 0815OFF · 등록 후 60일</td></tr>
+      <tr><td class="num">2026.9~10.31</td><td class="t-name">도입 상담 + 15%</td><td>신규 기업</td>
+        <td class="r pr win"><b>46,750원</b><span>935원 · -15%</span></td><td class="r pr"><b>85,000원</b><span>850원 · -15%</span></td><td class="r pr"><b>327,250원</b><span>655원 · -15%</span></td>
+        <td><span class="badge e-sm">-15%</span></td><td>계약서 양식 1종 세팅 · 첫 전송 안내</td></tr>
+      <tr><td class="num">2026.9.1~10.31</td><td class="t-name">API 30일 체험</td><td>신규·Business</td>
+        <td class="r pr" colspan="3"><b>API 요금제 없이 30일 체험</b><span>건수는 보유분에서 차감 · 10월 API 1:1 상담</span></td>
+        <td><span class="badge b-g">체험</span></td><td></td></tr>
+      <tr><td class="num">2026.11.1~12.31</td><td class="t-name">신규 15% 할인</td><td>신규</td>
+        <td class="r pr win"><b>46,750원</b><span>935원 · -15%</span></td><td class="r pr"><b>85,000원</b><span>850원 · -15%</span></td><td class="r pr"><b>327,250원</b><span>655원 · -15%</span></td>
+        <td><span class="badge e-sm">-15%</span></td><td>채팅·전화로 쿠폰 요청</td></tr>
+      <tr class="etop"><td class="num">~2026.12.31<br><span class="t-meta">시작일 미표기</span></td><td class="t-name">연말 HR 프로모션</td><td>처음 도입 인사팀</td>
+        <td class="r pr win"><b>44,000원</b><span>880원 · -20%</span></td><td class="r pr"><b>80,000원</b><span>800원 · -20%</span></td><td class="r pr"><b>308,000원</b><span>616원 · -20%</span></td>
+        <td><span class="badge e-sm">-20%</span></td><td>Business·API 연 · 자사 표기 '최대 60%'(곱하면 -52%) · 1,000건 512,000원</td></tr>
+    </tbody>
+  </table>
+
+  <div class="two">
+    <div>
+      <h2>가장 크게 한 프로모션</h2>
+      <ol class="rank e">
+        <li><div><div class="n">신규 1+1 (3회)</div><div class="m">2025.3 · 2026.4.1~5.8 · 2026.8 · 채팅 문의 후 구매<br>2026년 1,000건 385,000원 → 실질 385원</div></div><span class="badge e-big">-50%</span></li>
+        <li><div><div class="n">2025.12 연 40% 할인 → 상시화</div><div class="m">12/31 종료 예정이던 행사가 2026년 요금표에 고정<br>신규는 가입 쿠폰 중복 시 -52%</div></div><span class="badge e-big">-40%</span></li>
+        <li><div><div class="n">2025.5 신규 최대 50%</div><div class="m">2025.5.7~5.31 · 500건 240,000원(480원)</div></div><span class="badge e-big">-50%</span></li>
+        <li><div><div class="n">2026 근로계약 신규 30%</div><div class="m">2026.1~2월 · 인사·총무·경영지원 · 100건 700원(우리와 같음)</div></div><span class="badge e-mid">-30%</span></li>
+      </ol>
+    </div>
+    <div>
+      <h2>상시 혜택과 요금 구조</h2>
+      <div class="box">
+        <h4>상시 혜택</h4>
+        <ul class="pts">
+          <li>환승: 타사 남은 기간·건수 그대로 (최대 Business 연 1,000건, 행사 중복 가능)</li>
+          <li>가입 쿠폰: 2025년 20% → 2026년 10% · 가입 후 30일 30건 무료</li>
+          <li>API 무제한 테스트 · 후불제는 상담</li>
+        </ul>
+        <h4 style="margin-top:10px">Business 연 건당가 (2026.12.16 계산기)</h4>
+        <div class="num t-meta" style="color:var(--fg)">10~49건 1,300 · 50~99건 1,100 · 100~199건 1,000 · 200~299건 950 · 300건 900 · 500건 770 · 1,000건 640원</div>
+        <div class="t-meta" style="margin-top:4px">30일 요금: 10건 1,800 · 100건 1,000 · 500건 600원 · Standard 연: 10건 650 · 100건 500 · 500건 385원 (휴대폰 본인확인·대량 전송 없음, 쿠폰 대상 아님)</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>2027 예상 일정 <small>2025~2026 패턴 기준 추정</small></h2>
+  <div class="plan e">
+    <div class="hot"><b>1~2월</b>근로계약·인사팀 쿠폰 (연말 HR 이어짐)</div>
+    <div><b>3월</b>기능 개선 후기 이벤트</div>
+    <div class="hot"><b>4~5월</b>신규 1+1</div>
+    <div><b>5~6월</b>기능 오픈 기념 신규 쿠폰</div>
+    <div class="hot"><b>7~8월</b>상품권 · 8월 신규 1+1 · 업종 쿠폰</div>
+    <div><b>9~12월</b>도입 상담·API 체험 · 신규 15% · 연말 인사팀</div>
+  </div>
+
+  <div class="foot">
+    <div>
+      <b>참고</b>
+      <ol>
+        <li>2026 건당가는 현재(2026.12.16) 계산기 단가로 환산. 10건 13,000원은 2026.2·5월 보관본과 같지만 다른 구간 단가는 연중 바뀌었을 수 있음</li>
+        <li>1+1은 공지 예시('50건 가격으로 100건')를 연 할인가에 적용해 계산. 연 40%와의 중복 여부는 공지에 명시 없음</li>
+        <li>2025.6·8·9월은 행사 공지가 없고 앞뒤 달 보관본에 '상시' 가입 20% 쿠폰이 있어 -20%로 표시. 2025.10 30%는 5월 정상가로 환산</li>
+        <li>쿠폰은 Business 요금제만 적용. 표시 가격 모두 부가세 별도</li>
+      </ol>
+    </div>
+    <div>
+      <b>출처</b>
+      <ol>
+        <li>2025 공지: <a href="https://esignon.co.kr/notice/20250201">환승</a> · <a href="https://esignon.co.kr/notice/20250301">3월 봄맞이</a> · <a href="https://esignon.co.kr/notice/20250302">3월 후기</a> · <a href="https://esignon.co.kr/notice/20250402">식목일</a> · <a href="https://esignon.co.kr/notice/20250401">바우처</a> · <a href="https://esignon.co.kr/notice/20250701">7월 상품권</a> · <a href="https://esignon.co.kr/notice/20251001">한가위</a> · <a href="https://esignon.co.kr/notice/20251201">마지막 할인</a></li>
+        <li>2026 공지: <a href="https://esignon.co.kr/notice/20260108">근로계약</a> · <a href="https://esignon.co.kr/notice/20260309">3월 후기</a> · <a href="https://esignon.co.kr/notice/20260401">4월 1+1</a> · <a href="https://esignon.co.kr/notice/20260511">예약전송</a> · <a href="https://esignon.co.kr/notice/20260701">7월 상품권</a> · <a href="https://esignon.co.kr/notice/20260801">8월 1+1</a> · <a href="https://esignon.co.kr/notice/20260802">뷰티</a> · <a href="https://esignon.co.kr/notice/20260901">10월 신규</a> · <a href="https://esignon.co.kr/notice/20260902">API 체험</a> · <a href="https://esignon.co.kr/notice/20261101">신규 15%</a></li>
+        <li>요금표: <a href="https://esignon.notion.site/3-1a6eccad74a180dbbd97d5a767f72473">2025.3 노션</a> · <a href="https://esignon.notion.site/50-5-1d8eccad74a18025a6e4fd11922ef354">2025.5 노션</a> · 보관본 <a href="https://web.archive.org/web/20250319230959/https://esignon.co.kr/event">2025.3 행사</a> · <a href="https://web.archive.org/web/20251117041604/https://esignon.co.kr/event">2025.11 행사</a> · <a href="https://web.archive.org/web/20260210061639/https://esignon.co.kr/pricing">2026.2 요금</a> · <a href="https://web.archive.org/web/20260606052248/https://esignon.co.kr/event">2026.6 행사</a></li>
+        <li>현재: <a href="https://esignon.co.kr/pricing">요금·계산기</a> · <a href="https://esignon.co.kr/hr">연말 HR</a> · <a href="https://esignon.co.kr/event">프로모션</a> · <a href="https://esignon.co.kr/transfer">환승</a></li>
+      </ol>
+    </div>
+  </div>
+  </section>
+
+<script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+    var ids = tabs.map(function (t) { return t.getAttribute('data-t'); });
+    function show(id, push) {
+      if (ids.indexOf(id) < 0) id = 'compare';
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-t') === id;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(t.getAttribute('data-t')).hidden = !on;
+      });
+      if (push) { try { history.replaceState(null, '', '#' + id); } catch (e) {} }
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-t'), true); }); });
+    Array.prototype.slice.call(document.querySelectorAll('[data-go]')).forEach(function (b) {
+      b.addEventListener('click', function () { show(b.getAttribute('data-go'), true); window.scrollTo(0, 0); });
+    });
+    window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
+    show((location.hash || '#compare').slice(1), false);
+  })();
+</script>
+</div>
+</body>
+</html>
