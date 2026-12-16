@@ -63,6 +63,37 @@ footer{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;col
 .tag{display:inline-block;font-size:11.5px;color:var(--sub);background:#f2f4f6;border-radius:99px;padding:1px 8px;margin-left:6px;font-weight:500}
 .sq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
 @media(max-width:1000px){.people.three,.sq{grid-template-columns:1fr}}
+
+/* 개발·과제 KPI 담당자 카드 · 세부 목표·메모 직접 작성 (2026-12-16) */
+.kc{gap:0}.kc.saving{opacity:.6;pointer-events:none}
+.kc .ksum{font-size:12.5px;color:var(--sub);display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}.kc .ksum b{color:var(--text)}.kc .ksum .mb{margin-left:0;width:64px}
+.kerr{color:var(--up);font-size:12px}
+.kq{border-top:1px solid var(--line);padding:12px 0 10px;margin-top:12px}.kq+.kq{margin-top:0}
+.kq .kt{font-size:14px;font-weight:600;line-height:1.45}
+.kq .kd{font-size:12px;color:var(--sub);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}.kq .kd .dd{font-weight:700}.kq .dd.soon{color:var(--up)}
+.gl{list-style:none;margin:6px 0 0;padding:0}
+.gl li{display:flex;align-items:flex-start;gap:8px;padding:5px 6px;margin:0 -6px;border-radius:8px;font-size:13.5px;line-height:1.45}.gl li:hover{background:#f6f7f9}
+.gl input[type=checkbox]{margin:2px 0 0;width:15px;height:15px;accent-color:var(--c);flex:none;cursor:pointer}
+.gl .gt{flex:1;min-width:0;overflow-wrap:anywhere}.gl li.done .gt{color:var(--faint);text-decoration:line-through}
+.gl .gd{font-size:12px;color:var(--sub);white-space:nowrap}.gl .gd.over{color:var(--up);font-weight:600}
+.ib{border:0;background:none;color:var(--faint);font-size:12px;padding:0 2px;visibility:hidden;white-space:nowrap}.ib:hover{color:var(--text)}
+.gl li:hover .ib,.mlst li:hover .ib,.ib:focus-visible{visibility:visible}@media(hover:none){.ib{visibility:visible}}
+.ga{border:0;background:none;color:var(--c);font-size:13px;font-weight:600;padding:5px 0}
+.gf{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.gf input,.kc textarea{border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13.5px;background:#fff;color:var(--text)}
+.gf input[type=text]{flex:1 1 100%;min-width:0;height:34px;padding:0 10px}.gf input[type=date]{flex:1 1 auto;height:34px;padding:0 8px;font-size:13px;color:var(--sub)}
+.gf input:focus,.kc textarea:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px rgba(18,161,80,.12)}
+.btn{height:34px;border-radius:8px;border:0;background:var(--c);color:#fff;font-size:13px;font-weight:600;padding:0 12px;white-space:nowrap}.btn.gh{background:#f2f4f6;color:var(--sub)}
+.km{border-top:1px solid var(--line);padding-top:12px}
+.km .ml{font-size:13px;color:var(--sub);display:flex;justify-content:space-between}.km .ml b{color:var(--text);font-weight:600}
+.mf{margin-top:8px}.kc textarea{display:block;width:100%;min-height:58px;padding:8px 10px;resize:vertical;line-height:1.5}
+.mf .mfb{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:11.5px;color:var(--faint)}
+.mlst{list-style:none;margin:8px 0 0;padding:0}.mlst li{padding:8px 0;border-top:1px dashed var(--line);font-size:13px}
+.mlst .mh3{display:flex;align-items:center;gap:6px}.mlst time{font-size:11.5px;color:var(--faint);margin-right:auto}
+.mlst .mtx{white-space:pre-wrap;overflow-wrap:anywhere;color:#333d4b;margin-top:2px;line-height:1.55}
+.km details summary{font-size:12.5px;color:var(--sub);cursor:pointer;padding:6px 0}
+/* 유입 담당자 채널별 표 기본 펼침 (2026-12-16) */
+.chd .tg{font-style:normal}.chd .tg::after{content:'펼치기'}.chd[open] .tg::after{content:'접기'}.chd .ct td:first-child{white-space:normal;word-break:keep-all}
 </style>
 
 <header class="gnb"><div class="wrap gnb-top"><a class="gnb-logo" href="./" title="메인 홈으로"><strong>플랫폼전략팀</strong></a><div class="gnb-util"></div></div><nav class="wrap gnb-nav" data-current="perf" aria-label="주요 메뉴"></nav><script src="gnb.js"></script></header>
@@ -94,18 +125,25 @@ const GOAL = {
         { o: '양지혜', k: 'mkY', goal: 6000, q: 18000, m: '예스폼 지면 · 패밀리 사이트 · 메타 광고 · 메일링 · 외부 ½ · 직접 ½ · 기타 ½' } ],
   blog: { goal: 5000, q: 15000 },
 };
-/* 일정·과제 KPI (데이터 연동 없음, 시트 문구 그대로) */
-const TASKS = [
-  ['이인국', '실행 · 70%', 'API 도입 검토, 개발 일정 산출', '1분기', '산출물'],
-  ['이인국', '', '장애 모니터링 시스템 구축 · 서비스 장애 0건', '1분기', '장애 기록'],
-  ['박채은', '주도 · 50%', '싸인 API 도입 검토, 경쟁사 기능 검토', '1분기', '산출물'],
-  ['민영진', '주도 · 10%', '에디터 고도화 배포 2/1 승인 · 기술 책임', '2/1', '배포 승인'],
-  ['윤다솜', '실행 · 40%', '에디터 고도화 프론트 개발 완료 · 배포 2/1', '2/1', '배포'],
-  ['윤다솜', '', '배포 후 결함 월 1건 이하', '1분기', '결함 기록 (월별)'],
-  ['윤다솜', '', 'QA 자동화 구축', '1분기', '산출물'],
-  ['이수진', '실행 · 30%', '화면 자가 검증(AI 활용) 시스템 구축', '1분기', '결과물: 자가검증 도구'],
-  ['이수진', '', '디자인 수정 피드백 분기 3건 이하', '1분기', '피드백 건수 (분기)'],
-  ['유기원', '실행 · 10%', '예스폼싸인 배포·운영 검토, 이인국 단독 배포 전환 지원', '3월', '3월 단독 운영'],
+/* 개발·과제 KPI (자동 측정 없음, 시트 문구 그대로). 담당자 1명씩 카드, 세부 목표·메모는 담당자가 직접 작성 (2026-12-16)
+   id는 저장 키(api/_kpinotes.js PEOPLE와 같아야 함). KPI id는 세부 목표가 어느 KPI에 속하는지 가리키므로 바꾸지 않는다. */
+const KPI_PEOPLE = [
+  { id: 'ingook', o: '이인국', r: '실행 · 70%', kpi: [
+    { id: 'api-plan', t: 'API 도입 검토, 개발 일정 산출', due: '1분기', how: '산출물' },
+    { id: 'monitor', t: '장애 모니터링 시스템 구축 · 서비스 장애 0건', due: '1분기', how: '장애 기록' } ] },
+  { id: 'chaeeun', o: '박채은', r: '주도 · 50%', kpi: [
+    { id: 'api-review', t: '싸인 API 도입 검토, 경쟁사 기능 검토', due: '1분기', how: '산출물' } ] },
+  { id: 'yeongjin', o: '민영진', r: '주도 · 10%', kpi: [
+    { id: 'editor-approve', t: '에디터 고도화 배포 2/1 승인 · 기술 책임', due: '2/1', how: '배포 승인' } ] },
+  { id: 'dasom', o: '윤다솜', r: '실행 · 40%', kpi: [
+    { id: 'editor-front', t: '에디터 고도화 프론트 개발 완료 · 배포 2/1', due: '2/1', how: '배포' },
+    { id: 'defect', t: '배포 후 결함 월 1건 이하', due: '1분기', how: '결함 기록 (월별)' },
+    { id: 'qa-auto', t: 'QA 자동화 구축', due: '1분기', how: '산출물' } ] },
+  { id: 'sujin', o: '이수진', r: '실행 · 30%', kpi: [
+    { id: 'self-check', t: '화면 자가 검증(AI 활용) 시스템 구축', due: '1분기', how: '결과물: 자가검증 도구' },
+    { id: 'feedback', t: '디자인 수정 피드백 분기 3건 이하', due: '1분기', how: '피드백 건수 (분기)' } ] },
+  { id: 'giwon', o: '유기원', r: '실행 · 10%', kpi: [
+    { id: 'sign-ops', t: '예스폼싸인 배포·운영 검토, 이인국 단독 배포 전환 지원', due: '3월', how: '3월 단독 운영' } ] },
 ];
 const Q1 = ['2027-01', '2027-02', '2027-03'];
 const CH_OWNER = { '예스폼 사이트 지면': 'mkY', '씽크존': 'mkY', '외부 사이트': 'half', '네이버 카페': 'mkY', '메타 광고': 'mkY', '메일링': 'mkY',
@@ -232,7 +270,7 @@ function render() {
         <div class="mv">${fmt(v)}<small>/ ${fmt(g.goal)}명</small></div>${bar(r, full ? null : prog, c)}
         <div class="g">달성 <b class="${c}">${pr(r, 0)}</b>${full ? '' : ` · 월말 예측 <b class="${c}">${fmt(pj)}명</b> (${pr(pj / g.goal, 0)})`} · 귀속 싸인 결제 <b>${fmtN(pay)}건</b></div>
         <div class="mh">${qTxt(qSum(x => x.by[g.k]), g.q, fmt)}</div></div>
-      <details class="mt2"><summary class="ml" style="cursor:pointer">채널별 <span>${chs.length}개 채널 · 펼치기</span></summary>
+      <details class="mt2 chd" open><summary class="ml" style="cursor:pointer">채널별 <span>${chs.length}개 채널 · <i class="tg"></i></span></summary>
         <table class="ct"><thead><tr><th class="l">채널</th><th>이번 달</th><th>비중</th>${full ? '' : '<th>월말 예측</th>'}<th>결제</th></tr></thead><tbody>
         ${chs.map(row).join('')}
         <tr class="sum"><td>합계</td><td>${fmt(v)}</td><td>100%</td>${full ? '' : `<td>${fmt(pj)}</td>`}<td>${fmtN(pay)}건</td></tr></tbody></table></details></div>`; };
@@ -245,16 +283,129 @@ function render() {
     <div class="mt2"><div class="ml">블로그 → 싸인 사이트</div>
       <div class="g">GA4 유입 <b>${fmt(T.blogUsers)}명</b> · 결제 <b>${fmt(T.blogPay)}건</b> · 이번 달 발행 <b>${fmt(T.posts)}건</b> (주 2회 기준 월 약 8~9건)</div></div></div>`;
   h += `<h2>유입 <small>이관준 · 양지혜 · 한지연 · 분기 60,000명 (월 20,000명)</small></h2><div class="people three">${GOAL.mk.map(mkCard).join('')}${blogCard}</div>`;
-  // ④ 일정·과제 KPI
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const DUE = { '1분기': '3/31', '3월': '3/1' };
-  const dday = s => { const [mm, dd] = (DUE[s] || s).split('/').map(Number), t = new Date(2027, mm - 1, dd), n = Math.round((t - today) / 864e5); return n > 0 ? `D-${n}` : n === 0 ? 'D-day' : `D+${-n}`; };
-  h += `<h2>개발·과제 KPI <small>이인국 · 박채은 · 민영진 · 윤다솜 · 이수진 · 유기원 · 화면에서 자동 측정하지 않음</small></h2>
-    <div class="panel"><table class="task"><thead><tr><th class="l">담당</th><th class="l">KPI</th><th class="l">기한</th><th class="l">확인 방법</th></tr></thead><tbody>
-    ${TASKS.map(t => { const dn = dday(t[3]), n = parseInt(dn.slice(2)) || 0; return `<tr><td>${t[1] ? `${t[0]}<span class="s">${t[1]}</span>` : `<span class="z" style="color:var(--faint);font-weight:400">${t[0]}</span>`}</td><td class="l k">${esc(t[2])}</td><td class="l"><span class="dd ${dn.startsWith('D-') && n <= 14 ? 'soon' : 'far'}">${t[3]} · ${dn}</span></td><td class="l how">${esc(t[4])}</td></tr>`; }).join('')}
-    </tbody></table></div>`;
+  // ④ 개발·과제 KPI (담당자 카드)
+  h += `<h2>개발·과제 KPI <small>${KPI_PEOPLE.map(P => P.o).join(' · ')} · 세부 목표·메모는 담당자 직접 작성</small></h2>
+    <div class="people three" id="kpiP">${KPI_PEOPLE.map(kCard).join('')}</div>`;
   $('#body').innerHTML = h;
 }
+
+/* ── 개발·과제 KPI 카드: 세부 목표·메모 (api/_kpinotes.js → data/stats/q1-kpi-notes.enc.json) ── */
+const API_K = '/api/stats?notes=q1kpi';
+let KN = { people: {} }, KN_OK = null; // KN_OK: null 불러오는 중 · true 완료 · false 실패
+const UI = { add: null, edit: null, err: {}, draft: {}, focus: false, open: {} };
+const pad2 = n => String(n).padStart(2, '0');
+const mdOf = iso => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getMonth() + 1}/${d.getDate()}`; };
+const mdhm = iso => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getMonth() + 1}/${d.getDate()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const today0 = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
+const KDUE = { '1분기': '3/31', '3월': '3/1' };
+const kDday = s => { const [mm, dd] = (KDUE[s] || s).split('/').map(Number), n = Math.round((new Date(2027, mm - 1, dd) - today0()) / 864e5); return { n, txt: n > 0 ? `D-${n}` : n === 0 ? 'D-day' : `D+${-n}` }; };
+const gDue = s => { if (!s) return null; const [y, m, d] = s.split('-').map(Number), n = Math.round((new Date(y, m - 1, d) - today0()) / 864e5); return { md: `${m}/${d}`, n }; };
+const draftOf = (k, f) => ((UI.draft[k] || {})[f]) || '';
+
+function goalForm(P, k, g) {
+  const dk = g ? 'g|' + g.id : `a|${P.id}|${k.id}`;
+  const t = UI.draft[dk] ? draftOf(dk, 't') : g ? g.t : '', due = UI.draft[dk] ? draftOf(dk, 'due') : g ? g.due || '' : '';
+  return `<form class="gf" data-f="goal" data-dk="${dk}" data-k="${k.id}"${g ? ` data-id="${g.id}"` : ''}>
+    <input type="text" name="t" maxlength="300" placeholder="세부 목표" value="${esc(t)}" required data-focus>
+    <input type="date" name="due" value="${esc(due)}" min="2026-12-01" max="2027-06-30" title="기한 (선택)" aria-label="기한">
+    <button class="btn">${g ? '저장' : '추가'}</button><button type="button" class="btn gh" data-a="cancel">취소</button></form>`;
+}
+function goalItem(P, k, g) {
+  if (UI.edit === 'g|' + g.id) return `<li>${goalForm(P, k, g)}</li>`;
+  const done = g.st === 'done', d = gDue(g.due), over = d && !done && d.n < 0;
+  return `<li class="${done ? 'done' : ''}" data-id="${g.id}"><input type="checkbox" data-a="ck"${done ? ' checked' : ''} aria-label="완료"><span class="gt">${esc(g.t)}</span>${d ? `<span class="gd${over ? ' over' : ''}" title="기한 ${esc(g.due)}">${d.md}${done ? '' : d.n >= 0 && d.n <= 14 ? ` · D-${d.n || 'day'}` : over ? ` · D+${-d.n}` : ''}</span>` : ''}<button type="button" class="ib" data-a="edit">수정</button><button type="button" class="ib" data-a="del">삭제</button></li>`;
+}
+function memoItem(m) {
+  if (UI.edit === 'm|' + m.id) { const dk = 'm|' + m.id, t = UI.draft[dk] ? draftOf(dk, 't') : m.t;
+    return `<li><form class="mf" data-f="medit" data-dk="${dk}" data-id="${m.id}"><textarea name="t" maxlength="2000" required data-focus>${esc(t)}</textarea><div class="mfb"><span>⌘/Ctrl + Enter 저장</span><span><button type="button" class="btn gh" data-a="cancel">취소</button> <button class="btn">저장</button></span></div></form></li>`; }
+  return `<li data-id="${m.id}"><div class="mh3"><time datetime="${esc(m.at)}">${mdhm(m.at)}${m.up ? ' · 수정됨' : ''}</time><button type="button" class="ib" data-a="medit">수정</button><button type="button" class="ib" data-a="mdel">삭제</button></div><div class="mtx">${esc(m.t)}</div></li>`;
+}
+function kCard(P) {
+  const d = KN.people[P.id] || {}, gs = d.goals || [], ms = (d.memos || []).slice().sort((a, b) => b.at < a.at ? -1 : 1);
+  const done = gs.filter(g => g.st === 'done').length, r = gs.length ? done / gs.length : 0;
+  const sum = KN_OK === false ? '<span class="kerr">목표·메모를 불러오지 못했어요. 새로고침해 주세요.</span>' : KN_OK == null ? '불러오는 중…'
+    : gs.length ? `세부 목표 <b>${done}/${gs.length}</b> 완료<span class="mb"><i style="width:${Math.round(r * 100)}%"></i></span>${d.at ? `<span>최근 작성 ${mdOf(d.at)}</span>` : ''}` : `세부 목표 없음${d.at ? ` · 최근 작성 ${mdOf(d.at)}` : ''}`;
+  const ord = (a, b) => (a.st === 'done') - (b.st === 'done') || (a.due || '9999').localeCompare(b.due || '9999') || (a.at < b.at ? -1 : 1);
+  const kq = k => { const dd = kDday(k.due), mine = gs.filter(g => g.k === k.id).sort(ord), adding = UI.add === `${P.id}|${k.id}`;
+    return `<div class="kq"><div class="kt">${esc(k.t)}</div>
+      <div class="kd"><span class="dd${dd.n >= 0 && dd.n <= 14 ? ' soon' : ''}">${esc(k.due)} · ${dd.txt}</span><span>확인 · ${esc(k.how)}</span></div>
+      ${mine.length ? `<ul class="gl">${mine.map(g => goalItem(P, k, g)).join('')}</ul>` : ''}
+      ${adding ? goalForm(P, k, null) : KN_OK ? `<button type="button" class="ga" data-a="add" data-k="${k.id}">+ 목표 추가</button>` : ''}</div>`; };
+  const mk = 'n|' + P.id, recent = ms.slice(0, 3), older = ms.slice(3);
+  return `<div class="pc kc" data-p="${P.id}"><div class="ph"><b>${P.o}</b><span>${P.r}</span></div>
+    <div class="ksum">${sum}</div>${UI.err[P.id] ? `<div class="kerr" role="alert">${esc(UI.err[P.id])}</div>` : ''}
+    ${P.kpi.map(kq).join('')}
+    <div class="km"><div class="ml"><b>메모</b><span>${ms.length ? ms.length + '개' : ''}</span></div>
+      ${KN_OK ? `<form class="mf" data-f="memo" data-dk="${mk}"><textarea name="t" maxlength="2000" placeholder="진행 상황 · 이슈 · 다음 할 일" required>${esc(draftOf(mk, 't'))}</textarea><div class="mfb"><span>⌘/Ctrl + Enter 추가</span><button class="btn">메모 추가</button></div></form>` : ''}
+      ${recent.length ? `<ul class="mlst">${recent.map(memoItem).join('')}</ul>` : ''}
+      ${older.length ? `<details${UI.open[P.id] || older.some(m => UI.edit === 'm|' + m.id) ? ' open' : ''}><summary>이전 메모 ${older.length}개</summary><ul class="mlst">${older.map(memoItem).join('')}</ul></details>` : ''}</div></div>`;
+}
+function renderCard(pid) {
+  const P = KPI_PEOPLE.find(x => x.id === pid), el = document.querySelector(`.kc[data-p="${pid}"]`);
+  if (P && el) el.outerHTML = kCard(P);
+  if (UI.focus) { UI.focus = false; const f = document.querySelector(`.kc[data-p="${pid}"] [data-focus]`); if (f) { f.focus(); if (f.setSelectionRange && f.type !== 'date') f.setSelectionRange(f.value.length, f.value.length); } }
+}
+const renderAllCards = () => KPI_PEOPLE.forEach(P => renderCard(P.id));
+async function loadKN() {
+  try { const r = await fetch(API_K, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); const j = await r.json(); KN = { people: (j && j.people) || {} }; KN_OK = true; }
+  catch (e) { KN_OK = false; }
+  renderAllCards();
+}
+async function saveKN(pid, body) {
+  const el = document.querySelector(`.kc[data-p="${pid}"]`); if (el) el.classList.add('saving');
+  UI.err[pid] = '';
+  try {
+    const r = await fetch(API_K, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ p: pid, ...body }), cache: 'no-store' });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || `저장하지 못했어요. (${r.status})`);
+    KN.people = j.people || KN.people; return true;
+  } catch (e) {
+    UI.err[pid] = e.message && !/fetch/i.test(e.message) ? e.message : '저장하지 못했어요. 다시 시도해 주세요.';
+    try { const r2 = await fetch(API_K, { cache: 'no-store' }); if (r2.ok) KN.people = ((await r2.json()) || {}).people || KN.people; } catch {}
+    return false;
+  } finally { renderCard(pid); }
+}
+function bindKpi() {
+  const B = $('#body');
+  B.addEventListener('click', e => {
+    const btn = e.target.closest('[data-a]'), c = e.target.closest('.kc'); if (!btn || !c || btn.tagName === 'INPUT') return;
+    const pid = c.dataset.p, id = (btn.closest('[data-id]') || {}).dataset?.id, a = btn.dataset.a;
+    if (a === 'add') { UI.add = `${pid}|${btn.dataset.k}`; UI.edit = null; UI.focus = true; renderCard(pid); }
+    else if (a === 'cancel') { const f = btn.closest('form'); if (f) delete UI.draft[f.dataset.dk]; UI.add = null; UI.edit = null; renderCard(pid); }
+    else if (a === 'edit') { UI.edit = 'g|' + id; UI.add = null; UI.focus = true; renderCard(pid); }
+    else if (a === 'medit') { UI.edit = 'm|' + id; UI.add = null; UI.focus = true; renderCard(pid); }
+    else if (a === 'del') { if (confirm('이 목표를 삭제할까요?')) saveKN(pid, { op: 'goal-del', id }); }
+    else if (a === 'mdel') { if (confirm('이 메모를 삭제할까요?')) saveKN(pid, { op: 'memo-del', id }); }
+  });
+  B.addEventListener('change', e => {
+    const ck = e.target.closest('input[data-a="ck"]'), c = e.target.closest('.kc'); if (!ck || !c) return;
+    const pid = c.dataset.p, id = ck.closest('[data-id]').dataset.id, st = ck.checked ? 'done' : 'todo';
+    const g = ((KN.people[pid] || {}).goals || []).find(x => x.id === id); if (g) g.st = st;
+    saveKN(pid, { op: 'goal-set', id, st });
+  });
+  B.addEventListener('toggle', e => { const c = e.target.closest && e.target.closest('.kc'); if (c && e.target.tagName === 'DETAILS') UI.open[c.dataset.p] = e.target.open; }, true);
+  B.addEventListener('input', e => {
+    const f = e.target.closest('.kc form[data-dk]'); if (!f || !e.target.name) return;
+    (UI.draft[f.dataset.dk] = UI.draft[f.dataset.dk] || {})[e.target.name] = e.target.value;
+  });
+  B.addEventListener('keydown', e => {
+    const f = e.target.closest('.kc form'); if (!f) return;
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && e.target.tagName === 'TEXTAREA') { e.preventDefault(); f.requestSubmit(); }
+    else if (e.key === 'Escape' && f.querySelector('[data-a="cancel"]')) { e.preventDefault(); f.querySelector('[data-a="cancel"]').click(); }
+  });
+  B.addEventListener('submit', async e => {
+    const f = e.target.closest('.kc form'); if (!f) return; e.preventDefault();
+    const pid = f.closest('.kc').dataset.p, t = (f.elements.t.value || '').trim(), dk = f.dataset.dk; if (!t) return;
+    (UI.draft[dk] = UI.draft[dk] || {}).t = f.elements.t.value; if (f.elements.due) UI.draft[dk].due = f.elements.due.value;
+    let ok = false;
+    if (f.dataset.f === 'goal') ok = await saveKN(pid, f.dataset.id ? { op: 'goal-set', id: f.dataset.id, t, due: f.elements.due.value } : { op: 'goal-add', k: f.dataset.k, t, due: f.elements.due.value });
+    else if (f.dataset.f === 'memo') ok = await saveKN(pid, { op: 'memo-add', t });
+    else if (f.dataset.f === 'medit') ok = await saveKN(pid, { op: 'memo-set', id: f.dataset.id, t });
+    if (ok) { delete UI.draft[dk]; if (f.dataset.f !== 'memo') { UI.add = null; UI.edit = null; } renderCard(pid); }
+  });
+}
+bindKpi();
+loadKN();
 load();
 </script>
 </html>
