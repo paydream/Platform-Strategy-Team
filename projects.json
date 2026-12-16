@@ -2,6 +2,83 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261211-163016-design",
+      "title": "프리미엄 혜택 소개(제휴사)",
+      "team": "planning",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.11",
+      "updated": "2026.12.16",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261211-163016-design",
+          "label": "v1",
+          "title": "프리미엄 혜택 소개(제휴사)",
+          "desc": "",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-163016-design",
+          "preview": "archive/20261211-163016-design/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261211-163016-design/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261214-162419-1214",
+          "label": "v2",
+          "title": "프리미엄 혜택 소개(제휴사)",
+          "desc": "",
+          "created": "2026.12.14",
+          "folder": "archive/20261214-162419-1214",
+          "preview": "archive/20261214-162419-1214/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261214-162419-1214/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261216-140630-premium-partner-copy-v3",
+          "label": "v3",
+          "title": "프리미엄 혜택 소개(제휴사)",
+          "desc": "AI 강조·2027 슬로건(대한민국 실무의 기준, 예스폼) 반영 전체 카피 수정, 합니다체 통일 (유영경)",
+          "created": "2026.12.16",
+          "folder": "archive/20261216-140630-premium-partner-copy-v3",
+          "preview": "archive/20261216-140630-premium-partner-copy-v3/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261216-140630-premium-partner-copy-v3/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261216-144331-premium-partner-copy-compare-v4",
+          "label": "v4",
+          "title": "프리미엄 혜택 소개(제휴사)",
+          "desc": "v3 원본 보존, 2027년 슬로건과 AI 업무 활용 중심의 새 카피 및 v3·v4 비교 화면 추가 (유영경)",
+          "created": "2026.12.16",
+          "folder": "archive/20261216-144331-premium-partner-copy-compare-v4",
+          "preview": "archive/20261216-144331-premium-partner-copy-compare-v4/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "v3·v4 카피 비교",
+              "href": "archive/20261216-144331-premium-partner-copy-compare-v4/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261214-111150-261214",
       "title": "[예스폼] 마이페이지 - 해지모달 디자인",
       "team": "design",
@@ -162,67 +239,6 @@
             {
               "label": "시안 02",
               "href": "archive/20261216-143932-pay-done-copy-v4/sian03/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261211-163016-design",
-      "title": "프리미엄 혜택 소개(제휴사)",
-      "team": "planning",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.11",
-      "updated": "2026.12.16",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261211-163016-design",
-          "label": "v1",
-          "title": "프리미엄 혜택 소개(제휴사)",
-          "desc": "",
-          "created": "2026.12.11",
-          "folder": "archive/20261211-163016-design",
-          "preview": "archive/20261211-163016-design/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261211-163016-design/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261214-162419-1214",
-          "label": "v2",
-          "title": "프리미엄 혜택 소개(제휴사)",
-          "desc": "",
-          "created": "2026.12.14",
-          "folder": "archive/20261214-162419-1214",
-          "preview": "archive/20261214-162419-1214/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261214-162419-1214/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261216-140630-premium-partner-copy-v3",
-          "label": "v3",
-          "title": "프리미엄 혜택 소개(제휴사)",
-          "desc": "AI 강조·2027 슬로건(대한민국 실무의 기준, 예스폼) 반영 전체 카피 수정, 합니다체 통일 (유영경)",
-          "created": "2026.12.16",
-          "folder": "archive/20261216-140630-premium-partner-copy-v3",
-          "preview": "archive/20261216-140630-premium-partner-copy-v3/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261216-140630-premium-partner-copy-v3/index.html"
             }
           ]
         }
