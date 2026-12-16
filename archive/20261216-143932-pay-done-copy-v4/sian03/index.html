@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>예스폼 · 결제 완료 · 시안03</title>
+<!--
+  결제완료 시안03 — 시안01 · 02 와 다른 레이아웃 (12-07 요청 · Figma 에 없음 · 문구와 값은 시안01 그대로)
+  · 회색 바탕 위 흰 카드 · 안쪽 1080
+  · 위: 결제 확인 카드 480 가운데 정렬 (체크 · 제목 가운데 · 결제 정보 · 버튼 세로) — 12-07 요청
+  · 가운데: "지금 바로 업무에 활용해 보세요" 목록 1080 (위 카드 아래로 내림 — 12-07 요청)
+  · 아래: "맞춤 서식 추천" 한 장 카드 — 관심 분야 | 업종 을 좌우 2단으로
+  · 스타일 css/common.css (헤더) + css/style.css · 동작 js/main.js (추천 칩) · 그림 images/
+-->
+<link rel="stylesheet" href="css/font.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tools-pop.css">
+</head>
+<body>
+
+<!-- 헤더 (header-main · sub_mypage · PC · logout) — 높이 110 · 화면 위에 고정 · 안쪽 1280 -->
+<header class="hd">
+  <div class="hd__inner">
+    <div class="hd__left">
+      <div class="hd__h1">
+        <h1 class="hd__logo"><a href="#"><img src="images/logo-yesform.svg" width="78" height="34" alt="예스폼"></a></h1>
+        <a class="hd__cat" href="#">MEMBERSHIP</a>
+      </div>
+    </div>
+    <nav class="hd__right" aria-label="회원 메뉴">
+      <a href="#"><img src="images/ic-join-24.svg" width="24" height="24" alt="">회원가입</a>
+      <a href="#"><img src="images/ic-charge-24.svg" width="24" height="24" alt="">이용요금</a>
+      <a href="#"><img src="images/ic-call-24.svg" width="24" height="24" alt="">고객센터</a>
+      <a href="#"><img src="images/ic-login-24.svg" width="24" height="24" alt="">로그인</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pay done d3" data-done aria-labelledby="done-ttl">
+<div class="d3__inner">
+  <!-- 위 — 결제 확인 카드 (가운데 정렬) -->
+  <section class="rcpt" aria-labelledby="done-ttl">
+    <svg class="done-ck rcpt__ic" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle class="done-ck__c" cx="24" cy="24" r="24" fill="#0472E3"/><path class="done-ck__p" d="M13 24.5l7 7L35 16.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 class="rcpt__ttl" id="done-ttl"><span data-d="plan">프리미엄</span> 결제가 완료되었습니다<br><em class="done__msg">결제 확인부터 첫 업무까지, 예스폼</em></h2>
+    <p class="done__lead">프리미엄 혜택을 바로 이용할 수 있습니다.<br>아래에서 지금 할 일에 맞는 도구를 선택해 주십시오.</p>
+    <dl class="rcpt__sum">
+      <div><dt>멤버십 등급</dt><dd data-d="grade">프리미엄 (연 결제)</dd></div>
+      <div><dt>결제 금액</dt><dd data-d="amount">110,000원</dd></div>
+      <div><dt>다음 결제일</dt><dd>2027.11.23</dd></div>
+    </dl>
+    <div class="rcpt__btns">
+      <a class="btn btn--primary" href="#">예스폼 홈</a>
+      <a class="btn btn--line" href="#">결제 내역 확인</a>
+    </div>
+  </section>
+
+  <!-- 가운데 — 바로 쓸 수 있는 도구 목록 -->
+  <section class="d3__sec" aria-labelledby="done-tools">
+    <h3 class="d3__ttl" id="done-tools">업무별 프리미엄 도구</h3>
+    <p class="done__sec-desc">급여 계산, 보고 자료 작성, 계약 체결에 필요한 도구를 한곳에서 찾을 수 있습니다.</p>
+    <a class="aiband" href="#"><span class="aiband__badge">예스폼 AI</span><span class="aiband__txt"><strong>빈 화면에서 시작할 때, 예스폼 AI</strong><span>작성할 내용과 목적을 입력하면 AI가 초안을 만듭니다. 에디터에서 검토하고 수정할 수 있습니다.</span></span><span class="aiband__chips"><i>AI 초안</i><i>AI 인사말</i><i>AI 스피치</i></span><span class="aiband__go">AI 초안 만들기<img src="images/ic-chevron-right-blue-20.svg" width="20" height="20" alt=""></span></a>
+      <ul class="tools">
+        <li><a class="tool" href="#"><img src="images/fmt-excel-35.svg" width="35" height="35" alt=""><span class="tool__txt"><strong>엑셀</strong><span>급여·비용 집계</span></span></a></li>
+        <li><a class="tool" href="#"><img src="images/fmt-ppt-35.svg" width="35" height="35" alt=""><span class="tool__txt"><strong>PPT</strong><span>보고·발표 자료</span></span></a></li>
+        <li><a class="tool" href="#"><span class="tool__ic"><img src="images/fmt-worktool-32.svg" width="32" height="32" alt=""></span><span class="tool__txt"><strong>워크툴</strong><span>지출·결재 관리</span></span></a></li>
+        <li><a class="tool" href="#"><img src="images/fmt-word-35.svg" width="35" height="35" alt=""><span class="tool__txt"><strong>계약서</strong><span>계약 유형별 작성</span></span></a></li>
+        <li><a class="tool" href="#"><span class="tool__sign"><img src="images/logo-yesformsign-61.png" width="33" height="33" alt=""></span><span class="tool__txt"><strong>예스폼싸인</strong><span>서명 요청·확인</span></span></a></li>
+      </ul>
+  </section>
+
+  <!-- 아래 — 맞춤 서식 추천 (관심 분야 | 업종 좌우 2단) -->
+  <section class="d3__sec" aria-labelledby="done-pick">
+    <div class="d3__head"><h3 class="d3__ttl" id="done-pick">내 업무에 맞는 도구 추천</h3>
+      <a class="txt-btn txt-btn--md" href="#">맞춤 추천 상세 설정<img src="images/ic-chevron-right-blue-20.svg" width="20" height="20" alt=""></a></div>
+    <p class="done__sec-desc">자주 하는 업무와 업종을 선택하면 필요한 엑셀 프로그램, 워크툴, PPT 템플릿, 계약서를 추천합니다.</p>
+    <div class="pick3">
+      <div class="pick3__cols">
+        <div class="pick3__col">
+          <p class="pick3__label">관심 분야<span>중복 선택 가능</span></p>
+          <div class="pick3__chips" data-chips="multi">
+      <button type="button" class="chip4" aria-pressed="false">HR 관리·채용</button>
+      <button type="button" class="chip4" aria-pressed="false">총무·경영·일반사무</button>
+      <button type="button" class="chip4" aria-pressed="false">회계·경리·재무 실무</button>
+      <button type="button" class="chip4" aria-pressed="false">AI·IT</button>
+      <button type="button" class="chip4" aria-pressed="false">현장·공사·부동산 관리</button>
+      <button type="button" class="chip4" aria-pressed="false">법무·계약·지식재산</button>
+      <button type="button" class="chip4" aria-pressed="false">영업·마케팅·사업기획</button>
+      <button type="button" class="chip4" aria-pressed="false">공공행정·생활·서비스</button>
+      <button type="button" class="chip4" aria-pressed="false">생산·구매·자재·SCM 관리</button>
+          </div>
+        </div>
+        <div class="pick3__col">
+          <p class="pick3__label">업종<span>1개 선택</span></p>
+          <div class="pick3__chips" data-chips="single">
+      <button type="button" class="chip4" aria-pressed="false">교육·학교·학원</button>
+      <button type="button" class="chip4" aria-pressed="false">건설·시공</button>
+      <button type="button" class="chip4" aria-pressed="false">부동산·중개·임대</button>
+      <button type="button" class="chip4" aria-pressed="false">금융·보험·증권</button>
+      <button type="button" class="chip4" aria-pressed="false">문화·예술·종교</button>
+      <button type="button" class="chip4" aria-pressed="false">광고·홍보·미디어</button>
+      <button type="button" class="chip4" aria-pressed="false">제조·화학·에너지</button>
+      <button type="button" class="chip4" aria-pressed="false">생활·여가</button>
+      <button type="button" class="chip4" aria-pressed="false">유통·무역·소매</button>
+      <button type="button" class="chip4" aria-pressed="false">의료·바이오·헬스케어</button>
+      <button type="button" class="chip4" aria-pressed="false">법률·회계·노무</button>
+      <button type="button" class="chip4" aria-pressed="false">공공·행정·비영리</button>
+      <button type="button" class="chip4" aria-pressed="false">IT·SW·정보통신</button>
+          </div>
+        </div>
+      </div>
+      <div class="pick3__foot">
+        <p class="pick3__note" data-note>관심 분야를 하나 이상, 업종을 하나 선택하면 저장할 수 있습니다.</p>
+        <button type="button" class="btn btn--primary btn--md" data-save disabled>저장하기</button>
+      </div>
+    </div>
+  </section>
+  <div class="done__sign"><b>대한민국 실무의 기준, 예스폼</b><span>매일 반복하는 정리부터 중요한 계약까지, 필요한 업무에 맞는 도구를 제공합니다.</span></div>
+</div>
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+/* 결제완료 — 시안03 · 시안01·02 와 다른 레이아웃 (12-07 요청 · Figma 에 없음) · 문구 · 버튼 · 색은 시안01 기준 */
+.pay{min-height:max(790px,calc(100vh - 110px));background:#F8F8F8}   /* 시안03: 회색 바탕 위 흰 카드 (12-07: #F8F8F8 로 통일) */
+.txt-btn{display:flex;align-items:center;font-size:15px;line-height:22px;font-weight:600;color:#7F7F7F}
+.txt-btn img{width:20px;height:20px}
+
+/* 버튼 (button · large 50 / medium 40 · 둥글기 5) — 부품 상태 hover: tertiary 바탕 #EAEAEA · primary #005CBF */
+.btn{display:flex;align-items:center;justify-content:center;height:50px;padding:0 20px;border:0;border-radius:5px;font:inherit;font-size:15px;line-height:22px;font-weight:600;white-space:nowrap;cursor:pointer}
+.btn--line{width:207px;padding:0 19px;background:#fff;border:1px solid #D9D9D9;color:#666}
+.btn--primary{background:#0472E3;color:#fff}
+.btn--md{height:40px}
+@media (hover:hover){
+  .btn--line:hover{background:#EAEAEA}
+  .btn--primary:hover{background:#005CBF}
+}
+
+.txt-btn--md{font-weight:500;color:#0472E3}        /* 관심사 추가 설정… 15 / 22 Medium #0472E3 + 파란 화살표 20 */
+
+/* ==========================================================================
+   시안03 레이아웃 — 안쪽 1080 · 위 40 / 아래 80
+   위: 결제 확인 카드 480 가운데 · 그 아래 도구 목록 1080 · 맨 아래 맞춤 서식 추천 1080 (관심 분야 | 업종 좌우 2단)
+   (12-07 요청: 도구 목록을 카드 아래로 내리고 결제 확인은 가운데 정렬)
+   ========================================================================== */
+.d3__inner{display:flex;flex-direction:column;gap:40px;width:1080px;margin:0 auto;padding:40px 0 80px}
+.d3__sec{flex:1 1 auto;display:flex;flex-direction:column;gap:12px;min-width:0}
+.d3__head{display:flex;align-items:center;justify-content:space-between;height:28px}
+.d3__ttl{margin:0;font-size:18px;line-height:28px;font-weight:600;color:#000}
+
+/* 위 — 결제 확인 카드 · 480 가운데 · 흰색 · 테두리 #EAEAEA · 둥글기 16 · 여백 40 / 32 · 체크 · 제목 가운데 */
+.rcpt{flex:none;align-self:center;display:flex;flex-direction:column;align-items:center;width:480px;padding:39px 31px 31px;background:#fff;border:1px solid #EAEAEA;border-radius:16px}
+.rcpt__ic{width:48px;height:48px}
+.rcpt__ttl{margin:16px 0 0;font-size:24px;line-height:34px;font-weight:600;color:#000;text-align:center}
+.rcpt__sum{align-self:stretch;margin:24px 0 0;border-top:1px solid #EAEAEA}
+.rcpt__sum > div{display:flex;align-items:center;justify-content:space-between;height:48px;border-bottom:1px solid #F1F2F4}
+.rcpt__sum dt,.rcpt__sum dd{margin:0;font-size:16px;line-height:26px;white-space:nowrap}
+.rcpt__sum dt{font-weight:500;color:#666}
+.rcpt__sum dd{font-weight:600;color:#000}
+.rcpt__btns{align-self:stretch;display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.rcpt__btns .btn{width:100%}
+
+/* 가운데 — 도구 목록 (한 장 카드 · 줄 72 · 줄 사이 선 #F1F2F4) */
+.tlist{margin:0;padding:0;list-style:none;background:#fff;border:1px solid #EAEAEA;border-radius:16px;overflow:hidden}
+.tlist li + li{border-top:1px solid #F1F2F4}
+.tlist a{display:flex;align-items:center;gap:12px;height:72px;padding:0 24px}
+/* 아이콘 칸 28 — 글자 16 의 1.5배(24)로 보이게 맞춤 (12-07 요청: 아이콘이 커 보여 줄임 · 35 → 24 정도)
+   · 엑셀 · PPT · 워드 26 (그림 안 여백 7%) · 워크툴 27 (여백 12%) · 예스폼싸인 26 */
+.tlist__ic{flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px}
+.tlist__ic img{width:26px;height:26px}
+.tlist__ic img[src*="worktool"]{width:27px;height:27px}
+.tlist__txt{flex:1 1 auto;display:flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap}
+.tlist__txt strong{font-size:16px;line-height:24px;font-weight:600;color:#000}
+.tlist__txt span{font-size:14px;line-height:20px;font-weight:500;color:#929292}
+.tlist__go{flex:none;width:20px;height:20px}
+
+/* 아래 — 맞춤 서식 추천 · 흰 카드 · 여백 28 / 32 · 두 칸 사이 세로 선 */
+.pick3{display:flex;flex-direction:column;background:#fff;border:1px solid #EAEAEA;border-radius:16px}
+.pick3__cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pick3__col{display:flex;flex-direction:column;gap:16px;padding:28px 32px}
+.pick3__col + .pick3__col{border-left:1px solid #F1F2F4}
+.pick3__label{display:flex;align-items:baseline;gap:8px;margin:0;font-size:15px;line-height:22px;font-weight:600;color:#000}
+.pick3__label span{font-size:13px;line-height:18px;font-weight:500;color:#929292}
+.pick3__chips{display:flex;flex-wrap:wrap;gap:8px}
+.pick3__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 32px;border-top:1px solid #F1F2F4}
+.pick3__note{font-size:14px;line-height:20px;font-weight:500;color:#7F7F7F}
+
+/* 칩 (네모 모양) — 36 · 둥글기 8 · 테두리 #E3E5E8 · 14 / 14 #383B3E
+   · 상태: hover 바탕 #F8F8F8 · pressed #F3F3F3 · 고른 것 테두리 #0472E3 · 바탕 #F2F8FE · 글자 #0472E3 */
+.chip4{height:36px;padding:0 13px;background:#fff;border:1px solid #E3E5E8;border-radius:8px;font:inherit;font-size:14px;line-height:14px;font-weight:500;color:#383B3E;white-space:nowrap;cursor:pointer}
+.chip4.is-on{background:#F2F8FE;border-color:#0472E3;color:#0472E3;font-weight:600}
+@media (hover:hover){
+  .chip4:hover{background:#F8F8F8}
+  .chip4.is-on:hover{background:#E6F1FC}
+}
+.chip4:active{background:#F3F3F3}
+
+/* 12-14 아래 영역 폭 1280 · 좌우 여백 10 (안쪽 1260) */
+.d3__inner{width:auto;max-width:1280px;padding-left:10px;padding-right:10px;box-sizing:border-box}
+.rcpt,.pick3{border-radius:10px}
+/* 12-14 업무 활용 섹션 교체에 맞춰 폭도 교체: 아래 영역 920 · 좌우 여백 10 (안쪽 900) */
+.d3__inner{max-width:920px}
+.d3__head .txt-btn--md{font-size:14px;line-height:20px}   /* 12-14 요청: 관심사 추가 설정… 14 */
+/* 12-14 결제 완료 체크 모션: 파란 원이 톡 커지고(0.35초) → 흰 체크가 그려짐(0.4초) */
+.done-ck{display:block;flex:none;overflow:visible}
+.done-ck__c{transform-origin:24px 24px;animation:doneCkPop .35s cubic-bezier(.34,1.56,.64,1) both}
+.done-ck__p{stroke-dasharray:36;stroke-dashoffset:36;animation:doneCkDraw .4s ease-out .3s forwards}
+@keyframes doneCkPop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes doneCkDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.done-ck__c,.done-ck__p{animation:none;stroke-dashoffset:0}}
+/* 12-14 저장 완료 표시 */
+.pick3 .btn--primary:disabled{background:#F1F2F4;color:#A0A6AC;cursor:default}
+.pick3__ok{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#0472E3}
+/* 12-14 아래 줄 여백: 버튼 오른쪽 · 아래 24 로 같게 (위도 24) · 안내 글은 위 칸 글자와 같은 32 에서 시작 */
+.pick3__foot{padding:24px 24px 24px 32px}
+.pick3__foot{padding:16px 16px 16px 32px}   /* 12-14 요청: 24 → 16 (버튼 위 · 아래 · 오른쪽 같게) */
+
+/* ==========================================================================
+   12-14 레이아웃 1안 "한 장 시트" — 회색 바탕 위 흰 시트 한 장 · 안쪽은 상자 없이 얇은 선으로만 나눔
+   · 시트 980 · 둥글기 16 · 위 32 / 아래 48 띄움
+   · 결제 확인: 위쪽 연파랑 번짐 (#F2F8FE → 흰색) · 요약 · 버튼 420 가운데 · 버튼 가로 [결제 내역] [메인으로 가기]
+   · 업무 활용: 상자 없는 아이콘 줄 (마우스 올리면 연회색 면 + 팝업 그대로)
+   · 맞춤 추천: 상자 · 칸 선 없이 두 칸
+   ========================================================================== */
+.d3__inner{width:980px;max-width:none;margin:32px auto 48px;padding:0;gap:0;background:#fff;border-radius:16px}
+.d3__sec{padding:28px 40px 32px;border-top:1px solid #F1F2F4;gap:14px}
+.rcpt{width:100%;align-self:stretch;padding:44px 0 36px;background:linear-gradient(180deg,#F2F8FE 0%,#fff 100%);border:0;border-radius:16px 16px 0 0}
+.rcpt__sum,.rcpt__btns{align-self:center;width:420px}
+.rcpt__btns{flex-direction:row-reverse}
+.rcpt__btns .btn{flex:1;width:auto}
+.rcpt__sum{border-top-color:#EEF1F5}
+/* 업무 활용 — 상자 없음 */
+.tool{border-color:transparent;background:transparent;border-radius:12px}
+@media (hover:hover){ .tools > li:hover .tool{border-color:transparent;background:#F6F7F8} }
+/* 맞춤 추천 — 상자 · 칸 선 없음 */
+.pick3{border:0;border-radius:0;background:transparent}
+.pick3__cols{gap:40px}
+.pick3__col{padding:4px 0 0}
+.pick3__col + .pick3__col{border-left:0}
+.pick3__foot{padding:20px 0 0;margin-top:20px;border-top:1px solid #F1F2F4}
+html,body{background:#F8F8F8}
+.pay.d3{background:#F8F8F8;padding:1px 0}
+/* 12-14 회색 바탕 없이 화면 꽉 차게(full): 시트 = 화면 폭 · 구역 선도 화면 끝까지 · 내용은 900 가운데 */
+html,body,.pay.d3{background:#fff}
+.d3__inner{width:100%;margin:0;border-radius:0}
+.rcpt{border-radius:0;padding:48px 0 40px}
+.d3__sec{--side:max(40px,calc((100% - 900px) / 2));padding:32px var(--side) 36px}
+.d3__sec:last-child{padding-bottom:64px}
+/* 12-14 구역 구분선: 화면 끝까지 → 안쪽 내용 폭(900)만 */
+.d3__sec{border-top:0;background:linear-gradient(#F1F2F4,#F1F2F4) no-repeat center top / min(900px, calc(100% - 80px)) 1px}
+
+/* ==========================================================================
+   12-16 카피 보강 (유영경) — 2027 슬로건 「대한민국 실무의 기준, 예스폼」 · AI 강조 · 「일하는 방식은 바뀌어도, 업무의 기준은 예스폼」
+   · 제목 둘째 줄 파랑 · 제목 아래 설명 1줄 · 섹션 설명 · 예스폼 AI 띠 · 맨 아래 슬로건 마무리
+   ========================================================================== */
+.done__msg{display:block;font-style:normal;color:#0472E3}
+.done__lead{margin:0;font-size:16px;line-height:24px;font-weight:500;color:#666;text-align:center;word-break:keep-all}
+.done__sec-desc{margin:-4px 0 4px;font-size:14px;line-height:20px;font-weight:500;color:#7F7F7F;word-break:keep-all}
+.aiband{display:flex;align-items:center;gap:20px;padding:18px 24px;border:1px solid #D6E7FB;border-radius:12px;background:linear-gradient(90deg,#F2F8FE 0%,#FFFFFF 100%);color:inherit;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+@media (hover:hover){ .aiband:hover{border-color:#9CC8FF;box-shadow:0 8px 20px rgba(4,114,227,.08)} }
+.aiband__badge{flex:none;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;background:#0472E3;color:#fff;font-size:13px;line-height:1;font-weight:700}
+.aiband__txt{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+.aiband__txt strong{font-size:16px;line-height:24px;font-weight:700;color:#000}
+.aiband__txt span{font-size:14px;line-height:20px;font-weight:500;color:#666;word-break:keep-all}
+.aiband__chips{flex:none;display:flex;gap:6px}
+.aiband__chips i{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;background:#fff;border:1px solid #DCEBFE;font-style:normal;font-size:12px;font-weight:600;color:#0472E3;white-space:nowrap}
+.aiband__go{flex:none;display:flex;align-items:center;font-size:14px;line-height:20px;font-weight:600;color:#0472E3;white-space:nowrap}
+.aiband__go img{width:20px;height:20px}
+.done__sign{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.done__sign b{font-size:18px;line-height:26px;font-weight:700;color:#000}
+.done__sign span{font-size:14px;line-height:20px;font-weight:500;color:#7F7F7F;word-break:keep-all}
+/* 시안02: 결제 확인 카드 안 설명 · 좁은 폭에서 AI 띠 줄바꿈 · 맨 아래 슬로건 자리 */
+.rcpt .done__lead{margin-top:8px}
+.d3 .aiband{flex-wrap:wrap;gap:12px 16px}
+.d3 .aiband__txt{flex-basis:calc(100% - 120px)}
+.d3 .aiband__chips{margin-left:96px}
+.d3 .aiband__go{margin-left:auto}
+.d3__inner > .done__sign{padding:32px 40px 64px;background:linear-gradient(#F1F2F4,#F1F2F4) no-repeat center top / min(900px, calc(100% - 80px)) 1px}
+.d3__inner > .d3__sec:nth-last-child(2){padding-bottom:36px}
