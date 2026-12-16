@@ -2,6 +2,111 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261215-095006-261215",
+      "title": "[예스폼] 이용요금 - 결제완료페이지",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.15",
+      "updated": "2026.12.16",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261215-095006-261215",
+          "label": "v1",
+          "title": "[예스폼] 이용요금 - 결제완료페이지",
+          "desc": "",
+          "created": "2026.12.15",
+          "folder": "archive/20261215-095006-261215",
+          "preview": "archive/20261215-095006-261215/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "sian01",
+              "href": "archive/20261215-095006-261215/sian01/index.html"
+            },
+            {
+              "label": "sian03",
+              "href": "archive/20261215-095006-261215/sian03/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261215-095342-261215",
+          "label": "v2",
+          "title": "[예스폼] 이용요금 - 결제완료페이지",
+          "desc": "",
+          "created": "2026.12.15",
+          "folder": "archive/20261215-095342-261215",
+          "preview": "archive/20261215-095342-261215/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261215-095342-261215/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261216-140817-pay-done-copy-v3",
+          "label": "v3",
+          "title": "[예스폼] 이용요금 - 결제완료페이지",
+          "desc": "카피 보강: 2027 슬로건·AI 강조, 해요체 정리 (유영경)",
+          "created": "2026.12.16",
+          "folder": "archive/20261216-140817-pay-done-copy-v3",
+          "preview": "archive/20261216-140817-pay-done-copy-v3/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261216-140817-pay-done-copy-v3/sian01/index.html"
+            },
+            {
+              "label": "시안 02",
+              "href": "archive/20261216-140817-pay-done-copy-v3/sian03/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261216-143932-pay-done-copy-v4",
+          "label": "v4",
+          "title": "[예스폼] 이용요금 - 결제완료페이지",
+          "desc": "카피 재작성: 결제 직후 이용 안내·업무별 도구·맞춤 추천 문구 정리 (유영경)",
+          "created": "2026.12.16",
+          "folder": "archive/20261216-143932-pay-done-copy-v4",
+          "preview": "archive/20261216-143932-pay-done-copy-v4/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261216-143932-pay-done-copy-v4/sian01/index.html"
+            },
+            {
+              "label": "시안 02",
+              "href": "archive/20261216-143932-pay-done-copy-v4/sian03/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261216-172201-01-261216-1",
+          "label": "v5",
+          "title": "[예스폼] 이용요금 - 결제완료페이지",
+          "desc": "",
+          "created": "2026.12.16",
+          "folder": "archive/20261216-172201-01-261216-1",
+          "preview": "archive/20261216-172201-01-261216-1/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261216-172201-01-261216-1/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261214-111150-261214",
       "title": "[예스폼] 마이페이지 - 해지모달 디자인",
       "team": "design",
@@ -243,95 +348,6 @@
             {
               "label": "v3·v4 카피 비교",
               "href": "archive/20261216-144331-premium-partner-copy-compare-v4/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261215-095006-261215",
-      "title": "[예스폼] 이용요금 - 결제완료페이지",
-      "team": "design",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.15",
-      "updated": "2026.12.16",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261215-095006-261215",
-          "label": "v1",
-          "title": "[예스폼] 이용요금 - 결제완료페이지",
-          "desc": "",
-          "created": "2026.12.15",
-          "folder": "archive/20261215-095006-261215",
-          "preview": "archive/20261215-095006-261215/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "sian01",
-              "href": "archive/20261215-095006-261215/sian01/index.html"
-            },
-            {
-              "label": "sian03",
-              "href": "archive/20261215-095006-261215/sian03/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261215-095342-261215",
-          "label": "v2",
-          "title": "[예스폼] 이용요금 - 결제완료페이지",
-          "desc": "",
-          "created": "2026.12.15",
-          "folder": "archive/20261215-095342-261215",
-          "preview": "archive/20261215-095342-261215/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261215-095342-261215/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261216-140817-pay-done-copy-v3",
-          "label": "v3",
-          "title": "[예스폼] 이용요금 - 결제완료페이지",
-          "desc": "카피 보강: 2027 슬로건·AI 강조, 해요체 정리 (유영경)",
-          "created": "2026.12.16",
-          "folder": "archive/20261216-140817-pay-done-copy-v3",
-          "preview": "archive/20261216-140817-pay-done-copy-v3/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261216-140817-pay-done-copy-v3/sian01/index.html"
-            },
-            {
-              "label": "시안 02",
-              "href": "archive/20261216-140817-pay-done-copy-v3/sian03/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261216-143932-pay-done-copy-v4",
-          "label": "v4",
-          "title": "[예스폼] 이용요금 - 결제완료페이지",
-          "desc": "카피 재작성: 결제 직후 이용 안내·업무별 도구·맞춤 추천 문구 정리 (유영경)",
-          "created": "2026.12.16",
-          "folder": "archive/20261216-143932-pay-done-copy-v4",
-          "preview": "archive/20261216-143932-pay-done-copy-v4/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261216-143932-pay-done-copy-v4/sian01/index.html"
-            },
-            {
-              "label": "시안 02",
-              "href": "archive/20261216-143932-pay-done-copy-v4/sian03/index.html"
             }
           ]
         }
