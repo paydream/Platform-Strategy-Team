@@ -107,6 +107,8 @@ module.exports = async (req, res) => {
   if (req.query && req.query.alert === 'clarity') return require('./_clarityalert')(req, res);
   // 예스폼싸인 월보고서 「월간 인사이트」·「액션 플랜」 직접 수정 저장 — api/_signnotes.js (2026-11-26)
   if (req.query && req.query.notes === 'sign') return require('./_signnotes')(req, res);
+  // B 스쿼드 1분기 지표 「개발·과제 KPI」 담당자 카드 세부 목표·메모 저장 — api/_kpinotes.js (2026-12-16)
+  if (req.query && req.query.notes === 'q1kpi') return require('./_kpinotes')(req, res);
   // 성과 측정 상세 「주간 인사이트」·「추천 액션플랜」 직접 수정 저장 — api/_perfnotes.js (2026-11-27)
   if (req.query && req.query.notes === 'perf') {
     if (!siteOk(req) || !perfOk(req)) return res.status(401).json({ error: '성과 측정 비밀번호가 필요합니다. 페이지를 새로고침해 주세요.' });
