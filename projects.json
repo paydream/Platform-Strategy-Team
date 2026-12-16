@@ -2,6 +2,35 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261216-102636-glosign-promotion",
+      "title": "[예스폼싸인] 글로싸인 프로모션 이력 (2025~2026)",
+      "team": "planning",
+      "category": "데이터",
+      "desc": "글로싸인 월별 할인율·행사가·최대 프로모션, 예스폼싸인 가격 비교, 2027 예상 일정 (2026.12.16 기준)",
+      "created": "2026.12.16",
+      "updated": "2026.12.16",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261216-102636-glosign-promotion",
+          "label": "v1",
+          "title": "[예스폼싸인] 글로싸인 프로모션 이력 (2025~2026)",
+          "desc": "글로싸인 2025~2026 프로모션 이력 정리 (작성: 유영경)",
+          "created": "2026.12.16",
+          "folder": "archive/20261216-102636-glosign-promotion",
+          "preview": "archive/20261216-102636-glosign-promotion/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "프로모션 이력",
+              "href": "archive/20261216-102636-glosign-promotion/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261215-170438-1215",
       "title": "예스폼 헤더변경",
       "team": "planning",
