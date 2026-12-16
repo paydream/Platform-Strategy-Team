@@ -10,6 +10,7 @@ body{margin:0;padding:0 0 40px;background:var(--bg);color:var(--text);font:15px/
 main{max-width:1160px;margin:auto;padding:22px clamp(12px,2.4vw,28px) 0}
 a{color:var(--c);text-underline-offset:3px}button{font:inherit;color:inherit;cursor:pointer}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.shbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:10px;background:#fff;border:1px solid #b9dcc6;color:#0b6b35;font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}.shbtn:hover{background:#eef8f1;border-color:#7fc39a}.shbtn:focus-visible{outline:2px solid var(--c);outline-offset:2px}.shbtn svg{width:15px;height:15px;flex:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .top h1{font-size:22px;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}.top h1 small{font-size:13px;color:var(--sub);font-weight:500}
 .back{font-size:13px;color:var(--sub);text-decoration:none}.back:hover{text-decoration:underline}
 .seg{display:inline-flex;gap:4px;background:#eceef1;border-radius:10px;padding:4px;max-width:100%;overflow-x:auto}
@@ -98,7 +99,7 @@ footer{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:12.5px;col
 
 <header class="gnb"><div class="wrap gnb-top"><a class="gnb-logo" href="./" title="메인 홈으로"><strong>플랫폼전략팀</strong></a><div class="gnb-util"></div></div><nav class="wrap gnb-nav" data-current="perf" aria-label="주요 메뉴"></nav><script src="gnb.js"></script></header>
 <main>
-<div class="top"><h1>🎯 B 스쿼드 1분기 지표 <small>예스폼싸인·에디터</small></h1></div>
+<div class="top"><h1>🎯 B 스쿼드 1분기 지표 <small>예스폼싸인·에디터</small></h1><a class="shbtn" href="https://docs.google.com/spreadsheets/d/1uTPTSZ4VwyP7iy3xHxtM6AHtPfnxN4qSZTYuqXZ4boI/edit?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="2.5" width="13" height="15" rx="2"/><path d="M3.5 7.5h13M3.5 12.5h13M8.5 7.5v10"/></svg>데이터 시트 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a></div>
 <div class="top"><div class="seg" id="seg"></div></div>
 <div class="meta" id="meta"></div>
 <div id="body"></div>
@@ -145,13 +146,14 @@ const KPI_PEOPLE = [
 ];
 const Q1 = ['2027-01', '2027-02', '2027-03'];
 const CH_OWNER = { '예스폼 사이트 지면': 'mkY', '씽크존': 'mkY', '외부 사이트': 'half', '네이버 카페': 'mkY', '메타 광고': 'mkY', '메일링': 'mkY',
-  '구글 검색광고': 'mkL', '네이버 검색광고·브랜드검색': 'mkL', '네이버 블로그 광고': 'mkL', '네이버 검색': 'mkL', '구글·빙·다음 검색': 'mkL', '네이버 블로그': 'mkL', '직접 유입': 'half', '소셜 로그인 경유': 'mkL', '기타': 'half' };
+  '구글 검색광고': 'mkL', '네이버 검색광고·브랜드검색': 'mkL', '네이버 블로그 광고': 'mkL', '네이버 검색': 'mkL', '구글·빙·다음 검색': 'mkL', '네이버 블로그': 'mkL', '직접 유입': 'half', '소셜 로그인 경유': 'mkL', '기타': 'half', '싸인 공식 블로그': 'hj' };
 const CH_BASE = { '예스폼 사이트 지면': 3726, '씽크존': 119, '외부 사이트': 530, '네이버 카페': 29, '메타 광고': 1, '메일링': 136,
   '구글 검색광고': 1965, '네이버 검색광고·브랜드검색': 219, '네이버 블로그 광고': 1021, '네이버 검색': 538, '구글·빙·다음 검색': 220, '네이버 블로그': 703, '직접 유입': 1248, '소셜 로그인 경유': 148, '기타': 88 };
 const chOwner = c => CH_OWNER[c] || 'half';
 const share = (c, k) => { const o = chOwner(c); return o === 'half' ? .5 : o === k ? 1 : 0; };
 const addTo = (o, c, v) => { o.mkY += v * share(c, 'mkY'); o.mkL += v * share(c, 'mkL'); };
 function payCh(l) { l = String(l || '');
+  if (/예스폼싸인-블로그|싸인 공식 블로그|nblog_sign/.test(l)) return '싸인 공식 블로그';
   if (/^예스폼|온라인도장/.test(l)) return '예스폼 사이트 지면';
   if (/씽크존|thinkzone/i.test(l)) return '씽크존';
   if (/메타|meta|facebook|instagram/i.test(l)) return '메타 광고';
@@ -191,16 +193,20 @@ function monthStat(m) {
   const mo = D.months.find(x => x.m === m); if (!mo) return null;
   const K = D.mkt.sign[m] || { ch: [], pay: [0, 0], place: [] }, S = mo.sign, ev = S.ev || {};
   const by = { mkY: 0, mkL: 0 }, ch = {}; for (const r of K.ch || []) { addTo(by, r[0], r[1]); ch[r[0]] = (ch[r[0]] || 0) + r[1]; }
+  /* 한지연 = 첫 유입이 싸인 공식 블로그 추적 링크(nblog_sign, 파워콘텐츠 ad_blog 제외)인 GA4 활성 사용자. 「네이버 블로그」(이관준)에서 빼서 겹치지 않게 (2026-12-16) */
+  const nbl = ch['네이버 블로그'] || 0, hj = Math.min(nbl, (K.nb || []).filter(r => r[0] !== 'ad_blog').reduce((a, r) => a + r[1], 0));
+  if (hj) { by.mkL -= hj; ch['네이버 블로그'] = nbl - hj; ch['싸인 공식 블로그'] = hj; }
   const payBy = { mkY: 0, mkL: 0 }, payCh_ = {}; for (const p of D.payments || []) if (String(p[0]).startsWith(m)) { const c = payCh(p[3]); addTo(payBy, c, 1); payCh_[c] = (payCh_[c] || 0) + 1; }
   const B = (D.viral || {}).blog || {}, vis = Object.entries(B.vis || {}).filter(([d]) => d >= mo.start && d <= mo.end);
   const visFrom = Object.keys(B.vis || {}).sort()[0] || null;
   const bp = (K.place || []).find(r => r[0] === '싸인 공식 블로그') || [0, 0, 0, 0];
   const posts = (B.posts || []).filter(p => p[0] >= mo.start && p[0] <= mo.end).length;
   const EA = ((D.trial || {}).ea || {}).d || null; let eaN = 0, eaY = 0; if (EA) for (const [d, v] of Object.entries(EA)) if (d >= mo.start && d <= mo.end) { eaN += v[0]; eaY += v[1]; }
+  const TD = (D.trial || {}).d || null; let trS = 0; if (TD) for (const [d, v] of Object.entries(TD)) if (d >= mo.start && d <= mo.end) trS += v[0];
   const signPay = (K.pay || [0])[0] || 0, cN = (S.contrib || [0, 0])[0] || 0;
   return { mo, active: S.active || 0, signPay, signAmt: (K.pay || [0, 0])[1] || 0, memN: cN, memRev: (S.contrib || [0, 0])[1] || 0,
     vp: (ev.view_pricing || [0, 0])[1], pu: (ev.purchase || [0, 0])[1], su: (ev.sign_up || [0, 0])[1], by, payBy, ch, payCh: payCh_,
-    payN: signPay + cN, ym: S.ysMove || null, ea: !!EA, eaN, eaY, dj: EA ? eaN : (ev.sign_up || [0, 0])[1], blogVis: vis.reduce((a, [, v]) => a + v, 0), blogDays: vis.length, visFrom, blogUsers: bp[1] || 0, blogPay: bp[2] || 0, posts };
+    payN: signPay + cN, hj, hjPay: payCh_['싸인 공식 블로그'] || 0, ym: S.ysMove || null, ea: !!EA, eaN, eaY, tr: !!TD, trS, dj: EA ? eaN : (ev.sign_up || [0, 0])[1], blogVis: vis.reduce((a, [, v]) => a + v, 0), blogDays: vis.length, visFrom, blogUsers: bp[1] || 0, blogPay: bp[2] || 0, posts };
 }
 function rateBlock(key, T, full) {
   const g = GOAL.rates[key], num = g.n(T), den = g.dn(T), v = den ? num / den : 0, span = g.goal - g.base, prog = span > 0 ? (v - g.base) / span : 0;
@@ -212,18 +218,20 @@ function rateBlock(key, T, full) {
     <div class="g">기준 ${pr(g.base, g.d)}${v < g.goal ? ` · 목표까지 <b class="${c}">+${((g.goal - v) * 100).toFixed(g.d)}%p</b>` : ''}</div>
     <div class="mh">${g.nl} ${fmt(num)} / ${g.dl} ${fmt(den)}${ref ? ' · ' + ref : ''}</div></div>`;
 }
-/* 이인국 · 이메일 미인증 비율 (낮을수록 좋음): 가입일 기준, 그달 싸인 직접 가입 중 지금까지 인증 안 한 비율 */
-const EA_G = { base: .243, goal: .20 };
+/* 이인국 · 싸인 가입자 대비 이메일 인증률 (stats.html 싸인 월간 「싸인 무료 체험 ÷ 신규 가입」과 같은 값)
+   분자: 그달 이메일 인증(무료체험 시작) 회원 D.trial.d[0] · 분모: 그달 가입출처 싸인 가입 D.trial.ea.d[0] (= stats 신규 가입)
+   기준 86.6% = 9~11월 인증 1,624 ÷ 가입 1,876. 목표 90.9% = 직무기술서 미인증 개선폭(24.3% → 20%, −4.3%p)을 인증률에 그대로 적용 (2026-12-16) */
+const EA_G = { base: .866, goal: .909 };
 function eaBlock(T, full) {
-  if (!T.ea) return `<div class="mt2"><div class="ml">이메일 미인증 비율<span class="st low">측정 준비</span></div><div class="mv"><span class="na">-</span><small>목표 20.0% 이하</small></div></div>`;
-  const un = T.eaN - T.eaY, v = T.eaN ? un / T.eaN : 0, prog = (EA_G.base - v) / (EA_G.base - EA_G.goal);
-  const c = v <= EA_G.goal ? 'ok' : v <= EA_G.goal * 1.1 ? 'low' : 'bad';
-  const ref = ['2026-09', '2026-10', '2026-11'].concat(Q1).filter(m => m < M).map(m => { const x = monthStat(m); return x && x.eaN ? `${MLBL(m)} ${pr((x.eaN - x.eaY) / x.eaN, 1)}` : ''; }).filter(Boolean).join(' · ');
-  return `<div class="mt2"><div class="ml">이메일 미인증 비율<span class="st ${c}">${ST[c]}</span></div>
-    <div class="mv">${pr(v, 1)}<small>목표 20.0% 이하</small></div>
-    ${bar(v ? EA_G.goal / v : 1, null, c)}
-    <div class="g">기준 24.3%${v > EA_G.goal ? ` · 목표까지 <b class="${c}">−${((v - EA_G.goal) * 100).toFixed(1)}%p</b>` : ''}</div>
-    <div class="mh">미인증 ${fmt(un)} / 직접 가입 ${fmt(T.eaN)}명${ref ? ' · ' + ref : ''}</div></div>`;
+  if (!T.ea || !T.tr) return `<div class="mt2"><div class="ml">싸인 가입자 대비 이메일 인증률<span class="st low">측정 준비</span></div><div class="mv"><span class="na">-</span><small>목표 ${pr(EA_G.goal, 1)}</small></div></div>`;
+  const v = T.eaN ? T.trS / T.eaN : 0;
+  const c = v >= EA_G.goal ? 'ok' : v >= EA_G.goal * .9 ? 'low' : 'bad';
+  const ref = ['2026-09', '2026-10', '2026-11'].concat(Q1).filter(m => m < M).map(m => { const x = monthStat(m); return x && x.eaN ? `${MLBL(m)} ${pr(x.trS / x.eaN, 1)}` : ''; }).filter(Boolean).join(' · ');
+  return `<div class="mt2"><div class="ml">싸인 가입자 대비 이메일 인증률<span class="st ${c}">${ST[c]}</span></div>
+    <div class="mv">${pr(v, 1)}<small>목표 ${pr(EA_G.goal, 1)}</small></div>
+    ${bar(v / EA_G.goal, null, c)}
+    <div class="g">기준 ${pr(EA_G.base, 1)}${v < EA_G.goal ? ` · 목표까지 <b class="${c}">+${((EA_G.goal - v) * 100).toFixed(1)}%p</b>` : ''}</div>
+    <div class="mh">이메일 인증 ${fmt(T.trS)} / 신규 가입 ${fmt(T.eaN)}명${ref ? ' · ' + ref : ''}</div></div>`;
 }
 function render() {
   document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === M));
@@ -263,15 +271,16 @@ function render() {
         <table class="ct"><thead><tr><th class="l">채널</th><th>이번 달</th><th>비중</th>${full ? '' : '<th>월말 예측</th>'}<th>결제</th></tr></thead><tbody>
         ${chs.map(row).join('')}
         <tr class="sum"><td>합계</td><td>${fmt(v)}</td><td>100%</td>${full ? '' : `<td>${fmt(pj)}</td>`}<td>${fmtN(pay)}건</td></tr></tbody></table></details></div>`; };
-  const bg = GOAL.blog, bFull = T.blogDays >= days, bAvg = T.blogDays ? T.blogVis / T.blogDays : 0, bPj = bFull ? T.blogVis : bAvg * days, bc = cls(bPj / bg.goal);
+  const bg = GOAL.blog, hv = T.hj, hPj = proj(hv), bc = cls(hPj / bg.goal);
   const blogCard = `<div class="pc"><div class="ph"><b>한지연</b><span>실행 · 20%</span></div>
-    <div class="mt2"><div class="ml">싸인 공식 블로그 유입<span class="st ${bc}">${ST[bc]}</span></div>
-      <div class="mv">${fmt(T.blogVis)}<small>/ ${fmt(bg.goal)}명</small></div>${bar(T.blogVis / bg.goal, full ? null : prog, bc)}
-      <div class="g">달성 <b class="${bc}">${pr(T.blogVis / bg.goal, 0)}</b>${bFull ? '' : ` · 월말 예측 <b class="${bc}">${fmt(bPj)}명</b> (${pr(bPj / bg.goal, 0)})`}</div>
-      ${mhd(`하루 평균 ${fmt(bAvg)}명`, T.visFrom && T.visFrom > mo.start ? `${+T.visFrom.slice(5, 7)}/${+T.visFrom.slice(8)}부터 집계` : '', qTxt(qSum(x => x.blogVis), bg.q, fmt))}</div>
+    <div class="mt2"><div class="ml">싸인 유입 (공식 블로그)<span class="st ${bc}">${ST[bc]}</span></div>
+      <div class="mv">${fmt(hv)}<small>/ ${fmt(bg.goal)}명</small></div>${bar(hv / bg.goal, full ? null : prog, bc)}
+      <div class="g">달성 <b class="${bc}">${pr(hv / bg.goal, 0)}</b>${full ? '' : ` · 월말 예측 <b class="${bc}">${fmt(hPj)}명</b> (${pr(hPj / bg.goal, 0)})`} · 싸인 결제 <b>${fmtN(T.hjPay)}건</b></div>
+      ${mhd(qTxt(qSum(x => x.hj), bg.q, fmt))}</div>
     <div class="mt2"><div class="ml">블로그 → 싸인 사이트</div>
-      <div class="g">유입 <b>${fmt(T.blogUsers)}명</b> · 결제 <b>${fmt(T.blogPay)}건</b> · 발행 <b>${fmt(T.posts)}건</b></div></div></div>`;
-  h += `<h2>유입 <small>분기 60,000명</small></h2><div class="people three">${GOAL.mk.map(mkCard).join('')}${blogCard}</div>`;
+      <div class="g">방문 <b>${fmt(T.blogUsers)}명</b> · 결제 <b>${fmt(T.blogPay)}건</b> · 발행 <b>${fmt(T.posts)}건</b></div>
+      ${mhd(T.blogDays ? `블로그 방문자 ${fmt(T.blogVis)}명` : '', ['2026-11'].concat(Q1).filter(m => m < M).map(m => { const x = monthStat(m); return x ? `${MLBL(m)} 방문 ${fmt(x.blogUsers)} · 결제 ${fmt(x.blogPay)}건` : ''; }).filter(Boolean).join(' · '), qs.length ? `1분기 누적 방문 ${fmt(qSum(x => x.blogUsers))} · 결제 ${fmt(qSum(x => x.blogPay))}건 · 발행 ${fmt(qSum(x => x.posts))}건` : '')}</div></div>`;
+  h += `<h2>유입 <small>GA4 활성 사용자 · 분기 60,000명</small></h2><div class="people three">${GOAL.mk.map(mkCard).join('')}${blogCard}</div>`;
   // ③ 전환 · 인증 (박채은 · 심현지 · 이인국)
   h += `<h2>전환 · 인증</h2><div class="people three">
     <div class="pc"><div class="ph"><b>박채은</b><span>주도 · 50%</span></div>${rateBlock('payRate', T, full)}${rateBlock('reach', T, full)}${rateBlock('join', T, full)}</div>
