@@ -2,6 +2,67 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261211-163016-design",
+      "title": "프리미엄 혜택 소개(제휴사)",
+      "team": "planning",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.11",
+      "updated": "2026.12.16",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261211-163016-design",
+          "label": "v1",
+          "title": "프리미엄 혜택 소개(제휴사)",
+          "desc": "",
+          "created": "2026.12.11",
+          "folder": "archive/20261211-163016-design",
+          "preview": "archive/20261211-163016-design/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261211-163016-design/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261214-162419-1214",
+          "label": "v2",
+          "title": "프리미엄 혜택 소개(제휴사)",
+          "desc": "",
+          "created": "2026.12.14",
+          "folder": "archive/20261214-162419-1214",
+          "preview": "archive/20261214-162419-1214/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261214-162419-1214/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261216-140630-premium-partner-copy-v3",
+          "label": "v3",
+          "title": "프리미엄 혜택 소개(제휴사)",
+          "desc": "AI 강조·2027 슬로건(대한민국 실무의 기준, 예스폼) 반영 전체 카피 수정, 합니다체 통일 (유영경)",
+          "created": "2026.12.16",
+          "folder": "archive/20261216-140630-premium-partner-copy-v3",
+          "preview": "archive/20261216-140630-premium-partner-copy-v3/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261216-140630-premium-partner-copy-v3/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261216-102636-glosign-promotion",
       "title": "[예스폼싸인] 경쟁사 프로모션 이력 (6개사)",
       "team": "planning",
@@ -289,51 +350,6 @@
             {
               "label": "시안 01",
               "href": "archive/20261215-095342-261215/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261211-163016-design",
-      "title": "프리미엄 혜택 소개(제휴사)",
-      "team": "planning",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.11",
-      "updated": "2026.12.14",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261211-163016-design",
-          "label": "v1",
-          "title": "프리미엄 혜택 소개(제휴사)",
-          "desc": "",
-          "created": "2026.12.11",
-          "folder": "archive/20261211-163016-design",
-          "preview": "archive/20261211-163016-design/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261211-163016-design/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261214-162419-1214",
-          "label": "v2",
-          "title": "프리미엄 혜택 소개(제휴사)",
-          "desc": "",
-          "created": "2026.12.14",
-          "folder": "archive/20261214-162419-1214",
-          "preview": "archive/20261214-162419-1214/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261214-162419-1214/index.html"
             }
           ]
         }
