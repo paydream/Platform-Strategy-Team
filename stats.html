@@ -743,7 +743,7 @@ function render() {
   drawChart();
   const edT = $('#edTrend'); if (edT) edT.ontoggle = () => { if (edT.open) drawChart(); }; // 에디터 일별 추이는 접은 상태 (2026-12-14), 펼칠 때 폭에 맞춰 다시 그림
   bindNotes();
-  if (ptab === 'sign' && !MKT) cpLoad(); // 경쟁사 가격 변동별 결제 비교: 8·9월 보관 결제를 한 번 받아 표를 다시 그림
+  if (ptab === 'sign' && !MKT && view !== 'month') cpLoad(); // 경쟁사 가격 변동별 결제 비교: 8·9월 보관 결제를 한 번 받아 표를 다시 그림 (월간·월보고서에서는 표 제외, 2026-12-17 사용자 요청)
   if (window.parent !== window) setTimeout(() => parent.postMessage({ type: 'auto-h', h: document.documentElement.scrollHeight }, '*'), 80);
 }
 const MKT_CONSOLES = [['메타', 'Meta Ads 광고 관리자', 'https://adsmanager.facebook.com/'], ['네이버', '파워링크 · 파워콘텐츠', 'https://ads.naver.com/manage/ad-accounts/1912105/sa/campaigns/cmp-a001-01-000000010598857'], ['구글', 'Google Ads · 예스폼싸인_SA', 'https://ads.google.com/aw/campaigns']];
@@ -941,7 +941,7 @@ function payDonut() {
 }
 // 결제 출처 짧은 이름: 캠페인 코드(' - ' 뒤)와 긴 꼬리를 뺀다
 const shortSrc = n => { let t = String(n).split(' - ')[0].trim(); if (/^네이버 공식 블로그 · 광고$/.test(t)) t = '네이버 블로그 광고'; return t.length > 18 ? t.slice(0, 17) + '…' : t; };
-/* ---------- 경쟁사 가격 변동별 결제 비교 (2026-12-17 사용자 요청, 예스폼싸인 탭 데일리·주간·월간 공통) ----------
+/* ---------- 경쟁사 가격 변동별 결제 비교 (2026-12-17 사용자 요청, 예스폼싸인 탭 데일리·주간만 — 월간·최근 3개월 월보고서에서는 제외) ----------
    결제 건수 = 싸인 관리자 결제통계 일간(daily signPay), 금액 = 결제 목록(payments) 날짜별 합. 2026-08-01~12-16 날짜별 건수·월 금액 일치 확인(2026-12-17)
    운영 범위 밖 달(8·9월)은 「지난 지표」 보관 파일(marketing-YYYY-MM)을 한 번 받아 날짜별 [건, 원]만 sessionStorage에 둔다
    경쟁사 행사 = 아카이브 「[예스폼싸인] 경쟁사 프로모션 이력 (6개사)」 v3 회사별 행사 상세(2026-12-16 기준). 행사가 바뀌면 CP_EV만 고친다 (그 페이지 대시보드 맨 아래 같은 표의 CP_EV도 함께)
@@ -1093,7 +1093,7 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
 
   ${paySection(pay, REP)}
 
-  ${competSection()}
+  ${REP ? '' : competSection()}
 
   ${srcSections({ m, pm, cd, pd, mk, pmk, label }, REP, REP ? mktResult({ pm, cd, pd, label }) : '')}
 
