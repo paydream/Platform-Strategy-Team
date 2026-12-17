@@ -1,0 +1,29 @@
+/* ==========================================================================
+   12-17 업무별 프리미엄 콘텐츠 배치 변경 (손 스케치 기준)
+   · 왼쪽: 예스폼 AI 큰 카드 (두 줄 높이) — 왼쪽 글 · 오른쪽 AI 메뉴 3개 세로
+   · 오른쪽 위: 워크툴 · 예스폼싸인 (2칸) / 오른쪽 아래: 엑셀 · PPT · 계약서 (3칸)
+   ========================================================================== */
+.tbento{display:grid;grid-template-columns:404px minmax(0,1fr);gap:16px}
+.tbento .tcard{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,270px);gap:16px}
+.tbento .tcard > li{grid-column:span 2}
+.tbento .tcard > li.is-wide{grid-column:span 3}
+.tbento .tcard__a{height:100%}
+
+/* 예스폼 AI 카드 */
+.aicard{position:relative;display:flex;align-items:center;gap:20px;height:100%;padding:32px 24px 32px 28px;overflow:hidden;border:1px solid #D6E7FB;border-radius:10px;
+  background:radial-gradient(90% 60% at 100% 100%,#DCEBFE 0%,transparent 65%),radial-gradient(80% 50% at 0% 0%,#EEF5FF 0%,transparent 70%),#fff}
+.aicard__txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.aicard__badge{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;background:#0472E3;color:#fff;font-size:13px;line-height:1;font-weight:700}
+.aicard__ttl{margin-top:16px;font-size:22px;line-height:32px;font-weight:700;color:#000;word-break:keep-all}
+.aicard__d{margin-top:10px;font-size:14px;line-height:21px;font-weight:500;color:#666;word-break:keep-all}
+.aicard__list{flex:none;display:flex;flex-direction:column;gap:12px;width:150px;margin:0;padding:0;list-style:none}
+.aicard__pill{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 14px 0 20px;border:1px solid #CFE3FA;border-radius:28px;background:#fff;box-shadow:0 4px 12px rgba(4,114,227,.06);
+  font-size:15px;line-height:20px;font-weight:700;color:#0472E3;text-decoration:none;white-space:nowrap;transition:border-color .2s,box-shadow .2s}
+.aicard__pill img{width:16px;height:16px}
+@media (hover:hover){ .aicard__pill:hover{border-color:#0472E3;box-shadow:0 8px 18px rgba(4,114,227,.12)} }
+.aicard__pill:focus-visible{outline:2px solid #0472E3;outline-offset:2px}
+/* 아래 3칸 카드: 바로가기와 그림 사이 여유 */
+.tbento .tcard{grid-template-rows:repeat(2,284px)}
+.aicard{gap:16px;padding:32px 24px}
+.aicard__ttl{font-size:21px;line-height:31px;white-space:nowrap}
+.aicard__list{width:140px}
