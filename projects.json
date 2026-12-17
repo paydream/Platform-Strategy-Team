@@ -135,6 +135,22 @@
               "href": "archive/20261217-103822-pay-done-bento-v7/index.html"
             }
           ]
+        },
+        {
+          "id": "20261217-105215-pay-done-compact-v8",
+          "label": "v8",
+          "title": "[예스폼] 이용요금 - 결제완료페이지",
+          "desc": "업무별 프리미엄 콘텐츠 높이 약 1/3 축소(584→392): 카드 그림 축소해 오른쪽 아래 배치, 예스폼 AI 글 위·메뉴 3개 아래 목록 (유영경)",
+          "created": "2026.12.17",
+          "folder": "archive/20261217-105215-pay-done-compact-v8",
+          "preview": "archive/20261217-105215-pay-done-compact-v8/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261217-105215-pay-done-compact-v8/index.html"
+            }
+          ]
         }
       ]
     },
