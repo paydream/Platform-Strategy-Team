@@ -1,0 +1,765 @@
+  :root { --accent: #1F5FD6; --text: #1A1F2B; --muted: #5B6474; --line: #E3E7ED; --soft: #F3F6FB; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Noto Sans KR', sans-serif; color: var(--text); background: #EEF1F5; }
+  button { font-family: inherit; cursor: pointer; }
+  textarea { font-family: inherit; }
+  a { color: var(--accent); }
+
+  /* 상단 조건 탭 */
+  .proto-bar { position: sticky; box-shadow: 0 1px 6px rgba(0,0,0,.06); top: 0; z-index: 30; background: #fff; border-bottom: 1px solid var(--line); padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .proto-bar h1 { margin: 0; font-size: 15px; font-weight: 700; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab { height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #C4CAD4; background: #fff; color: var(--text); font-size: 14px; font-weight: 500; }
+  .tab[aria-selected="true"] { background: var(--text); border-color: var(--text); color: #fff; }
+  .proto-desc { font-size: 13px; color: var(--muted); }
+  .proto-opts { margin-left: auto; display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--muted); }
+  .proto-opts label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+
+  /* 가상 마이페이지 */
+  .page { max-width: 960px; margin: 32px auto; padding: 0 20px; }
+  .card { background: #fff; border-radius: 16px; padding: 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .card h2 { margin: 0 0 4px; font-size: 20px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .btn-open { height: 44px; padding: 0 20px; border-radius: 10px; border: 1px solid #C4CAD4; background: #fff; font-size: 15px; }
+
+  /* 모달 */
+  .stage { min-height: calc(100vh - 61px); background: #59606E; display: flex; align-items: flex-start; justify-content: center; padding: 32px 16px 48px; }
+  .modal { background: #fff; border-radius: 16px; width: 560px; max-width: 100%; padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); margin: auto; }
+  .progress { display: flex; align-items: center; gap: 12px; }
+  .progress .info { display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }
+  .progress .label { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .bars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .bars div { height: 4px; border-radius: 2px; background: var(--line); }
+  .bars div.on { background: var(--accent); }
+  .close { width: 44px; height: 44px; border: none; background: transparent; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+  .close:hover { background: var(--soft); }
+  .stack { display: flex; flex-direction: column; gap: 18px; }
+  .head { display: flex; flex-direction: column; gap: 6px; }
+  .head h2 { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.35; }
+  .head p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.6; }
+  .head p strong { color: var(--text); }
+  .badge { align-self: flex-start; margin-top: 4px; font-size: 13px; font-weight: 700; color: #DA034A; background: #FFEEF3; border-radius: 6px; padding: 4px 10px; }   /* 12-11: 글자 #DA034A · 배경은 같은 빨강 계열 연한 색 #FFEEF3 (대비 약 4.6 : 1) · 모든 시안 공통 */
+  .stats { background: var(--soft); border-radius: 12px; padding: 16px 20px; display: grid; gap: 12px; }
+  .stat { display: flex; flex-direction: column; gap: 4px; }
+  .stat span:first-child { font-size: 13px; color: var(--muted); }
+  .stat span:last-child { font-size: 18px; font-weight: 700; }
+  .benefits { background: var(--soft); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .benefits > span { font-size: 14px; font-weight: 700; }
+  .chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .chip { display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font-size: 13px; font-weight: 500; }
+  .chip i { font-style: normal; width: 24px; height: 24px; border-radius: 6px; color: #fff; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .count { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+  .count .ico { width: 28px; height: 28px; border-radius: 8px; background: #EAF1FD; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .count .txt { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-grow: 1; }
+  .count .txt span:first-child { font-size: 13px; color: var(--muted); }
+  .count .txt span:last-child { font-size: 15px; font-weight: 700; }
+  .refill { margin: 0; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.5; }
+  .refill svg { flex-shrink: 0; }
+  .reco { display: flex; flex-direction: column; gap: 10px; }
+  .reco-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .reco-head span:first-child { font-size: 15px; font-weight: 700; }
+  .reco-head span:last-child { font-size: 13px; color: var(--muted); }
+  .reco-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .reco-card { text-decoration: none; color: var(--text); border: 1px solid #D5DAE2; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .reco-card:hover { border-color: var(--accent); }
+  .reco-card .thumb { height: 72px; border-radius: 8px; background: #EEF1F5; display: flex; align-items: center; justify-content: center; }
+  .reco-card b { font-size: 14px; font-weight: 500; line-height: 1.4; }
+  .reco-card small { font-size: 12px; color: var(--muted); }
+  .banner { text-decoration: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 12px; background: #F5F8FE; border: 1px solid #C9D8F5; padding: 14px 16px; color: var(--text); }
+  .banner b { display: block; font-size: 15px; }
+  .banner span span { font-size: 14px; color: var(--muted); }
+  .btns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 10px; width: 100%; }
+  .btn { height: 52px; border-radius: 10px; font-size: 16px; font-weight: 500; padding: 0 8px; }
+  .btn-sub { border: 1px solid #C4CAD4; background: #fff; color: var(--text); }
+  .btn-main { border: none; background: var(--accent); color: #fff; }
+  .btn-main:hover { background: #16479F; }
+  .reasons { margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 8px; }
+  .reasons legend { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+  .reason { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid #D5DAE2; background: #fff; font-size: 15px; cursor: pointer; }
+  .reason.sel { border-color: var(--accent); background: #F5F8FE; }
+  .reason input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+  .panel { border: 1px solid #F0CF8A; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; background: #FFF8EA; }
+  .panel b { display: flex; align-items: center; gap: 6px; font-size: 16px; line-height: 1.45; }
+  .panel b svg { flex-shrink: 0; }
+  .panel span { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .etc { display: flex; flex-direction: column; gap: 6px; }
+  .etc label { font-size: 14px; color: var(--muted); }
+  .etc textarea { border: 1px solid #C4CAD4; border-radius: 10px; padding: 12px; font-size: 15px; resize: none; }
+  .price-card { border: 2px solid #E12B5F; border-radius: 12px; padding: 16px 18px; background: #FFF5F7; display: flex; flex-direction: column; gap: 10px; }
+  .price-card > b { font-size: 15px; }
+  .price-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 26px; font-weight: 700; }
+  .price-card small { font-size: 13px; color: var(--muted); }
+  .table { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 24px minmax(0, 1fr); align-items: center; gap: 8px; padding: 11px 16px; border-top: 1px solid var(--line); font-size: 15px; }
+  .row.th { border-top: none; padding: 10px 16px; background: var(--soft); font-size: 13px; font-weight: 700; color: #333A47; }
+  .row span:first-child { color: var(--muted); }
+  .row.th span:first-child { color: #333A47; }
+  .row .arrow { color: #8A93A3; }
+  .note { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .done { display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center; padding-top: 12px; }
+  .done .check { width: 64px; height: 64px; border-radius: 32px; background: #EAF1FD; display: flex; align-items: center; justify-content: center; }
+  .done h2 { margin: 0 0 8px; font-size: 24px; }
+  .done p { margin: 0; font-size: 16px; color: #333A47; line-height: 1.6; }
+  .done ul { margin: 0; padding: 16px 20px 16px 36px; background: var(--soft); border-radius: 12px; text-align: left; font-size: 14px; line-height: 1.8; color: #333A47; width: 100%; }
+  .toast { position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 50; background: var(--text); color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+  .hidden { display: none !important; }
+
+  /* 다른 화면(정기결제 관리) 위에 모달로 띄울 때 (?embed&type=…): 상단 탭 숨기고 배경만 어둡게 */
+  body.embed { background: transparent; }
+  body.embed .proto-bar { display: none; }
+  body.embed .stage { min-height: 100vh; background: rgba(0,0,0,.5); align-items: center; }
+
+  @media (max-width: 560px) {
+    .modal { padding: 20px 18px 22px; }
+    .head h2 { font-size: 20px; }
+    .head p { white-space: normal !important; }
+    .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .reco-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .reco-grid a:nth-child(3) { display: none; }
+    .price-row { font-size: 21px; }
+    .proto-opts { margin-left: 0; }
+  }
+
+/* ───────── 시안02 — Figma 심현지 46:5533 (1단계 이용 안내) · 값은 _figma/figma-values.txt ─────────
+   html 의 data-sian="2" (js/sian.js 바) 일 때만 · 시안04 도 같은 모달 · 제목 · 버튼 값을 씀. 바가 없으면 시안01(원본) 만 보임 */
+html[data-sian="2"] .modal, html[data-sian="3"] .modal, html[data-sian="4"] .modal, html[data-sian="5"] .modal:where([data-sv="2"]), html[data-sian="5"] :where([data-sv="2"]) .modal, html[data-sian="5"] .modal:where([data-sv="3"]), html[data-sian="5"] :where([data-sv="3"]) .modal { width: 480px; padding: 50px 32px; gap: 24px; border-radius: 10px; box-shadow: none; font-family: 'Pretendard Variable', Pretendard, sans-serif; color: #000; }
+html[data-sian="2"] .modal, html[data-sian="5"] .modal:where([data-sv="2"]), html[data-sian="5"] :where([data-sv="2"]) .modal { padding-bottom: 32px; }   /* 12-10: 시안02 만 아래 여백 50 → 32 (시안03 · 04 는 그대로 · 휴대폰 폭은 아래 24 유지) */
+html[data-sian="2"] .progress, html[data-sian="4"] .progress, html[data-sian="5"] :where([data-sv="2"]) .progress { display: none; }   /* Figma 에 단계 표시 · 닫기(X) 없음 */
+html[data-sian="2"] .head h2, html[data-sian="3"] .head h2, html[data-sian="4"] .head h2, html[data-sian="5"] :where([data-sv="2"]) .head h2, html[data-sian="5"] :where([data-sv="3"]) .head h2 { font-size: 20px; line-height: 28px; font-weight: 600; color: #000; }   /* 2 · 3단계 · 완료도 같은 제목 */
+
+/* 제목 묶음 */
+.s2 { display: flex; flex-direction: column; gap: 24px; }
+.s2-head { display: flex; flex-direction: column; gap: 4px; }   /* 12-10: 제목 ↔ 설명 2 → 4 (시안02 · 03 · 04 공통) */
+.s2-head h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #000; }
+.s2-sub { margin: 0; display: flex; gap: 2px; font-size: 15px; line-height: 22px; font-weight: 500; color: #666; white-space: nowrap; }
+.s2-sub b { font-weight: 600; color: #000; }
+.s2-sub--text { display: block; }
+.s2-head .badge { margin-top: 6px; }
+
+/* 숫자 3개 + 말풍선 */
+.s2-stats__row { display: flex; align-items: flex-start; justify-content: space-between; }   /* 12-10: 위 맞춤 (아낀 금액 칸 아래 안내 줄이 붙어도 이름 · 숫자 줄 유지) */
+.s2-stat { display: flex; flex-direction: column; gap: 2px; }
+.s2-stat:nth-child(-n+2) { width: 80px; }
+.s2-stat span { font-size: 13px; line-height: 18px; font-weight: 500; color: #666; }
+.s2-stat b { font-size: 28px; line-height: 40px; font-weight: 600; color: #000; white-space: nowrap; }
+.s2-stat--save span, .s2-stat--save b { color: #0472E3; }
+.s2-stat__note { display: flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 13px; line-height: 18px; font-weight: 500; color: #929292; white-space: nowrap; }   /* 시안02 (12-10): 말풍선 삭제 → 아낀 금액 칸 안 회색 안내 · 정보 아이콘 14 · 아낀 금액과 같은 왼쪽 정렬 */
+.s2-stat__note svg { flex-shrink: 0; }
+/* 시안02 아낀 금액 묶음 (12-10 · A + C + D2) — 1단계 모달 위쪽 하늘색 그라데이션 #EAF3FF → 흰색 (300)
+   아낀 금액: 이름 13 Medium #0472E3 · 금액 36 / 48 Bold #0472E3 · 추정 안내 / 오른쪽 동전 그래픽 112 × 96 (글자 묶음과 세로 가운데)
+   이용 내역: 아래 16 · 흰 띠 높이 40 · 선 #DCE6F2 · 둥글기 8 · 안쪽 좌우 16 · 이름 14 #666 + 값 14 SemiBold #000 (사이 4) · 두 항목 사이 세로선 (좌우 16) */
+html[data-sian="2"] .modal:has(.s2), html[data-sian="5"] .modal:has(.s2):where([data-sv="2"]), html[data-sian="5"] :where([data-sv="2"]) .modal:has(.s2) { background: linear-gradient(180deg, #EAF3FF 0, #FFFFFF 300px); }
+.s2-save { display: flex; flex-direction: column; gap: 16px; }
+.s2-hero { display: grid; grid-template-columns: minmax(0, 1fr) 112px; align-items: center; column-gap: 16px; }
+.s2-hero__txt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.s2-hero__k { font-size: 13px; line-height: 18px; font-weight: 500; color: #0472E3; }
+.s2-hero__v { font-size: 36px; line-height: 48px; font-weight: 700; color: #0472E3; white-space: nowrap; }
+.s2-hero__art { display: block; width: 112px; height: 96px; }
+/* 12-15 시안04: 영수증 + 은색 동전 이미지 (420×414 → 화면 140 정도) — 위아래로 조금 넘쳐도 줄 높이는 그대로 */
+.s2-hero.s2-hero--receipt { grid-template-columns: minmax(0, 1fr) 100px; }   /* 12-15 크기 140 → 112 → 100 */
+.s2-hero.s2-hero--receipt .s2-hero__art { width: 100px; height: 99px; margin: -4px 0 -4px; object-fit: contain; transform: translateX(-30px); }   /* 왼쪽으로 30 이동 (20 + 10) */
+.s2-usage { display: flex; align-items: center; height: 40px; margin: 0; padding: 0 16px; border: 1px solid #EAEAEA; border-radius: 8px; background: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500; color: #666; }
+.s2-usage span { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+/* 12-11: 흰 띠 선 #DCE6F2 → #EAEAEA (아래 혜택 상자 선 · 칸 사이 선과 같게) */
+.s2-usage span + span { margin-left: 16px; padding-left: 16px; border-left: 1px solid #EAEAEA; }
+.s2-usage b { font-weight: 600; color: #000; }
+
+/* 아직 이용 가능한 멤버십 혜택 — Figma 엔 제목만 · 제목은 시안02 · 03 · 04 같이 씀 */
+.s2-ben { display: flex; flex-direction: column; gap: 12px; }
+.s2-ben__title { margin: 0; font-size: 15px; line-height: 24px; font-weight: 600; color: #000; }
+.s2-ben__refill { margin: 0; padding-top: 16px; border-top: 1px solid #EAEAEA; font-size: 13px; line-height: 20px; font-weight: 500; color: #666; }
+.s2-ben__refill b { font-weight: 600; color: #000; }
+
+/* 시안02 혜택 — 그래픽 3칸 (올리브영 혜택 카드 참고 · 12-10 요청 · 시안에 없어 새로 정함)
+   연파랑 면 #F2F7FE · 둥글기 10 · 위아래 20 · 칸 사이 세로선 #DCE6F2 · 값 16 SemiBold #000 · 이름 14 SemiBold #0472E3 · 흰 동그라미 88 안 그래픽 */
+.s2-ben__box--gfx { padding: 20px 0; border: 1px solid #EAEAEA; border-radius: 10px; background: #FFFFFF; }   /* 12-10: 연파랑 면 → 흰 바탕 + 선 */
+.s2-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.s2-col { display: flex; flex-direction: column; align-items: center; padding: 0 8px; text-align: center; }
+.s2-col + .s2-col { border-left: 1px solid #EAEAEA; }
+.s2-col__val { font-size: 16px; line-height: 24px; font-weight: 600; color: #000; white-space: nowrap; }
+.s2-col__name { font-size: 14px; line-height: 20px; font-weight: 600; color: #0472E3; white-space: nowrap; }
+.s2-col__art { display: flex; align-items: center; justify-content: center; width: 88px; height: 88px; margin-top: 12px; border-radius: 44px; background: #F2F7FE; }   /* 12-10: 동그라미만 연파랑 */
+.s2-art { position: relative; display: block; flex-shrink: 0; width: 64px; height: 64px; }
+.s2-art > img { position: absolute; display: block; }
+.s2-art--files { display: grid; grid-template-columns: repeat(2, 28px); gap: 4px; align-content: center; justify-content: center; }   /* 2 × 2 — 엑셀 PPT / 워드 워크툴 (12-10) */
+.s2-art--files img { position: static; width: 28px; height: 28px; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .14)); }
+.s2-art--esign > img:first-child, .s2-art--stamp > img:first-child { left: 0; top: 0; width: 64px; height: 64px; }
+.s2-art__badge { left: 40px; top: -2px; width: 18px; height: 18px; }                              /* 폼 로고 작게 (태블릿 오른쪽 위) */
+.s2-art__stamp { left: 24px; top: 27px; width: 19px; height: 19px; }                              /* 문서 위 도장 */
+.s2-art__pill { position: absolute; left: 14px; top: 45px; display: flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 9px; background: #0472E3; font-size: 9px; line-height: 1; font-weight: 600; color: #FFFFFF; white-space: nowrap; }
+.s2-art__cursor { left: 50px; top: 54px; width: 16px; height: 16px; }
+.s2-col.is-off .s2-col__val, .s2-col.is-off .s2-col__name { opacity: .4; }   /* 12-11: 다 쓴 칸은 글자(건수 · 이름)만 투명도 40% · 그래픽은 그대로 켜 둬 */
+.s2-ben__box--gfx .s2-ben__refill { margin: 16px 20px 0; text-align: center; word-break: keep-all; }
+
+/* 버튼 — Figma button (Size=large) · tertiary / primary · State 의 hover 만 옮김 · 글자 행간 100% */
+html[data-sian="2"] .btns, html[data-sian="4"] .btns, html[data-sian="5"] :where([data-sv="2"]) .btns { display: flex; gap: 10px; }
+html[data-sian="2"] .btn, html[data-sian="4"] .btn, html[data-sian="5"] :where([data-sv="2"]) .btn { display: flex; align-items: center; justify-content: center; height: 50px; min-width: 89px; padding: 0 20px; border-radius: 5px; font-size: 15px; line-height: 1; font-weight: 600; white-space: nowrap; }
+html[data-sian="2"] .btn-sub, html[data-sian="4"] .btn-sub, html[data-sian="5"] :where([data-sv="2"]) .btn-sub { flex: none; border: 1px solid #EAEAEA; background: #FFFFFF; color: #666; }
+html[data-sian="2"] .btn-sub:hover, html[data-sian="4"] .btn-sub:hover, html[data-sian="5"] :where([data-sv="2"]) .btn-sub:hover { border-color: #C2C2C2; background: #EAEAEA; }
+html[data-sian="2"] .btn-main, html[data-sian="4"] .btn-main, html[data-sian="5"] :where([data-sv="2"]) .btn-main { flex: 1 0 0; border: none; background: #0472E3; color: #FFFFFF; }
+html[data-sian="2"] .btn-main:hover, html[data-sian="4"] .btn-main:hover, html[data-sian="5"] :where([data-sv="2"]) .btn-main:hover { background: #005CBF; }
+
+/* 시안02 · 2단계 해지 사유 — Figma 심현지 48:5775 (12-10)
+   제목 두 줄 20 / 28 · 사이 24 · 사유 줄 높이 40 · 좌우 12 · 사이 8 · 둥글기 5 · 선 없음 · 글자 15 / 22 Medium #666
+   radio 컴포넌트: default 선 #BDBDBD / hover 선 #0472E3 (+ 줄 바탕 #F6F7F8) / selected 면 #0472E3 + 흰 점 8 · 원 20 (칸 24) */
+html[data-sian="2"] .stack--reason, html[data-sian="4"] .stack--reason, html[data-sian="5"] :where([data-sv="2"]) .stack--reason { gap: 24px; }
+html[data-sian="2"] .stack--reason .reasons, html[data-sian="4"] .stack--reason .reasons, html[data-sian="5"] :where([data-sv="2"]) .stack--reason .reasons { gap: 0; }
+html[data-sian="2"] .stack--reason .reason, html[data-sian="4"] .stack--reason .reason, html[data-sian="5"] :where([data-sv="2"]) .stack--reason .reason { gap: 8px; min-height: 0; height: 40px; padding: 0 12px; border: 0; border-radius: 5px; background: transparent; font-size: 15px; line-height: 22px; font-weight: 500; color: #666; }
+html[data-sian="2"] .stack--reason .reason:hover, html[data-sian="4"] .stack--reason .reason:hover, html[data-sian="5"] :where([data-sv="2"]) .stack--reason .reason:hover { background: #F6F7F8; }
+html[data-sian="2"] .stack--reason .reason input, html[data-sian="4"] .stack--reason .reason input, html[data-sian="5"] :where([data-sv="2"]) .stack--reason .reason input { -webkit-appearance: none; appearance: none; flex-shrink: 0; box-sizing: border-box; width: 20px; height: 20px; margin: 2px; border: 1px solid #BDBDBD; border-radius: 50%; background: #FFFFFF; cursor: pointer; }
+html[data-sian="2"] .stack--reason .reason:hover input, html[data-sian="4"] .stack--reason .reason:hover input, html[data-sian="5"] :where([data-sv="2"]) .stack--reason .reason:hover input { border-color: #0472E3; }
+html[data-sian="2"] .stack--reason .reason input:checked, html[data-sian="4"] .stack--reason .reason input:checked, html[data-sian="5"] :where([data-sv="2"]) .stack--reason .reason input:checked { border-color: #0472E3; background: radial-gradient(circle, #FFFFFF 0 4px, #0472E3 4.5px); }
+html[data-sian="2"] .stack--reason .reason input:focus-visible, html[data-sian="4"] .stack--reason .reason input:focus-visible, html[data-sian="5"] :where([data-sv="2"]) .stack--reason .reason input:focus-visible { outline: 2px solid #0472E3; outline-offset: 2px; }
+/* 사유 고른 뒤 (Figma 44:5421) — 고른 줄 글자 #0472E3 · 바로 아래 상자: 파랑 5% 면 · 파랑 8% 선 1 · 둥글기 5 · 안쪽 16 20 · 사이 12 · 상자 아래 8
+   제목 15 / 22 SemiBold #000 · 설명 14 / 20 Medium #666 (제목과 사이 4) · 글자 버튼 14 / 20 Medium #0472E3 + 꺽쇠 20 (Icon/thin/right) */
+html[data-sian="2"] .stack--reason .reason.sel, html[data-sian="4"] .stack--reason .reason.sel, html[data-sian="5"] :where([data-sv="2"]) .stack--reason .reason.sel { color: #0472E3; }
+.s2-pick { padding-bottom: 8px; }
+.s2-pick__box { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 20px; border: 1px solid rgba(4, 114, 227, .08); border-radius: 5px; background: rgba(4, 114, 227, .05); }
+.s2-pick__txt { display: flex; flex-direction: column; gap: 4px; }
+.s2-pick__txt b { font-size: 15px; line-height: 22px; font-weight: 600; color: #000; }
+.s2-pick__txt span { font-size: 14px; line-height: 20px; font-weight: 500; color: #666; }
+.s2-pick__go { display: flex; align-items: center; font-size: 14px; line-height: 20px; font-weight: 500; color: #0472E3; text-decoration: none; }
+.s2-pick__go img { display: block; width: 20px; height: 20px; }
+
+/* 휴대폰 폭 (Figma 에 없어 새로 정함) — 안쪽 24 · 숫자 22 · 말풍선 줄바꿈 */
+@media (max-width: 560px) {
+  html[data-sian="2"] .modal, html[data-sian="4"] .modal, html[data-sian="5"] .modal:where([data-sv="2"]), html[data-sian="5"] :where([data-sv="2"]) .modal { padding: 24px 20px; }
+  .s2-sub { flex-wrap: wrap; white-space: normal; }
+  .s2-stat:nth-child(-n+2) { width: auto; }
+  .s2-hero { grid-template-columns: minmax(0, 1fr) 84px; column-gap: 8px; }
+  .s2-hero__v { font-size: 32px; line-height: 44px; }
+  .s2-hero__art { width: 84px; height: 72px; }
+  .s2-stat b { font-size: 22px; line-height: 32px; }
+  .s2-col { padding: 0 4px; }
+  .s2-col__val { font-size: 15px; }
+  .s2-col__name { font-size: 13px; }
+  .s2-col__art { width: 72px; height: 72px; }
+  .s2-art { transform: scale(.8); }
+  html[data-sian="2"] .btn, html[data-sian="4"] .btn, html[data-sian="5"] :where([data-sv="2"]) .btn { min-width: 0; padding: 0 12px; font-size: 14px; }
+}
+
+/* ───────── 시안03 — Figma 심현지 51:5989 · 시안02 와 같은 제목 · 숫자 · 말풍선 (.s2-*) 에
+   안쪽 위아래 50 · 좌우 32 (본문 폭 416) · 아래에 꽉 찬 버튼 2개 (반반 · 높이 50 · 사이 없음) ───────── */
+html[data-sian="3"] .modal, html[data-sian="5"] .modal:where([data-sv="3"]), html[data-sian="5"] :where([data-sv="3"]) .modal { padding: 50px 32px 32px; gap: 0; overflow: hidden; }   /* 12-15: 버튼을 시안01 처럼 안쪽으로 → 아래 여백 32 (시안01 과 같음) */
+/* 시안03 단계 바 (12-10 요청) — 제목 위 · "1 / 3 · 이용 안내" 13 Medium #666 · 막대 3칸 높이 4 · 사이 6 · 지금까지 #0472E3 / 남은 칸 #EAEAEA · 아래 24 · 닫기(X) 는 계속 숨김 · 완료 화면엔 없음 */
+html[data-sian="3"] .progress, html[data-sian="5"] :where([data-sv="3"]) .progress { display: none; }   /* 12-11: 시안03 단계 표시(글자 + 막대 3칸) 삭제 · 아래 24 도 같이 빠져 제목이 위 여백 50 에 바로 붙음 */
+html[data-sian="3"] .progress .label, html[data-sian="5"] :where([data-sv="3"]) .progress .label { font-size: 13px; line-height: 18px; font-weight: 500; color: #666; }
+html[data-sian="3"] .progress .label__rest, html[data-sian="5"] :where([data-sv="3"]) .progress .label__rest { color: #BDBDBD; } /* 12-10: "/ 3 · 단계 이름"은 연한 회색 (#929292 → 더 흐리게 #BDBDBD) · 현재 단계 숫자만 #666 */
+html[data-sian="3"] .bars div, html[data-sian="5"] :where([data-sv="3"]) .bars div { background: #EAEAEA; }
+html[data-sian="3"] .bars div.on, html[data-sian="5"] :where([data-sv="3"]) .bars div.on { background: #0472E3; }
+html[data-sian="3"] .progress .close, html[data-sian="5"] :where([data-sv="3"]) .progress .close { display: none; }
+html[data-sian="3"] .banner, html[data-sian="3"] .panel, html[data-sian="3"] .table, html[data-sian="3"] .price-card, html[data-sian="3"] .done ul, html[data-sian="5"] :where([data-sv="3"]) .banner, html[data-sian="5"] :where([data-sv="3"]) .panel, html[data-sian="5"] :where([data-sv="3"]) .table, html[data-sian="5"] :where([data-sv="3"]) .price-card, html[data-sian="5"] :where([data-sv="3"]) .done ul { border-radius: 10px; }   /* 12-10: 시안03 둥글기 10 으로 통일 (원본 12) */
+html[data-sian="3"] .btns, html[data-sian="5"] :where([data-sv="3"]) .btns { display: flex; gap: 10px; margin: 6px 0 0; }   /* 12-15: 꽉 찬 버튼 → 시안01 버튼 (사이 10 · 안쪽 폭) · 단계 2 · 3 : 사이 18 + 6 = 24 (시안01 과 같음) */
+html[data-sian="3"] .s3 > .btns, html[data-sian="5"] :where([data-sv="3"]) .s3 > .btns { margin-top: 0; }                                                   /* 1단계 : 사이 24 */
+html[data-sian="3"] .done .btns, html[data-sian="5"] :where([data-sv="3"]) .done .btns { margin-top: 4px; }                                                 /* 완료 : 사이 20 + 4 = 24 */
+html[data-sian="3"] .btn, html[data-sian="5"] :where([data-sv="3"]) .btn { display: flex; align-items: center; justify-content: center; height: 50px; min-width: 89px; padding: 0 20px; border-radius: 5px; font-size: 15px; line-height: 1; font-weight: 600; white-space: nowrap; }
+html[data-sian="3"] .btn-sub, html[data-sian="5"] :where([data-sv="3"]) .btn-sub { flex: none; border: 1px solid #EAEAEA; background: #FFFFFF; color: #666; }
+html[data-sian="3"] .btn-sub:hover, html[data-sian="5"] :where([data-sv="3"]) .btn-sub:hover { border-color: #C2C2C2; background: #EAEAEA; }
+html[data-sian="3"] .btn-main, html[data-sian="5"] :where([data-sv="3"]) .btn-main { flex: 1 0 0; border: none; background: #0472E3; color: #FFFFFF; }
+html[data-sian="3"] .btn-main:hover, html[data-sian="5"] :where([data-sv="3"]) .btn-main:hover { background: #005CBF; }
+
+/* 혜택 — 새 디자인 제안 (Figma 엔 제목만): 선 상자 안 한 줄씩 · 아이콘 32 동그라미 · 이름 · 오른쪽 남은 양 (12-10) */
+/* 카드형 묶음 (12-10 요청 · 카드 혜택 묶음 참고) — 1px 차콜 선으로 감쌈 · 둥글기 10 · 위 제목 줄 44 차콜 #333536 면 + 흰 글자 · 아래 흰 목록 */
+.s3-card { overflow: hidden; border: 1px solid #EAEAEA; border-radius: 10px; background: #FFFFFF; }   /* 12-11: 바깥 선은 회색 #EAEAEA (제목 줄 면만 연파랑) */
+.s3-card > .s3-card__title { border-bottom: 1px solid #D6E6FB; }   /* 12-11: 연한 제목 줄과 흰 목록 사이 선 */   /* 12-10: 연파랑 → 검정 → 차콜 #333536 */
+.s3-card__title { display: flex; align-items: center; height: 44px; margin: 0; padding: 0 16px; background: #EAF3FF; font-size: 15px; line-height: 24px; font-weight: 600; color: #000; }   /* 12-11: 차콜 면 + 흰 글자 → 연파랑 면 #EAF3FF + 검정 글자 */
+.s3-card__point { font-style: normal; color: #005CBF; }   /* 12-11: 연파랑 바탕에서 읽히는 진한 파랑 (버튼 hover 색 · 대비 약 5.8 : 1) */
+.s3-card__title .s3-card__info { stroke: #929292; }   /* 12-11: 정보 아이콘도 연한 바탕에 맞춰 진하게 */   /* 12-10: 아낀 금액 · 차콜 바탕에서 읽히는 밝은 파랑 (대비 5.0 : 1) */
+.s3-card__info { flex-shrink: 0; margin-left: 4px; }   /* 12-10: 제목 뒤 정보 아이콘 (선 · 16 · #BDBDBD) */
+.s3-list { margin: 0; padding: 0; list-style: none; background: #FFFFFF; }
+/* 줄 틀 (12-10 · 카드 혜택 묶음 참고) — 세 줄 모두 같음: 왼쪽 156 [그림 칸 48 · 사이 12 · 이름 15 SemiBold / 보조 13 #929292 · 왼쪽 정렬]
+   | 세로선 #EAEAEA (위아래 4 띄움) | 오른쪽: 남은 양 왼쪽 · 꺽쇠 20 #929292 오른쪽 끝 · 안쪽 12 12 12 16 · 줄 사이 선 #EAEAEA */
+.s3-item { display: grid; grid-template-columns: 156px 1px minmax(0, 1fr); column-gap: 16px; padding: 12px 12px 12px 16px; color: inherit; text-decoration: none; }
+a.s3-item { cursor: pointer; }
+.s3-list > li + li > .s3-item { padding-top: 11px; border-top: 1px solid #EAEAEA; }   /* 선 1 포함 한 줄 72 */
+.s3-item__left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.s3-item--forms .s3-item__left { align-self: start; margin-top: 4px; }   /* 12-10: 위 정렬 + 4 내림 → "서식 다운로드" 글자 줄 = 오른쪽 "엑셀 콘텐츠" 글자 줄 */
+.s3-row__art { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 10px; background: #F6F6F6; }
+.s3-row__art img { display: block; width: 28px; height: 28px; object-fit: contain; }
+.s3-item__name { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 15px; line-height: 22px; font-weight: 600; color: #000; white-space: nowrap; }
+.s3-item__name small { font-size: 13px; line-height: 18px; font-weight: 500; color: #929292; }
+.s3-item__line { margin: 4px 0; background: #EAEAEA; }
+.s3-item__right { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.s3-item__right svg, .s3-link svg { flex-shrink: 0; width: 16px; height: 16px; stroke-width: 1.875; }   /* 12-10: 꺽쇠 칸 20 → 16 (그린 꺽쇠 5×10 → 4×8) · 선 굵기는 그대로 1.25px */
+.s3-row__val { font-size: 15px; line-height: 22px; font-weight: 500; color: #666; white-space: nowrap; }
+.s3-row__val b { font-weight: 600; color: #000; }
+.s3-row__refill { font-size: 13px; line-height: 18px; color: #929292; }
+/* 서식 다운로드 오른쪽 4줄 — 줄 36 · 15 Medium #000 · 꺽쇠 오른쪽 끝 */
+.s3-forms__links { margin: 0; padding: 0; list-style: none; }
+.s3-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 36px; color: inherit; text-decoration: none; cursor: pointer; }
+.s3-link span { font-size: 15px; line-height: 22px; font-weight: 500; color: #000; white-space: nowrap; }
+
+/* 12-11 시안03 미사용자 배너 — 리뷰 적립금 배너 참고 · 주황 → 파랑 (#0472E3 · #5AA9FF)
+   회색 바탕 #F5F7FA + 오른쪽 파란 빛번짐 · 둥글기 10 · 높이 116 · 왼쪽 제목 16 / 24 SemiBold 2줄 + 글자 링크 13 #444 · 오른쪽 기울인 티켓 · 문서 · 작은 세모 */
+.s3-bn { position: relative; display: flex; align-items: center; min-height: 144px; padding: 28px 172px 28px 28px; border-radius: 10px; overflow: hidden; color: #000; text-decoration: none; background: radial-gradient(circle at 80% 55%, rgba(4, 114, 227, .38) 0, rgba(90, 169, 255, .2) 30%, rgba(245, 247, 250, 0) 62%), #F5F7FA; }
+.s3-bn__txt { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; }   /* 12-11: 예시처럼 왼쪽 28 · 위아래 28 · 제목 ↔ 링크 14 · 오른쪽은 그래픽 자리 172 비움 */
+.s3-bn__txt b { font-size: 16px; line-height: 24px; font-weight: 600; color: #000; }
+.s3-bn__go { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; line-height: 18px; font-weight: 500; color: #444; white-space: nowrap; }
+.s3-bn__go svg { flex-shrink: 0; width: 16px; height: 16px; }
+.s3-bn__art { position: absolute; top: 50%; right: 16px; width: 150px; height: 120px; margin-top: -60px; pointer-events: none; }   /* 12-11: 그래픽 새로 (문서 2장 + 연필 + 반짝임) · 세로 가운데 */
+@media (max-width: 560px) {
+  .s3-bn { min-height: 128px; padding: 20px 118px 20px 20px; }
+  .s3-bn__txt { gap: 10px; }
+  .s3-bn__txt b { font-size: 15px; line-height: 22px; word-break: keep-all; }
+  .s3-bn__art { right: 4px; width: 112px; height: 90px; margin-top: -45px; }
+}
+
+/* 시안03 위 카드 — 아래 혜택 카드와 같은 검정 제목 줄 · 안에 숫자 2칸 (이름 13 #666 · 값 20 SemiBold · 칸 사이 선 · 안쪽 16) (12-10) */
+.s3-stats { display: grid; grid-template-columns: 156px minmax(0, 1fr); column-gap: 33px; padding: 16px 12px 16px 16px; }   /* 12-10: 아래 혜택 카드와 같은 칸 (왼쪽 16 + 156 · 사이 16 + 선 1 + 16) → 세로선 위치 같음 */
+.s3-stat { position: relative; display: flex; flex-direction: column; gap: 2px; }
+.s3-stat + .s3-stat::before { content: ''; position: absolute; left: -17px; top: 0; bottom: 0; width: 1px; background: #EAEAEA; }   /* 칸 사이 가운데 · 위아래는 글자 높이 (안쪽 16 띄움) */
+.s3-stat span { font-size: 13px; line-height: 18px; font-weight: 500; color: #666; }
+.s3-stat b { font-size: 20px; line-height: 28px; font-weight: 600; color: #000; }
+
+/* 휴대폰 폭 (Figma 에 없어 새로 정함) */
+@media (max-width: 560px) {
+  html[data-sian="3"] .modal, html[data-sian="5"] .modal:where([data-sv="3"]), html[data-sian="5"] :where([data-sv="3"]) .modal { padding: 24px 20px; }
+  html[data-sian="3"] .btn, html[data-sian="5"] :where([data-sv="3"]) .btn { min-width: 0; padding: 0 12px; font-size: 14px; }
+  .s3-item { grid-template-columns: 136px 1px minmax(0, 1fr); column-gap: 12px; padding-left: 12px; }
+  .s3-stats { grid-template-columns: 136px minmax(0, 1fr); column-gap: 25px; padding-left: 12px; }   /* 아래 줄과 같은 칸 (12 + 136 · 사이 12 + 1 + 12) */
+  .s3-stat + .s3-stat::before { left: -13px; }
+  .s3-item--forms .s3-item__left { margin-top: 7px; }   /* 휴대폰: 그림 칸 40 이라 7 내림 (글자 줄 맞춤) */
+  .s3-item__left { gap: 8px; }
+  .s3-row__art { width: 40px; height: 40px; }
+  .s3-row__art img { width: 24px; height: 24px; }
+  .s3-row__val { white-space: normal; word-break: keep-all; }
+}
+
+/* ───────── 시안04 — 시안02 · 03 과 같은 정보 · 여백 위아래 50 · 좌우 32 · 버튼은 시안02 (Figma button) ─────────
+   레이아웃만 바꿈: 선 · 말풍선 대신 회색 면 박스로 묶음 (12-10 요청 · 시안에 없어 새로 정함) */
+.s4-stats { display: flex; flex-direction: column; gap: 16px; padding: 20px 24px; border-radius: 10px; background: #F6F6F6; }
+.s4-note { display: flex; align-items: center; gap: 6px; margin: 0; padding-top: 16px; border-top: 1px solid #EAEAEA; font-size: 13px; line-height: 18px; font-weight: 500; color: #666; }
+.s4-note svg { flex-shrink: 0; }
+.s4-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.s4-tile { display: flex; flex-direction: column; align-items: flex-start; padding: 16px; border-radius: 10px; background: #F6F6F6; }
+.s4-tile__ico { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-bottom: 12px; border-radius: 18px; background: #FFFFFF; }
+.s4-tile__name { font-size: 13px; line-height: 18px; font-weight: 500; color: #666; white-space: nowrap; }
+.s4-tile__val { margin-top: 4px; font-size: 13px; line-height: 26px; font-weight: 500; color: #666; white-space: nowrap; }
+.s4-tile__val b { font-size: 18px; font-weight: 600; color: #000; }
+.s4-tile__val .s3-row__refill { display: block; font-size: 12px; line-height: 16px; white-space: normal; word-break: keep-all; }
+.s4-tile__sub { margin-top: 4px; font-size: 12px; line-height: 16px; font-weight: 500; color: #929292; word-break: keep-all; }
+
+@media (max-width: 560px) {
+  .s4-stats { padding: 16px; }
+  .s4-tiles { grid-template-columns: minmax(0, 1fr); }
+  .s4-tile { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; column-gap: 12px; align-items: center; padding: 12px 16px; }
+  .s4-tile__ico { grid-row: 1 / span 2; margin: 0; }
+  .s4-tile__name { grid-column: 2; grid-row: 1; }
+  .s4-tile__sub { grid-column: 2; grid-row: 2; margin-top: 0; }
+  .s4-tile__val { grid-column: 3; grid-row: 1 / span 2; margin: 0; text-align: right; }
+  .s4-tile--one .s4-tile__name { grid-row: 1 / span 2; }   /* 보조 줄 없는 카드는 이름을 가운데 */
+}
+
+/* 12-10 시안02 3/3 비교 — A안: 지금 / 해지 후 카드 2장 (둥글기 10) */
+.s2-cmp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.s2-cmp__card { display: flex; flex-direction: column; padding: 16px; border-radius: 10px; }
+.s2-cmp__card--now { background: #F2F7FE; border: 1px solid #D6E6FB; }
+.s2-cmp__card--after { background: #F6F6F6; border: 1px solid #F6F6F6; }
+.s2-cmp__k { margin: 0; font-size: 13px; line-height: 18px; font-weight: 500; color: #0472E3; }
+.s2-cmp__plan { margin: 2px 0 0; font-size: 20px; line-height: 28px; font-weight: 700; color: #000; }
+.s2-cmp__card ul { list-style: none; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid rgba(0, 0, 0, .06); display: flex; flex-direction: column; gap: 8px; }
+.s2-cmp__card li { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; line-height: 20px; }
+.s2-cmp__card li span { color: #666; word-break: keep-all; }
+.s2-cmp__card li b { font-weight: 600; color: #000; white-space: nowrap; }
+.s2-cmp__card--after .s2-cmp__k, .s2-cmp__card--after .s2-cmp__plan, .s2-cmp__card--after li span, .s2-cmp__card--after li b { color: #929292; }
+
+/* 12-10 시안03 3/3 비교 — B안: 잃는 것 목록 (해지 후 값 빨강 #E12B5F · 둥글기 10) */
+.s3-loss { border: 1px solid #EAEAEA; border-radius: 10px; overflow: hidden; }
+.s3-loss__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 16px; font-size: 14px; line-height: 20px; }
+.s3-loss__row + .s3-loss__row { border-top: 1px solid #EAEAEA; }
+.s3-loss__row > span:first-child { color: #666; }
+.s3-loss__row--head { background: #F6F6F6; font-size: 15px; line-height: 22px; font-weight: 600; }
+.s3-loss__row--head > span:first-child { color: #000; }
+.s3-loss__chg { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.s3-loss__chg em { font-style: normal; color: #929292; }
+.s3-loss__chg svg { flex-shrink: 0; color: #BDBDBD; }
+.s3-loss__chg b { font-size: 15px; font-weight: 600; color: #E12B5F; }
+@media (max-width: 560px) {
+  /* 휴대폰: 카드 폭이 좁아 한 줄에 이름 · 값이 안 들어감 → 이름 위 · 값 아래로 (두 카드 줄 높이가 같게) */
+  .s2-cmp__card { padding: 16px 12px; }
+  .s2-cmp__card ul { gap: 12px; }
+  .s2-cmp__card li { flex-direction: column; gap: 0; }
+  .s2-cmp__card li span { font-size: 12px; line-height: 16px; }
+  .s2-cmp__card li b { font-size: 14px; line-height: 20px; }
+}
+
+/* 12-11 시안02 미사용자 배너 "원하는 서식이 없으셨습니까?" — B 그래픽 카드형 확정 · 호버 없음 */
+/* B 그래픽 카드형: 혜택 상자와 같은 톤 — 흰 바탕 · 회색 선 #EAEAEA · 둥글기 10 · 왼쪽 연파랑 동그라미 48 안 문서 그래픽 · 오른쪽 회색 꺽쇠 */
+.s2-bn--b { display: flex; align-items: center; gap: 16px; padding: 16px 16px 16px 20px; border: 1px solid #EAEAEA; border-radius: 10px; background: #FFFFFF; color: inherit; text-decoration: none; }
+.s2-bn--b > svg { flex-shrink: 0; }
+.s2-bn__art { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 24px; background: #F2F7FE; }
+.s2-bn__art img { display: block; width: 28px; height: 28px; }
+.s2-bn__txt { display: flex; flex-direction: column; gap: 4px; flex-grow: 1; min-width: 0; }
+.s2-bn__txt b { font-size: 15px; line-height: 22px; font-weight: 600; color: #000; }
+.s2-bn__txt span { font-size: 14px; line-height: 20px; font-weight: 500; color: #666; word-break: keep-all; }
+
+/* 12-10 시안02 높이 고정 — 2 · 3단계는 1단계 높이(JS가 min-height로 넣음) · 내용은 위, 버튼은 맨 아래 */
+html[data-sian="2"] .modal > .stack, html[data-sian="4"] .modal > .stack, html[data-sian="5"] .modal:where([data-sv="2"]) > .stack, html[data-sian="5"] :where([data-sv="2"]) .modal > .stack { flex: 1 0 auto; }
+html[data-sian="2"] .modal > .stack > .btns, html[data-sian="4"] .modal > .stack > .btns, html[data-sian="5"] .modal:where([data-sv="2"]) > .stack > .btns, html[data-sian="5"] :where([data-sv="2"]) .modal > .stack > .btns { margin-top: auto; }
+html[data-sian="2"] .modal .head p, html[data-sian="4"] .modal .head p, html[data-sian="5"] .modal:where([data-sv="2"]) .head p, html[data-sian="5"] :where([data-sv="2"]) .modal .head p { word-break: keep-all; } /* 12-10: 설명 줄바꿈은 낱말 단위 */
+
+/* 12-10 시안04: 아낀 금액이 백만 원 단위(9,999,999원)까지 들어가게 숫자 3개 크기를 함께 줄임 — PC 28 → 24 · 휴대폰 22 → 20 */
+html[data-sian="4"] .s4-stats .s2-stat b { font-size: 24px; line-height: 32px; }
+@media (max-width: 560px) {
+  html[data-sian="4"] .s4-stats .s2-stat b { font-size: 20px; line-height: 28px; }
+}
+
+
+/* ───────── 12-11 시안04 새로 — 1단계 레이아웃만 바꿈 (크기 · 색은 시안02 에서 쓰던 값: 파랑 #0472E3 · 연파랑 #F2F7FE / #DCE6F2 · 회색 #EAEAEA / #F6F6F6 / #666 / #929292)
+   · 절약 금액 면: 연파랑 #F2F7FE · 둥글기 10 · 안쪽 20 24 · 이름 13 #666 + 정보 14 → 금액 28 / 40 SemiBold #0472E3 → 선 #DCE6F2 (위아래 16) → 이용 내역 2칸 (이름 13 #666 · 값 16 / 24 SemiBold · 칸 사이 선)
+   · 혜택: 흰 상자 선 #EAEAEA · 둥글기 10 · 줄 안쪽 16 · 줄 사이 선 #EAEAEA · 2 · 3단계는 시안02 와 같음 ───────── */
+.s4-save { display: flex; flex-direction: column; padding: 20px 24px; border-radius: 10px; background: #F2F7FE; }
+.s4-save__k { display: flex; align-items: center; gap: 4px; margin: 0; font-size: 13px; line-height: 18px; font-weight: 500; color: #666; }
+.s4-save__k svg { flex-shrink: 0; }
+.s4-save__v { margin-top: 2px; font-size: 28px; line-height: 40px; font-weight: 600; color: #0472E3; white-space: nowrap; }
+.s4-save__usage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; padding-top: 16px; border-top: 1px solid #DCE6F2; }
+.s4-save__usage > div { display: flex; flex-direction: column; gap: 2px; }
+.s4-save__usage > div + div { padding-left: 16px; border-left: 1px solid #DCE6F2; }
+.s4-save__usage span { font-size: 13px; line-height: 18px; font-weight: 500; color: #666; }
+.s4-save__usage b { font-size: 16px; line-height: 24px; font-weight: 600; color: #000; }
+.s4b { margin: 0; padding: 0; list-style: none; border: 1px solid #EAEAEA; border-radius: 10px; background: #FFFFFF; }
+.s4b > li + li { border-top: 1px solid #EAEAEA; }
+.s4b-forms { padding: 16px; }
+.s4b-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.s4b-ico { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: #F2F7FE; }
+.s4b-ico img { display: block; width: 20px; height: 20px; object-fit: contain; }
+.s4b-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 15px; line-height: 22px; font-weight: 600; color: #000; white-space: nowrap; }
+.s4b-name small { font-size: 13px; line-height: 18px; font-weight: 500; color: #929292; }
+.s4b-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.s4b-chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 40px; padding: 0 12px; border-radius: 8px; background: #F6F6F6; color: #000; text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; }
+.s4b-chip svg, .s4b-val svg { flex-shrink: 0; }
+.s4b-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; color: inherit; text-decoration: none; }
+.s4b-val { display: flex; align-items: center; gap: 4px; font-size: 15px; line-height: 22px; font-weight: 500; color: #0472E3; white-space: nowrap; }
+.s4b-val.is-off { font-size: 13px; line-height: 18px; color: #929292; }
+@media (max-width: 560px) {
+  .s4-save { padding: 16px; }
+  .s4-save__v { font-size: 24px; line-height: 32px; }
+  .s4b-chip { padding: 0 10px; font-size: 13px; }
+  .s4b-val.is-off { white-space: normal; text-align: right; }
+}
+
+/* 12-11 시안04 가운데 정렬 — 제목 · 설명 · 배지 · 파란 절약 금액 면(이름 · 금액 · 이용 내역 2칸)까지 · 혜택 상자 아래는 왼쪽 정렬 그대로 */
+html[data-sian="4"] .s2-head { align-items: center; text-align: center; }
+html[data-sian="4"] .s2-head .s2-sub { justify-content: center; }
+html[data-sian="4"] .s2-head .badge { align-self: center; }
+html[data-sian="4"] .s4-save { align-items: center; text-align: center; }
+html[data-sian="4"] .s4-save__k { justify-content: center; }
+html[data-sian="4"] .s4-save__usage { width: 100%; }
+html[data-sian="4"] .s4-save__usage > div { align-items: center; }
+html[data-sian="4"] .s4-save__usage > div + div { padding-left: 0; }
+
+/* 12-11 시안04 파란 면 위아래 맞춤 — 글자 실제 높이 기준으로 위 · 아래 여백을 22 로, 금액 ↔ 선 · 선 ↔ 이용 내역 간격을 18 로 같게
+   (금액 줄높이 40 → 36 · 선 위 16 → 14 · 아래 안쪽 20 → 18) */
+html[data-sian="4"] .s4-save { padding: 20px 24px 18px; }
+html[data-sian="4"] .s4-save__v { line-height: 36px; }
+html[data-sian="4"] .s4-save__usage { margin-top: 14px; }
+
+/* 12-11 시안04 혜택 제목을 흰 상자 안으로 — 첫 줄 안쪽 위 16 · 좌우 16 · 제목과 서식 다운로드 사이 12 · 그 사이에는 선 없음 */
+.s4b-title { padding: 16px 16px 0; }
+.s4b > .s4b-title + li { border-top: 0; padding-top: 12px; }
+
+/* 12-11 시안04 혜택 바깥 상자 삭제 — 제목은 상자 밖 위(제목 ↔ 서식 다운로드 12) · 줄 사이 선 #EAEAEA 만 남김 · 좌우 안쪽 없이 모달 본문 폭에 맞춤 */
+.s4b { border: 0; border-radius: 0; background: transparent; }
+.s4b-forms { padding: 0 0 16px; }
+.s4b-row { padding: 16px 0; }
+.s4b > li:last-child .s4b-row { padding-bottom: 0; }
+
+/* 12-11 시안04 — 혜택 줄 사이 선 더 연하게 (#EAEAEA → #F2F2F2) · 버튼 위 여백 24 → 32 · 모달 아래 안쪽 50 → 32 (좌우 32 와 같게) */
+html[data-sian="4"] .s4b > li + li { border-top-color: #F2F2F2; }
+html[data-sian="4"] .s2 > .btns { margin-top: 8px; }
+@media (min-width: 561px) { html[data-sian="4"] .modal { padding-bottom: 32px; } }
+
+/* 12-11 시안04 서식 다운로드 — 스케치 반영: 머리 줄은 다른 두 줄과 같은 모양(오른쪽 '100만 건 ›') · 아래 4칸 한 줄 세로 카드
+   · 카드 #F6F6F6 · 둥글기 8 · 사이 8 · 안쪽 위아래 12 · 아이콘 28 → 사이 6 → 이름 13 / 18 Medium · 가운데 정렬 */
+.s4b-row--forms { padding: 0; }
+.s4b-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.s4b-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border-radius: 8px; background: #F6F6F6; color: #000; text-decoration: none; font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; }
+.s4b-tile img { display: block; width: 28px; height: 28px; }
+@media (max-width: 560px) { .s4b-tile { font-size: 12px; padding: 10px 2px; } .s4b-tile img { width: 24px; height: 24px; } }
+
+/* ───────── 12-11 시안04 — Figma 심현지 65:3057 로 다시 맞춤 ─────────
+   · 제목만 (설명 줄 없음) · 흰 상자 2개를 12 간격 묶음 · 상자 선 #F3F3F3 · 둥글기 10 · 버튼 위 간격 24 (모달 사이 24 그대로) */
+html[data-sian="4"] .s2 > .btns { margin-top: 0; }
+.s4-group { display: flex; flex-direction: column; gap: 12px; }
+.s4n-save { display: flex; flex-direction: column; align-items: center; padding: 16px 36px; border: 1px solid #F3F3F3; border-radius: 10px; background: #FFFFFF; text-align: center; }
+.s4n-save__k { margin: 0; font-size: 13px; line-height: 18px; font-weight: 500; color: #666; }
+.s4n-save__v { margin-top: 2px; font-size: 28px; line-height: 40px; font-weight: 600; color: #0472E3; white-space: nowrap; }
+.s4n-save__line { display: block; align-self: stretch; height: 1px; margin-top: 14px; background: #F3F3F3; }
+.s4n-save__usage { display: flex; align-items: center; justify-content: center; gap: 10px; align-self: stretch; margin-top: 14px; padding-top: 4px; }
+.s4n-save__usage > div { flex: 1 0 0; display: flex; flex-direction: column; align-items: center; gap: 2px; white-space: nowrap; }
+.s4n-save__usage span { font-size: 13px; line-height: 18px; font-weight: 500; color: #666; }
+.s4n-save__usage b { font-size: 18px; line-height: 28px; font-weight: 600; color: #000; }
+.s4n-save__vline { flex: none; width: 1px; height: 28px; background: #F3F3F3; }
+.s4n-ben { display: flex; flex-direction: column; padding: 20px; border: 1px solid #F3F3F3; border-radius: 10px; background: #FFFFFF; }
+.s4n-ben__title { display: flex; height: 32px; margin: 0; font-size: 15px; line-height: 24px; font-weight: 600; color: #000; }
+.s4n-list { margin: 0; padding: 0; list-style: none; }
+.s4n-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; }
+.s4n-row__l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.s4n-logo { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 24px; height: 24px; border-radius: 5px; background: #F6F6F6; }
+.s4n-logo img { display: block; width: 18px; height: 18px; object-fit: contain; }
+.s4n-logo img.is-stamp { width: 15px; height: 15px; }
+.s4n-txt { display: flex; flex-direction: column; min-width: 0; font-weight: 500; }
+.s4n-txt small { font-size: 11px; line-height: 16px; color: #929292; }
+.s4n-txt > span { font-size: 13px; line-height: 18px; color: #000; white-space: nowrap; }
+.s4n-txt b { font-weight: 500; color: #0472E3; }
+.s4n-txt em { font-style: normal; color: #929292; }
+.s4n-go { display: flex; align-items: center; justify-content: center; flex-shrink: 0; height: 30px; padding: 0 10px; border-radius: 8px; background: #F3F3F3; font-size: 13px; line-height: 13px; font-weight: 500; color: #444; text-decoration: none; white-space: nowrap; }
+.s4n-go.is-primary { background: #0472E3; color: #FFFFFF; }
+@media (max-width: 560px) {
+  .s4n-save { padding: 16px 20px; }
+  .s4n-ben { padding: 16px; }
+  .s4n-txt > span { white-space: normal; word-break: keep-all; }
+}
+
+/* 12-11 시안04 모달 가로 480 → 380 (Figma 65:3057 폭) · 좌우 안쪽 32 그대로 → 본문 316 */
+html[data-sian="4"] .modal { width: 380px; }
+
+/* 12-11 시안04 모달 위 안쪽 50 → 40 (휴대폰 폭은 기존 24) */
+@media (min-width: 561px) { html[data-sian="4"] .modal { padding-top: 40px; } }
+/* 12-11 시안04 (폭 380) 미사용자 배너 — 제목이 글자 중간에서 끊기지 않게 낱말 단위 줄바꿈 */
+html[data-sian="4"] .s2-bn__txt b { word-break: keep-all; }
+
+/* 12-11 시안04 위 카드 위아래 맞춤 — 글자 실제 높이 기준 위 19 · 아래 23 이던 것을 21 로 같게 (안쪽 위 16 → 18 · 아래 16 → 14) */
+.s4n-save { padding-top: 18px; padding-bottom: 14px; }
+
+/* 12-11 시안04 미사용자 배너 — 앱 광고 배너 모양 · 위 혜택 상자와 사이 12 (같은 묶음처럼) · 선 #F3F3F3 (위 상자들과 같은 연한 선)
+   · 안쪽 14 16 14 20 · 왼쪽 회색 13 / 18 #929292 → 굵은 15 / 22 SemiBold · 오른쪽 아이콘 칸 44 (연파랑 #F2F7FE · 둥글기 10 · 문서 26) · 꺽쇠 없음 */
+html[data-sian="4"] .s4-group + .s4-bn { margin-top: -12px; }
+.s4-bn { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 14px 20px; border: 1px solid #F3F3F3; border-radius: 10px; background: #FFFFFF; color: inherit; text-decoration: none; }
+.s4-bn__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.s4-bn__txt small { font-size: 13px; line-height: 18px; font-weight: 500; color: #929292; }
+.s4-bn__txt b { font-size: 15px; line-height: 22px; font-weight: 600; color: #000; word-break: keep-all; }
+.s4-bn__ico { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px; background: #F2F7FE; }
+.s4-bn__ico img { display: block; width: 26px; height: 26px; }
+
+/* 12-11 시안03 배너 그림 — Figma 66:3368 3D 이미지 합성 (클립보드 가운데 · 왼쪽 뒤 표 카드 · 오른쪽 위 막대)
+   · 자리 180 × 144 · 그림마다 파란 그림자 · 클립보드 아래 바닥 그림자(파란 타원 흐림) */
+.s3-bn__art3d { position: absolute; top: 0; right: 6px; width: 180px; height: 100%; pointer-events: none; }
+.s3-bn__art3d img { position: absolute; display: block; }
+.s3-bn__floor { position: absolute; left: 38px; bottom: 10px; width: 120px; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(3, 60, 150, .28), rgba(3, 60, 150, 0)); }
+.s3-bn__sheet { left: 6px; top: 62px; width: 68px; height: auto; transform: rotate(-4deg); filter: drop-shadow(0 6px 8px rgba(4, 72, 170, .22)); }
+.s3-bn__bars { right: 0; top: 24px; width: 54px; height: auto; filter: drop-shadow(0 5px 6px rgba(20, 90, 20, .2)); }
+.s3-bn__clip { left: 52px; top: 12px; width: 98px; height: auto; filter: drop-shadow(0 10px 14px rgba(4, 72, 170, .28)); }
+@media (max-width: 560px) { .s3-bn__art3d { right: -14px; transform: scale(.72); transform-origin: right center; } }
+/* 12-11 합성 위치 다듬기 — 막대가 잘리지 않게 작게 · 바닥 그림자 조금 더 진하게 */
+.s3-bn__bars { right: 2px; top: 30px; width: 46px; }
+.s3-bn__clip { left: 50px; top: 14px; width: 94px; }
+.s3-bn__floor { left: 34px; bottom: 6px; width: 128px; height: 20px; background: radial-gradient(closest-side, rgba(3, 60, 150, .34), rgba(3, 60, 150, 0)); }
+/* 12-11 보정 — 그림을 3배 해상도로 다시 가져와 줄여 씀(픽셀 깨짐 해결) · 막대는 초록 → 파랑 톤으로 바꿔 색감 통일 · 막대 위치 내림 */
+.s3-bn__bars { top: 52px; right: 4px; width: 46px; filter: drop-shadow(0 5px 7px rgba(4, 72, 170, .22)); }
+
+/* 12-11 시안03 배너 그림 — B 서식 조립 3D 이미지(Figma AI 생성 67:2843) · 높이 144 · 가장자리를 둥글게 흐려 배너 파란 빛 바탕에 섞음 */
+.s3-bn__photo { position: absolute; top: 0; right: -6px; width: 216px; height: 144px; object-fit: cover; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 60%, transparent 100%); }
+@media (max-width: 560px) { .s3-bn__photo { right: -30px; width: 170px; height: 113px; top: 50%; margin-top: -56px; } }
+
+/* 12-11 시안03 미사용자 배너 — 받은 완성 이미지(파란 바탕 + 클립보드 · 표 · 막대 3D)를 배너 바탕으로 · 오른쪽 기준으로 채움 · 글자는 그대로 위에 */
+.s3-bn { background: url("../images/s3-banner-bg.jpg") right center / cover no-repeat, #E6EEFB; }
+
+/* 12-11 시안03 · 04 최종 확인 표 — 해지 후 값 빨강 #E12B5F → 검정 #000 · 굵기 600 (SemiBold) 확인 */
+.s3-loss__chg b { font-weight: 600; color: #000; }
+
+/* 12-11 이전 요금 사용자 · 최종 확인 가격 상자 — 파란 면 #0472E3 · 선 없음 · 글자 흰색 (보조 글 흰 80%) · 화살표 흰 70% */
+.price-card { border: 0; background: #0472E3; color: #FFFFFF; }
+.price-card > b, .price-row, .price-row .price-new { color: #FFFFFF; }
+.price-card small { color: rgba(255, 255, 255, .8); }
+.price-row svg { stroke: rgba(255, 255, 255, .7); }
+.price-card > b { word-break: keep-all; }
+/* 시안03(폭 380) 은 가격 두 개가 한 줄에 들어가게 26 → 22 · 사이 10 */
+html[data-sian="4"] .price-row { font-size: 22px; gap: 10px; }
+
+/* 12-11 시안02(data-sian 3) 가격 안내 — 상자 없이 흰 바탕에 바로 · 제목 · 가격 검정 · 월 13,200원 빨강 #DA034A(이전 요금 배지와 같은 빨강) · 보조 #666 · 화살표 #929292 */
+html[data-sian="3"] .price-card, html[data-sian="5"] :where([data-sv="3"]) .price-card { padding: 0; border: 0; border-radius: 0; background: transparent; color: #000; }
+html[data-sian="3"] .price-card > b, html[data-sian="3"] .price-row, html[data-sian="5"] :where([data-sv="3"]) .price-card > b, html[data-sian="5"] :where([data-sv="3"]) .price-row { color: #000; }
+html[data-sian="3"] .price-row .price-new, html[data-sian="5"] :where([data-sv="3"]) .price-row .price-new { color: #DA034A; }
+html[data-sian="3"] .price-card small, html[data-sian="5"] :where([data-sv="3"]) .price-card small { color: #666; }
+html[data-sian="3"] .price-row svg, html[data-sian="5"] :where([data-sv="3"]) .price-row svg { stroke: #929292; }
+
+/* 12-14 진한 파랑을 버튼 색 #0472E3 로 통일 — 시안02 절약 금액(#005CBF) · 2단계 고른 사유 줄 선(#1F5FD6) · 숨은 단계 막대(#1F5FD6) */
+.s3-card__point { color: #0472E3; }
+html[data-sian="3"] .reason.sel, html[data-sian="5"] :where([data-sv="3"]) .reason.sel { border-color: #0472E3; }
+html[data-sian="2"] .bars div.on, html[data-sian="4"] .bars div.on, html[data-sian="5"] :where([data-sv="2"]) .bars div.on { background: #0472E3; }
+/* 12-14 라디오도 통일 — 시안02(data-sian 3) 기본 라디오의 강조색 #1F5FD6 → #0472E3 (시안01 · 03 은 직접 그린 라디오라 이미 #0472E3) */
+.reason input { accent-color: #0472E3; }
+
+/* 12-14 시안02 · 이전 요금 사용자 3단계 — A안(레퍼런스형)
+   · 요금 박스: 연파랑 #F2F7FE · 둥글기 10 · 안쪽 18 20 · 안내 14 SemiBold #0472E3 → 현재 요금 22 Bold #0472E3 → 재가입 시 18 Bold #000 · 보조 12 #666
+   · 카드 2장 (사이 8 · 둥글기 10): 현재 이용 중 = 흰 바탕 + 선 #9CC8FF / 해지 후 = #F6F6F6 회색 글자 · 줄 13 / 18 */
+.s2a-price { padding: 18px 20px; border-radius: 10px; background: #F2F7FE; }
+.s2a-price__t { margin: 0 0 12px; font-size: 14px; line-height: 20px; font-weight: 600; color: #0472E3; }
+.s2a-price__row { display: grid; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); align-items: end; }
+.s2a-price__row small { display: block; margin-bottom: 2px; font-size: 12px; line-height: 16px; font-weight: 500; color: #666; }
+.s2a-price__row b { display: block; font-size: 22px; line-height: 30px; font-weight: 700; color: #0472E3; white-space: nowrap; }
+.s2a-price__af b { font-size: 18px; color: #000; }
+.s2a-price__row i { padding-bottom: 6px; font-style: normal; color: #929292; }
+.s2a-price__n { margin: 12px 0 0; font-size: 12px; line-height: 16px; color: #666; }
+.s2a-cmp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.s2a-card { padding: 14px 14px 12px; border-radius: 10px; }
+.s2a-card--now { border: 1px solid #9CC8FF; background: #FFFFFF; }
+.s2a-card--af { border: 1px solid #F6F6F6; background: #F6F6F6; }
+.s2a-card__k { margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; color: #0472E3; }
+.s2a-card__p { margin: 2px 0 10px; font-size: 17px; line-height: 24px; font-weight: 700; color: #000; }
+.s2a-card ul { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 10px 0 0; border-top: 1px solid rgba(0, 0, 0, .06); list-style: none; }
+.s2a-card li { display: flex; justify-content: space-between; gap: 6px; font-size: 13px; line-height: 18px; }
+.s2a-card li span { color: #666; word-break: keep-all; }
+.s2a-card li b { font-weight: 600; color: #000; white-space: nowrap; }
+.s2a-card--af .s2a-card__k, .s2a-card--af .s2a-card__p, .s2a-card--af li span, .s2a-card--af li b { color: #929292; }
+@media (max-width: 560px) { .s2a-card li { flex-direction: column; gap: 0; } .s2a-price__row b { font-size: 18px; } .s2a-price__af b { font-size: 16px; } }
+html[data-sian="3"] .modal .head p, html[data-sian="5"] .modal:where([data-sv="3"]) .head p, html[data-sian="5"] :where([data-sv="3"]) .modal .head p { word-break: keep-all; }   /* 12-14 설명 줄 낱말 단위 줄바꿈 */
+
+/* 12-14 시안02 A안 '해지 후' 앞 주의 아이콘 — 14 · 빨강 #DA034A (이전 요금 배지와 같은 빨강) · 글자와 사이 4 */
+.s2a-card__k { display: flex; align-items: center; gap: 4px; }
+.s2a-caution { flex-shrink: 0; }
+
+/* 12-14 주의 아이콘은 카드 '해지 후' 에서 빼고 요금 박스 안내 문구 앞으로 (파랑 · 16 · 사이 6) */
+.s2a-card__k { display: block; }
+.s2a-price__t { display: flex; align-items: center; gap: 6px; }
+
+/* 12-14 시안02 이전 요금 3단계 — C안: 요금은 박스 없이 흰 바탕 · 구분선 없음 · 강약 조절
+   안내(주의 아이콘 + 14 SemiBold 파랑) → 지금 요금 26 / 34 Bold 파랑 (가장 크게) → 재가입 시 20 / 28 Bold 검정 → 이름 12 #929292 · 화살표 #BDBDBD · 보조 줄 숨김 · 아래 카드와 사이 24 */
+.s2a-price { padding: 0; border-radius: 0; background: transparent; margin-bottom: 6px; }
+.s2a-price__t { margin: 0 0 14px; }
+.s2a-price__row { grid-template-columns: auto 36px auto; justify-content: start; }
+.s2a-price__row small { color: #929292; }
+.s2a-price__row b { font-size: 26px; line-height: 34px; }
+.s2a-price__af b { font-size: 20px; line-height: 28px; color: #000; }
+.s2a-price__row i { padding-bottom: 6px; text-align: center; color: #BDBDBD; }
+.s2a-price__n { display: none; }
+
+/* 12-14 시안02 이전 요금 3단계 — 디자인 3(머리 띠형) · 여백 정리
+   · 요금 이름표: 알약 높이 22 · 좌우 8 · 12 SemiBold (지금 #E6F1FD + #0472E3 / 재가입 #F3F3F3 + #666) · 이름표 ↔ 금액 6
+   · 카드: 선 1 (지금 #0472E3 / 해지 후 #EAEAEA) · 둥글기 10 · 위 색 띠(안쪽 12 16 · 지금 #0472E3 흰 글자 / 해지 후 #F6F6F6 회색) · 목록 안쪽 14 16 16 · 줄 사이 8 */
+.s2a-price__row { align-items: end; }
+.s2a-chip { display: inline-flex !important; align-items: center; height: 22px; margin-bottom: 6px !important; padding: 0 8px; border-radius: 11px; background: #F3F3F3; font-size: 12px !important; line-height: 1 !important; font-weight: 600 !important; color: #666 !important; }
+.s2a-chip--now { background: #E6F1FD; color: #0472E3 !important; }
+.s2a-price__row i { padding-bottom: 5px; }
+.s2a-card { padding: 0; overflow: hidden; }
+.s2a-card--now { border: 1px solid #0472E3; }
+.s2a-card--af { border: 1px solid #EAEAEA; background: #FFFFFF; }
+.s2a-card__hd { padding: 12px 16px; }
+.s2a-card--now .s2a-card__hd { background: #0472E3; }
+.s2a-card--af .s2a-card__hd { background: #F6F6F6; }
+.s2a-card__k { font-size: 12px; line-height: 16px; font-weight: 500; }
+.s2a-card--now .s2a-card__k { color: rgba(255, 255, 255, .85); }
+.s2a-card__p { margin: 2px 0 0; }
+.s2a-card--now .s2a-card__p { color: #FFFFFF; }
+.s2a-card ul { gap: 8px; padding: 14px 16px 16px; border-top: 0; }
+/* 12-14 요금 두 칸을 아래 카드 두 장과 같은 칸에 맞춤 — 두 칸 반반 · 사이 8 → '재가입 시 요금' 이 '해지 후' 카드 왼쪽 선과 같은 줄 · 화살표는 첫 칸 오른쪽 끝 */
+.s2a-price__row { position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; justify-content: stretch; }
+.s2a-price__row i { position: absolute; left: calc(50% - 30px); bottom: 0; padding-bottom: 5px; }
+/* 시안02 이전 요금: 유지 안내 + 화살표 중앙 */
+.s2a-price__keep { margin: 6px 0 0; font-size: 12px; line-height: 17px; font-weight: 400; color: #666; word-break: keep-all; }
+.s2a-price__row { align-items: start; }
+.s2a-price__row i { left: calc(50% - 24px); width: 16px; bottom: auto; top: 28px; height: 34px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; line-height: 1; }
+.s2a-price__af b { line-height: 34px; }
+.s2a-price__keep { white-space: nowrap; }
+/* 12-14 시안02 · 이전 요금 3단계 개선: 1단계와 같은 선 상자 */
+.s2b-price .s3-card__title { gap: 6px; }
+.s2b-price .s3-card__title svg { flex-shrink: 0; }
+.s2b-price .s2b-now { color: #0472E3; }
+.s2b-list { margin: 0; padding: 6px 16px 10px; list-style: none; }
+.s2b-list li { display: grid; grid-template-columns: minmax(0, 1fr) 76px 14px 64px; column-gap: 10px; align-items: center; padding: 9px 0; font-size: 14px; line-height: 20px; }
+.s2b-list li + li { border-top: 1px solid #F3F3F3; }
+.s2b-list li span { color: #666; word-break: keep-all; }
+.s2b-list li b { font-weight: 600; color: #000; text-align: right; }
+.s2b-list li small { font-size: 14px; font-weight: 500; color: #929292; text-align: right; }
+.s2b-list__hd { padding: 6px 0 8px !important; }
+.s2b-list__hd span, .s2b-list__hd em { font-style: normal; font-size: 12px !important; line-height: 16px; font-weight: 500; color: #929292 !important; }
+.s2b-list__hd em { text-align: right; }
+.s2b-list .s2b-list__hd + li { border-top-color: #EAEAEA; }
+/* 12-14 4단계 모아보기 */
+.stage.is-ov { flex-direction: column; align-items: center; }
+.stage:not(.is-ov) { flex-direction: column; align-items: center; }
+.ov { display: flex; justify-content: center; align-items: flex-start; gap: 20px; width: 100%; flex-wrap: wrap; }
+.ov-item { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; cursor: zoom-in; }
+.ov-item__k { font-size: 13px; line-height: 18px; font-weight: 600; color: #fff; }
+.ov-item__m { margin: 0 !important; pointer-events: none; transition: box-shadow .15s, outline-color .15s; outline: 3px solid transparent; outline-offset: 2px; }
+.ov-item:hover .ov-item__m, .ov-item:focus-visible .ov-item__m { outline-color: #8FC0F5; }
+.ov--back { justify-content: flex-start; max-width: 480px; margin-bottom: 12px; }
+html[data-sian="4"] .ov--back { max-width: 380px; }
+.ov-back { font-size: 13px; line-height: 20px; font-weight: 600; color: #fff; text-decoration: none; padding: 6px 10px; margin-left: -10px; border-radius: 6px; }
+.ov-back:hover { background: rgba(255,255,255,.12); }
+.stage:not(.is-ov) > .modal { margin: 0 auto; }
+.stage.is-ov, .stage:not(.is-ov) { justify-content: flex-start; }
+/* 12-14 시안03 3단계 요금 카드: 연한 파랑 */
+html[data-sian="4"] .price-card { background: #EAF3FF; color: #000; }
+html[data-sian="4"] .price-card > b, html[data-sian="4"] .price-row { color: #000; }
+html[data-sian="4"] .price-row .price-new { color: #0472E3; }
+html[data-sian="4"] .price-card small { color: #666; }
+html[data-sian="4"] .price-row svg { stroke: #929292; }
+/* 12-14 시안03: 9,900원 강조 · 13,200원 회색으로 낮춤 */
+html[data-sian="4"] .price-row > span:first-child { color: #0472E3; }
+html[data-sian="4"] .price-row .price-new { color: #8A97A8; font-weight: 600; }
+html[data-sian="4"] .price-row svg { stroke: #A9B6C6; }
+html[data-sian="4"] .price-card + .s3-loss { margin-top: -6px; }   /* 12-14 카드 사이 18 → 12 (1단계 상자 간격과 같게) */
+/* 12-14 시안01: 요금 라벨 배경 · 여백 없이 글자만 */
+html[data-sian="2"] .s2a-chip, html[data-sian="5"] :where([data-sv="2"]) .s2a-chip { height: auto; padding: 0; border-radius: 0; background: transparent; line-height: 18px !important; margin-bottom: 4px !important; }
+html[data-sian="2"] .s2a-price__row i, html[data-sian="5"] :where([data-sv="2"]) .s2a-price__row i { top: 22px; }
+.ov-item--alt .ov-item__k { color: #C9D2DE; font-weight: 500; }
+/* 12-14 카드 글자 크기를 이전안(s2-cmp)과 같게: 항목 14/20 · 요금제 20 */
+.s2a-card li { font-size: 14px; line-height: 20px; }
+.s2a-card .s2a-card__k { font-size: 13px; line-height: 18px; }
+.s2a-card .s2a-card__p { font-size: 20px; line-height: 28px; }
+.s2-cmp__card--now { border-color: #0472E3; }   /* 12-14 시안01 확정: 테두리만 100% 파랑 */
+/* 12-14 재가입 불가 안내: 아이콘 + 문구 공통 빨강 */
+.s2a-price__t { color: #DA034A; }
+.s2a-caution path:first-child { fill: #DA034A; }
+@media (max-width: 560px) {   /* 12-15 시안04 영수증 그래픽 — 좁은 화면 */
+  .s2-hero.s2-hero--receipt { grid-template-columns: minmax(0, 1fr) 84px; }
+  .s2-hero.s2-hero--receipt .s2-hero__art { width: 84px; height: 83px; margin: -4px 0; }
+}
+
+/* 12-15 시안02 · 시안04 2단계 해지 사유 — 마우스를 올리면 줄 바탕 #F6F7F8 + 라디오 선 파랑 (요청 이미지와 같게)
+   라디오는 선 색을 바꿀 수 있게 직접 그림: 기본 선 #BDBDBD · 고르면 파랑 면 + 흰 점 (크기 18 그대로) */
+html[data-sian="3"] .reason input, html[data-sian="5"] :where([data-sv="3"]) .reason input { -webkit-appearance: none; appearance: none; flex-shrink: 0; box-sizing: border-box; width: 18px; height: 18px; margin: 0; border: 1.5px solid #BDBDBD; border-radius: 50%; background: #FFFFFF; cursor: pointer; transition: border-color .12s; }
+html[data-sian="3"] .reason input:checked, html[data-sian="5"] :where([data-sv="3"]) .reason input:checked { border-color: #0472E3; background: radial-gradient(circle, #FFFFFF 0 3.5px, #0472E3 4px); }
+html[data-sian="3"] .reason input:focus-visible, html[data-sian="5"] :where([data-sv="3"]) .reason input:focus-visible { outline: 2px solid #0472E3; outline-offset: 2px; }
+html[data-sian="3"] .reason, html[data-sian="5"] :where([data-sv="3"]) .reason { transition: background-color .12s; }
+html[data-sian="3"] .reason:not(.sel):hover, html[data-sian="5"] :where([data-sv="3"]) .reason:not(.sel):hover { background: #F6F7F8; }
+html[data-sian="3"] .reason:hover input, html[data-sian="5"] :where([data-sv="3"]) .reason:hover input { border-color: #0472E3; }
+
+/* 12-15 시안04 2단계 — 해지 사유 목록만 예전 시안01 처럼 테두리 없는 radio list (줄 40 · 좌우 12 · 둥글기 5 · 글자 15 / 22 #666 · 라디오 20)
+   마우스 올리면 줄 바탕 #F6F7F8 + 라디오 선 파랑 · 고른 줄 글자 파랑 (제목 · 안내 상자 · 버튼은 시안02 그대로) */
+html[data-sian="5"] :where([data-sv="3"]) .reasons { gap: 0; }
+html[data-sian="5"] :where([data-sv="3"]) .reason,
+html[data-sian="5"] :where([data-sv="3"]) .reason.sel { gap: 8px; min-height: 0; height: 40px; padding: 0 12px; border: 0; border-radius: 5px; background: transparent; font-size: 15px; line-height: 22px; font-weight: 500; color: #666; }
+html[data-sian="5"] :where([data-sv="3"]) .reason:hover { background: #F6F7F8; }
+html[data-sian="5"] :where([data-sv="3"]) .reason.sel { color: #0472E3; }
+html[data-sian="5"] :where([data-sv="3"]) .reason input { width: 20px; height: 20px; margin: 2px; border-width: 1px; }
+html[data-sian="5"] :where([data-sv="3"]) .reason input:checked { background: radial-gradient(circle, #FFFFFF 0 4px, #0472E3 4.5px); }
+
+/* 12-15 시안02 2단계 — 고른 사유 아래 파란 안내 상자 (카드 목록 사이 8 이 이미 있어서 상자 아래 여백은 뺌) */
+html[data-sian="3"] .s2-pick { padding-bottom: 0; }
+
+/* 12-15 시안02 2단계 — 해지 사유 카드 둥글기 10 그대로 · 아래 파란 안내 상자도 10 으로 맞춤 */
+html[data-sian="3"] .s2-pick__box { border-radius: 10px; }
+
+/* 12-15 시안04 2단계 — 사유 줄(hover 바탕) · 아래 파란 안내 상자 둥글기 5 → 10 (시안02 와 같게) */
+html[data-sian="5"] :where([data-sv="3"]) .reason,
+html[data-sian="5"] :where([data-sv="3"]) .reason.sel,
+html[data-sian="5"] :where([data-sv="3"]) .s2-pick__box { border-radius: 10px; }
+/* 12-16 요청: 온라인 도장 그림 속 [신청하기] 버튼 둥글기 9 → 4 */
+.s2-art__pill { border-radius: 4px; }
+
+/* ==========================================================================
+   12-16 모달 제목 ↔ 본문 간격 통일 (시안02 · 1 · 2 · 3단계 · 완료 · 세 사용자 모두)
+   · 제목 → 설명 4 · 덩어리 ↔ 덩어리 24 (제목 묶음 → 본문 · 본문끼리 · 본문 → 버튼 모두 같게) — 12-16 2차: 20 → 24
+   · 고치기 전: 제목 → 설명 4 / 6 / 8 · 머리 → 본문 24 / 18 / 18 / 20 로 화면마다 달랐음
+   ========================================================================== */
+html[data-sian="5"] .s2-head + * { margin-top: 0; }                         /* 1단계 머리 → 본문 24 (.s2 gap 24 그대로) */
+html[data-sian="5"] .stack > .head { gap: 4px; }                             /* 3단계 제목 → 설명 6 → 4 */
+html[data-sian="5"] .stack > .head + * { margin-top: 6px; }                  /* 2 · 3단계 머리 → 본문 18 → 24 (.stack gap 18 + 6) */
+html[data-sian="5"] .done > div + ul { margin-top: 4px; }                     /* 완료 머리 → 안내 상자 20 → 24 (.done gap 20 + 4) */
+html[data-sian="5"] .done h2 { margin-bottom: 4px; font-size: 20px; line-height: 28px; font-weight: 600; }   /* 완료 제목 → 설명 8 → 4 · 12-16 글자 24/700 → 20/28 SemiBold (1 · 2 · 3단계 제목과 같게) */
+/* 12-16 모달 위 여백 50 → 40 (단계 표시 · 닫기 숨긴 뒤 위만 넓게 남아 있었음 · 좌우 · 아래 32 그대로) */
+html[data-sian="5"] .modal:where([data-sv="2"]), html[data-sian="5"] :where([data-sv="2"]) .modal,
+html[data-sian="5"] .modal:where([data-sv="3"]), html[data-sian="5"] :where([data-sv="3"]) .modal { padding-top: 40px; }
+/* 12-16 완료 화면 위 동그라미 64 → 48 · 체크 아이콘 32 → 24 (원 대비 1/2 비율 그대로) */
+html[data-sian="5"] .done .check { width: 48px; height: 48px; border-radius: 24px; }
+html[data-sian="5"] .done .check svg { width: 24px; height: 24px; }
+
+/* 12-16 문구 수정 — 1단계 맨 위 한 줄 · 완료 화면 마지막 한 줄 · 2단계 이전 요금 안내 상자 (시안에 없어 새로 정함) */
+.s2-eyebrow{margin:0 0 6px;font-size:13px;line-height:18px;font-weight:600;color:#0472E3}
+.done__again{margin:0;font-size:14px;line-height:20px;color:#666;text-align:center}
+.s2-pick--legacy{margin-top:12px}
