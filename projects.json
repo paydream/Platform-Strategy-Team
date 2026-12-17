@@ -91,6 +91,22 @@
               "href": "archive/20261217-145315-2/index.html"
             }
           ]
+        },
+        {
+          "id": "20261217-170051-1217-2",
+          "label": "v6",
+          "title": "워크툴 이벤트",
+          "desc": "",
+          "created": "2026.12.17",
+          "folder": "archive/20261217-170051-1217-2",
+          "preview": "archive/20261217-170051-1217-2/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261217-170051-1217-2/index.html"
+            }
+          ]
         }
       ]
     },
