@@ -91,22 +91,6 @@
               "href": "archive/20261216-171945-20261216/index.html"
             }
           ]
-        },
-        {
-          "id": "20261217-093532-design",
-          "label": "v6",
-          "title": "[예스폼] 마이페이지 - 해지모달 디자인",
-          "desc": "카피 수정본",
-          "created": "2026.12.17",
-          "folder": "archive/20261217-093532-design",
-          "preview": "archive/20261217-093532-design/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261217-093532-design/index.html"
-            }
-          ]
         }
       ]
     },
@@ -210,22 +194,6 @@
             {
               "label": "시안 01",
               "href": "archive/20261216-172201-01-261216-1/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261217-093433-design",
-          "label": "v6",
-          "title": "[예스폼] 이용요금 - 결제완료페이지",
-          "desc": "카피 수정본",
-          "created": "2026.12.17",
-          "folder": "archive/20261217-093433-design",
-          "preview": "archive/20261217-093433-design/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261217-093433-design/index.html"
             }
           ]
         }
@@ -5944,6 +5912,48 @@
     }
   ],
   "trash": [
+    {
+      "type": "version",
+      "projectId": "20261215-095006-261215",
+      "deleted": "2026.12.17",
+      "version": {
+        "id": "20261217-093433-design",
+        "label": "v6",
+        "title": "[예스폼] 이용요금 - 결제완료페이지",
+        "desc": "카피 수정본",
+        "created": "2026.12.17",
+        "folder": "archive/20261217-093433-design",
+        "preview": "archive/20261217-093433-design/index.html",
+        "hidden": false,
+        "items": [
+          {
+            "label": "시안 01",
+            "href": "archive/20261217-093433-design/index.html"
+          }
+        ]
+      }
+    },
+    {
+      "type": "version",
+      "projectId": "20261214-111150-261214",
+      "deleted": "2026.12.17",
+      "version": {
+        "id": "20261217-093532-design",
+        "label": "v6",
+        "title": "[예스폼] 마이페이지 - 해지모달 디자인",
+        "desc": "카피 수정본",
+        "created": "2026.12.17",
+        "folder": "archive/20261217-093532-design",
+        "preview": "archive/20261217-093532-design/index.html",
+        "hidden": false,
+        "items": [
+          {
+            "label": "시안 01",
+            "href": "archive/20261217-093532-design/index.html"
+          }
+        ]
+      }
+    },
     {
       "type": "version",
       "projectId": "20261126-172850-yesform-brief-rulebook-v1",
