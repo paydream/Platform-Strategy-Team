@@ -61,7 +61,7 @@ footer{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:13px;color
 .ch.bl{--cc:#03c75a}.ch .thumbs{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:2px}.ch .thumbs a{flex:0 0 auto;width:96px;text-decoration:none;color:var(--sub);font-size:11.5px;line-height:1.35}.ch .thumbs img{display:block;width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#f2f4f6;margin-bottom:4px}.ch .thumbs span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ch .fold img.tn{width:40px;height:40px;object-fit:cover;border-radius:6px;display:block}
 .rk{font-size:11.5px;font-weight:600;border-radius:6px;padding:1px 6px;background:var(--c-bg);color:#0b7a3b}.rk.out{background:#f2f4f6;color:var(--faint)}
 </style><main>
-<div class="top"><div class="tabs" role="tablist"><button role="tab" data-t="perf" aria-selected="true">광고 성과 · 진행 제안</button><button role="tab" data-t="ops" aria-selected="false">실무 상세</button></div><div class="seg" role="group" aria-label="보기"><button data-v="day">데일리</button><button data-v="week">주간</button><button data-v="month">월간</button></div></div>
+<div class="top"><div class="tabs" role="tablist"><button role="tab" data-t="perf" aria-selected="true">광고 성과 · 진행 제안</button><button role="tab" data-t="ops" aria-selected="false">실무 상세</button></div><div class="seg" role="group" aria-label="보기"><button data-v="day">데일리</button><button data-v="week">주간 (직전 7일)</button><button data-v="month">월간</button></div></div>
 <div id="fail" role="status"></div>
 <section id="report" hidden>
 <div class="chips" id="chips" role="group" aria-label="기간 선택"></div>
@@ -117,8 +117,8 @@ const mon=s=>day(s,-((new Date(s+'T00:00:00Z').getUTCDay()+6)%7));
 function periods(){
   const E=M.end,out=[];
   if(view==='day'){for(let i=0;i<7;i++){const d=day(E,-i);out.push({k:d,s:d,e:d,label:`${MD(d)} (${wd(d)})`,ps:day(d,-7),pe:day(d,-7),cmp:'지난주 같은 요일'});}}
-  /* 주간 = 매주 월요일(W) 기준 이전 7일(W-7 ~ W-1, 월~일) 완결 데이터. 액션 플랜은 W 주에 저장 */
-  else if(view==='week'){const w0=mon(day(E,1));for(let i=0;i<6;i++){const w=day(w0,-7*i),s=day(w,-7),e=day(w,-1);out.push({k:w,s,e,label:`${MD(w)}(월) · ${MD(s)} ~ ${MD(e)}`,ps:day(s,-7),pe:day(e,-7),cmp:'지난주',wk:w});}}
+  /* 주간 = 데이터 마지막 날(E)까지 직전 7일, 그 앞은 7일씩 끊은 구간 3개(2026-12-17 사용자 요청). 비교 = 이전 7일. 액션 플랜은 구간 끝 다음 날이 속한 주(월요일 W)에 저장 */
+  else if(view==='week'){for(let i=0;i<4;i++){const e=day(E,-7*i),s=day(e,-6);out.push({k:e,s,e,label:i?`${MD(s)} ~ ${MD(e)}`:'직전 7일',ps:day(s,-7),pe:day(e,-7),cmp:'이전 7일',wk:mon(day(e,1))});}}
   else{let y=+E.slice(0,4),mo=+E.slice(5,7);for(let i=0;i<4;i++){const ym=`${y}-${String(mo).padStart(2,'0')}`;const s=ym+'-01';if(s<'2026-08-01')break;const last=new Date(Date.UTC(y,mo,0)).toISOString().slice(0,10);const e=last<E?last:E;const py=mo===1?y-1:y,pm=mo===1?12:mo-1,pym=`${py}-${String(pm).padStart(2,'0')}`;out.push({k:ym,s,e,label:`${mo}월`+(e<last?` (~${+e.slice(8)}일)`:''),ps:pym+'-01',pe:new Date(Date.UTC(py,pm,0)).toISOString().slice(0,10),cmp:'전월 일평균',avg:true,noPrev:pym+'-01'<'2026-08-01'});mo--;if(!mo){mo=12;y--;}}}
   return out;
 }
@@ -297,7 +297,7 @@ function chCards(P){
 function paint(){
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
   const PS=periods();const P=PS.find(p=>p.k===key)||PS[0];key=P.k;
-  $('chips').innerHTML=PS.map(p=>`<button data-k="${p.k}" aria-pressed="${p.k===key}">${esc(p.label)}</button>`).join('');
+  $('chips').innerHTML=(view==='week'?[...PS].reverse():PS).map(p=>`<button data-k="${p.k}" aria-pressed="${p.k===key}">${esc(p.label)}</button>`).join('');
   $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{key=b.dataset.k;save();paint();});
   $('date').textContent=P.s===P.e?`${MD(P.s)} (${wd(P.s)})`:`${MD(P.s)} ~ ${MD(P.e)}`;
   $('cmp').textContent=P.noPrev?'':`${P.cmp} 대비`;
@@ -331,7 +331,7 @@ function trend(P){
 /* 제안: 채널당 최대 3줄 */
 function kwStats(P){return M.kw.map(x=>{const t={clk:0,cost:0,pay:0,amt:0,rk:0,imp:0};for(const r of x.R)if(r.d>=P.s&&r.d<=P.e){t.imp+=r.imp;t.clk+=r.clk;t.cost+=r.cost;t.pay+=r.pay;t.amt+=r.amt;t.rk+=r.rk;}return {...x,...t,rank:t.imp?t.rk/t.imp:null};}).filter(x=>x.cost||x.imp||x.pay);}
 function suggest(P){
-  $('sugBase').textContent=`${view==='week'?P.label:P.label} 기준`;
+  $('sugBase').textContent=`${view==='week'?`${MD(P.s)} ~ ${MD(P.e)}`:P.label} 기준`;
   const it=(k,t)=>`<li><b class="k ${k}">${{cut:'줄이기',up:'늘리기',chk:'점검',test:'테스트'}[k]}</b>${t}</li>`;
   const box=(t,sub,items)=>`<div class="sg"><h3>${t}<span>${sub}</span></h3><ul>${items.length?items.slice(0,3).join(''):'<li class="muted">조정할 신호 없음 · 현재 설정 유지</li>'}</ul></div>`;
   const out=[];
