@@ -112,7 +112,7 @@
   .foot ol { margin: 4px 0 0; padding-left: 16px; }
   [hidden] { display: none !important; }
   @media print { .page { padding: 12px; } .tabs { display: none; } section[role=tabpanel] { display: block !important; page-break-before: always; } @page { size: A4 landscape; margin: 10mm; } }
-  :root { --c-glo: #2563eb; --c-esi: #7c3aed; --c-modu: #0891b2; --c-eform: #ea580c; --c-wid: #db2777; --c-ok: #ca8a04; }
+  :root { --c-glo: #2563eb; --c-esi: #7c3aed; --c-modu: #0891b2; --c-eform: #ea580c; --c-ucan: #db2777; --c-ok: #ca8a04; }
   .tabs { flex-wrap: wrap; }
   .tabs button { font-size: 13px; padding: 9px 11px 10px; }
   .n { background: repeating-linear-gradient(135deg, #fff 0 5px, #f1f5f9 5px 6px); color: #94a3b8; font-weight: 500; font-size: 11px; }
@@ -365,7 +365,7 @@
     <button role="tab" data-t="esignon" aria-selected="false"><span class="dot" style="background:var(--c-esi)"></span>이싸인온</button>
     <button role="tab" data-t="modusign" aria-selected="false"><span class="dot" style="background:var(--c-modu)"></span>모두싸인</button>
     <button role="tab" data-t="eformsign" aria-selected="false"><span class="dot" style="background:var(--c-eform)"></span>이폼사인</button>
-    <button role="tab" data-t="widsign" aria-selected="false"><span class="dot" style="background:var(--c-wid)"></span>위드싸인</button>
+    <button role="tab" data-t="ucansign" aria-selected="false"><span class="dot" style="background:var(--c-ucan)"></span>유캔싸인</button>
     <button role="tab" data-t="signok" aria-selected="false"><span class="dot" style="background:var(--c-ok)"></span>싸인오케이</button>
   </nav>
 
@@ -374,18 +374,18 @@
   <div class="dash-head">
     <div>
       <div class="dash-eyebrow">대시보드 · 경쟁사 주요 상품 가격 비교</div>
-      <h2 class="dash-title">예스폼싸인 건당가, 100·300·500건 플랜은 2위 이내 · 10건 3위, 20건 4위, 50건 4위</h2>
-      <p class="dash-desc">각 사 공식 이용요금 페이지 정가 기준 · 건당가는 모두 부가세 포함 (부가세 별도 표시가는 ×1.1) · 가격 2026.12.16 · 부가세 표기 12.17 확인</p>
+      <h2 class="dash-title">예스폼싸인 건당가, 100·300·500건 플랜 3위 · 10건 4위, 20건 5위, 50건 5위</h2>
+      <p class="dash-desc">각 사 공식 이용요금 페이지 정가 기준 · 건당가는 모두 부가세 포함 (부가세 별도 표시가는 ×1.1) · 가격 2026.12.16 (유캔싸인 12.17) · 부가세 표기 12.17 확인 · * 유캔싸인은 부가세 표기가 없어 별도가로 추정</p>
     </div>
   </div>
 
   <div class="dash-kpis">
-    <div class="dash-kpi"><span>10건 · 13,200원</span><strong>3위 <small>/ 6개사</small></strong><p>건당 1,320원 · 최저 이싸인온 715원</p></div>
-    <div class="dash-kpi"><span>20건 · 24,200원</span><strong>4위 <small>/ 7개사</small></strong><p>건당 1,210원 · 최저 이싸인온 715원</p></div>
-    <div class="dash-kpi"><span>50건 · 55,000원</span><strong>4위 <small>/ 6개사</small></strong><p>건당 1,100원 · 최저 이싸인온 605원</p></div>
-    <div class="dash-kpi"><span>100건 · 77,000원</span><strong>2위 <small>/ 6개사</small></strong><p>건당 770원 · 최저 이싸인온 550원</p></div>
-    <div class="dash-kpi"><span>300건 · 198,000원</span><strong>2위 <small>/ 7개사</small></strong><p>건당 660원 · 최저 이싸인온 495원</p></div>
-    <div class="dash-kpi"><span>500건 · 220,000원</span><strong>2위 <small>/ 7개사</small></strong><p>건당 440원 · 최저 이싸인온 424원</p></div>
+    <div class="dash-kpi"><span>10건 · 13,200원</span><strong>4위 <small>/ 6개사</small></strong><p>건당 1,320원 · 최저 유캔싸인 110원*</p></div>
+    <div class="dash-kpi"><span>20건 · 24,200원</span><strong>5위 <small>/ 7개사</small></strong><p>건당 1,210원 · 최저 유캔싸인 110원*</p></div>
+    <div class="dash-kpi"><span>50건 · 55,000원</span><strong>5위 <small>/ 6개사</small></strong><p>건당 1,100원 · 최저 유캔싸인 110원*</p></div>
+    <div class="dash-kpi"><span>100건 · 77,000원</span><strong>3위 <small>/ 6개사</small></strong><p>건당 770원 · 최저 유캔싸인 110원*</p></div>
+    <div class="dash-kpi"><span>300건 · 198,000원</span><strong>3위 <small>/ 7개사</small></strong><p>건당 660원 · 최저 유캔싸인 110원*</p></div>
+    <div class="dash-kpi"><span>500건 · 220,000원</span><strong>3위 <small>/ 7개사</small></strong><p>건당 440원 · 최저 유캔싸인 110원*</p></div>
     <div class="dash-kpi warn"><span>12월 행사 적용 시</span><strong>글로싸인 560·300원</strong><p>100·500건 행사가 · 예스폼싸인보다 낮음</p></div>
   </div>
 
@@ -399,12 +399,12 @@
 <tr class=""><th scope="row"><span class="dot" style="background:var(--c-esi)"></span><a class="dash-co" href="https://esignon.co.kr/pricing" target="_blank" rel="noopener">이싸인온 ↗</a><span class="dash-plan">Standard 연 · VAT 별도가 ×1.1</span></th><td class="dash-num lower"><b>715</b><small>10건 7,150원</small></td><td class="dash-num lower"><b>715</b><small>20건 14,300원</small></td><td class="dash-num lower"><b>605</b><small>50건 30,250원</small></td><td class="dash-num lower"><b>550</b><small>100건 55,000원</small></td><td class="dash-num lower"><b>495</b><small>300건 148,500원</small></td><td class="dash-num lower"><b>424</b><small>500건 211,750원</small></td></tr>
 <tr class=""><th scope="row"><span class="dot" style="background:var(--c-esi)"></span><a class="dash-co" href="https://esignon.co.kr/pricing" target="_blank" rel="noopener">이싸인온 ↗</a><span class="dash-plan">Business 연 · VAT 별도가 ×1.1</span></th><td class="dash-num"><b>1,430</b><small>10건 14,300원</small></td><td class="dash-num"><b>1,430</b><small>20건 28,600원</small></td><td class="dash-num"><b>1,210</b><small>50건 60,500원</small></td><td class="dash-num"><b>1,100</b><small>100건 110,000원</small></td><td class="dash-num"><b>990</b><small>300건 297,000원</small></td><td class="dash-num"><b>847</b><small>500건 423,500원</small></td></tr>
 <tr class=""><th scope="row"><span class="dot" style="background:var(--c-eform)"></span><a class="dash-co" href="https://www.eformsign.com/kr/e-document-pricing.html" target="_blank" rel="noopener">이폼사인 ↗</a><span class="dash-plan">충전형 · VAT 별도가 ×1.1</span></th><td class="dash-num lower"><b>880</b><small>건당 880원</small></td><td class="dash-num lower"><b>880</b><small>건당 880원</small></td><td class="dash-num lower"><b>880</b><small>건당 880원</small></td><td class="dash-num"><b>880</b><small>건당 880원</small></td><td class="dash-num"><b>880</b><small>건당 880원</small></td><td class="dash-num"><b>880</b><small>건당 880원</small></td></tr>
-<tr class=""><th scope="row"><span class="dot" style="background:var(--c-wid)"></span><a class="dash-co" href="https://widsign.com/pricing" target="_blank" rel="noopener">위드싸인 ↗</a><span class="dash-plan">충전 · VAT 별도가 ×1.1</span></th><td class="dash-num"><b>1,540</b><small>10건 15,400원</small></td><td class="dash-num"><b>1,540</b><small>20건 30,800원</small></td><td class="dash-num"><b>1,540</b><small>50건 77,000원</small></td><td class="dash-num"><b>880</b><small>100건 88,000원</small></td><td class="dash-num"><b>748</b><small>300건 224,400원</small></td><td class="dash-num"><b>550</b><small>500건 275,000원</small></td></tr>
+<tr class=""><th scope="row"><span class="dot" style="background:var(--c-ucan)"></span><a class="dash-co" href="https://ucansign.com/price" target="_blank" rel="noopener">유캔싸인 ↗</a><span class="dash-plan">포인트 충전 · 표기 없음 ×1.1*</span></th><td class="dash-num lower"><b>110</b><small>10건 1,100원</small></td><td class="dash-num lower"><b>110</b><small>20건 2,200원</small></td><td class="dash-num lower"><b>110</b><small>50건 5,500원</small></td><td class="dash-num lower"><b>110</b><small>100건 11,000원</small></td><td class="dash-num lower"><b>110</b><small>300건 33,000원</small></td><td class="dash-num lower"><b>110</b><small>500건 55,000원</small></td></tr>
 <tr class=""><th scope="row"><span class="dot" style="background:var(--c-ok)"></span><a class="dash-co" href="https://www.signok.com/priceInfo.sg" target="_blank" rel="noopener">싸인오케이 ↗</a><span class="dash-plan">구독 · VAT 포함 표시가</span></th><td class="dash-num"><b>1,650</b><small>월 10건</small></td><td class="dash-num"><b>1,430</b><small>월 30건</small></td><td class="dash-num"><b>1,210</b><small>월 60건</small></td><td class="dash-num"><b>1,210</b><small>연 120건</small></td><td class="dash-num"><b>1,100</b><small>연 360건</small></td><td class="dash-num"><b>1,100</b><small>연 540건</small></td></tr>
 <tr class=""><th scope="row"><span class="dot" style="background:var(--c-modu)"></span><a class="dash-co" href="https://modusign.co.kr/pricing" target="_blank" rel="noopener">모두싸인 ↗</a><span class="dash-plan">구독 · VAT 포함 표시가</span></th><td class="dash-num muted"><b>—</b><small>건별 상품 없음</small></td><td class="dash-num"><b>2,750</b><small>TEAM 월 20건</small></td><td class="dash-num muted"><b>—</b><small>건별 상품 없음</small></td><td class="dash-num muted"><b>—</b><small>건별 상품 없음</small></td><td class="dash-num"><b>1,997</b><small>TEAM PRO 연 360건</small></td><td class="dash-num"><b>1,798</b><small>TEAM PRO 연 500건</small></td></tr>
-<tr class="dash-rank"><th scope="row">예스폼싸인 순위<span class="dash-plan">회사별 최저가 기준</span></th><td class="dash-num"><b>3위</b><small>/ 6개사</small></td><td class="dash-num"><b>4위</b><small>/ 7개사</small></td><td class="dash-num"><b>4위</b><small>/ 6개사</small></td><td class="dash-num"><b>2위</b><small>/ 6개사</small></td><td class="dash-num"><b>2위</b><small>/ 7개사</small></td><td class="dash-num"><b>2위</b><small>/ 7개사</small></td></tr>
+<tr class="dash-rank"><th scope="row">예스폼싸인 순위<span class="dash-plan">회사별 최저가 기준</span></th><td class="dash-num"><b>4위</b><small>/ 6개사</small></td><td class="dash-num"><b>5위</b><small>/ 7개사</small></td><td class="dash-num"><b>5위</b><small>/ 6개사</small></td><td class="dash-num"><b>3위</b><small>/ 6개사</small></td><td class="dash-num"><b>3위</b><small>/ 7개사</small></td><td class="dash-num"><b>3위</b><small>/ 7개사</small></td></tr>
       </tbody></table></div>
-    <p class="dash-foot">같은 건수 상품이 없으면 가장 가까운 상품 기준입니다 (글로싸인 10건은 5건×2, 300건은 100건×3 · 싸인오케이·모두싸인은 해당 건수 이상 구독). 이싸인온 Standard는 휴대폰 본인확인·대량 전송이 빠진 요금제입니다.</p>
+    <p class="dash-foot">같은 건수 상품이 없으면 가장 가까운 상품 기준입니다 (글로싸인 10건은 5건×2, 300건은 100건×3 · 싸인오케이·모두싸인은 해당 건수 이상 구독). 이싸인온 Standard는 휴대폰 본인확인·대량 전송이 빠진 요금제입니다. 유캔싸인은 건수와 관계없이 계약 1건당 1포인트(100원)이며, 요금 페이지에 부가세 표기가 없어 별도가로 보고 ×1.1 했습니다(* 추정).</p>
   </div>
 
   <div class="dash-card">
@@ -415,7 +415,7 @@
 <tr><th scope="row"><span class="dot" style="background:var(--c-esi)"></span>이싸인온</th><td style="white-space:nowrap;width:110px"><b>별도 → ×1.1</b></td><td>요금 페이지 「표시된 금액은 모두 부가세 별도예요」</td></tr>
 <tr><th scope="row"><span class="dot" style="background:var(--c-modu)"></span>모두싸인</th><td style="white-space:nowrap;width:110px"><b>포함 (그대로)</b></td><td>요금마다 「*VAT포함」 표기 (월 결제·연 결제 모두)</td></tr>
 <tr><th scope="row"><span class="dot" style="background:var(--c-eform)"></span>이폼사인</th><td style="white-space:nowrap;width:110px"><b>별도 → ×1.1</b></td><td>요금 페이지 「가격에는 부가세가 포함되어 있지 않습니다」 · 「(VAT 별도)」</td></tr>
-<tr><th scope="row"><span class="dot" style="background:var(--c-wid)"></span>위드싸인</th><td style="white-space:nowrap;width:110px"><b>별도 → ×1.1</b></td><td>요금 계산기 「단가 / 건 (VAT 별도)」 · 「450원/건, 부가세 별도」</td></tr>
+<tr><th scope="row"><span class="dot" style="background:var(--c-ucan)"></span>유캔싸인</th><td style="white-space:nowrap;width:110px"><b>표기 없음 → ×1.1*</b></td><td>홈페이지·FAQ에 「계약 1건당 100원」만 표기 · <a href="https://ucansign.oopy.io/4fd7ee2c-2946-40b8-b89d-d2cf5ba92e37" target="_blank" rel="noopener" style="color:#2563eb;text-decoration:none">2023.9 자동충전 공지</a> 화면의 「350P (33,000원)」이 30,000원 + 부가세로 보여 100원을 별도가로 추정</td></tr>
 <tr><th scope="row"><span class="dot" style="background:var(--c-ok)"></span>싸인오케이</th><td style="white-space:nowrap;width:110px"><b>포함 (그대로)</b></td><td>요금 페이지엔 표기 없음 · <a href="https://www.ncloud.com/marketplace/signok" target="_blank" rel="noopener" style="color:#2563eb;text-decoration:none">네이버 클라우드 마켓</a> 같은 요금제가 VAT 별도 월 10건 15,000원 · 연 120건 월 11,000원 → ×1.1 하면 사이트가 16,500원 · 12,100원과 같음</td></tr>
     </tbody></table></div>
   </div>
@@ -428,14 +428,14 @@
 <tr><th scope="row"><span class="dot" style="background:var(--c-esi)"></span>이싸인온</th><td>신규 첫 구매 15% 쿠폰 · 처음 도입하는 인사팀 Business·API 연 20% 추가 (12/31까지)</td><td class="dlk"><button type="button" class="dash-go" data-go="esignon">이력 보기</button><a class="" href="https://esignon.co.kr/pricing" target="_blank" rel="noopener">요금 ↗</a></td></tr>
 <tr><th scope="row"><span class="dot" style="background:var(--c-modu)"></span>모두싸인</th><td>연말 HR 프로모션 · 신규 고객 10% 쿠폰 (12/31까지)</td><td class="dlk"><button type="button" class="dash-go" data-go="modusign">이력 보기</button><a class="" href="https://modusign.co.kr/pricing" target="_blank" rel="noopener">요금 ↗</a></td></tr>
 <tr><th scope="row"><span class="dot" style="background:var(--c-eform)"></span>이폼사인</th><td>충전형 정가 · 신규 사업자 옵션 크레딧 별도 (12/31까지)</td><td class="dlk"><button type="button" class="dash-go" data-go="eformsign">이력 보기</button><a class="" href="https://www.eformsign.com/kr/e-document-pricing.html" target="_blank" rel="noopener">요금 ↗</a></td></tr>
-<tr><th scope="row"><span class="dot" style="background:var(--c-wid)"></span>위드싸인</th><td>가격 행사 공지 없음</td><td class="dlk"><button type="button" class="dash-go" data-go="widsign">이력 보기</button><a class="" href="https://widsign.com/pricing" target="_blank" rel="noopener">요금 ↗</a></td></tr>
+<tr><th scope="row"><span class="dot" style="background:var(--c-ucan)"></span>유캔싸인</th><td>가격 행사 공지 없음 · 상시 건당 100원 (VAT 포함 110원*) · 신규 가입 10건 무료</td><td class="dlk"><button type="button" class="dash-go" data-go="ucansign">이력 보기</button><a class="" href="https://ucansign.com/price" target="_blank" rel="noopener">요금 ↗</a></td></tr>
 <tr><th scope="row"><span class="dot" style="background:var(--c-ok)"></span>싸인오케이</th><td>환승 이벤트 게시 · 할인율 미공개</td><td class="dlk"><button type="button" class="dash-go" data-go="signok">이력 보기</button><a class="" href="https://www.signok.com/priceInfo.sg" target="_blank" rel="noopener">요금 ↗</a></td></tr>
     </tbody></table></div>
   </div>
 
   <details class="dash-card dash-fold">
-    <summary><h3>주요 상품 가격 비교 시트 <small>48개 상품 · 건당가 VAT 포함 · 눌러서 펼치기</small></h3></summary>
-    <div class="dash-tools"><div class="dash-chips" role="group" aria-label="회사 필터"><button type="button" class="dash-chip" data-co="all" aria-pressed="true">전체</button><button type="button" class="dash-chip" data-co="ys" aria-pressed="false"><span class="dot" style="background:var(--ys)"></span>예스폼싸인</button><button type="button" class="dash-chip" data-co="glo" aria-pressed="false"><span class="dot" style="background:var(--c-glo)"></span>글로싸인</button><button type="button" class="dash-chip" data-co="esi" aria-pressed="false"><span class="dot" style="background:var(--c-esi)"></span>이싸인온</button><button type="button" class="dash-chip" data-co="modu" aria-pressed="false"><span class="dot" style="background:var(--c-modu)"></span>모두싸인</button><button type="button" class="dash-chip" data-co="eform" aria-pressed="false"><span class="dot" style="background:var(--c-eform)"></span>이폼사인</button><button type="button" class="dash-chip" data-co="wid" aria-pressed="false"><span class="dot" style="background:var(--c-wid)"></span>위드싸인</button><button type="button" class="dash-chip" data-co="ok" aria-pressed="false"><span class="dot" style="background:var(--c-ok)"></span>싸인오케이</button></div><button type="button" class="dash-csv" id="dash-csv">CSV 내려받기</button></div>
+    <summary><h3>주요 상품 가격 비교 시트 <small>43개 상품 · 건당가 VAT 포함 · 눌러서 펼치기</small></h3></summary>
+    <div class="dash-tools"><div class="dash-chips" role="group" aria-label="회사 필터"><button type="button" class="dash-chip" data-co="all" aria-pressed="true">전체</button><button type="button" class="dash-chip" data-co="ys" aria-pressed="false"><span class="dot" style="background:var(--ys)"></span>예스폼싸인</button><button type="button" class="dash-chip" data-co="glo" aria-pressed="false"><span class="dot" style="background:var(--c-glo)"></span>글로싸인</button><button type="button" class="dash-chip" data-co="esi" aria-pressed="false"><span class="dot" style="background:var(--c-esi)"></span>이싸인온</button><button type="button" class="dash-chip" data-co="modu" aria-pressed="false"><span class="dot" style="background:var(--c-modu)"></span>모두싸인</button><button type="button" class="dash-chip" data-co="eform" aria-pressed="false"><span class="dot" style="background:var(--c-eform)"></span>이폼사인</button><button type="button" class="dash-chip" data-co="ucan" aria-pressed="false"><span class="dot" style="background:var(--c-ucan)"></span>유캔싸인</button><button type="button" class="dash-chip" data-co="ok" aria-pressed="false"><span class="dot" style="background:var(--c-ok)"></span>싸인오케이</button></div><button type="button" class="dash-csv" id="dash-csv">CSV 내려받기</button></div>
     <div class="dash-scroll"><table class="dash-sheet">
       <thead><tr><th>회사</th><th>요금제</th><th>방식</th><th class="dn">건수</th><th class="dn">표시가(원)</th><th>VAT 표기</th><th class="dn">VAT 포함가(원)</th><th class="dn">건당가(VAT 포함)</th><th>사용 기간</th><th>비고</th><th>링크</th></tr></thead>
       <tbody>
@@ -824,72 +824,18 @@
   <td>1개월</td>
   <td class="dnote">이월 없음 · 초과 660원/건(27.1.1부터 880원)</td>
   <td class="dlk"><a class="" href="https://www.eformsign.com/kr/e-document-pricing.html" target="_blank" rel="noopener">요금 ↗</a></td></tr>
-<tr data-co="wid" class="">
-  <td class="dco"><span class="dot" style="background:var(--c-wid)"></span><a class="" href="https://widsign.com/pricing" target="_blank" rel="noopener">위드싸인</a></td>
-  <td>전자 서명 충전</td><td>충전</td>
-  <td class="dn">50</td>
-  <td class="dn">70,000</td>
-  <td class="dvat">별도</td>
-  <td class="dn">77,000</td>
-  <td class="dn dstrong">1,540</td>
-  <td>무제한</td>
-  <td class="dnote">100건 미만 1,540원/건</td>
-  <td class="dlk"><a class="" href="https://widsign.com/pricing" target="_blank" rel="noopener">요금 ↗</a></td></tr>
-<tr data-co="wid" class="">
-  <td class="dco"><span class="dot" style="background:var(--c-wid)"></span><a class="" href="https://widsign.com/pricing" target="_blank" rel="noopener">위드싸인</a></td>
-  <td>전자 서명 충전</td><td>충전</td>
+<tr data-co="ucan" class="">
+  <td class="dco"><span class="dot" style="background:var(--c-ucan)"></span><a class="" href="https://ucansign.com/price" target="_blank" rel="noopener">유캔싸인</a></td>
+  <td>포인트 충전</td><td>충전</td>
+  <td class="dn">1</td>
   <td class="dn">100</td>
-  <td class="dn">80,000</td>
-  <td class="dvat">별도</td>
-  <td class="dn">88,000</td>
-  <td class="dn dstrong">880</td>
-  <td>무제한</td>
-  <td class="dnote">100건~ 880원/건</td>
-  <td class="dlk"><a class="" href="https://widsign.com/pricing" target="_blank" rel="noopener">요금 ↗</a></td></tr>
-<tr data-co="wid" class="">
-  <td class="dco"><span class="dot" style="background:var(--c-wid)"></span><a class="" href="https://widsign.com/pricing" target="_blank" rel="noopener">위드싸인</a></td>
-  <td>전자 서명 충전</td><td>충전</td>
-  <td class="dn">300</td>
-  <td class="dn">204,000</td>
-  <td class="dvat">별도</td>
-  <td class="dn">224,400</td>
-  <td class="dn dstrong">748</td>
-  <td>무제한</td>
-  <td class="dnote">300건~ 748원/건</td>
-  <td class="dlk"><a class="" href="https://widsign.com/pricing" target="_blank" rel="noopener">요금 ↗</a></td></tr>
-<tr data-co="wid" class="">
-  <td class="dco"><span class="dot" style="background:var(--c-wid)"></span><a class="" href="https://widsign.com/pricing" target="_blank" rel="noopener">위드싸인</a></td>
-  <td>전자 서명 충전</td><td>충전</td>
-  <td class="dn">500</td>
-  <td class="dn">250,000</td>
-  <td class="dvat">별도</td>
-  <td class="dn">275,000</td>
-  <td class="dn dstrong">550</td>
-  <td>무제한</td>
-  <td class="dnote">500건~ 550원/건</td>
-  <td class="dlk"><a class="" href="https://widsign.com/pricing" target="_blank" rel="noopener">요금 ↗</a></td></tr>
-<tr data-co="wid" class="">
-  <td class="dco"><span class="dot" style="background:var(--c-wid)"></span><a class="" href="https://widsign.com/pricing" target="_blank" rel="noopener">위드싸인</a></td>
-  <td>전자 서명 충전</td><td>충전</td>
-  <td class="dn">1,200</td>
-  <td class="dn">540,000</td>
-  <td class="dvat">별도</td>
-  <td class="dn">594,000</td>
-  <td class="dn dstrong">495</td>
-  <td>무제한</td>
-  <td class="dnote">1,200건~ 495원/건</td>
-  <td class="dlk"><a class="" href="https://widsign.com/pricing" target="_blank" rel="noopener">요금 ↗</a></td></tr>
-<tr data-co="wid" class="">
-  <td class="dco"><span class="dot" style="background:var(--c-wid)"></span><a class="" href="https://widsign.com/pricing" target="_blank" rel="noopener">위드싸인</a></td>
-  <td>API 연동</td><td>충전</td>
-  <td class="dn">1,200</td>
-  <td class="dn">2,040,000</td>
-  <td class="dvat">별도</td>
-  <td class="dn">2,244,000</td>
-  <td class="dn dstrong">1,870</td>
-  <td>무제한</td>
-  <td class="dnote">1,870원/건</td>
-  <td class="dlk"><a class="" href="https://widsign.com/pricing" target="_blank" rel="noopener">요금 ↗</a></td></tr>
+  <td class="dvat">표기 없음*</td>
+  <td class="dn">110</td>
+  <td class="dn dstrong">110</td>
+  <td>미공개</td>
+  <td class="dnote">1건 = 1P · 참여자 최대 5명 같은 값 · 대량전송은 참여자 1명당 1P · 가입 시 10P 무료</td>
+  <td class="dlk"><a class="" href="https://ucansign.com/price" target="_blank" rel="noopener">요금 ↗</a></td></tr>
+
 <tr data-co="ok" class="">
   <td class="dco"><span class="dot" style="background:var(--c-ok)"></span><a class="" href="https://www.signok.com/priceInfo.sg" target="_blank" rel="noopener">싸인오케이</a></td>
   <td>월간 구독</td><td>월 구독</td>
@@ -980,7 +926,7 @@
       <tr><th scope="row"><span class="report-dot" style="--dot:var(--c-esi)"></span>이싸인온</th><td><span class="c p3">-30%<small>근로계약 신규</small></span></td><td><span class="c p3">-30%<small>근로계약 신규</small></span></td><td><span class="c g">커피<small>후기 이벤트</small></span></td><td><span class="c p5">-50%<small>신규 1+1</small></span></td><td><span class="c p5">-50%<small>~5/8 1+1</small></span></td><td><span class="c p2">-20%<small>신규 쿠폰</small></span></td><td><span class="c p1">-10%<small>쿠폰·상품권</small></span></td><td><span class="c p5">-50%<small>신규 1+1</small></span></td><td><span class="c p1">-15%<small>상담 쿠폰</small></span></td><td><span class="c p1">-15%<small>상담 쿠폰</small></span></td><td><span class="c p1">-15%<small>신규 쿠폰</small></span></td><td><span class="c p2">-20%<small>인사팀 신규</small></span></td></tr>
       <tr><th scope="row"><span class="report-dot" style="--dot:var(--c-eform)"></span>이폼사인</th><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c p2">-23%<small>4/27~ 문서 증정</small></span></td><td><span class="c p2">-23%<small>문서 증정</small></span></td><td><span class="c p2">-23%<small>문서 증정</small></span></td><td><span class="c p2">-23%<small>문서 증정</small></span></td><td><span class="c u">미확인</span></td><td><span class="c g">크레딧<small>옵션 전용</small></span></td><td><span class="c g">크레딧<small>옵션 전용</small></span></td><td><span class="c g">크레딧<small>옵션 전용</small></span></td><td><span class="c g">크레딧<small>연말 혜택</small></span></td></tr>
       <tr><th scope="row"><span class="report-dot" style="--dot:var(--c-modu)"></span>모두싸인</th><td><span class="c p1">-10%<small>HR·영업</small></span></td><td><span class="c p1">-10%<small>HR 쿠폰</small></span></td><td><span class="c p1">-10%<small>~3/16</small></span></td><td><span class="c p1">-10%<small>복지 쿠폰</small></span></td><td><span class="c p1">-10%<small>복지 쿠폰</small></span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c p1">-10%<small>HR 연말</small></span></td><td><span class="c p1">-10%<small>HR 연말</small></span></td></tr>
-      <tr><th scope="row"><span class="report-dot" style="--dot:var(--c-wid)"></span>위드싸인</th><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td></tr>
+      <tr><th scope="row"><span class="report-dot" style="--dot:var(--c-ucan)"></span>유캔싸인</th><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td><td><span class="c n">없음</span></td></tr>
       <tr><th scope="row"><span class="report-dot" style="--dot:var(--c-ok)"></span>싸인오케이</th><td><span class="c g">7%*<small>사은품</small></span></td><td><span class="c g">7%<small>사은품</small></span></td><td><span class="c g">7%<small>사은품</small></span></td><td><span class="c g">7%<small>사은품</small></span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c p4">-43%<small>선착순 신규</small></span></td><td><span class="c u">미확인</span></td><td><span class="c u">미확인</span></td><td><span class="c p2">-20%*<small>신규 할인가</small></span></td><td><span class="c g">환승<small>게시 중</small></span></td></tr>
     </tbody></table></div>
     <div class="report-legend" aria-label="범례">
@@ -1012,9 +958,9 @@
   <span class="dash-link-name"><span class="dot" style="background:var(--c-eform)"></span>이폼사인</span>
   <span class="dash-link-url">www.eformsign.com/kr/e-document-pricing.html</span>
   <span class="dash-link-go">이용요금 페이지 ↗</span></a>
-<a class="dash-link" href="https://widsign.com/pricing" target="_blank" rel="noopener">
-  <span class="dash-link-name"><span class="dot" style="background:var(--c-wid)"></span>위드싸인</span>
-  <span class="dash-link-url">widsign.com/pricing</span>
+<a class="dash-link" href="https://ucansign.com/price" target="_blank" rel="noopener">
+  <span class="dash-link-name"><span class="dot" style="background:var(--c-ucan)"></span>유캔싸인</span>
+  <span class="dash-link-url">ucansign.com/price</span>
   <span class="dash-link-go">이용요금 페이지 ↗</span></a>
 <a class="dash-link" href="https://www.signok.com/priceInfo.sg" target="_blank" rel="noopener">
   <span class="dash-link-name"><span class="dot" style="background:var(--c-ok)"></span>싸인오케이</span>
@@ -1026,7 +972,7 @@
     <h3>경쟁사 가격 변동별 결제 비교 <small>예스폼싸인 단독 결제(관리자) · 주 단위 월~일 · <a href="/stats.html#p=sign" target="_blank" rel="noopener">에디터/싸인 지표 ↗</a></small></h3>
     <div id="cpBody"><div class="cp-wait">결제 데이터를 불러오는 중입니다</div></div>
   </div>
-  <script type="application/json" id="dash-csv-data">[["회사","요금제","방식","건수","표시가(원)","표시 단위","VAT","VAT 포함가(원)","건당가(VAT 포함, 원)","사용 기간","비고","요금 페이지"],["예스폼싸인","사용량 맞춤","건별 선불",10,12000,"1회","VAT 별도",13200,1320,"1년","","https://www.yesformsign.com/payment/"],["예스폼싸인","사용량 맞춤","건별 선불",20,22000,"1회","VAT 별도",24200,1210,"1년","","https://www.yesformsign.com/payment/"],["예스폼싸인","사용량 맞춤","건별 선불",50,50000,"1회","VAT 별도",55000,1100,"1년","","https://www.yesformsign.com/payment/"],["예스폼싸인","사용량 맞춤","건별 선불",100,70000,"1회","VAT 별도",77000,770,"1년","","https://www.yesformsign.com/payment/"],["예스폼싸인","사용량 맞춤","건별 선불",300,180000,"1회","VAT 별도",198000,660,"1년","","https://www.yesformsign.com/payment/"],["예스폼싸인","사용량 맞춤","건별 선불",500,200000,"1회","VAT 별도",220000,440,"1년","","https://www.yesformsign.com/payment/"],["글로싸인","건별 요금제","건별 선불",5,7000,"1회","VAT 포함",7000,1400,"1년","","https://www.glosign.com/payment/info/general"],["글로싸인","건별 요금제","건별 선불",20,24000,"1회","VAT 포함",24000,1200,"1년","","https://www.glosign.com/payment/info/general"],["글로싸인","건별 요금제","건별 선불",50,50000,"1회","VAT 포함",50000,1000,"1년","12월 행사 40,000원(건당 800원) · 12개월","https://www.glosign.com/payment/info/general"],["글로싸인","건별 요금제","건별 선불",100,80000,"1회","VAT 포함",80000,800,"1년","12월 행사 56,000원(건당 560원) · 18개월","https://www.glosign.com/payment/info/general"],["글로싸인","건별 요금제","건별 선불",500,250000,"1회","VAT 포함",250000,500,"1년","12월 행사 150,000원(건당 300원) · 24개월","https://www.glosign.com/payment/info/general"],["글로싸인","월별 구독","월 구독",20,19000,"월","VAT 포함",19000,950,"1개월","매달 정기 결제","https://www.glosign.com/payment/info/general"],["글로싸인","월별 구독","월 구독",50,35000,"월","VAT 포함",35000,700,"1개월","매달 정기 결제","https://www.glosign.com/payment/info/general"],["글로싸인","월별 구독","월 구독",100,55000,"월","VAT 포함",55000,550,"1개월","매달 정기 결제","https://www.glosign.com/payment/info/general"],["글로싸인","월별 구독","월 구독",500,180000,"월","VAT 포함",180000,360,"1개월","매달 정기 결제","https://www.glosign.com/payment/info/general"],["글로싸인","후불형","후불",1,1400,"건","VAT 포함",1400,1400,"-","사용한 만큼 청구","https://www.glosign.com/payment/info/general"],["이싸인온","Standard 연","건별 선불",10,6500,"1회","VAT 별도",7150,715,"1년","휴대폰 본인확인·대량 전송 제외","https://esignon.co.kr/pricing"],["이싸인온","Standard 연","건별 선불",50,27500,"1회","VAT 별도",30250,605,"1년","휴대폰 본인확인·대량 전송 제외","https://esignon.co.kr/pricing"],["이싸인온","Standard 연","건별 선불",100,50000,"1회","VAT 별도",55000,550,"1년","휴대폰 본인확인·대량 전송 제외","https://esignon.co.kr/pricing"],["이싸인온","Standard 연","건별 선불",500,192500,"1회","VAT 별도",211750,424,"1년","휴대폰 본인확인·대량 전송 제외","https://esignon.co.kr/pricing"],["이싸인온","Business 연","건별 선불",10,13000,"1회","VAT 별도",14300,1430,"1년","","https://esignon.co.kr/pricing"],["이싸인온","Business 연","건별 선불",50,55000,"1회","VAT 별도",60500,1210,"1년","","https://esignon.co.kr/pricing"],["이싸인온","Business 연","건별 선불",100,100000,"1회","VAT 별도",110000,1100,"1년","","https://esignon.co.kr/pricing"],["이싸인온","Business 연","건별 선불",500,385000,"1회","VAT 별도",423500,847,"1년","","https://esignon.co.kr/pricing"],["이싸인온","Standard 월","건별 선불",10,9000,"1회","VAT 별도",9900,990,"30일","","https://esignon.co.kr/pricing"],["이싸인온","Business 월","건별 선불",10,18000,"1회","VAT 별도",19800,1980,"30일","","https://esignon.co.kr/pricing"],["모두싸인","PERSONAL","월 구독",5,14900,"월","VAT 포함",14900,2980,"1개월","이월 없음 · 서명자 최대 2명","https://modusign.co.kr/pricing"],["모두싸인","TEAM","월 구독",20,55000,"월","VAT 포함",55000,2750,"1개월","이월 없음","https://modusign.co.kr/pricing"],["모두싸인","TEAM","연 구독",240,382800,"연","VAT 포함",382800,1595,"1년","","https://modusign.co.kr/pricing"],["모두싸인","TEAM PRO","월 구독",30,88000,"월","VAT 포함",88000,2933,"1개월","이월 없음","https://modusign.co.kr/pricing"],["모두싸인","TEAM PRO","연 구독",360,718800,"연","VAT 포함",718800,1997,"1년","","https://modusign.co.kr/pricing"],["모두싸인","TEAM PRO","연 구독",500,898800,"연","VAT 포함",898800,1798,"1년","","https://modusign.co.kr/pricing"],["이폼사인","충전형","충전",1,800,"건","VAT 별도",880,880,"무제한","3,000건 이상 별도 견적","https://www.eformsign.com/kr/e-document-pricing.html"],["이폼사인","Personal","월 구독",50,10000,"월","VAT 별도",11000,220,"1개월","이월 없음 · 초과 1,100원/건 · 멤버 1명","https://www.eformsign.com/kr/e-document-pricing.html"],["이폼사인","Business","월 구독",100,40000,"월","VAT 별도",44000,440,"1개월","이월 없음 · 초과 660원/건(27.1.1부터 880원)","https://www.eformsign.com/kr/e-document-pricing.html"],["위드싸인","전자 서명 충전","충전",50,70000,"1회","VAT 별도",77000,1540,"무제한","100건 미만 1,540원/건","https://widsign.com/pricing"],["위드싸인","전자 서명 충전","충전",100,80000,"1회","VAT 별도",88000,880,"무제한","100건~ 880원/건","https://widsign.com/pricing"],["위드싸인","전자 서명 충전","충전",300,204000,"1회","VAT 별도",224400,748,"무제한","300건~ 748원/건","https://widsign.com/pricing"],["위드싸인","전자 서명 충전","충전",500,250000,"1회","VAT 별도",275000,550,"무제한","500건~ 550원/건","https://widsign.com/pricing"],["위드싸인","전자 서명 충전","충전",1200,540000,"1회","VAT 별도",594000,495,"무제한","1,200건~ 495원/건","https://widsign.com/pricing"],["위드싸인","API 연동","충전",1200,2040000,"1회","VAT 별도",2244000,1870,"무제한","1,870원/건","https://widsign.com/pricing"],["싸인오케이","월간 구독","월 구독",10,16500,"월","VAT 포함",16500,1650,"1개월","서명 참여자 1명당 1건 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","월간 구독","월 구독",30,42900,"월","VAT 포함",42900,1430,"1개월","서명 참여자 1명당 1건 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","월간 구독","월 구독",60,72600,"월","VAT 포함",72600,1210,"1개월","서명 참여자 1명당 1건 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","연간 구독","연 구독",120,145200,"연","VAT 포함",145200,1210,"1년","월 12,100원 표시 · 참여자 수만큼 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","연간 구독","연 구독",360,396000,"연","VAT 포함",396000,1100,"1년","월 33,000원 표시 · 참여자 수만큼 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","연간 구독","연 구독",540,594000,"연","VAT 포함",594000,1100,"1년","월 49,500원 표시 · 참여자 수만큼 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","연간 구독","연 구독",720,712800,"연","VAT 포함",712800,990,"1년","월 59,400원 표시 · 참여자 수만큼 차감","https://www.signok.com/priceInfo.sg"]]</script>
+  <script type="application/json" id="dash-csv-data">[["회사","요금제","방식","건수","표시가(원)","표시 단위","VAT","VAT 포함가(원)","건당가(VAT 포함, 원)","사용 기간","비고","요금 페이지"],["예스폼싸인","사용량 맞춤","건별 선불",10,12000,"1회","VAT 별도",13200,1320,"1년","","https://www.yesformsign.com/payment/"],["예스폼싸인","사용량 맞춤","건별 선불",20,22000,"1회","VAT 별도",24200,1210,"1년","","https://www.yesformsign.com/payment/"],["예스폼싸인","사용량 맞춤","건별 선불",50,50000,"1회","VAT 별도",55000,1100,"1년","","https://www.yesformsign.com/payment/"],["예스폼싸인","사용량 맞춤","건별 선불",100,70000,"1회","VAT 별도",77000,770,"1년","","https://www.yesformsign.com/payment/"],["예스폼싸인","사용량 맞춤","건별 선불",300,180000,"1회","VAT 별도",198000,660,"1년","","https://www.yesformsign.com/payment/"],["예스폼싸인","사용량 맞춤","건별 선불",500,200000,"1회","VAT 별도",220000,440,"1년","","https://www.yesformsign.com/payment/"],["글로싸인","건별 요금제","건별 선불",5,7000,"1회","VAT 포함",7000,1400,"1년","","https://www.glosign.com/payment/info/general"],["글로싸인","건별 요금제","건별 선불",20,24000,"1회","VAT 포함",24000,1200,"1년","","https://www.glosign.com/payment/info/general"],["글로싸인","건별 요금제","건별 선불",50,50000,"1회","VAT 포함",50000,1000,"1년","12월 행사 40,000원(건당 800원) · 12개월","https://www.glosign.com/payment/info/general"],["글로싸인","건별 요금제","건별 선불",100,80000,"1회","VAT 포함",80000,800,"1년","12월 행사 56,000원(건당 560원) · 18개월","https://www.glosign.com/payment/info/general"],["글로싸인","건별 요금제","건별 선불",500,250000,"1회","VAT 포함",250000,500,"1년","12월 행사 150,000원(건당 300원) · 24개월","https://www.glosign.com/payment/info/general"],["글로싸인","월별 구독","월 구독",20,19000,"월","VAT 포함",19000,950,"1개월","매달 정기 결제","https://www.glosign.com/payment/info/general"],["글로싸인","월별 구독","월 구독",50,35000,"월","VAT 포함",35000,700,"1개월","매달 정기 결제","https://www.glosign.com/payment/info/general"],["글로싸인","월별 구독","월 구독",100,55000,"월","VAT 포함",55000,550,"1개월","매달 정기 결제","https://www.glosign.com/payment/info/general"],["글로싸인","월별 구독","월 구독",500,180000,"월","VAT 포함",180000,360,"1개월","매달 정기 결제","https://www.glosign.com/payment/info/general"],["글로싸인","후불형","후불",1,1400,"건","VAT 포함",1400,1400,"-","사용한 만큼 청구","https://www.glosign.com/payment/info/general"],["이싸인온","Standard 연","건별 선불",10,6500,"1회","VAT 별도",7150,715,"1년","휴대폰 본인확인·대량 전송 제외","https://esignon.co.kr/pricing"],["이싸인온","Standard 연","건별 선불",50,27500,"1회","VAT 별도",30250,605,"1년","휴대폰 본인확인·대량 전송 제외","https://esignon.co.kr/pricing"],["이싸인온","Standard 연","건별 선불",100,50000,"1회","VAT 별도",55000,550,"1년","휴대폰 본인확인·대량 전송 제외","https://esignon.co.kr/pricing"],["이싸인온","Standard 연","건별 선불",500,192500,"1회","VAT 별도",211750,424,"1년","휴대폰 본인확인·대량 전송 제외","https://esignon.co.kr/pricing"],["이싸인온","Business 연","건별 선불",10,13000,"1회","VAT 별도",14300,1430,"1년","","https://esignon.co.kr/pricing"],["이싸인온","Business 연","건별 선불",50,55000,"1회","VAT 별도",60500,1210,"1년","","https://esignon.co.kr/pricing"],["이싸인온","Business 연","건별 선불",100,100000,"1회","VAT 별도",110000,1100,"1년","","https://esignon.co.kr/pricing"],["이싸인온","Business 연","건별 선불",500,385000,"1회","VAT 별도",423500,847,"1년","","https://esignon.co.kr/pricing"],["이싸인온","Standard 월","건별 선불",10,9000,"1회","VAT 별도",9900,990,"30일","","https://esignon.co.kr/pricing"],["이싸인온","Business 월","건별 선불",10,18000,"1회","VAT 별도",19800,1980,"30일","","https://esignon.co.kr/pricing"],["모두싸인","PERSONAL","월 구독",5,14900,"월","VAT 포함",14900,2980,"1개월","이월 없음 · 서명자 최대 2명","https://modusign.co.kr/pricing"],["모두싸인","TEAM","월 구독",20,55000,"월","VAT 포함",55000,2750,"1개월","이월 없음","https://modusign.co.kr/pricing"],["모두싸인","TEAM","연 구독",240,382800,"연","VAT 포함",382800,1595,"1년","","https://modusign.co.kr/pricing"],["모두싸인","TEAM PRO","월 구독",30,88000,"월","VAT 포함",88000,2933,"1개월","이월 없음","https://modusign.co.kr/pricing"],["모두싸인","TEAM PRO","연 구독",360,718800,"연","VAT 포함",718800,1997,"1년","","https://modusign.co.kr/pricing"],["모두싸인","TEAM PRO","연 구독",500,898800,"연","VAT 포함",898800,1798,"1년","","https://modusign.co.kr/pricing"],["이폼사인","충전형","충전",1,800,"건","VAT 별도",880,880,"무제한","3,000건 이상 별도 견적","https://www.eformsign.com/kr/e-document-pricing.html"],["이폼사인","Personal","월 구독",50,10000,"월","VAT 별도",11000,220,"1개월","이월 없음 · 초과 1,100원/건 · 멤버 1명","https://www.eformsign.com/kr/e-document-pricing.html"],["이폼사인","Business","월 구독",100,40000,"월","VAT 별도",44000,440,"1개월","이월 없음 · 초과 660원/건(27.1.1부터 880원)","https://www.eformsign.com/kr/e-document-pricing.html"],["유캔싸인","포인트 충전","충전",1,100,"건","VAT 표기 없음(별도로 추정)",110,110,"미공개","1건 = 1P · 참여자 최대 5명 같은 값 · 대량전송은 참여자 1명당 1P · 가입 시 10P 무료","https://ucansign.com/price"],["싸인오케이","월간 구독","월 구독",10,16500,"월","VAT 포함",16500,1650,"1개월","서명 참여자 1명당 1건 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","월간 구독","월 구독",30,42900,"월","VAT 포함",42900,1430,"1개월","서명 참여자 1명당 1건 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","월간 구독","월 구독",60,72600,"월","VAT 포함",72600,1210,"1개월","서명 참여자 1명당 1건 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","연간 구독","연 구독",120,145200,"연","VAT 포함",145200,1210,"1년","월 12,100원 표시 · 참여자 수만큼 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","연간 구독","연 구독",360,396000,"연","VAT 포함",396000,1100,"1년","월 33,000원 표시 · 참여자 수만큼 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","연간 구독","연 구독",540,594000,"연","VAT 포함",594000,1100,"1년","월 49,500원 표시 · 참여자 수만큼 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","연간 구독","연 구독",720,712800,"연","VAT 포함",712800,990,"1년","월 59,400원 표시 · 참여자 수만큼 차감","https://www.signok.com/priceInfo.sg"]]</script>
   </section>
 
   <section role="tabpanel" id="glosign" hidden>
@@ -1532,17 +1478,17 @@
   </div>
   </section>
 
-  <section role="tabpanel" id="widsign" hidden>
-  <div class="ptitle">위드싸인 프로모션 이력 <span class="num" style="font-weight:400;color:var(--muted);font-size:14px">2025~2026</span></div>
-  <div class="sub">위드싸인(WIDSIGN, ㈜이폼웍스) 공식 공지 216건 전체·네이버 블로그·요금 계산기·기사 기준 · 부가세 포함(요금 페이지 별도가 ×1.1) · 이폼사인(포시에스)과 다른 회사</div>
+  <section role="tabpanel" id="ucansign" hidden>
+  <div class="ptitle">유캔싸인 프로모션 이력 <span class="num" style="font-weight:400;color:var(--muted);font-size:14px">2025~2026</span></div>
+  <div class="sub">유캔싸인(UCANSIGN, ㈜유디아이디 · 페이앱 운영사) 고객센터 공지 50건 전체(2023.3~2026.11)·FAQ·이용약관·서비스 소개서 기준 · 요금 페이지에 부가세 표기 없음(별도가로 보고 ×1.1, 추정)</div>
   <div class="kpis">
-    <div class="kpi"><div class="l">2025~2026 행사 공지</div><div class="v">0건</div><div class="d">같은 기간 공지 35건은 모두 점검·업데이트</div></div>
-    <div class="kpi"><div class="l">50건 건당가</div><div class="v">1,540원</div><div class="d">10~99건 구간 · 예스폼싸인 <span class="ys">1,100원</span></div></div>
-    <div class="kpi"><div class="l">100건 건당가</div><div class="v">880원</div><div class="d">100~299건 구간 · 예스폼싸인 <span class="ys">770원</span></div></div>
-    <div class="kpi"><div class="l">500건 건당가</div><div class="v">550원</div><div class="d">500~1,199건 구간 · 예스폼싸인 <span class="ys">440원</span></div></div>
+    <div class="kpi"><div class="l">2025~2026 행사 공지</div><div class="v">0건</div><div class="d">같은 기간 공지 24건은 모두 점검·업데이트·약관</div></div>
+    <div class="kpi"><div class="l">50건 건당가</div><div class="v">110원*</div><div class="d">50건 5,500원 · 예스폼싸인 <span class="ys">1,100원</span></div></div>
+    <div class="kpi"><div class="l">100건 건당가</div><div class="v">110원*</div><div class="d">100건 11,000원 · 예스폼싸인 <span class="ys">770원</span></div></div>
+    <div class="kpi"><div class="l">500건 건당가</div><div class="v">110원*</div><div class="d">500건 55,000원 · 예스폼싸인 <span class="ys">440원</span></div></div>
   </div>
 
-  <h2>월별 행사 <small>공식 공지·블로그·기사에 행사 흔적 없음 · 웹 보관본은 열람 실패</small></h2>
+  <h2>월별 행사 <small>고객센터 공지 2025~2026 24건에 가격 행사 없음 · 가입 10건 무료는 상시 혜택</small></h2>
   <div class="heat">
     <div></div><div class="h">1월</div><div class="h">2월</div><div class="h">3월</div><div class="h">4월</div><div class="h">5월</div><div class="h">6월</div><div class="h">7월</div><div class="h">8월</div><div class="h">9월</div><div class="h">10월</div><div class="h">11월</div><div class="h">12월</div>
     <div class="y">2025</div>
@@ -1553,36 +1499,37 @@
 
   <div class="two">
     <div>
-      <h2>요금 구조 <small>2026.12.16 계산기 · VAT 포함 환산 · 건당 선불 충전 · 사용기한 없음</small></h2>
+      <h2>요금 구조 <small>2026.12.17 확인 · VAT 포함 환산(추정) · 포인트 선불 충전</small></h2>
       <table class="prc">
-        <thead><tr><th>구간</th><th class="r">건당가</th><th class="r">예시 결제액</th></tr></thead>
+        <thead><tr><th>구분</th><th class="r">건당가</th><th class="r">예시 결제액</th></tr></thead>
         <tbody>
-          <tr><td>10~99건</td><td class="r num">1,540원</td><td class="r num">50건 77,000원</td></tr>
-          <tr><td>100~299건</td><td class="r num">880원</td><td class="r num">100건 88,000원</td></tr>
-          <tr><td>300~499건</td><td class="r num">748원</td><td class="r num">300건 224,400원</td></tr>
-          <tr><td>500~1,199건</td><td class="r num">550원</td><td class="r num">500건 275,000원</td></tr>
-          <tr><td>1,200건↑</td><td class="r num">495원</td><td class="r num">1,200건 594,000원</td></tr>
-          <tr><td>API 연동</td><td class="r num">1,870원</td><td class="r num">대량전송 제외</td></tr>
+          <tr><td>서명 요청 1건 (1P)</td><td class="r num">110원*</td><td class="r num">표시가 100원</td></tr>
+          <tr><td>50건</td><td class="r num">110원*</td><td class="r num">5,500원</td></tr>
+          <tr><td>100건</td><td class="r num">110원*</td><td class="r num">11,000원</td></tr>
+          <tr><td>500건</td><td class="r num">110원*</td><td class="r num">55,000원</td></tr>
+          <tr><td>대량전송</td><td class="r num">참여자당 110원*</td><td class="r num">참여자 1명당 1P</td></tr>
+          <tr><td>가입 웰컴 포인트</td><td class="r num">무료</td><td class="r num">10P (1회)</td></tr>
         </tbody>
       </table>
-      <div class="t-meta" style="margin-top:4px">99건 152,460원 → 100건 88,000원처럼 구간 경계에서 금액이 뒤집힘 · 가입 시 무료 5건 · 브랜딩 플러스 +110원/건 · 서명 요청 발송 시 차감</div>
+      <div class="t-meta" style="margin-top:4px">계약 1건에 참여자 최대 5명까지 같은 1P · 충전 상품별로 포인트를 차등 지급(약관 제17조)하나 상품 구성은 로그인 후에만 보임 · 카카오톡 맞춤 브랜딩 무료 · 싸인페이(계약+결제)는 결제 수수료만(카드 3.4%)</div>
     </div>
     <div>
       <h2>예스폼싸인과 비교</h2>
       <ul class="pts">
-        <li>모든 구간에서 우리보다 비쌈: 50건 +40%, 100건 +14%, 500건 +25%</li>
-        <li>할인 행사 없이 구간 단가로만 대량 구매를 유도 (1,540원 → 500건↑ 550원, -64%)</li>
-        <li>마지막 요금 행사 공지는 2021.5 · 공식 네이버 블로그는 2024.12 이후 글 없음</li>
+        <li>모든 구간에서 우리보다 쌈: 50건 -90%, 100건 -86%, 500건 -75%</li>
+        <li>할인 행사 없이 상시 최저가(건당 100원)로 경쟁 · 홈페이지에 M사 1,980원 · G사 1,400원 · S사 1,650원 건당가 비교표 게시</li>
+        <li>페이앱 가맹점(개인·소상공인·1인 셀러) 대상 · 법률사무소·피트니스·렌탈·가맹점·부동산 활용 사례 · 계약과 결제(싸인페이)를 한 번에</li>
       </ul>
     </div>
   </div>
   <div class="foot">
     <div><b>참고</b><ol>
-      <li>요금 페이지 웹 보관본이 없어 2025~2026 단가 변경 여부는 미확인</li>
-      <li>카카오 채널·뉴스레터·영업 견적 할인은 확인 불가</li>
+      <li>* 요금 페이지에 부가세 표기가 없음. 2023.9 자동충전 공지 화면의 「350P (33,000원)」이 30,000원 + 부가세로 보여 100원을 별도가로 추정</li>
+      <li>충전 상품별 보너스 포인트를 받으면 실제 건당가는 더 낮을 수 있음 (위 화면 기준 약 94원)</li>
+      <li>카카오 채널·페이앱 가맹점 대상 혜택·영업 견적 할인은 확인 불가</li>
     </ol></div>
     <div><b>출처</b><ol>
-      <li><a href="https://widsign.com/pricing">요금·계산기</a> · <a href="https://widsign.com/support/notice">공지</a> · <a href="https://blog.naver.com/eformio">네이버 블로그</a></li>
+      <li><a href="https://ucansign.com/price">요금 안내</a> · <a href="https://ucansign.oopy.io/">고객센터 공지·FAQ</a> · <a href="https://ucansign.com/inc/terms">이용약관</a> · <a href="https://ucansign.oopy.io/4fd7ee2c-2946-40b8-b89d-d2cf5ba92e37">자동충전 공지(2023.9)</a></li>
     </ol></div>
   </div>
   </section>
@@ -1735,7 +1682,7 @@
    경쟁사 행사 CP_EV는 stats.html의 CP_EV와 같게 유지한다 (이 페이지 회사별 행사 상세 · 2026-12-16 기준) */
 (function () {
   var box = document.getElementById('cpBody'); if (!box) return;
-  var CP_CO = { '글로싸인': 'var(--c-glo)', '이싸인온': 'var(--c-esi)', '모두싸인': 'var(--c-modu)', '이폼사인': 'var(--c-eform)', '싸인오케이': 'var(--c-ok)', '위드싸인': 'var(--c-wid)' };
+  var CP_CO = { '글로싸인': 'var(--c-glo)', '이싸인온': 'var(--c-esi)', '모두싸인': 'var(--c-modu)', '이폼사인': 'var(--c-eform)', '싸인오케이': 'var(--c-ok)', '유캔싸인': 'var(--c-ucan)' };
   var CP_EV = [
     ['글로싸인', '2026-06-01', '2026-08-31', -33, '여름 건수 추가', '모든 고객', '50건 714원 · 100건 533원 · 500건 417원 (VAT 포함)'],
     ['글로싸인', '2026-09-01', '2026-11-30', -17, '가을 건수 추가', '전체', '50건 833원 · 100건 667원 · 500건 455원 (VAT 포함)'],
