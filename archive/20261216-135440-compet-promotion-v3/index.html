@@ -317,6 +317,40 @@
     .dash-card { break-inside:avoid; }
   }
 
+  /* 경쟁사 가격 변동별 결제 비교 (2026-12-17, stats.html 예스폼싸인 탭과 같은 표) */
+  #cpSec h3 small { font-weight:400; color:#64748b; font-size:12px; margin-left:6px; }
+  #cpSec h3 small a { color:#2563eb; text-decoration:none; }
+  #cpSec .cp-wait { color:#64748b; font-size:13px; padding:6px 0 2px; }
+  #cpSec h4 { font-size:14px; margin:16px 0 8px; display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; letter-spacing:-.01em; }
+  #cpSec h4:first-child { margin-top:2px; }
+  #cpSec h4 span { font-weight:400; color:#64748b; font-size:12px; }
+  #cpSec .cp-scroll { overflow:auto; border:1px solid #e2e8f0; border-radius:10px; }
+  #cpSec .cp-scroll.lim { max-height:520px; }
+  .cp-tbl { width:100%; border-collapse:collapse; font-size:13px; min-width:900px; }
+  .cp-tbl th, .cp-tbl td { border-bottom:1px solid #e2e8f0; padding:9px 12px; text-align:right; white-space:nowrap; vertical-align:middle; background:#fff; color:#1e293b; }
+  .cp-tbl tbody tr:last-child td { border-bottom:0; }
+  .cp-tbl thead th { background:#f1f5f9; color:#334155; font-size:12px; font-weight:600; position:sticky; top:0; z-index:1; }
+  .cp-tbl th:first-child, .cp-tbl td:first-child { text-align:left; }
+  .cp-tbl th.cpl, .cp-tbl td.cpl { text-align:left; white-space:normal; width:46%; }
+  .cp-tbl td .cpw { max-width:520px; }
+  .cp-tbl td b.cpn { font-size:15px; color:#0f172a; }
+  .cp-tbl td .s { display:block; font-size:11px; color:#94a3b8; margin-top:2px; white-space:nowrap; }
+  .cp-tbl td .m { color:#94a3b8; }
+  .cp-tbl tr.cur td { background:#f0faf7; }
+  .cp-tbl tr.cur td:first-child { font-weight:700; color:var(--ys); }
+  .cp-dl { color:#94a3b8; font-size:12px; }
+  .cpc { display:inline-flex; align-items:center; gap:5px; font-size:12px; line-height:1.2; padding:4px 9px; border-radius:99px; background:#f1f5f9; color:#334155; margin:2px 4px 2px 0; white-space:nowrap; cursor:default; }
+  .cpc i { width:7px; height:7px; border-radius:50%; background:var(--cc,#94a3b8); flex:none; }
+  .cpc em { font-style:normal; font-size:10.5px; font-weight:700; padding:1px 5px; border-radius:4px; background:#0f172a; color:#fff; }
+  .cpc em.end { background:#fff; color:#64748b; border:1px solid #cbd5e1; }
+  .cpc.np { color:#94a3b8; }
+  .cpc.inc b { color:var(--red); }
+  .cpd { display:inline-block; min-width:50px; text-align:center; font-size:12px; font-weight:700; padding:3px 8px; border-radius:6px; }
+  .cpd.l5 { background:var(--b5); color:#fff; } .cpd.l4 { background:var(--b4); color:#fff; } .cpd.l3 { background:var(--b3); color:#fff; } .cpd.l2 { background:var(--b2); color:#1e3a8a; } .cpd.l1 { background:var(--b1); color:#1e3a8a; } .cpd.l0 { background:#f1f5f9; color:#94a3b8; font-weight:400; }
+  .cparr { color:#94a3b8; margin:0 4px; font-size:12px; }
+  #cpSec .cp-note { font-size:12px; color:#94a3b8; margin-top:10px; line-height:1.6; }
+  @media print { #cpSec .cp-scroll.lim { max-height:none; overflow:visible; } }
+
 </style>
 </head>
 <body>
@@ -926,6 +960,10 @@
   <span class="dash-link-url">www.signok.com/priceInfo.sg</span>
   <span class="dash-link-go">이용요금 페이지 ↗</span></a>
     </div>
+  </div>
+  <div class="dash-card" id="cpSec">
+    <h3>경쟁사 가격 변동별 결제 비교 <small>예스폼싸인 단독 결제(관리자) · 주 단위 월~일 · <a href="/stats.html#p=sign" target="_blank" rel="noopener">에디터/싸인 지표 ↗</a></small></h3>
+    <div id="cpBody"><div class="cp-wait">결제 데이터를 불러오는 중입니다</div></div>
   </div>
   <script type="application/json" id="dash-csv-data">[["회사","요금제","방식","건수","표시가(원)","표시 단위","VAT","건당가(VAT 별도, 원)","사용 기간","비고","요금 페이지"],["예스폼싸인","사용량 맞춤","건별 선불",10,12000,"1회","VAT 별도",1200,"1년","","https://www.yesformsign.com/payment/"],["예스폼싸인","사용량 맞춤","건별 선불",20,22000,"1회","VAT 별도",1100,"1년","","https://www.yesformsign.com/payment/"],["예스폼싸인","사용량 맞춤","건별 선불",50,50000,"1회","VAT 별도",1000,"1년","","https://www.yesformsign.com/payment/"],["예스폼싸인","사용량 맞춤","건별 선불",100,70000,"1회","VAT 별도",700,"1년","","https://www.yesformsign.com/payment/"],["예스폼싸인","사용량 맞춤","건별 선불",300,180000,"1회","VAT 별도",600,"1년","","https://www.yesformsign.com/payment/"],["예스폼싸인","사용량 맞춤","건별 선불",500,200000,"1회","VAT 별도",400,"1년","","https://www.yesformsign.com/payment/"],["글로싸인","건별 요금제","건별 선불",5,7000,"1회","VAT 포함",1273,"1년","","https://www.glosign.com/payment/info/general"],["글로싸인","건별 요금제","건별 선불",20,24000,"1회","VAT 포함",1091,"1년","","https://www.glosign.com/payment/info/general"],["글로싸인","건별 요금제","건별 선불",50,50000,"1회","VAT 포함",909,"1년","12월 행사 40,000원 · 12개월","https://www.glosign.com/payment/info/general"],["글로싸인","건별 요금제","건별 선불",100,80000,"1회","VAT 포함",727,"1년","12월 행사 56,000원 · 18개월","https://www.glosign.com/payment/info/general"],["글로싸인","건별 요금제","건별 선불",500,250000,"1회","VAT 포함",455,"1년","12월 행사 150,000원 · 24개월","https://www.glosign.com/payment/info/general"],["글로싸인","월별 구독","월 구독",20,19000,"월","VAT 포함",864,"1개월","매달 정기 결제","https://www.glosign.com/payment/info/general"],["글로싸인","월별 구독","월 구독",50,35000,"월","VAT 포함",636,"1개월","매달 정기 결제","https://www.glosign.com/payment/info/general"],["글로싸인","월별 구독","월 구독",100,55000,"월","VAT 포함",500,"1개월","매달 정기 결제","https://www.glosign.com/payment/info/general"],["글로싸인","월별 구독","월 구독",500,180000,"월","VAT 포함",327,"1개월","매달 정기 결제","https://www.glosign.com/payment/info/general"],["글로싸인","후불형","후불",1,1400,"건","VAT 포함",1273,"-","사용한 만큼 청구","https://www.glosign.com/payment/info/general"],["이싸인온","Standard 연","건별 선불",10,6500,"1회","VAT 별도",650,"1년","휴대폰 본인확인·대량 전송 제외","https://esignon.co.kr/pricing"],["이싸인온","Standard 연","건별 선불",50,27500,"1회","VAT 별도",550,"1년","휴대폰 본인확인·대량 전송 제외","https://esignon.co.kr/pricing"],["이싸인온","Standard 연","건별 선불",100,50000,"1회","VAT 별도",500,"1년","휴대폰 본인확인·대량 전송 제외","https://esignon.co.kr/pricing"],["이싸인온","Standard 연","건별 선불",500,192500,"1회","VAT 별도",385,"1년","휴대폰 본인확인·대량 전송 제외","https://esignon.co.kr/pricing"],["이싸인온","Business 연","건별 선불",10,13000,"1회","VAT 별도",1300,"1년","","https://esignon.co.kr/pricing"],["이싸인온","Business 연","건별 선불",50,55000,"1회","VAT 별도",1100,"1년","","https://esignon.co.kr/pricing"],["이싸인온","Business 연","건별 선불",100,100000,"1회","VAT 별도",1000,"1년","","https://esignon.co.kr/pricing"],["이싸인온","Business 연","건별 선불",500,385000,"1회","VAT 별도",770,"1년","","https://esignon.co.kr/pricing"],["이싸인온","Standard 월","건별 선불",10,9000,"1회","VAT 별도",900,"30일","","https://esignon.co.kr/pricing"],["이싸인온","Business 월","건별 선불",10,18000,"1회","VAT 별도",1800,"30일","","https://esignon.co.kr/pricing"],["모두싸인","PERSONAL","월 구독",5,14900,"월","VAT 포함",2709,"1개월","이월 없음 · 서명자 최대 2명","https://modusign.co.kr/pricing"],["모두싸인","TEAM","월 구독",20,55000,"월","VAT 포함",2500,"1개월","이월 없음","https://modusign.co.kr/pricing"],["모두싸인","TEAM","연 구독",240,382800,"연","VAT 포함",1450,"1년","","https://modusign.co.kr/pricing"],["모두싸인","TEAM PRO","월 구독",30,88000,"월","VAT 포함",2667,"1개월","이월 없음","https://modusign.co.kr/pricing"],["모두싸인","TEAM PRO","연 구독",360,718800,"연","VAT 포함",1815,"1년","","https://modusign.co.kr/pricing"],["모두싸인","TEAM PRO","연 구독",500,898800,"연","VAT 포함",1634,"1년","","https://modusign.co.kr/pricing"],["이폼사인","충전형","충전",1,800,"건","VAT 별도",800,"무제한","3,000건 이상 별도 견적","https://www.eformsign.com/kr/e-document-pricing.html"],["이폼사인","Personal","월 구독",50,10000,"월","VAT 별도",200,"1개월","이월 없음 · 초과 1,000원/건 · 멤버 1명","https://www.eformsign.com/kr/e-document-pricing.html"],["이폼사인","Business","월 구독",100,40000,"월","VAT 별도",400,"1개월","이월 없음 · 초과 600원/건(27.1.1부터 800원)","https://www.eformsign.com/kr/e-document-pricing.html"],["위드싸인","전자 서명 충전","충전",50,70000,"1회","VAT 별도",1400,"무제한","100건 미만 1,400원/건","https://widsign.com/pricing"],["위드싸인","전자 서명 충전","충전",100,80000,"1회","VAT 별도",800,"무제한","100건~ 800원/건","https://widsign.com/pricing"],["위드싸인","전자 서명 충전","충전",300,204000,"1회","VAT 별도",680,"무제한","300건~ 680원/건","https://widsign.com/pricing"],["위드싸인","전자 서명 충전","충전",500,250000,"1회","VAT 별도",500,"무제한","500건~ 500원/건","https://widsign.com/pricing"],["위드싸인","전자 서명 충전","충전",1200,540000,"1회","VAT 별도",450,"무제한","1,200건~ 450원/건","https://widsign.com/pricing"],["위드싸인","API 연동","충전",1200,2040000,"1회","VAT 별도",1700,"무제한","1,700원/건","https://widsign.com/pricing"],["싸인오케이","월간 구독","월 구독",10,16500,"월","VAT 미표기 · 포함으로 환산",1500,"1개월","서명 참여자 1명당 1건 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","월간 구독","월 구독",30,42900,"월","VAT 미표기 · 포함으로 환산",1300,"1개월","서명 참여자 1명당 1건 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","월간 구독","월 구독",60,72600,"월","VAT 미표기 · 포함으로 환산",1100,"1개월","서명 참여자 1명당 1건 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","연간 구독","연 구독",120,145200,"연","VAT 미표기 · 포함으로 환산",1100,"1년","월 12,100원 표시 · 참여자 수만큼 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","연간 구독","연 구독",360,396000,"연","VAT 미표기 · 포함으로 환산",1000,"1년","월 33,000원 표시 · 참여자 수만큼 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","연간 구독","연 구독",540,594000,"연","VAT 미표기 · 포함으로 환산",1000,"1년","월 49,500원 표시 · 참여자 수만큼 차감","https://www.signok.com/priceInfo.sg"],["싸인오케이","연간 구독","연 구독",720,712800,"연","VAT 미표기 · 포함으로 환산",900,"1년","월 59,400원 표시 · 참여자 수만큼 차감","https://www.signok.com/priceInfo.sg"]]</script>
   </section>
@@ -1628,5 +1666,105 @@
   })();
 </script>
 </div>
+<script>
+/* 경쟁사 가격 변동별 결제 비교 (2026-12-17) — stats.html 예스폼싸인 탭 competSection()과 같은 계산
+   결제 건수 = 싸인 관리자 결제통계 일간(/api/stats marketing daily signPay), 금액 = 결제 목록(payments) 날짜별 합
+   8·9월처럼 지난 달은 보관 지표(marketing-YYYY-MM)에서 받아 sessionStorage pst_cpay_YYYY-MM에 둔다(stats.html과 같은 키)
+   경쟁사 행사 CP_EV는 stats.html의 CP_EV와 같게 유지한다 (이 페이지 회사별 행사 상세 · 2026-12-16 기준) */
+(function () {
+  var box = document.getElementById('cpBody'); if (!box) return;
+  var CP_CO = { '글로싸인': 'var(--c-glo)', '이싸인온': 'var(--c-esi)', '모두싸인': 'var(--c-modu)', '이폼사인': 'var(--c-eform)', '싸인오케이': 'var(--c-ok)', '위드싸인': 'var(--c-wid)' };
+  var CP_EV = [
+    ['글로싸인', '2026-06-01', '2026-08-31', -33, '여름 건수 추가', '모든 고객', '50건 714원 · 100건 533원 · 500건 417원'],
+    ['글로싸인', '2026-09-01', '2026-11-30', -17, '가을 건수 추가', '전체', '50건 833원 · 100건 667원 · 500건 455원'],
+    ['글로싸인', '2026-12-01', '2026-12-31', -40, '연말결산 SALE', '신규·기존', '50건 800원 · 100건 560원 · 500건 300원 · 사용기간 12~24개월'],
+    ['이싸인온', '2026-08-01', '2026-08-31', -50, '신규 연 요금제 1+1', '신규', '50건 550원 · 100건 500원 · 500건 385원'],
+    ['이싸인온', '2026-08-01', '2026-08-31', -15, '뷰티 업종 15%', '뷰티 업종', '50건 935원 · 100건 850원 · 500건 655원'],
+    ['이싸인온', '2026-09-01', '2026-10-31', -15, '도입 상담 + 15%', '신규 기업', '50건 935원 · 100건 850원 · 500건 655원 · 시작일 미표기(9월로 표시)'],
+    ['이싸인온', '2026-11-01', '2026-12-31', -15, '신규 15% 할인', '신규', '50건 935원 · 100건 850원 · 500건 655원'],
+    ['이싸인온', '2026-12-01', '2026-12-31', -20, '연말 HR 프로모션', '처음 도입 인사팀', '50건 880원 · 100건 800원 · 500건 616원 · 시작일 미표기(12월로 표시)'],
+    ['모두싸인', '2026-10-07', '2026-10-07', 16, '추가 충전 1,900 → 2,200원', '구독 고객', '정가 인상 (낱개 충전)'],
+    ['모두싸인', '2026-11-17', '2026-12-31', -10, '연말 HR 프로모션', '인사 부서 신규', 'TEAM PRO 500 연 1,471원 · 상담 후 쿠폰'],
+    ['이폼사인', '2026-09-01', '2026-12-31', null, '신규 사업자 크레딧', '2019년 이후 개업 · 첫 유료', '옵션 전용 크레딧 · 문서 단가 할인 없음', '크레딧'],
+    ['이폼사인', '2026-12-01', '2026-12-31', null, '연말 특별 혜택', '신규·기존', '가격 할인 없음 · 사용기한 미적용', '연말 혜택'],
+    ['싸인오케이', '2026-08-14', '2026-08-31', -43, '연간 구독 선착순', '신규 연간 구독 50명', '연 120건 630원 · 연 540건 744원 · 종료일 미표기(8월로 표시)']
+  ];
+  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var fmt = function (n) { return n == null || isNaN(n) ? '-' : Math.round(n).toLocaleString('ko-KR'); };
+  var won = function (n) { return fmt(n) + '원'; };
+  var addDay = function (s, n) { return new Date(Date.parse(s + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10); };
+  var MD = function (s) { return (+s.slice(5, 7)) + '.' + (+s.slice(8, 10)); };
+  var dRange = function (s, e) { return MD(s) + ' ~ ' + MD(e); };
+  var pctTxt = function (v) { var a = Math.abs(v); return (v > 0.5 ? '▲' : v < -0.5 ? '▼' : '') + a.toFixed(0) + '%'; };
+  var lv = function (v) { return v == null || v >= 0 ? 0 : v <= -50 ? 5 : v <= -40 ? 4 : v <= -30 ? 3 : v <= -17 ? 2 : 1; };
+  var pv = function (v) { return (v < 0 ? '−' : '+') + Math.abs(v) + '%'; };
+  var onEv = function (ev, s, e) { return ev[1] <= e && ev[2] >= s; };
+  var maxDay = function (d) { return CP_EV.reduce(function (m, ev) { return ev[3] != null && ev[3] < 0 && ev[1] <= d && ev[2] >= d ? Math.min(m, ev[3]) : m; }, 0); };
+  var badge = function (v) { return '<span class="cpd l' + lv(v) + '">' + (v ? pv(v) : '없음') + '</span>'; };
+  function chip(ev, s, e, full) {
+    var co = ev[0], a = ev[1], b = ev[2], v = ev[3], nm = ev[4], tg = ev[5], dt = ev[6], sh = ev[7], one = a === b;
+    var tag = full ? '' : one ? '<em>변경</em>' : a >= s && a <= e ? '<em>시작</em>' : b >= s && b <= e ? '<em class="end">종료</em>' : '';
+    var val = v == null ? (sh || '혜택') : pv(v);
+    return '<span class="cpc' + (v == null ? ' np' : v > 0 ? ' inc' : '') + '" style="--cc:' + (CP_CO[co] || '#94a3b8') + '" title="' + esc(co + ' · ' + nm + ' (' + tg + ') · ' + MD(a) + (one ? '' : '~' + MD(b)) + ' · ' + dt) + '"><i></i>' + esc(co) + ' <b>' + val + '</b>' + (full ? ' · ' + esc(nm) : '') + tag + '</span>';
+  }
+  function days(src) {
+    var s = src.range.start, e = src.range.end, pi = src.dailyCols.indexOf('signPay'), o = {};
+    src.daily.forEach(function (r) { if (r[0] >= s && r[0] <= e) o[r[0]] = [r[pi] || 0, 0]; });
+    (src.payments || []).forEach(function (p) { var k = p[0].slice(0, 10); if (o[k]) o[k][1] += p[2]; });
+    return { s: s, e: e, d: o };
+  }
+  function getJ(id) {
+    return fetch('/api/stats', { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store', credentials: 'same-origin', body: JSON.stringify({ id: id, password: sessionStorage.getItem('pst_stats_pw') || 'site' }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function render(day) {
+    var dates = Object.keys(day).sort(); if (!dates.length) throw new Error('empty');
+    var first = dates[0], last = dates[dates.length - 1];
+    var sum = function (s, e) { var a = [0, 0, 0]; dates.forEach(function (k) { if (k >= s && k <= e) { a[0] += day[k][0]; a[1] += day[k][1]; a[2]++; } }); return a; };
+    var ongoing = CP_EV.some(function (ev) { return ev[3] < 0 && ev[1] <= last && ev[2] > last; });
+    var ph = [];
+    dates.forEach(function (k) { var v = maxDay(k), p = ph[ph.length - 1]; if (p && p.v === v && addDay(p.e, 1) === k) p.e = k; else ph.push({ s: k, e: k, v: v }); });
+    ph.forEach(function (p) { var x = sum(p.s, p.e); p.n = x[0]; p.w = x[1]; p.dn = x[2]; p.wk = x[0] / x[2] * 7; });
+    var phRows = ph.map(function (p, i) {
+      var prev = ph[i - 1], cur = p.e === last && ongoing;
+      var evs = CP_EV.filter(function (ev) { return ev[3] != null && ev[3] < 0 && onEv(ev, p.s, p.e); }).sort(function (a, b) { return a[3] - b[3]; });
+      return '<tr' + (cur ? ' class="cur"' : '') + '><td>' + dRange(p.s, p.e) + (cur ? ' <span class="m">(진행 중)</span>' : '') + '<span class="s">' + p.dn + '일</span></td>'
+        + '<td>' + badge(p.v) + '</td><td class="cpl"><div class="cpw">' + (evs.map(function (ev) { return chip(ev, p.s, p.e, true); }).join('') || '<span class="m">-</span>') + '</div></td>'
+        + '<td><b class="cpn">' + p.wk.toFixed(1) + '</b>건' + (prev && prev.wk ? '<span class="s">직전 구간 대비 ' + pctTxt((p.wk - prev.wk) / prev.wk * 100) + '</span>' : '') + '</td>'
+        + '<td>' + won(p.w / p.dn * 7) + '</td><td>' + fmt(p.n) + '건<span class="s">' + won(p.w) + '</span></td></tr>';
+    }).reverse().join('');
+    var ws = addDay(first, -((new Date(first + 'T00:00:00Z').getUTCDay() + 6) % 7)); if (ws < first) ws = addDay(ws, 7);
+    var W = []; for (var s = ws; s <= last; s = addDay(s, 7)) { var e = addDay(s, 6), x = sum(s, e); W.push({ s: s, e: e, n: x[0], w: x[1], dn: x[2], part: e > last }); }
+    var wRows = W.map(function (x, i) {
+      var p = W[i - 1], d0 = maxDay(x.s), d1 = maxDay(x.part ? last : x.e);
+      var dl = x.part ? '<span class="m">' + x.dn + '일째</span>' : p ? '<span class="cp-dl">' + (x.n > p.n ? '▲' : x.n < p.n ? '▼' : '') + fmt(Math.abs(x.n - p.n)) + '건</span>' + (p.n ? '<span class="s">' + pctTxt((x.n - p.n) / p.n * 100) + '</span>' : '') : '-';
+      var evs = CP_EV.filter(function (ev) { return onEv(ev, x.s, x.part ? last : x.e); }).sort(function (a, b) { return (a[3] == null ? 99 : a[3]) - (b[3] == null ? 99 : b[3]); });
+      return '<tr' + (x.part ? ' class="cur"' : '') + '><td>' + dRange(x.s, x.e) + (x.part ? ' <span class="m">(진행 중)</span>' : '') + '</td>'
+        + '<td><b class="cpn">' + fmt(x.n) + '</b>건</td><td>' + dl + '</td><td>' + won(x.w) + '</td>'
+        + '<td>' + (d0 === d1 ? badge(d0) : badge(d0) + '<span class="cparr">→</span>' + badge(d1)) + '</td>'
+        + '<td class="cpl"><div class="cpw">' + (evs.map(function (ev) { return chip(ev, x.s, x.e); }).join('') || '<span class="m">-</span>') + '</div></td></tr>';
+    }).reverse().join('');
+    var D0 = function (v) { return v.replace(/-/g, '.'); };
+    box.innerHTML = '<h4>할인 강도별 구간 <span>' + D0(first) + '~' + D0(last) + ' · 경쟁사 최대 할인율이 같은 기간끼리 묶음</span></h4>'
+      + '<div class="cp-scroll"><table class="cp-tbl"><thead><tr><th>구간</th><th>경쟁사 최대 할인</th><th class="cpl">진행 중인 경쟁사 가격 행사</th><th>주 환산 결제</th><th>주 환산 금액</th><th>기간 합계</th></tr></thead><tbody>' + phRows + '</tbody></table></div>'
+      + '<h4>주간 비교 <span>시작·종료 = 그 주에 바뀐 경쟁사 행사</span></h4>'
+      + '<div class="cp-scroll lim"><table class="cp-tbl"><thead><tr><th>주</th><th>결제 건수</th><th>전주 대비</th><th>결제 금액</th><th>경쟁사 최대 할인</th><th class="cpl">경쟁사 가격 행사</th></tr></thead><tbody>' + wRows + '</tbody></table></div>'
+      + '<div class="cp-note">주 환산 = 결제 ÷ 일수 × 7 · 할인율 = 각 사 행사 미적용 단가 대비 최대 할인 · 회색 = 가격 할인이 아닌 혜택 · 결제에는 광고·시즌 등 다른 요인도 함께 반영됩니다</div>';
+  }
+  getJ('marketing').then(function (L) {
+    var months = (L.archiveMonths || []).filter(function (m) { return /^\d{4}-(0[1-9]|1[0-2])$/.test(m); }).sort();
+    return Promise.all(months.map(function (m) {
+      try { var c = sessionStorage.getItem('pst_cpay_' + m); if (c) return Promise.resolve(JSON.parse(c)); } catch (e) {}
+      return getJ('marketing-' + m).then(function (j) { if (!j || j.archiveMonth !== m || !j.daily) return null; var a = days(j); try { sessionStorage.setItem('pst_cpay_' + m, JSON.stringify(a)); } catch (e) {} return a; }).catch(function () { return null; });
+    })).then(function (arr) {
+      var day = {}; arr.forEach(function (a) { if (a) Object.assign(day, a.d); });
+      Object.assign(day, days(L).d);
+      render(day);
+    });
+  }).catch(function () {
+    box.innerHTML = '<div class="cp-wait">결제 데이터를 불러오지 못했습니다. 플랫폼전략팀 아카이브에 로그인한 상태에서 열어 주세요.</div>';
+  });
+})();
+</script>
 </body>
 </html>
