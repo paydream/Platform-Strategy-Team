@@ -743,7 +743,7 @@ function render() {
   drawChart();
   const edT = $('#edTrend'); if (edT) edT.ontoggle = () => { if (edT.open) drawChart(); }; // 에디터 일별 추이는 접은 상태 (2026-12-14), 펼칠 때 폭에 맞춰 다시 그림
   bindNotes();
-  if (ptab === 'sign' && !MKT && view !== 'month') cpLoad(); // 경쟁사 가격 변동별 결제 비교: 8·9월 보관 결제를 한 번 받아 표를 다시 그림 (월간·월보고서에서는 표 제외, 2026-12-17 사용자 요청)
+  if (ptab === 'sign' && !MKT && view === 'day') cpLoad(); // 경쟁사 가격 변동별 결제 비교: 8·9월 보관 결제를 한 번 받아 표를 다시 그림 (데일리만, 주간·월간 제외 2026-12-17 사용자 요청)
   if (window.parent !== window) setTimeout(() => parent.postMessage({ type: 'auto-h', h: document.documentElement.scrollHeight }, '*'), 80);
 }
 const MKT_CONSOLES = [['메타', 'Meta Ads 광고 관리자', 'https://adsmanager.facebook.com/'], ['네이버', '파워링크 · 파워콘텐츠', 'https://ads.naver.com/manage/ad-accounts/1912105/sa/campaigns/cmp-a001-01-000000010598857'], ['구글', 'Google Ads · 예스폼싸인_SA', 'https://ads.google.com/aw/campaigns']];
@@ -941,7 +941,7 @@ function payDonut() {
 }
 // 결제 출처 짧은 이름: 캠페인 코드(' - ' 뒤)와 긴 꼬리를 뺀다
 const shortSrc = n => { let t = String(n).split(' - ')[0].trim(); if (/^네이버 공식 블로그 · 광고$/.test(t)) t = '네이버 블로그 광고'; return t.length > 18 ? t.slice(0, 17) + '…' : t; };
-/* ---------- 경쟁사 가격 변동별 결제 비교 (2026-12-17 사용자 요청, 예스폼싸인 탭 데일리·주간만 — 월간·최근 3개월 월보고서에서는 제외) ----------
+/* ---------- 경쟁사 가격 변동별 결제 비교 (2026-12-17 사용자 요청, 예스폼싸인 탭 데일리만 — 주간·월간·최근 3개월에서는 제외) ----------
    결제 건수 = 싸인 관리자 결제통계 일간(daily signPay), 금액 = 결제 목록(payments) 날짜별 합. 2026-08-01~12-16 날짜별 건수·월 금액 일치 확인(2026-12-17)
    운영 범위 밖 달(8·9월)은 「지난 지표」 보관 파일(marketing-YYYY-MM)을 한 번 받아 날짜별 [건, 원]만 sessionStorage에 둔다
    경쟁사 행사 = 아카이브 「[예스폼싸인] 경쟁사 프로모션 이력 (6개사)」 v3 회사별 행사 상세(2026-12-16 기준). 행사가 바뀌면 CP_EV만 고친다 (그 페이지 대시보드 맨 아래 같은 표의 CP_EV도 함께)
@@ -1093,7 +1093,7 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
 
   ${paySection(pay, REP)}
 
-  ${REP ? '' : competSection()}
+  ${view === 'day' ? competSection() : ''}
 
   ${srcSections({ m, pm, cd, pd, mk, pmk, label }, REP, REP ? mktResult({ pm, cd, pd, label }) : '')}
 
@@ -1101,7 +1101,7 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
 
   ${REP ? '' : chartBlk()}
 
-  ${REP ? '' : trendTables('sign')}
+  ${REP || view === 'week' ? '' : trendTables('sign')}
 
   ${view === 'week' || REP ? sigMakeSection(pm) : ''}
 
@@ -1456,6 +1456,7 @@ function signMktView(ctx) {
    데이터: D.mainMenu = { months[{k,s,e,main,moved,dest{path:users}}], cur, prev } · GA4 page_referrer가 메인(/)인 페이지뷰 사용자 */
 const MM_ROWS = [['전자서명 만들기', '/signature/'], ['회원가입 화면', '/member/registerForm.php'], ['내 계약', '/myContract/'], ['이용요금', '/payment/'], ['서비스가이드', '/serviceGuide/'], ['고객센터', '/support/faqList.php'], ['계약 작성', '/document/contract/index.php']];
 function mainMenuSection(fold) {
+  if (view === 'week') return mainMenuWeek();
   const M = D.mainMenu; if (view !== 'month' || !M || !M.months || !M.months.length) return '';
   const cols = M.months.map(x => ({ h: mLabel({ m: x.k, start: x.s, end: x.e }), x }));
   if (M.cur) cols.push({ h: `최근 7일 <small>${dRange(M.cur.s, M.cur.e)}</small>`, x: M.cur, p: M.prev });
@@ -1469,6 +1470,21 @@ function mainMenuSection(fold) {
     <tbody>${rows.map(([l, f]) => `<tr><td class="name">${l}</td>${cols.map(c => `<td>${f(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
   if (fold) return `<details class="fold"><summary>메인 메뉴별 이동 <small>GA4 · 메인 바로 다음 페이지 사용자 (메인 방문자 대비)</small><span class="open-hint">펼치기</span></summary>${tbl}</details>`; // 싸인 월보고서: 접은 상태 (2026-11-27)
   return `<section class="blk"><h2>메인 메뉴별 이동 <small>GA4 · 메인 바로 다음 페이지 사용자 (메인 방문자 대비)</small></h2>${tbl}</section>`;
+}
+
+/* 주간 보기 메인 메뉴별 이동 (2026-12-17 사용자 요청, 「7일 단위 추이」 대신)
+   데이터: D.periods.week[].mm = [메인 방문, 다른 페이지 이동, 메인→전자서명 만들기, 메인→계약 작성, 메인→이용요금, 전자서명 만들기 전체, 계약 작성 전체, 이용요금 전체, 결제 완료 화면] (GA4 순 사용자)
+   열: 선택한 7일 + 그 앞 7일 구간 3개. 결제 완료 도달 = /payment/paymentComplete.php 사용자(경로 무관), 결제 건수는 관리자 값을 함께 표시 */
+function mainMenuWeek() {
+  const cols = [0, 1, 2, 3].map(i => wFind(addDay(SEL.e, -7 * i))).filter(x => x && x.mm);
+  if (!cols.length) return '';
+  const ch = (x, i, j) => { const p = cols[j + 1]; return j === 0 && p ? ' ' + dtxt(pct(x.mm[i] - p.mm[i], p.mm[i])) : ''; };
+  const rows = [['메인 방문', (x, j) => `<b>${fmt(x.mm[0])}</b>${ch(x, 0, j)}<span class="psm">다른 페이지 이동 ${fmt(x.mm[1])}명 (${pctTxt(pct(x.mm[1], x.mm[0]))})</span>`],
+    ...['전자서명 만들기', '계약 작성', '이용요금 페이지'].map((l, i) => [l, (x, j) => `${fmt(x.mm[2 + i])}${ch(x, 2 + i, j)}<span class="psm">메인 대비 ${pctTxt(pct(x.mm[2 + i], x.mm[0]))} · 페이지 전체 ${fmt(x.mm[5 + i])}명</span>`]),
+    ['결제 완료 도달', (x, j) => `${fmt(x.mm[8])}${ch(x, 8, j)}<span class="psm">결제 완료 화면 · 관리자 결제 ${fmt((x.mkt.sign.pay || [])[0])}건</span>`]];
+  return `<section class="blk"><h2>메인 메뉴별 이동 <small>GA4 순 사용자 · 메인에서 바로 이동 (결제 완료 도달은 경로 무관)</small></h2><div class="card"><div class="scroll"><table class="tbl">
+    <thead><tr><th>항목</th>${cols.map((x, j) => `<th>${dRange(x.s, x.e)}${j === 0 ? '<span class="psm">선택 기간</span>' : ''}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(([l, f]) => `<tr><td class="name">${l}</td>${cols.map((x, j) => `<td>${f(x, j)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></section>`;
 }
 
 /* ---------- 네이버 바이럴 (구글 시트 「예스폼싸인_네이버 마케팅 사이클」) — 2026-11-19 ----------
