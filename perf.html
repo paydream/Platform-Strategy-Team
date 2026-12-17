@@ -236,6 +236,7 @@
   @media print{.nr-thumb{width:68px;height:29px}.nr-thumb img{max-height:27px}.nr-list-table tr{break-inside:avoid}}
   .nr-thumb-text{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:86px;height:38px;padding:3px 6px;border:1px solid var(--nr-border);border-radius:5px;background:#f6f8fc;color:#333d4b;font-size:11px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all}
   @media(max-width:640px){.nr-thumb-text{width:53px;height:32px;font-size:9.5px;padding:2px 3px}}
+  .nr-pay-table{max-width:560px}.nr-pay-table td.nr-pay-zero{color:#9aa4b8;font-weight:500}.nr-pay-table td:last-child{font-size:14px;white-space:nowrap}
   .nr-head-thumbs{display:flex;gap:6px;align-items:center}
   .nr-hb-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
   .nr-hb{padding:9px 11px;background:#f6f8fc;border:1px solid var(--nr-border);border-radius:8px;font-size:13px}
@@ -917,27 +918,35 @@ function nrReach(n) {
   const th = '<tr><th></th><th>활성 사용자</th><th>노출</th><th>도달률</th></tr>';
   return head + grid + `<div class="notice-details"><section class="notice-detail"><h2>일별</h2><table class="rc-tbl">${th}${daily}</table></section><section class="notice-detail"><h2>기기별</h2><table class="rc-tbl">${th}${dev}</table><h2 style="margin-top:14px">배너 없는 화면 이용자</h2>${holeRows ? '<dl>' + holeRows + '</dl>' : '<p class="nod">없음</p>'}</section></div><p class="nr-note">GA4 page_view 활성 사용자 기준. 노출은 상단 안내 배너가 있는 화면(예스폼 본 사이트·하위 사이트, 로그인·회원가입·404 제외)을 기간 중 1번 이상 본 사람입니다. 배너를 닫았거나 화면에서 지나친 경우도 노출에 포함됩니다. 배너 없는 화면 이용자는 다른 화면에서 배너를 봤을 수 있어 미노출 수와 다릅니다.</p>`;
 }
+// 2026-12-17 사용자 지시: 다른 지표는 모두 빼고 배너별 결제 전환 건수만 표시. 관리자 1순위, 관리자 통계 없는 구좌만 GA4
 function dashNotice(n, it) {
   const range = n?.range ? `${D0(n.range.start)} ~ ${D0(n.range.end)}` : `${D0(it.start)} ~`;
-  const meta = `<div class="notice-meta nr-top"><p class="upd">집계 기간 ${esc(range)}</p><div class="nm-acts">${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">공지 보기</a>` : ''}${it.explore ? `<a class="btn" href="${esc(it.explore)}" target="_blank" rel="noopener">GA4 탐색 분석</a>` : ''}</div></div>`;
+  const meta = `<div class="notice-meta nr-top"><p class="upd">집계 기간 ${esc(range)}</p><div class="nm-acts">${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">공지 보기</a>` : ''}</div></div>`;
   if (!n) return meta + '<div class="empty">공지 데이터를 불러오지 못했습니다.</div>';
-  const k = ntBtn(n), sources = nrSources(n);
-  const hi = sources ? sources.get('main_header') || {u: 0, c: 0} : null, ht = sources ? sources.get('header_text') || {u: 0, c: 0} : null;
-  // 2026-12-15 사용자 지시: 헤더 배너(이미지)와 텍스트 배너를 묶지 않고 각각 결제까지 따로 관리
   const ad = nrAdmin(n);
-  const reach = (o, extra = '') => o ? `${fmt(o.u)}명 · ${fmt(o.c)}회${k.view.u ? ` · 공지 조회자 대비 ${pct(o.u,k.view.u)}` : ''}${extra}` : '미집계';
-  const hRow = (l, v, cls = '') => `<div class="nr-hb-row${cls}"><dt>${l}</dt><dd>${v}</dd></div>`;
-  const hdCard = `<section class="nr-hb"><div class="nr-hb-top">${nrThumb(NT_HEADER_CREATIVE,'nr-thumb-header')}<strong>헤더 배너</strong></div><dl>${hRow('결제', '<span class="nr-hb-na">집계 없음</span>', ' is-pay')}${hRow('클릭', '<span class="nr-hb-na">관리자 통계 없음</span>')}${hRow('공지 도달 (GA4)', reach(hi))}</dl></section>`;
-  const txCard = `<section class="nr-hb"><div class="nr-hb-top">${nrThumb(NT_HEADER_TEXT)}<strong>텍스트 배너</strong></div><dl>${hRow('결제 (관리자)', ad?.text ? `<b>${fmt(ad.text.pays)}건</b> · ${fmt(ad.text.amount)}원` : '<span class="nr-hb-na">관리자 미확인</span>', ' is-pay')}${hRow('클릭 (관리자)', ad?.text ? `${fmt(ad.text.clicks)}회` : '<span class="nr-hb-na">관리자 미확인</span>')}${hRow('공지 도달 (GA4)', reach(ht, ' <small>(12/12 18:40부터)</small>'))}</dl></section>`;
-  const headSummary = `<div class="nr-hb-two">${hdCard}${txCard}</div><p class="nr-note nr-hb-note">헤더 배너는 관리자 클릭·결제 통계가 없고, GA4는 공지 유입 위치별로 결제를 나누지 않아 결제를 따로 셀 수 없습니다. 텍스트 배너 결제는 관리자 기준(배너 클릭 후 결제, 누적)이며 아래 공지 본문 버튼 결제와 경로가 다를 수 있습니다.</p>`;
-  const notice = headSummary + `<dl class="nr-grid">${nrStat('전체 공지 조회', k.view, `${fmt(k.view.c)}회 조회`)}${nrStat('본문 결제 버튼 클릭', k.click, `공지 조회 대비 ${pct(k.click.u,k.view.u)}`)}${nrStat('결제 화면 진입', k.settle, `공지 조회 대비 ${pct(k.settle.u,k.view.u)}`)}${nrStat('결제 완료', k.buy, `${fmt(k.buy.c)}건 · 공지 조회 대비 ${pct(k.buy.u,k.view.u)}`, true)}</dl>${nrProducts(k.prods,k.buy)}<p class="nr-note">공지 도달은 배너 클릭 수가 아닙니다. 전체 공지 지표에는 기타 유입도 포함되며, 결제는 본문 버튼 클릭 후 같은 세션 기준입니다.</p>`;
   const b = n.banner && !n.banner.error && Array.isArray(n.banner.events) && Array.isArray(n.banner.steps) ? n.banner : null;
-  const bNote = b ? '공지로 이동하는 헤더 배너와 텍스트 배너는 01에서 각각 집계합니다.' : '배너 전환 데이터를 불러오지 못했습니다. 확인된 운영 소재만 표시합니다.';
-  const names = new Map(NOTICE_SRC.map(([code,name]) => [code,name]));
-  names.set('footer_notice', '푸터 공지 목록'); names.set('header_text', '헤더 텍스트 배너');
-  const otherRows = [...(sources || [])].filter(([code]) => code !== 'main_header' && code !== 'header_text').sort((a,b) => b[1].u-a[1].u || b[1].c-a[1].c).map(([code, o]) => `<div class="notice-row"><dt>${esc(names.get(code) || (code.startsWith('utm_') ? '캠페인 ' + code.slice(4) : code))}</dt><dd>${fmt(o.u)}명 · ${fmt(o.c)}회</dd></div>`).join('');
-  const extra = `<details class="nr-more"><summary>상세 지표 · 기타 공지 유입, 회원 등급, 버튼별 클릭</summary><section class="notice-detail nr-sources"><h2>기타 공지 유입</h2>${otherRows ? '<dl>' + otherRows + '</dl>' : '<p class="nod">집계된 기타 유입이 없습니다.</p>'}<p class="nr-note">헤더 이미지 배너 구분은 12/11 16:35(메인)부터, 메인 외 화면·헤더 텍스트 배너·푸터 공지 목록 구분은 12/12 18:40(GTM v58)부터입니다. 이전 클릭은 메인 기타·이전 페이지 기준 경로에 포함됩니다.</p></section>${noticeDetails(n)}<p class="nr-note">직행 배너 이벤트는 12/11 20:45부터, 동일 세션 추적은 두 경로 모두 12/11 21:44부터 적용됐습니다.</p></details>`;
-  return `<div class="notice-report">${meta}${nrSection('00','전체 활성 사용자 대비 노출',['예스폼 전체 활성 사용자','멤버십 안내 상단 배너 노출','개편 공지 조회'],nrReach(n))}${nrSection('01','공지 경유 결제 전환',['헤더 배너·텍스트 배너·기타 유입','개편 공지','본문 버튼','결제'],notice)}${nrSection('02','배너 경유 결제 전환',['이용요금·결제 직행 배너','결제'],nrBannerCards(b, ad) + `<p class="nr-note">${bNote}${ad ? ' 클릭·결제는 예스폼 관리자 배너·모달 통계 기준(12/11 등록 이후 횟수·건수)입니다. 결제 상품과 GA4 참고는 12/11 20:45 이후 GA4 사람 수 기준이라 관리자 값과 다를 수 있습니다.' : ' 관리자 통계를 읽지 못해 GA4 값으로 표시합니다.'}</p>`)}${extra}<dialog class="nr-dialog" aria-labelledby="nr-img-title"><figure><figcaption><span id="nr-img-title"></span><form method="dialog"><button class="btn">닫기</button></form></figcaption><img alt=""></figure></dialog></div>`;
+  const rows = [
+    { art: NT_HEADER_CREATIVE, name: '메인 헤더 배너', sub: '공지로 이동', pay: null, na: '집계 없음' },
+    { art: NT_HEADER_TEXT, name: '헤더 텍스트 배너', sub: '공지로 이동', pay: ad?.text ? ad.text.pays : null, na: '관리자 미확인' }
+  ];
+  const catalog = new Map(NT_DIRECT_CREATIVE.map(a => [a.key, { ...a, rows: [] }]));
+  const get = (slot, key) => { key = String(key); if (!catalog.has(key)) catalog.set(key, { slot, key, title: bnSlot(slot), target: '이용요금·결제', img: '', rows: [] }); return catalog.get(key); };
+  (b?.steps || []).forEach(([slot, key, event, users, count]) => get(slot, key).rows.push([event, users, count]));
+  (b?.clicks || []).forEach(([slot, key]) => get(slot, key));
+  const keySet = new Set((b?.keys || []).map(String));
+  [...catalog.values()].forEach(a => {
+    const x = ad?.map.get(String(a.key));
+    let pay = null, ga = false;
+    if (x) pay = x.pays || 0;
+    else if (b && (a.rows.length || keySet.has(a.key))) { pay = a.rows.filter(r => r[0] === 'mbn_purchase').reduce((s, r) => s + (+r[2] || 0), 0); ga = true; }
+    const name = (a.img || a.text) ? a.title : b?.names?.[a.key] || a.title;
+    rows.push({ art: a, name, sub: `${a.key} · ${a.target || '이용요금'}`, pay, ga, na: '미확인' });
+  });
+  rows.sort((p, q) => (q.pay ?? -1) - (p.pay ?? -1));
+  const total = rows.reduce((s, r) => s + (r.pay || 0), 0), anyGa = rows.some(r => r.ga && r.pay != null);
+  const body = rows.map(r => `<tr><td class="nr-thumb-cell">${nrThumb(r.art)}</td><th scope="row"><span class="nr-venue">${esc(r.name)}</span><span class="nr-venue-sub">${esc(r.sub)}</span></th><td class="nr-list-key${r.pay ? '' : ' nr-pay-zero'}">${r.pay == null ? `<span class="nr-hb-na">${r.na}</span>` : `${fmt(r.pay)}건${r.ga ? '<span class="nr-cell-count">GA4</span>' : ''}`}</td></tr>`).join('');
+  const table = `<p class="nr-total"><strong>배너 경유 결제 합계</strong><span><b>${fmt(total)}건</b></span></p><div class="tbl-wrap"><table class="nr-list-table nr-pay-table" aria-label="배너별 결제 전환"><thead><tr><th scope="col">배너</th><th scope="col">구좌</th><th scope="col">결제</th></tr></thead><tbody>${body}</tbody></table></div><p class="nr-note">결제는 예스폼 관리자 배너·모달 통계 기준 건수입니다(배너 클릭 후 결제, 12/11 등록 이후 누적). 메인 헤더 배너는 관리자 통계가 없어 집계하지 않습니다.${anyGa ? ' GA4 표시는 관리자에 없는 구좌라 GA4 결제 건수입니다.' : ''}</p>`;
+  return `<div class="notice-report">${meta}<section class="nr-section" aria-labelledby="nr-title-pay"><div class="nr-section-h"><h2 id="nr-title-pay">배너별 결제 전환</h2></div>${table}</section><dialog class="nr-dialog" aria-labelledby="nr-img-title"><figure><figcaption><span id="nr-img-title"></span><form method="dialog"><button class="btn">닫기</button></form></figcaption><img alt=""></figure></dialog></div>`;
 }
 document.addEventListener('click', e => {
   const button = e.target.closest?.('[data-nr-zoom]');
