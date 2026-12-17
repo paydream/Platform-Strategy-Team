@@ -241,6 +241,12 @@ function blogCard(P,it,card){
   return card('bl','네이버 블로그',`예스폼싸인 공식 블로그 · <a href="https://blog.naver.com/yesform2" target="_blank" rel="noopener">yesform2 ↗</a>`,B?`글·방문자 ${MD(B.asOf)} 수집${B.stale?' (이전 값)':''}`:'글·방문자 다음 갱신부터',tb+`<div class="tg">${tg}</div>`+strip+list,N);
 }
 
+/* 2026-12-17 사용자 요청: 네이버 파워콘텐츠(싸인 광고그룹) 소재 ON 개수. 기간과 무관한 수집 시점 현재 상태(D.ads.meta.a: [id,kind,group,groupOn,title,desc,url,state,edited]) */
+function pcAdChips(){const N=D.ads;if(!N||!N.meta||!N.meta.a)return '';const A=N.meta.a.filter(a=>a[1]==='pc');if(!A.length)return '';
+  const on=A.filter(a=>a[7]!=='OFF'),live=A.filter(a=>a[3]&&a[7]==='노출 가능'),G=(N.meta.g||[]).filter(g=>g[1]==='pc'),gOn=G.filter(g=>g[3]).length;
+  const at=N.updatedAt?MD(new Date(new Date(N.updatedAt).getTime()+9*36e5).toISOString().slice(0,10)):'';
+  const tip=`${at} 수집 기준 · 소재 ${A.length}개 중 ON ${on.length}개, 그룹 ON·검수 승인으로 노출 가능 ${live.length}개 (광고그룹 ON ${gOn}/${G.length})`;
+  return `<span title="${esc(tip)}">파워콘텐츠 소재 ON<b>${on.length}/${A.length}</b></span><span title="${esc(tip)}"${live.length?'':' class="warn"'}>노출 가능<b>${live.length}</b></span>`;}
 /* 채널별 운영 카드: 선택한 기간(P) 기준 지표 + 이번 주 할 일(주간·월간만) + 회의 정보 */
 function chCards(P){
   $('chBase').textContent=`${MD(P.s)}${P.s!==P.e?' ~ '+MD(P.e):''} · ${P.noPrev?'':P.cmp+' 대비'}`;
@@ -269,7 +275,7 @@ function chCards(P){
     /* 2026-12-10 사용자 요청: 월간 보기에서 키워드 광고 아래 실제 결제 전환이 일어난 키워드 집계 (광고센터 전환 중 전환매출 있는 건, nvPay 기준) */
     const payKw=view==='month'&&pl.ok?(()=>{const W=K.filter(x=>x.pay>0).sort((a,b)=>b.pay-a.pay||b.amt-a.amt);return `<div class="pk"><h4>결제 전환 키워드 <span>광고센터 기준 · ${W.length}개</span></h4>${W.length?`<table class="mt2"><thead><tr><th>키워드</th><th>결제</th><th>전환매출</th><th>광고비</th><th>클릭</th></tr></thead><tbody>${W.map(x=>`<tr><td>${esc(x.kw)}</td><td>${fmt(x.pay)}건</td><td>${won(x.amt)}</td><td>${won(x.cost)}</td><td>${fmt(x.clk)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">이 달 결제 전환 키워드 없음</p>'}</div>`;})():'';
     out.push(card('nv','네이버','키워드 광고 · 파워콘텐츠 · 바이럴',`회의 화 15:00 · 박치홍·이관준 · 다음 ${MD(nx)}`,
-      mt(row('키워드 광고','pl')+row('파워콘텐츠','pc'))+payKw+`<div class="tg">${chip(V.postsLink,'카페 글',fmt(posts))}${chip(V.commentsLink,'덧글',fmt(cm))}<span>블로그 글<b>-</b></span><span>지식인<b>-</b></span></div>`,N));
+      mt(row('키워드 광고','pl')+row('파워콘텐츠','pc'))+payKw+`<div class="tg">${chip(V.postsLink,'카페 글',fmt(posts))}${chip(V.commentsLink,'덧글',fmt(cm))}<span>블로그 글<b>-</b></span><span>지식인<b>-</b></span>${pcAdChips()}</div>`,N));
     out.push(cafeCard(P,it,card));
     out.push(blogCard(P,it,card));}
   // 구글
