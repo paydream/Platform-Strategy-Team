@@ -1462,14 +1462,17 @@ function mainMenuSection(fold) {
   if (M.cur) cols.push({ h: `최근 7일 <small>${dRange(M.cur.s, M.cur.e)}</small>`, x: M.cur, p: M.prev });
   const cell = (n, x, pv) => `${fmt(n)}<span class="psm">${pctTxt(pct(n, x.main))}${pv != null ? ` · 이전 7일 ${pctTxt(pv)}` : ''}</span>`;
   const rate = (x, path) => x ? pct((path ? (x.dest[path] || 0) : x.moved), x.main) : null;
+  // 결제 완료 도달 (2026-12-17 사용자 요청, 이용요금 바로 아래): x.done = /payment/paymentComplete.php 사용자(경로 무관) · 관리자 결제 건수 함께
+  const payN = c => { if (c.x.k === 'cur' || c.x.k === 'prev') { const w = wFind(c.x.e); return w ? (w.mkt.sign.pay || [])[0] : null; } const mm = D.months.find(m => m.m === c.x.k); return mm ? (mkOf(mm, 'sign').pay || [])[0] : null; };
+  const doneCell = c => c.x.done == null ? '-' : `${fmt(c.x.done)}<span class="psm">결제 완료 화면${payN(c) != null ? ` · 관리자 결제 ${fmt(payN(c))}건` : ''}${c.p && c.p.done != null ? ` · 이전 7일 ${fmt(c.p.done)}` : ''}</span>`;
   const rows = [['메인 방문자', c => `<b>${fmt(c.x.main)}</b>${c.p ? `<span class="psm">이전 7일 ${fmt(c.p.main)}</span>` : ''}`],
     ['다른 페이지로 이동', c => cell(c.x.moved, c.x, c.p && rate(c.p))],
-    ...MM_ROWS.map(([l, path]) => [l, c => cell(c.x.dest[path] || 0, c.x, c.p && rate(c.p, path))])];
+    ...MM_ROWS.flatMap(([l, path]) => [[l, c => cell(c.x.dest[path] || 0, c.x, c.p && rate(c.p, path))], ...(path === '/payment/' ? [['결제 완료 도달', doneCell]] : [])])];
   const tbl = `<div class="card"><div class="scroll"><table class="tbl">
     <thead><tr><th>메뉴</th>${cols.map(c => `<th>${c.h}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(([l, f]) => `<tr><td class="name">${l}</td>${cols.map(c => `<td>${f(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
-  if (fold) return `<details class="fold"><summary>메인 메뉴별 이동 <small>GA4 · 메인 바로 다음 페이지 사용자 (메인 방문자 대비)</small><span class="open-hint">펼치기</span></summary>${tbl}</details>`; // 싸인 월보고서: 접은 상태 (2026-11-27)
-  return `<section class="blk"><h2>메인 메뉴별 이동 <small>GA4 · 메인 바로 다음 페이지 사용자 (메인 방문자 대비)</small></h2>${tbl}</section>`;
+  if (fold) return `<details class="fold"><summary>메인 메뉴별 이동 <small>GA4 · 메인 바로 다음 페이지 사용자 (메인 방문자 대비) · 결제 완료 도달은 경로 무관</small><span class="open-hint">펼치기</span></summary>${tbl}</details>`; // 싸인 월보고서: 접은 상태 (2026-11-27)
+  return `<section class="blk"><h2>메인 메뉴별 이동 <small>GA4 · 메인 바로 다음 페이지 사용자 (메인 방문자 대비) · 결제 완료 도달은 경로 무관</small></h2>${tbl}</section>`;
 }
 
 /* 주간 보기 메인 메뉴별 이동 (2026-12-17 사용자 요청, 「7일 단위 추이」 대신)
