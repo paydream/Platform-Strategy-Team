@@ -2,58 +2,13 @@
   "version": 2,
   "projects": [
     {
-      "id": "20261215-170438-1215",
-      "title": "예스폼 헤더변경",
-      "team": "planning",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.15",
-      "updated": "2026.12.16",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261215-170438-1215",
-          "label": "v1",
-          "title": "예스폼 헤더변경",
-          "desc": "",
-          "created": "2026.12.15",
-          "folder": "archive/20261215-170438-1215",
-          "preview": "archive/20261215-170438-1215/헤더변경.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "헤더변경",
-              "href": "archive/20261215-170438-1215/헤더변경.html"
-            }
-          ]
-        },
-        {
-          "id": "20261216-172331-1216",
-          "label": "v2",
-          "title": "예스폼 헤더변경",
-          "desc": "",
-          "created": "2026.12.16",
-          "folder": "archive/20261216-172331-1216",
-          "preview": "archive/20261216-172331-1216/예스폼 공통 헤더_1216.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "예스폼 공통 헤더_1216",
-              "href": "archive/20261216-172331-1216/예스폼 공통 헤더_1216.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "20261215-095006-261215",
       "title": "[예스폼] 이용요금 - 결제완료페이지",
       "team": "design",
       "category": "웹 메인",
       "desc": "",
       "created": "2026.12.15",
-      "updated": "2026.12.16",
+      "updated": "2026.12.17",
       "hidden": false,
       "final": null,
       "versions": [
@@ -146,6 +101,67 @@
             {
               "label": "시안 01",
               "href": "archive/20261216-172201-01-261216-1/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261217-093433-design",
+          "label": "v6",
+          "title": "[예스폼] 이용요금 - 결제완료페이지",
+          "desc": "카피 수정본",
+          "created": "2026.12.17",
+          "folder": "archive/20261217-093433-design",
+          "preview": "archive/20261217-093433-design/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261217-093433-design/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20261215-170438-1215",
+      "title": "예스폼 헤더변경",
+      "team": "planning",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.15",
+      "updated": "2026.12.16",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261215-170438-1215",
+          "label": "v1",
+          "title": "예스폼 헤더변경",
+          "desc": "",
+          "created": "2026.12.15",
+          "folder": "archive/20261215-170438-1215",
+          "preview": "archive/20261215-170438-1215/헤더변경.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "헤더변경",
+              "href": "archive/20261215-170438-1215/헤더변경.html"
+            }
+          ]
+        },
+        {
+          "id": "20261216-172331-1216",
+          "label": "v2",
+          "title": "예스폼 헤더변경",
+          "desc": "",
+          "created": "2026.12.16",
+          "folder": "archive/20261216-172331-1216",
+          "preview": "archive/20261216-172331-1216/예스폼 공통 헤더_1216.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "예스폼 공통 헤더_1216",
+              "href": "archive/20261216-172331-1216/예스폼 공통 헤더_1216.html"
             }
           ]
         }
