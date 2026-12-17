@@ -6066,39 +6066,6 @@
         ],
         "figma": "https://www.figma.com/design/qH9puRCOmTRfDDyMGqubIX/?node-id=200-591"
       }
-    },
-    {
-      "type": "project",
-      "deleted": "2026.11.17",
-      "project": {
-        "id": "20261117-114846-index",
-        "title": "[예스폼싸인] 로고 수정",
-        "team": "design",
-        "category": "웹 메인",
-        "desc": "",
-        "created": "2026.11.17",
-        "updated": "2026.11.17",
-        "hidden": false,
-        "final": null,
-        "versions": [
-          {
-            "id": "20261117-114846-index",
-            "label": "v1",
-            "title": "[예스폼싸인] 로고 수정",
-            "desc": "",
-            "created": "2026.11.17",
-            "folder": "archive/20261117-114846-index",
-            "preview": "archive/20261117-114846-index/index.html",
-            "hidden": false,
-            "items": [
-              {
-                "label": "시안 01",
-                "href": "archive/20261117-114846-index/index.html"
-              }
-            ]
-          }
-        ]
-      }
     }
   ]
 }
