@@ -796,9 +796,9 @@ function ntFlow(rows, names) {
 // 결제 상품 코드 → 이름 (이용요금 페이지 gMemType 값, 2026-12-11 확인)
 const NT_PROD = { '1MP': '프리미엄 월정액', '1ME': '기업 월정액', '1YP': '프리미엄 12개월', '2YP': '프리미엄 24개월', '1WB': '유료 7일', '1MB': '유료 1개월', '1YB': '유료 12개월' };
 const prodName = s => { const c = String(s || '').replace(/^제품명-/, '').trim(); return NT_PROD[c] || c || '(상품 미확인)'; };
-// 결제 유형 4분류 (2026-12-18 사용자 지시): 프리미엄 연정액(1YP·2YP) · 프리미엄 월정액(1MP) · 유료(1WB·1MB·1YB) · 기업(1ME)
-const NT_TYPE = { '1YP': ['프리미엄 연정액', 't-year'], '2YP': ['프리미엄 연정액', 't-year'], '1MP': ['프리미엄 월정액', 't-month'], '1WB': ['유료', 't-paid'], '1MB': ['유료', 't-paid'], '1YB': ['유료', 't-paid'], '1ME': ['기업', 't-biz'] };
-const NT_TYPE_ORDER = ['프리미엄 연정액', '프리미엄 월정액', '유료', '기업', '기타'];
+// 결제 유형 4분류 (2026-12-18 사용자 지시): 프리미엄 연결제(1YP·2YP) · 프리미엄 월정액(1MP) · 유료(1WB·1MB·1YB) · 기업(1ME)
+const NT_TYPE = { '1YP': ['프리미엄 연결제', 't-year'], '2YP': ['프리미엄 연결제', 't-year'], '1MP': ['프리미엄 월정액', 't-month'], '1WB': ['유료', 't-paid'], '1MB': ['유료', 't-paid'], '1YB': ['유료', 't-paid'], '1ME': ['기업', 't-biz'] };
+const NT_TYPE_ORDER = ['프리미엄 연결제', '프리미엄 월정액', '유료', '기업', '기타'];
 // rows: [[상품코드, 건]] → [{ name, cls, c, detail }]
 function ntTypes(rows) {
   const m = new Map();
@@ -975,7 +975,7 @@ function dashNotice(n, it) {
   typeSum.sort((p, q) => NT_TYPE_ORDER.indexOf(p.name) - NT_TYPE_ORDER.indexOf(q.name));
   const restAll = rows.reduce((s, r) => s + (r.pay ? Math.max(0, r.pay - (r.types || []).reduce((t, x) => t + x.c, 0)) : 0), 0);
   if (restAll > 0) typeSum.push({ name: '유형 미확인', cls: 't-na', c: restAll, detail: '관리자 결제 건수보다 GA4 결제 상품 기록이 적은 건' });
-  const table = `<p class="nr-total"><strong>배너 경유 결제 합계</strong><span><b>${fmt(total)}건</b></span>${typeSum.length ? `<span>${typeSum.map(x => `<span class="nr-type ${x.cls}" title="${esc(x.detail)}">${esc(x.name)} ${fmt(x.c)}</span>`).join('')}</span>` : ''}</p><div class="tbl-wrap"><table class="nr-list-table nr-pay-table" aria-label="배너별 결제 전환"><thead><tr><th scope="col">배너</th><th scope="col">구좌</th><th scope="col">결제</th><th scope="col">결제 유형</th></tr></thead><tbody>${body}</tbody></table></div><p class="nr-note">결제는 예스폼 관리자 배너·모달 통계 기준 건수입니다(배너 클릭 후 결제, 12/11 등록 이후 누적). 메인 헤더 배너는 관리자 통계가 없어 집계하지 않습니다.${anyGa ? ' GA4 표시는 관리자에 없는 구좌라 GA4 결제 건수입니다.' : ''} 결제 유형은 관리자에 상품 정보가 없어 GA4 결제 상품 기준입니다(연정액 = 12·24개월, 유료 = 7일·1개월·12개월). 헤더 텍스트 배너는 공지 결제 버튼 경유 결제 기준입니다.</p>`;
+  const table = `<p class="nr-total"><strong>배너 경유 결제 합계</strong><span><b>${fmt(total)}건</b></span>${typeSum.length ? `<span>${typeSum.map(x => `<span class="nr-type ${x.cls}" title="${esc(x.detail)}">${esc(x.name)} ${fmt(x.c)}</span>`).join('')}</span>` : ''}</p><div class="tbl-wrap"><table class="nr-list-table nr-pay-table" aria-label="배너별 결제 전환"><thead><tr><th scope="col">배너</th><th scope="col">구좌</th><th scope="col">결제</th><th scope="col">결제 유형</th></tr></thead><tbody>${body}</tbody></table></div><p class="nr-note">결제는 예스폼 관리자 배너·모달 통계 기준 건수입니다(배너 클릭 후 결제, 12/11 등록 이후 누적). 메인 헤더 배너는 관리자 통계가 없어 집계하지 않습니다.${anyGa ? ' GA4 표시는 관리자에 없는 구좌라 GA4 결제 건수입니다.' : ''} 결제 유형은 관리자에 상품 정보가 없어 GA4 결제 상품 기준입니다(연결제 = 12·24개월, 유료 = 7일·1개월·12개월). 헤더 텍스트 배너는 공지 결제 버튼 경유 결제 기준입니다.</p>`;
   return `<div class="notice-report">${meta}<section class="nr-section" aria-labelledby="nr-title-pay"><div class="nr-section-h"><h2 id="nr-title-pay">배너별 결제 전환</h2></div>${table}</section><dialog class="nr-dialog" aria-labelledby="nr-img-title"><figure><figcaption><span id="nr-img-title"></span><form method="dialog"><button class="btn">닫기</button></form></figcaption><img alt=""></figure></dialog></div>`;
 }
 document.addEventListener('click', e => {
