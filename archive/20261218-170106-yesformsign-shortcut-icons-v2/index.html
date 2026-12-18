@@ -1,0 +1,71 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>예스폼싸인 바탕화면 바로가기 아이콘</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#f4f6fa;color:#141a26;padding:28px}
+h1{font-size:20px;font-weight:800;margin-bottom:6px}
+.sub{font-size:13px;color:#667085;margin-bottom:18px}
+.seg{display:inline-flex;background:#e6eaf2;border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;color:#475467;cursor:pointer;font-family:inherit}
+.seg button.on{background:#fff;color:#141a26;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.screen{position:relative;width:100%;max-width:1366px;aspect-ratio:1366/768;border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(20,30,60,.18);container-type:inline-size}
+.wall{position:absolute;inset:0;transition:opacity .2s}
+.wall.dark{background:radial-gradient(ellipse 55% 70% at 62% 58%,rgba(64,140,255,.95) 0%,rgba(32,92,220,.75) 28%,rgba(14,40,120,0) 62%),radial-gradient(ellipse 35% 55% at 48% 62%,rgba(120,190,255,.55) 0%,rgba(40,110,230,0) 60%),linear-gradient(160deg,#0a1a3f 0%,#0b2257 45%,#081634 100%)}
+.wall.light{background:radial-gradient(ellipse 55% 70% at 62% 58%,rgba(40,120,255,.85) 0%,rgba(80,150,255,.55) 30%,rgba(200,225,255,0) 62%),radial-gradient(ellipse 35% 55% at 48% 62%,rgba(150,200,255,.7) 0%,rgba(150,200,255,0) 60%),linear-gradient(160deg,#dbe9fb 0%,#c4dbf7 45%,#e8f1fc 100%)}
+.screen[data-mode=dark] .wall.light,.screen[data-mode=light] .wall.dark{opacity:0}
+.scale{position:absolute;left:0;top:0;width:1366px;height:768px;transform-origin:0 0;}
+.desk{position:absolute;left:4px;top:4px;display:flex;flex-direction:column;gap:2px}
+.ic{width:76px;padding:4px 2px 6px;display:flex;flex-direction:column;align-items:center}
+.img{position:relative;width:48px;height:48px}.img img{width:48px;height:48px;display:block}
+.arrow{position:absolute;left:0;bottom:0;width:16px;height:16px;line-height:0}
+.lbl{margin-top:5px;color:#fff;font-size:12px;line-height:15px;text-align:center;word-break:keep-all;max-width:74px;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;text-shadow:0 0 2px rgba(0,0,0,.9),0 1px 2px rgba(0,0,0,.9),1px 1px 1px rgba(0,0,0,.6)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;backdrop-filter:blur(30px)}
+.screen[data-mode=dark] .bar{background:rgba(28,32,44,.85);color:#fff}.screen[data-mode=light] .bar{background:rgba(238,243,250,.88);color:#1b1b1b}
+.center{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px}
+.search{height:32px;width:190px;border-radius:16px;background:rgba(127,127,127,.15);display:flex;align-items:center;padding:0 14px;font-size:13px;opacity:.85}
+.tray{position:absolute;right:12px;font-size:12px;text-align:right;line-height:16px}
+.zoomwrap{margin-top:12px;font-size:12px;color:#667085}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1366px;margin-top:24px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.tag{font-size:12px;font-weight:700;color:#1F5BFF;margin-bottom:10px}
+.prev{display:flex;align-items:flex-end;gap:14px;margin-bottom:12px}
+.big{width:128px;height:128px;background:repeating-conic-gradient(#eef1f6 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.big img{width:128px;height:128px}
+.small{display:flex;gap:8px}.small div{width:56px;height:56px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.small img{width:48px;height:48px}
+.nm{font-size:14px;font-weight:700;margin-bottom:4px}.ds{font-size:12px;color:#667085;margin-bottom:12px}
+.dl{display:inline-block;font-size:12px;font-weight:600;color:#1F5BFF;text-decoration:none;border:1px solid #c7d4ff;border-radius:8px;padding:6px 12px}
+</style></head><body>
+<h1>예스폼싸인 바탕화면 바로가기 아이콘</h1>
+<div class="sub">Windows 11 바탕화면 · 보통 아이콘(48px) 기준</div>
+<div class="seg"><button class="on" data-m="dark">다크 배경</button><button data-m="light">라이트 배경</button></div>
+<div class="screen" data-mode="dark">
+  <div class="wall dark"></div><div class="wall light"></div>
+  <div class="scale">
+    <div class="desk"><div class="ic"><div class="img"><img src="images/icon1.png" alt=""><span class="arrow"><svg viewBox="0 0 16 16" width="16" height="16"><rect x="0.5" y="0.5" width="15" height="15" rx="2" fill="#fff" stroke="#c8c8c8"/><path d="M5 12 V9.2 C5 7.4 6.3 6.2 8.2 6.2 H10.2 V4.2 L13.2 7.2 L10.2 10.2 V8.2 H8.4 C7.4 8.2 7 8.7 7 9.6 V12 Z" fill="#1a73e8"/></svg></span></div><div class="lbl">30일 무료 - 예스폼싸인</div></div><div class="ic"><div class="img"><img src="images/icon2.png" alt=""><span class="arrow"><svg viewBox="0 0 16 16" width="16" height="16"><rect x="0.5" y="0.5" width="15" height="15" rx="2" fill="#fff" stroke="#c8c8c8"/><path d="M5 12 V9.2 C5 7.4 6.3 6.2 8.2 6.2 H10.2 V4.2 L13.2 7.2 L10.2 10.2 V8.2 H8.4 C7.4 8.2 7 8.7 7 9.6 V12 Z" fill="#1a73e8"/></svg></span></div><div class="lbl">30일 무료 - 예스폼싸인</div></div><div class="ic"><div class="img"><img src="images/icon3.png" alt=""><span class="arrow"><svg viewBox="0 0 16 16" width="16" height="16"><rect x="0.5" y="0.5" width="15" height="15" rx="2" fill="#fff" stroke="#c8c8c8"/><path d="M5 12 V9.2 C5 7.4 6.3 6.2 8.2 6.2 H10.2 V4.2 L13.2 7.2 L10.2 10.2 V8.2 H8.4 C7.4 8.2 7 8.7 7 9.6 V12 Z" fill="#1a73e8"/></svg></span></div><div class="lbl">30일 무료 - 예스폼싸인</div></div></div>
+    <div class="bar"><div class="center">
+      <svg width="22" height="22" viewBox="0 0 22 22"><rect width="10.3" height="10.3" rx="1" fill="#3a9bf0"/><rect x="11.7" width="10.3" height="10.3" rx="1" fill="#3a9bf0"/><rect y="11.7" width="10.3" height="10.3" rx="1" fill="#2a86e0"/><rect x="11.7" y="11.7" width="10.3" height="10.3" rx="1" fill="#2a86e0"/></svg>
+      <div class="search">검색</div></div>
+      <div class="tray">오후 3:12<br>2026-12-18</div></div>
+  </div>
+</div>
+<div class="cards"><div class="card"><div class="tag">시안 01</div>
+<div class="prev"><div class="big"><img src="images/icon1.png" alt=""></div>
+<div class="small"><div style="background:#0b2257"><img src="images/icon1.png" alt=""></div><div style="background:#cfe0f8"><img src="images/icon1.png" alt=""></div></div></div>
+<div class="nm">30일 무료 - 예스폼싸인</div><div class="ds">폼 키 + 원형 직인 · 투명 배경</div>
+<a class="dl" href="ico/yesformsign-form-seal.ico" download>ICO 다운로드</a></div><div class="card"><div class="tag">시안 02</div>
+<div class="prev"><div class="big"><img src="images/icon2.png" alt=""></div>
+<div class="small"><div style="background:#0b2257"><img src="images/icon2.png" alt=""></div><div style="background:#cfe0f8"><img src="images/icon2.png" alt=""></div></div></div>
+<div class="nm">30일 무료 - 예스폼싸인</div><div class="ds">폼 키 + 사각 직인 · 투명 배경</div>
+<a class="dl" href="ico/yesformsign-form-seal-square.ico" download>ICO 다운로드</a></div><div class="card"><div class="tag">시안 03</div>
+<div class="prev"><div class="big"><img src="images/icon3.png" alt=""></div>
+<div class="small"><div style="background:#0b2257"><img src="images/icon3.png" alt=""></div><div style="background:#cfe0f8"><img src="images/icon3.png" alt=""></div></div></div>
+<div class="nm">30일 무료 - 예스폼싸인</div><div class="ds">폼 키 + 예스폼인 도장 · 투명 배경</div>
+<a class="dl" href="ico/yesformsign-form-seal-round.ico" download>ICO 다운로드</a></div></div>
+<script>
+function fit(){const s=document.querySelector('.screen');document.querySelector('.scale').style.transform='scale('+(s.clientWidth/1366)+')';}
+addEventListener('resize',fit);fit();
+
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));document.querySelector('.screen').dataset.mode=b.dataset.m;});
+</script>
+</body></html>
