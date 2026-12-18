@@ -330,6 +330,7 @@
   .kpi .v{font-size:32px;font-weight:700;margin-top:6px;letter-spacing:-.02em;line-height:1.2}
   .kpi .v small{font-size:15px;font-weight:500;color:var(--sub);margin-left:3px}
   .kpi .sub{font-size:12px;color:var(--sub);margin-top:6px}
+  .kpi .d{font-size:12px;color:var(--faint);margin-top:2px;line-height:1.45;word-break:keep-all} /* 지표 뜻 한 줄 (2026-12-18) */
   .pill{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:600;border-radius:99px;padding:2px 9px;margin-top:8px}
   .pill.up{background:var(--up-bg);color:var(--up)} .pill.down{background:var(--down-bg);color:var(--down)} .pill.flat{background:#f2f4f6;color:var(--sub)}
   .pill span{font-weight:400;color:var(--sub);margin-left:4px;font-size:12px}
@@ -748,7 +749,7 @@ function render() {
 }
 const MKT_CONSOLES = [['메타', 'Meta Ads 광고 관리자', 'https://adsmanager.facebook.com/'], ['네이버', '파워링크 · 파워콘텐츠', 'https://ads.naver.com/manage/ad-accounts/1912105/sa/campaigns/cmp-a001-01-000000010598857'], ['구글', 'Google Ads · 예스폼싸인_SA', 'https://ads.google.com/aw/campaigns']];
 
-const kpi = (label, v, unit, d, sub, main) => `<div class="kpi${main ? ' main' : ''}"><div class="l">${TL(label)}</div><div class="v">${fmt(v)}${v == null ? '' : `<small>${unit}</small>`}</div>${pill(d)}${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
+const kpi = (label, v, unit, d, sub, main, desc) => `<div class="kpi${main ? ' main' : ''}"><div class="l">${TL(label)}</div>${desc ? `<div class="d">${desc}</div>` : ''}<div class="v">${fmt(v)}${v == null ? '' : `<small>${unit}</small>`}</div>${pill(d)}${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
 function funnel(steps) {
   const top = steps[0][1] || 1;
   return `<div class="funnel" style="grid-template-columns:repeat(${steps.length},1fr)">${steps.map(([n, v, note], k) => `
@@ -786,13 +787,13 @@ function screenSection(E, P, act, cd, pd, pm) {
   const S = edScreens(E, P);
   if (!S) return `<section class="blk"><h2>화면·기능별 이용</h2><div class="card"><p class="pempty">다음 자동 갱신부터 표시돼요.</p></div></section>`;
   const max = Math.max(1, ...[...S.scr, ...S.win, ...S.fn].map(r => r.u));
-  const row = r => `<tr><td class="name">${esc(r.n)}${r.note ? `<small>${esc(r.note)}</small>` : ''}</td><td>${fmt(r.u)}</td><td>${shareCell(r.u, act, max)}</td><td>${!pm || r.pu == null ? '-' : r.pu < 20 ? `<span class="muted">${CMP.short} ${fmt(r.pu)}명</span>` : dtxt(diff(r.u, r.pu, cd, pd))}</td><td class="muted">${fmt(r.c)}${r.unit}</td></tr>`;
-  const head = `<thead><tr><th>이름</th><th>사용자</th><th>활성 대비</th><th>${CMP.col}</th><th>이용</th></tr></thead>`;
+  const row = r => `<tr><td class="name">${esc(r.n)}${r.note ? `<small>${esc(r.note)}</small>` : ''}</td><td>${fmt(r.u)}</td><td>${shareCell(r.u, act, max)}</td><td>${!pm || r.pu == null ? '-' : r.pu < 20 ? `<span class="muted">${CMP.short} ${fmt(r.pu)}명</span>` : dtxt(diff(r.u, r.pu, cd, pd))}</td><td class="muted">${fmt(r.c)}${r.unit === '조회' ? '회 조회' : '회'}</td></tr>`;
+  const head = k => `<thead><tr><th>${k}</th><th>사용자<span class="psm">${k === '기능' ? '쓴 사람' : '본 사람'}</span></th><th>활성 사용자 중<span class="psm">비율</span></th><th>${CMP.col}<span class="psm">사용자 기준</span></th><th>횟수<span class="psm">${k === '기능' ? '실행 수' : '조회 · 열림 수'}</span></th></tr></thead>`;
   return `<section class="blk"><h2>화면·기능별 이용 <small>GA4 · 사용자 많은 순</small></h2>
     <div class="two eq">
-      <div class="card"><div class="hd"><b>화면</b><span>페이지 · 창</span></div><div class="scroll"><table class="tbl scr">${head}<tbody>
+      <div class="card"><div class="hd"><b>화면</b><span>본 페이지 · 에디터 안에서 열린 창</span></div><div class="scroll"><table class="tbl scr">${head('화면')}<tbody>
         ${S.scr.map(row).join('')}${S.win.length ? `<tr class="sub"><td colspan="5">에디터 안에서 연 창</td></tr>${S.win.map(row).join('')}` : ''}</tbody></table></div></div>
-      <div class="card"><div class="hd"><b>기능</b><span>한 번 이상 쓴 사용자</span></div><div class="scroll"><table class="tbl scr">${head}<tbody>${S.fn.map(row).join('')}</tbody></table></div></div>
+      <div class="card"><div class="hd"><b>기능</b><span>한 번 이상 쓴 사람</span></div><div class="scroll"><table class="tbl scr">${head('기능')}<tbody>${S.fn.map(row).join('')}</tbody></table></div></div>
     </div></section>`;
 }
 
@@ -810,35 +811,32 @@ function editorView({ m, pm, cd, pd, mk, pmk, label }) {
   const top = ch[0], topCrt = ch.slice().sort((a, b) => b[4] - a[4])[0];
   const ads = ch.find(r => r[0] === '메타 광고');
   const bullets = [
-    `가장 많이 들어온 채널은 <b>${esc(top[0])}</b> (${fmt(top[1])}명, ${pctTxt(pct(top[1], chTot))})`,
-    `문서를 가장 많이 만든 채널은 <b>${esc(topCrt[0])}</b> (${fmt(topCrt[4])}명, 생성률 ${pctTxt(pct(topCrt[4], topCrt[1]))})`,
+    `가장 많이 들어온 채널은 <b>${esc(top[0])}</b> (${fmt(top[1])}명, 전체 유입의 ${pctTxt(pct(top[1], chTot))})`,
+    `문서를 가장 많이 만든 채널은 <b>${esc(topCrt[0])}</b> (${fmt(topCrt[4])}명 생성, 이 채널 유입의 ${pctTxt(pct(topCrt[4], topCrt[1]))})`,
   ];
-  if (ads && ads[1] > 0) bullets.push(`메타 광고 유입 ${fmt(ads[1])}명 중 문서 생성 ${fmt(ads[4])}명 (${pctTxt(pct(ads[4], ads[1]))})`);
+  if (ads && ads[1] > 0) bullets.push(`메타 광고로 들어온 ${fmt(ads[1])}명 중 문서를 만든 사람 ${fmt(ads[4])}명 (${pctTxt(pct(ads[4], ads[1]))})`);
   const scrS = view !== 'day' && edScreens(E, P);
   if (scrS) { const s2 = scrS.scr.filter(r => r.n !== '에디터 메인').concat(scrS.win).sort((a, b) => b.u - a.u)[0], f1 = scrS.fn[0];
-    if (s2 || f1) bullets.push(`메인 다음으로 많이 쓴 화면은 ${s2 ? `<b>${esc(s2.n)}</b> (${fmt(s2.u)}명)` : '-'}, 기능은 ${f1 ? `<b>${esc(f1.n)}</b> (${fmt(f1.u)}명)` : '-'}`); }
+    if (s2 || f1) bullets.push(`에디터 메인 다음으로 많이 본 화면은 ${s2 ? `<b>${esc(s2.n)}</b> (${fmt(s2.u)}명)` : '-'}, 가장 많이 쓴 기능은 ${f1 ? `<b>${esc(f1.n)}</b> (${fmt(f1.u)}명)` : '-'}`); }
   return `
   <div class="headline"><div class="t">${label} 요약 · 예스폼 에디터</div>
-    <div class="s">활성 사용자 <b>${fmt(act)}명</b>, 그중 <b>${fmt(crt)}명(${pctTxt(pct(crt, act))})</b>이 문서를 만들었어요.${pm ? ` ${CMP.short}보다 사용자가 ${updown(dAct)}` : ''}</div>
+    <div class="s">에디터 방문자(활성 사용자) <b>${fmt(act)}명</b> 중 <b>${fmt(crt)}명(${pctTxt(pct(crt, act))})</b>이 문서를 만들었어요.${pm ? ` ${CMP.short}보다 방문자가 ${updown(dAct)}` : ''}</div>
     <ul>${bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>
 
   <section class="blk"><h2>핵심 지표 <small>${CMP.note}</small></h2>
     <div class="kpis k5">
-      ${kpi('활성 사용자', act, '명', dAct, (cd > 1 ? `일평균 ${fmt(act / cd)}명` : view === 'week' ? `하루 평균 ${fmt(dayAvg('editorActive'))}명` : `${CMP.short} ${fmt(P && P.active)}명`), true)}
-      ${kpi('신규 사용자', E.new, '명', diff(E.new, P && P.new, cd, pd), `활성 사용자의 ${pctTxt(pct(E.new, act))}`)}
-      ${kpi('문서 생성 사용자', crt, '명', dCrt, `생성률 ${pctTxt(pct(crt, act))} (활성 대비)`)}
-      ${kpi('싸인 이동 사용자', sgn, '명', diff(sgn, ev(P, 'sign_entry'), cd, pd), `문서 생성자의 ${pctTxt(pct(sgn, crt))}`)}
-      ${kpi('계약서 전송', sgnUse, '명', diff(sgnUse, pm && pm.sign && pm.sign.editorUsers, cd, pd), hasSent ? `전송 ${fmt(sent)}건 · 서명까지 완료 ${fmt(m.sign.editorDone || 0)}건` : `싸인 이동자의 ${pctTxt(pct(sgnUse, sgn))}`)}
+      ${kpi('활성 사용자', act, '명', dAct, (cd > 1 ? `하루 평균 ${fmt(act / cd)}명` : view === 'week' ? `하루 평균 ${fmt(dayAvg('editorActive'))}명` : `${CMP.short} ${fmt(P && P.active)}명`), true, '에디터를 방문한 사람 (GA4)')}
+      ${kpi('신규 사용자', E.new, '명', diff(E.new, P && P.new, cd, pd), `활성 사용자의 ${pctTxt(pct(E.new, act))}`, false, '이 기간에 처음 방문한 사람')}
+      ${kpi('문서 생성 사용자', crt, '명', dCrt, `생성률 ${pctTxt(pct(crt, act))} (활성 사용자 중)`, false, '에디터에서 새 문서를 만든 사람')}
+      ${kpi('싸인 이동 사용자', sgn, '명', diff(sgn, ev(P, 'sign_entry'), cd, pd), `문서 생성 사용자 대비 ${pctTxt(pct(sgn, crt))}`, false, '에디터에서 싸인으로 넘어간 사람')}
+      ${kpi('계약서 전송 사용자', sgnUse, '명', diff(sgnUse, pm && pm.sign && pm.sign.editorUsers, cd, pd), hasSent ? `보낸 계약 ${fmt(sent)}건 · 서명 완료 ${fmt(m.sign.editorDone || 0)}건` : `싸인 이동 사용자 대비 ${pctTxt(pct(sgnUse, sgn))}`, false, '싸인에서 계약서를 보낸 사람 (관리자)')}
     </div></section>
-
-  <section class="blk"><h2>전환 흐름</h2>
-    ${funnel([['활성 사용자', act, 'GA4 전체'], ['에디터 진입', ent], ['문서 생성', crt], ['문서 내보내기', exp], ['싸인 이동', sgn], ['계약서 전송', sgnUse, '관리자']])}</section>
 
   ${screenSection(E, P, act, cd, pd, pm)}
 
-  <section class="blk"><h2>채널별 성과${ti('채널별 성과')}</h2>
+  <section class="blk"><h2>채널별 성과${ti('채널별 성과')} <small>들어온 경로별 · 한 사람이 여러 경로로 오면 경로마다 셈</small></h2>
     <div class="card"><div class="scroll"><table class="tbl">
-      <thead><tr><th>${TL('유입 채널')}</th><th>사용자</th><th>${TL('비중')}</th><th>${TL(CMP.col)}</th><th>${TL('문서 생성')}</th><th>${TL('생성률')}</th><th>${TL('내보내기')}</th><th>${TL('싸인 이동')}</th></tr></thead>
+      <thead><tr><th>유입 채널</th><th>유입 사용자<span class="psm">들어온 사람</span></th><th>비중<span class="psm">전체 유입 중</span></th><th>${CMP.col}<span class="psm">유입 사용자 기준</span></th><th>문서 생성<span class="psm">만든 사람</span></th><th>생성률<span class="psm">문서 생성 ÷ 유입</span></th><th>내보내기<span class="psm">다운로드한 사람</span></th><th>싸인 이동<span class="psm">싸인으로 넘어간 사람</span></th></tr></thead>
       <tbody>${ch.map(r => { const p = prevCh[r[0]]; const rate = r[1] ? r[4] / r[1] : 0;
         return `<tr><td class="name">${esc(r[0])}${srcTi('ch', r[0])}</td><td>${fmt(r[1])}</td><td>${shareCell(r[1], chTot, chMax)}</td><td>${pm ? dtxt(diff(r[1], p && p[1], cd, pd)) : '-'}</td>
           <td>${fmt(r[4])}</td><td class="${r[1] >= 50 && rate === bestRate ? 'best' : ''}">${pctTxt(pct(r[4], r[1]))}</td><td>${fmt(r[5])}</td><td>${fmt(r[6])}</td></tr>`; }).join('')}</tbody>
@@ -1797,39 +1795,41 @@ function goalPanel(only) {
         <div class="gb"><span style="width:${Math.min(100, r)}%"></span><i style="left:${Math.min(100, tp)}%"></i></div>
         <div class="gn">${r >= 100 ? `목표보다 ${fmt(cur - goal)}${unit} 더 했어요` : `남은 ${fmt(goal - cur)}${unit} · 남은 ${left}일 동안 하루 ${fmt(Math.ceil(need))}${unit}씩`}<br>지금 속도면 월말 약 ${fmt(proj)}${unit} (단순 환산)</div></div>`; }).join('')}</div></section>`;
 }
+// 에디터 추이 표 머리글: 지표 이름 + 뜻 (2026-12-18)
+const ED_TH = [['활성 사용자', '방문한 사람'], ['신규 사용자', '처음 방문한 사람'], ['문서 생성', '새 문서를 만든 사람'], ['내보내기', '다운로드한 사람'], ['싸인 이동', '싸인으로 넘어간 사람']];
 function trendTables(p) { return view === 'month' ? weekTable(p) + monthTable(p) : periodTable(p); }
 // 데일리: 최근 14일 / 주간: 직전 7일 블록. 선택한 기간 행을 강조
 function periodTable(p) {
   let L = view === 'day' ? D.periods.day.slice(-7).reverse() : wAligned(12);
   if (view === 'week' && !L.some(x => x.k === pkey.week)) L = [wFind(pkey.week), ...L];
   const ev = (x, k) => (x.editor.ev[k] || [0, 0])[1];
-  const head = p === 'editor' ? ['활성 사용자', '신규 사용자', '문서 생성', '내보내기', '싸인 이동'] : ['활성 사용자', '신규 가입', '결제', '결제 금액', '예스폼 기여 결제', '관리자 방문자'];
+  const head = p === 'editor' ? ED_TH : ['활성 사용자', '신규 가입', '결제', '결제 금액', '예스폼 기여 결제', '관리자 방문자'];
   const row = x => p === 'editor' ? [x.editor.active, x.editor.new, ev(x, 'document_create'), ev(x, 'export_document'), ev(x, 'sign_entry')].map(fmt)
     : [fmt(x.sign.active), fmt(x.sign.signup), paySrcCell(x.mkt.sign.pay[0], x.s, x.e), won(x.mkt.sign.pay[1]), x.sign.contrib ? `${won(x.sign.contrib[1])}<span class="psm">${fmt(x.sign.contrib[0])}건</span>` : '-', fmt(x.sign.visit)];
   const lbl = x => view === 'day' ? `${MD(x.k)} (${wday(x.k)})` : dRange(x.s, x.e);
   return `<section class="blk"><h2>${view === 'day' ? '일별 추이 표' + ti('일별 추이 표') + ' <small>최근 7일</small>' : '7일 단위 추이' + ti('7일 단위 추이')}</h2>
-    <div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>${view === 'day' ? '날짜' : '기간'}</th>${head.map(h => `<th>${TL(h)}</th>`).join('')}</tr></thead>
+    <div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>${view === 'day' ? '날짜' : '기간'}</th>${head.map(h => `<th>${Array.isArray(h) ? `${h[0]}<span class="psm">${h[1]}</span>` : TL(h)}</th>`).join('')}</tr></thead>
     <tbody>${L.map(x => `<tr class="${x.k === pkey[view] ? 'sel' : ''}${view === 'day' && /[일토]/.test(wday(x.k)) ? ' we' : ''}"><td>${lbl(x)}</td>${row(x).map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></section>`;
 }
 function weekTable(p) {
   const W = D.weeks.slice().reverse();
-  const head = p === 'editor' ? ['활성 사용자', '신규 사용자', '문서 생성', '내보내기', '싸인 이동'] : ['활성 사용자', '신규 가입', '결제', '결제 금액', '예스폼 기여 결제', '관리자 방문자'];
+  const head = p === 'editor' ? ED_TH : ['활성 사용자', '신규 가입', '결제', '결제 금액', '예스폼 기여 결제', '관리자 방문자'];
   const row = w => { const u = k => (w.editor.ev[k] || [0, 0])[1];
     return p === 'editor' ? [w.editor.active, w.editor.new, u('document_create'), u('export_document'), u('sign_entry')].map(fmt)
       : [fmt(w.sign.active), fmt(w.sign.signup), paySrcCell(w.sign.pay[0], w.s, w.e), won(w.sign.pay[1]), w.sign.contrib ? `${won(w.sign.contrib[1])}<span class="psm">${fmt(w.sign.contrib[0])}건</span>` : '-', fmt(w.sign.visit)]; };
   return `<section class="blk"><h2>주간 추이${ti('주간 추이')} <small>월~일</small></h2>
-    <div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>주</th>${head.map(h => `<th>${TL(h)}</th>`).join('')}</tr></thead>
+    <div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>주</th>${head.map(h => `<th>${Array.isArray(h) ? `${h[0]}<span class="psm">${h[1]}</span>` : TL(h)}</th>`).join('')}</tr></thead>
     <tbody>${W.map(w => { const part = (new Date(w.e) - new Date(w.s)) / 864e5 < 6; return `<tr><td>${dRange(w.s, w.e)}${part ? ' <span class="muted">(진행 중)</span>' : ''}</td>${row(w).map(v => `<td>${v}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div></div></section>`;
 }
 function monthTable(p) {
   const q = Q3(), MC = q ? [...D.months, q] : D.months;
   const ev = (x, k) => (x.editor.ev[k] || [0, 0])[1];
   const rows = p === 'editor'
-    ? [['활성 사용자', x => fmt(x.editor.active)], ['신규 사용자', x => fmt(x.editor.new)], ['에디터 진입', x => fmt(ev(x, 'editor_entry'))], ['문서 생성', x => fmt(ev(x, 'document_create'))],
-       ['문서 생성률', x => pctTxt(pct(ev(x, 'document_create'), x.editor.active))], ['문서 내보내기', x => fmt(ev(x, 'export_document'))], ['싸인 이동', x => fmt(ev(x, 'sign_entry'))], ['로그인 성공', x => fmt(ev(x, 'login_success'))]]
+    ? [['활성 사용자<small>에디터를 방문한 사람</small>', x => fmt(x.editor.active)], ['신규 사용자<small>처음 방문한 사람</small>', x => fmt(x.editor.new)], ['에디터 진입 사용자<small>편집 화면에 들어온 사람</small>', x => fmt(ev(x, 'editor_entry'))], ['문서 생성 사용자<small>새 문서를 만든 사람</small>', x => fmt(ev(x, 'document_create'))],
+       ['문서 생성률<small>문서 생성 사용자 ÷ 활성 사용자</small>', x => pctTxt(pct(ev(x, 'document_create'), x.editor.active))], ['내보내기 사용자<small>문서를 다운로드한 사람</small>', x => fmt(ev(x, 'export_document'))], ['싸인 이동 사용자<small>예스폼싸인으로 넘어간 사람</small>', x => fmt(ev(x, 'sign_entry'))], ['로그인 사용자<small>로그인에 성공한 사람</small>', x => fmt(ev(x, 'login_success'))]]
     : [['예스폼 기여 결제', x => x.sign.contrib ? `${won(x.sign.contrib[1])} (${fmt(x.sign.contrib[0])}건)` : '-'], ['결제 건수', x => fmt((mkOf(x, 'sign').pay || [])[0])], ['결제 금액', x => won((mkOf(x, 'sign').pay || [])[1])], ['신규 가입', x => fmt(x.sign.signup)], ['활성 사용자', x => fmt(x.sign.active)],
        ['가입률 (활성 사용자 대비)', x => pctTxt(pct(x.sign.signup, x.sign.active))], ['관리자 방문자', x => fmt(x.sign.visit)]];
-  return `<section class="blk"><h2>월별 비교${ti('월별 비교')}</h2><div class="card"><div class="scroll"><table class="tbl">
+  return `<section class="blk"><h2>월별 비교${ti('월별 비교')}${p === 'editor' ? ' <small>단위: 명 (생성률 제외)</small>' : ''}</h2><div class="card"><div class="scroll"><table class="tbl">
     <thead><tr><th>지표</th>${MC.map(x => `<th>${x.m === 'q3' ? q3Label(x) : mLabel(x)}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(([l, f]) => `<tr><td class="name">${TL(l)}</td>${MC.map(x => `<td>${f(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></section>`;
 }
