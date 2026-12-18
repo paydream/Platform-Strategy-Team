@@ -236,7 +236,15 @@
   @media print{.nr-thumb{width:68px;height:29px}.nr-thumb img{max-height:27px}.nr-list-table tr{break-inside:avoid}}
   .nr-thumb-text{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:86px;height:38px;padding:3px 6px;border:1px solid var(--nr-border);border-radius:5px;background:#f6f8fc;color:#333d4b;font-size:11px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all}
   @media(max-width:640px){.nr-thumb-text{width:53px;height:32px;font-size:9.5px;padding:2px 3px}}
-  .nr-pay-table{max-width:560px}.nr-pay-table td.nr-pay-zero{color:#9aa4b8;font-weight:500}.nr-pay-table td:last-child{font-size:14px;white-space:nowrap}
+  .nr-pay-table{max-width:760px}.nr-pay-table td.nr-pay-zero{color:#9aa4b8;font-weight:500}.nr-pay-table td.nr-list-key{font-size:14px;white-space:nowrap}
+.nr-pay-table td.nr-type-cell{text-align:left;font-size:11.5px;line-height:1.5}
+.nr-type{display:inline-block;margin:1px 4px 1px 0;padding:1px 7px;border-radius:10px;background:#eef3ff;color:#2f4fa8;font-weight:650;white-space:nowrap}
+.nr-type.t-year{background:#e7f6ee;color:#17734a}
+.nr-type.t-paid{background:#fff3e3;color:#a85d00}
+.nr-type.t-biz{background:#f1ecfb;color:#6a43b5}
+.nr-type.t-na{background:#f2f4f7;color:#8a94a8;font-weight:500}
+.nr-type-none{color:#b3bccb}
+@media(max-width:640px){.nr-pay-table td.nr-list-key{font-size:12.5px}.nr-pay-table td.nr-type-cell{font-size:9.5px;line-height:1.3;width:38%}.nr-type{padding:1px 5px;margin:1px 2px 1px 0;white-space:normal}.nr-pay-table th .nr-venue{word-break:keep-all}}
   .nr-head-thumbs{display:flex;gap:6px;align-items:center}
   .nr-hb-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
   .nr-hb{padding:9px 11px;background:#f6f8fc;border:1px solid var(--nr-border);border-radius:8px;font-size:13px}
@@ -788,6 +796,15 @@ function ntFlow(rows, names) {
 // 결제 상품 코드 → 이름 (이용요금 페이지 gMemType 값, 2026-12-11 확인)
 const NT_PROD = { '1MP': '프리미엄 월정액', '1ME': '기업 월정액', '1YP': '프리미엄 12개월', '2YP': '프리미엄 24개월', '1WB': '유료 7일', '1MB': '유료 1개월', '1YB': '유료 12개월' };
 const prodName = s => { const c = String(s || '').replace(/^제품명-/, '').trim(); return NT_PROD[c] || c || '(상품 미확인)'; };
+// 결제 유형 4분류 (2026-12-18 사용자 지시): 프리미엄 연정액(1YP·2YP) · 프리미엄 월정액(1MP) · 유료(1WB·1MB·1YB) · 기업(1ME)
+const NT_TYPE = { '1YP': ['프리미엄 연정액', 't-year'], '2YP': ['프리미엄 연정액', 't-year'], '1MP': ['프리미엄 월정액', 't-month'], '1WB': ['유료', 't-paid'], '1MB': ['유료', 't-paid'], '1YB': ['유료', 't-paid'], '1ME': ['기업', 't-biz'] };
+const NT_TYPE_ORDER = ['프리미엄 연정액', '프리미엄 월정액', '유료', '기업', '기타'];
+// rows: [[상품코드, 건]] → [{ name, cls, c, detail }]
+function ntTypes(rows) {
+  const m = new Map();
+  (rows || []).forEach(([p, c]) => { const code = String(p || '').replace(/^제품명-/, '').trim(); const [name, cls] = NT_TYPE[code] || ['기타', 't-na']; const o = m.get(name) || { name, cls, c: 0, d: new Map() }; o.c += +c || 0; o.d.set(prodName(p), (o.d.get(prodName(p)) || 0) + (+c || 0)); m.set(name, o); });
+  return [...m.values()].filter(o => o.c > 0).sort((a, b) => NT_TYPE_ORDER.indexOf(a.name) - NT_TYPE_ORDER.indexOf(b.name)).map(o => ({ ...o, detail: [...o.d].map(([k, v]) => `${k} ${v}건`).join(', ') }));
+}
 // rows: [[상품, 사람, 건]] → 상품별 합계
 function prodSum(rows) { const m = new Map(); (rows || []).forEach(([p, u, c]) => { const k = prodName(p); const o = m.get(k) || { u: 0, c: 0 }; o.u += u || 0; o.c += c || 0; m.set(k, o); }); return [...m].sort((a, b) => b[1].c - a[1].c); }
 // 캠페인 실물: 운영 페이지에서 소재와 도착 링크를 모두 확인한 구좌만 기등록한다.
@@ -927,7 +944,7 @@ function dashNotice(n, it) {
   const b = n.banner && !n.banner.error && Array.isArray(n.banner.events) && Array.isArray(n.banner.steps) ? n.banner : null;
   const rows = [
     { art: NT_HEADER_CREATIVE, name: '메인 헤더 배너', sub: '공지로 이동', pay: null, na: '집계 없음' },
-    { art: NT_HEADER_TEXT, name: '헤더 텍스트 배너', sub: '공지로 이동', pay: ad?.text ? ad.text.pays : null, na: '관리자 미확인' }
+    { art: NT_HEADER_TEXT, name: '헤더 텍스트 배너', sub: '공지로 이동', pay: ad?.text ? ad.text.pays : null, na: '관리자 미확인', types: ntTypes((n.buyVia || []).filter(r => /^cta_/.test(r[1] || '')).map(r => [r[0], r[4]])), viaNotice: true }
   ];
   const catalog = new Map(NT_DIRECT_CREATIVE.map(a => [a.key, { ...a, rows: [] }]));
   const get = (slot, key) => { key = String(key); if (!catalog.has(key)) catalog.set(key, { slot, key, title: bnSlot(slot), target: '이용요금·결제', img: '', rows: [] }); return catalog.get(key); };
@@ -940,12 +957,25 @@ function dashNotice(n, it) {
     if (x) pay = x.pays || 0;
     else if (b && (a.rows.length || keySet.has(a.key))) { pay = a.rows.filter(r => r[0] === 'mbn_purchase').reduce((s, r) => s + (+r[2] || 0), 0); ga = true; }
     const name = (a.img || a.text) ? a.title : b?.names?.[a.key] || a.title;
-    rows.push({ art: a, name, sub: `${a.key} · ${a.target || '이용요금'}`, pay, ga, na: '미확인' });
+    const types = ntTypes((b?.buy || []).filter(r => String(r[1]) === String(a.key) && r[3] === 'mbn_purchase').map(r => [r[2], r[5]]));
+    rows.push({ art: a, name, sub: `${a.key} · ${a.target || '이용요금'}`, pay, ga, na: '미확인', types });
   });
   rows.sort((p, q) => (q.pay ?? -1) - (p.pay ?? -1));
   const total = rows.reduce((s, r) => s + (r.pay || 0), 0), anyGa = rows.some(r => r.ga && r.pay != null);
-  const body = rows.map(r => `<tr><td class="nr-thumb-cell">${nrThumb(r.art)}</td><th scope="row"><span class="nr-venue">${esc(r.name)}</span><span class="nr-venue-sub">${esc(r.sub)}</span></th><td class="nr-list-key${r.pay ? '' : ' nr-pay-zero'}">${r.pay == null ? `<span class="nr-hb-na">${r.na}</span>` : `${fmt(r.pay)}건${r.ga ? '<span class="nr-cell-count">GA4</span>' : ''}`}</td></tr>`).join('');
-  const table = `<p class="nr-total"><strong>배너 경유 결제 합계</strong><span><b>${fmt(total)}건</b></span></p><div class="tbl-wrap"><table class="nr-list-table nr-pay-table" aria-label="배너별 결제 전환"><thead><tr><th scope="col">배너</th><th scope="col">구좌</th><th scope="col">결제</th></tr></thead><tbody>${body}</tbody></table></div><p class="nr-note">결제는 예스폼 관리자 배너·모달 통계 기준 건수입니다(배너 클릭 후 결제, 12/11 등록 이후 누적). 메인 헤더 배너는 관리자 통계가 없어 집계하지 않습니다.${anyGa ? ' GA4 표시는 관리자에 없는 구좌라 GA4 결제 건수입니다.' : ''}</p>`;
+  const typeCell = r => {
+    if (!r.pay) return '<span class="nr-type-none">-</span>';
+    const t = (r.types || []).map(x => `<span class="nr-type ${x.cls}" title="${esc(x.detail)}">${esc(x.name)} ${fmt(x.c)}</span>`);
+    const known = (r.types || []).reduce((s, x) => s + x.c, 0), rest = r.pay - known;
+    if (rest > 0) t.push(`<span class="nr-type t-na" title="관리자 결제 건수보다 GA4 결제 상품 기록이 적은 건">유형 미확인 ${fmt(rest)}</span>`);
+    return t.join('');
+  };
+  const body = rows.map(r => `<tr><td class="nr-thumb-cell">${nrThumb(r.art)}</td><th scope="row"><span class="nr-venue">${esc(r.name)}</span><span class="nr-venue-sub">${esc(r.sub)}</span></th><td class="nr-list-key${r.pay ? '' : ' nr-pay-zero'}">${r.pay == null ? `<span class="nr-hb-na">${r.na}</span>` : `${fmt(r.pay)}건${r.ga ? '<span class="nr-cell-count">GA4</span>' : ''}`}</td><td class="nr-type-cell">${r.pay == null ? '' : typeCell(r)}</td></tr>`).join('');
+  const typeSum = [];
+  rows.filter(r => r.pay).forEach(r => (r.types || []).forEach(x => { const o = typeSum.find(y => y.name === x.name); if (o) { o.c += x.c; o.detail += ', ' + x.detail; } else typeSum.push({ name: x.name, cls: x.cls, c: x.c, detail: x.detail }); }));
+  typeSum.sort((p, q) => NT_TYPE_ORDER.indexOf(p.name) - NT_TYPE_ORDER.indexOf(q.name));
+  const restAll = rows.reduce((s, r) => s + (r.pay ? Math.max(0, r.pay - (r.types || []).reduce((t, x) => t + x.c, 0)) : 0), 0);
+  if (restAll > 0) typeSum.push({ name: '유형 미확인', cls: 't-na', c: restAll, detail: '관리자 결제 건수보다 GA4 결제 상품 기록이 적은 건' });
+  const table = `<p class="nr-total"><strong>배너 경유 결제 합계</strong><span><b>${fmt(total)}건</b></span>${typeSum.length ? `<span>${typeSum.map(x => `<span class="nr-type ${x.cls}" title="${esc(x.detail)}">${esc(x.name)} ${fmt(x.c)}</span>`).join('')}</span>` : ''}</p><div class="tbl-wrap"><table class="nr-list-table nr-pay-table" aria-label="배너별 결제 전환"><thead><tr><th scope="col">배너</th><th scope="col">구좌</th><th scope="col">결제</th><th scope="col">결제 유형</th></tr></thead><tbody>${body}</tbody></table></div><p class="nr-note">결제는 예스폼 관리자 배너·모달 통계 기준 건수입니다(배너 클릭 후 결제, 12/11 등록 이후 누적). 메인 헤더 배너는 관리자 통계가 없어 집계하지 않습니다.${anyGa ? ' GA4 표시는 관리자에 없는 구좌라 GA4 결제 건수입니다.' : ''} 결제 유형은 관리자에 상품 정보가 없어 GA4 결제 상품 기준입니다(연정액 = 12·24개월, 유료 = 7일·1개월·12개월). 헤더 텍스트 배너는 공지 결제 버튼 경유 결제 기준입니다.</p>`;
   return `<div class="notice-report">${meta}<section class="nr-section" aria-labelledby="nr-title-pay"><div class="nr-section-h"><h2 id="nr-title-pay">배너별 결제 전환</h2></div>${table}</section><dialog class="nr-dialog" aria-labelledby="nr-img-title"><figure><figcaption><span id="nr-img-title"></span><form method="dialog"><button class="btn">닫기</button></form></figcaption><img alt=""></figure></dialog></div>`;
 }
 document.addEventListener('click', e => {
