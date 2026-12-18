@@ -2,6 +2,35 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261218-172743-yesform-gnb",
+      "title": "[예스폼] 헤더 및 카테고리 개선",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.18",
+      "updated": "2026.12.18",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261218-172743-yesform-gnb",
+          "label": "v1",
+          "title": "[예스폼] 헤더 및 카테고리 개선",
+          "desc": "",
+          "created": "2026.12.18",
+          "folder": "archive/20261218-172743-yesform-gnb",
+          "preview": "archive/20261218-172743-yesform-gnb/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261218-172743-yesform-gnb/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261218-143432-yesformsign-shortcut-icons",
       "title": "[예스폼싸인] 바탕화면 바로가기 아이콘",
       "team": "design",

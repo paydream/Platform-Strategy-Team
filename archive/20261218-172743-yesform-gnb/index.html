@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 예스폼 GNB · 헤더 + 전체 메뉴 — 업로드한 zip(yesform-gnb) 그대로 · CSS · JS 만 파일로 나눔 · 글꼴은 폴더 안 Pretendard -->
+<title>예스폼 GNB · 헤더 + 전체 메뉴</title>
+<link href="css/font.css" rel="stylesheet">
+<link href="css/gnb.css" rel="stylesheet">
+<!--
+  예스폼 GNB (2026-12-15)
+  · 헤더: 12-18 「예스폼 공통 헤더 B안」 (메인 · 비로그인) — 안쪽 1280 · 위 줄 72 + 아래 줄 52 · 아래로 스크롤하면 위 줄 숨김 (이전: Figma 「심현지」 73:3174 · 안쪽 1600)
+    위 줄 80 (로고 78×34 · 검색 518×48 선 2 #0472E3 · 오른쪽 아이콘 4개 24 + 글자 13/18)
+    아래 줄 48 (햄버거 36×36 바탕 #F3F3F3 · 메뉴 15/24 Medium · 사이 60) · 두 줄 사이 선
+  · 전체 메뉴: 12-15 기예원 시안 이미지 기준 — 폭 1280 · 왼쪽 1단계 220 (행 40) · 오른쪽 2단계 상자 3열 + 많이 찾는 썸네일 4칸 + 배너 2칸 · 아래 패밀리 사이트 줄
+  · 햄버거 클릭 = 열기/닫기 · 1단계에 마우스를 올리면 오른쪽 내용 바뀜 · X / Esc / 바깥 클릭 = 닫기
+-->
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arr" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="hd">
+  <!-- 12-18 헤더 B안 (「예스폼 공통 헤더 B안 · 조건별 프로토타입」 메인 · 비로그인) — 위 줄 72: 로고 · 검색(본문 검색창이 지나가면 보임) · 유틸 / 아래 줄 52: 햄버거(시안별 이전 모양 그대로) · 주요 메뉴 · 텍스트 배너 -->
+  <div class="hd__main">
+    <div class="hd__in">
+      <h1 class="hd__logo"><a href="#"><img src="images/logo-yesform.svg" alt="예스폼"></a></h1>
+      <form class="hd__search" role="search" onsubmit="return false">
+        <button type="button" class="hd__scope" aria-haspopup="listbox" aria-expanded="false" aria-label="검색 범위: 전체"><span class="scl">전체</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <label><span class="blind">서식 검색</span><input type="search" placeholder="근로계약서, 견적서처럼 검색해보세요"></label>
+        <button type="submit" class="hd__go" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></button>
+      </form>
+      <nav class="hd__util" aria-label="회원 메뉴"><a href="#">이용요금</a><i aria-hidden="true"></i><div><a href="#">로그인</a><a href="#">회원가입</a></div></nav>
+    </div>
+  </div>
+
+  <div class="hd__nav">
+    <div class="hd__in">
+      <button type="button" class="hd__burger" id="burger" aria-expanded="false" aria-controls="mega" aria-label="전체 카테고리">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="bg-l bg-l1" d="M4.5 7h15"/><path class="bg-l bg-l2" d="M4.5 12h15"/><path class="bg-l bg-l3" d="M4.5 17h15"/><path class="bg-x" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/><g class="bg-s" stroke-width="2" stroke-linecap="butt"><path d="M2 6h20M2 12h14M2 18h20"/></g></svg>
+        <span class="hd__burger__t" aria-hidden="true">전체 카테고리</span>   <!-- 12-16 시안03 에서만 보임 -->
+      </button>
+      <nav class="hd__menu" aria-label="주요 메뉴"><a href="#">워크툴</a><a href="#">엑셀</a><a href="#">파워포인트</a><a href="#">문서서식</a><a href="#">계약서</a><a href="#">자기소개서</a></nav>
+      <a class="hd__bn" href="#"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span>회원가입 시 5만건의 서식을 무료로 다운로드!<svg class="hd__bn-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+
+      <!-- 전체 메뉴 -->
+      <div class="mega" id="mega" hidden>
+        <div class="mega__body">
+          <ul class="mega__d1" id="d1" role="tablist" aria-orientation="vertical"></ul>
+          <div class="mega__d2" id="d2" role="tabpanel"></div>
+        </div>
+        <div class="mega__foot">
+          <b>Family Site</b>
+          <a class="fam" href="#" data-name="예스폼싸인"><i style="background:#3B5BDB" data-brand="sign">싸</i>예스폼싸인</a>
+          <a class="fam" href="#" data-name="씽크존"><i style="background:#5C7CDB" data-brand="thinkzone">씽</i>씽크존</a>
+          <a class="fam" href="#" data-name="참잘했어요"><i style="background:#E03131" data-brand="chamjal">참</i>참잘했어요</a>
+          <a class="fam" href="#" data-name="페이존"><i style="background:#12B886" data-brand="payzon">페</i>페이존</a>
+          <a class="fam" href="#" data-name="기프트"><i style="background:#C92A3A" data-brand="gift">폼</i>기프트</a>
+          <div class="mega__links"><a href="#">고객센터</a><i></i><a href="#">공지사항</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="dim" id="dim" hidden></div>
+
+<div class="sian" role="group" aria-label="시안"><b>예스폼 GNB</b><button type="button" data-s="1">시안01</button><button type="button" data-s="2">시안02</button><button type="button" data-s="3">시안03</button><span class="sian__tone" role="group" aria-label="시안03 아이콘"><button type="button" data-tone="none">아이콘 삭제형</button><button type="button" data-tone="gray">아이콘 회색형</button></span></div>
+
+<main class="page"><img class="page__bg" src="images/bg-main.jpg" alt="예스폼 메인 화면 (배경 캡처)"></main>
+
+<script src="js/gnb.js"></script>
+</body>
+</html>

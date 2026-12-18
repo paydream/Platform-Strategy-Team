@@ -1,0 +1,786 @@
+:root{
+  --main:#0472E3; --main-hover:#005CBF; --black:#000; --t1:#222; --t2:#444; --t3:#666; --t4:#929292;
+  --line:#EAEAEA; --line2:#D9D9D9; --bg200:#F3F3F3; --bg100:#F8F8F8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;color:var(--black);-webkit-font-smoothing:antialiased;min-width:1280px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none}
+svg{display:block}
+
+/* ---------- 헤더 B안 (12-18 · 「예스폼 공통 헤더 B안 · 조건별 프로토타입」 메인 · 비로그인 값 그대로 · 시안 3개 공통) ---------- */
+:root{--hb:165px}   /* 헤더 아래 끝 = 시안 바 40 + 위 줄 72 + 아래 줄 52 + 선 1 */
+html.hd-up{--hb:93px}   /* 아래로 스크롤하면 위 줄(로고 · 검색 · 유틸) 숨김 → 아래 줄만 */
+.blind{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hd{position:fixed;top:40px;left:0;right:0;z-index:100;background:#fff;transform:translateY(0);transition:transform .22s ease,box-shadow .2s}   /* transform 을 늘 둬서 시안02 메뉴판(fixed)이 헤더 기준으로 붙게 */
+.hd.is-shadow{box-shadow:0 4px 12px rgba(17,17,17,.08)}
+html.hd-up .hd{transform:translateY(-72px)}
+.hd__in{width:1280px;max-width:calc(100% - 64px);margin:0 auto}
+.hd__main .hd__in{display:flex;align-items:center;height:72px}
+.hd__logo{display:flex;align-items:center;flex:none}
+.hd__logo img{width:78px;height:34px}
+/* 검색: 520 × 44 · 회색 면 · 안에서 범위(전체 ▾) — 메인은 본문 검색창이 헤더 밑으로 지나가면 나타남 */
+.hd__search{position:relative;display:flex;align-items:center;width:520px;height:44px;margin-left:36px;padding:0 4px 0 16px;border-radius:8px;background:#F3F4F6;transition:opacity .18s,visibility .18s}
+html:not(.is-scrolled) .hd__search{opacity:0;visibility:hidden;pointer-events:none}
+.hd__scope{display:flex;align-items:center;gap:4px;flex:none;height:24px;margin-right:12px;padding:0 10px 0 0;border-right:1px solid #D1D5DB;font-size:14px;color:#374151;white-space:nowrap}
+.hd__scope svg{width:14px;height:14px}
+.hd__search label{flex:1;display:flex;min-width:0}
+.hd__search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:#111}
+.hd__go{display:flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;color:#6B7280}
+.hd__go svg{width:20px;height:20px}
+.hd__scpop{position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:140px;padding:6px;border:1px solid #E5E7EB;border-radius:10px;background:#fff;box-shadow:0 10px 24px rgba(17,17,17,.12)}
+.hd__scpop button{display:block;width:100%;padding:9px 12px;border-radius:7px;text-align:left;font-size:14px;color:#111}
+.hd__scpop button:hover,.hd__scpop button[aria-selected="true"]{background:#F3F4F6}
+.hd__scpop button[aria-selected="true"]{font-weight:700}
+/* 유틸 (비로그인): 이용요금 | 로그인 · 회원가입 */
+.hd__util{display:flex;align-items:center;gap:14px;margin-left:auto}
+.hd__util > a{font-size:14px;color:#374151}
+.hd__util > i{width:1px;height:12px;background:#D1D5DB}
+.hd__util div{display:flex;gap:6px}
+.hd__util div a{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;border:1px solid #D1D5DB;border-radius:6px;background:#fff;font-size:13px;font-weight:500;color:#111;white-space:nowrap}
+.hd__util div a + a{border-color:#0472E3;background:#0472E3;color:#fff}   /* 12-18 요청: 회원가입 검정 → #0472E3 (시안 공통) */
+/* 아래 줄 52: ☰ 카테고리 (마우스를 올리면 전체 메뉴) · 주요 메뉴 15 · 오른쪽 텍스트 배너 */
+.hd__nav{border-bottom:1px solid #E5E7EB}
+.hd__nav .hd__in{position:relative;display:flex;align-items:center;height:52px}
+/* 12-18 햄버거 · 메뉴 글자는 시안별 이전 모양 그대로 (헤더 B안에서 가져오지 않음) — 아래는 12-15 ~ 12-17 값 */
+.hd__burger{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:var(--bg200)}   /* 12-15 B안: 둥글기 4 → 8 (크기 36 · 위아래 6 그대로) */
+.hd__burger svg{width:24px;height:24px}
+.hd__burger[aria-expanded="true"]{background:var(--t1);color:#fff}
+/* 12-15 시안01: 기본은 바탕 없음 → 마우스 올림 · 펼침(active)일 때만 바탕 */
+html[data-sian="1"] .hd__burger{background:transparent;transition:background-color .15s}
+html[data-sian="1"] .hd__burger:hover{background:var(--bg200)}
+html[data-sian="1"] .hd__burger[aria-expanded="true"]{background:var(--bg200);color:var(--black)}   /* 펼침도 회색 바탕 + 검정 아이콘 */
+/* 12-17 시안01 여백 맞춤 (시안02 · 03 과 같게): 세 줄 아이콘 시작점 = 로고(h1) 왼쪽 끝선 — 회색 바탕 칸(36)은 그대로 두고 칸을 왼쪽으로 9.6 당김 (바탕은 로고 끝선 밖으로 살짝 나감) · 아이콘 끝 ↔ "문서서식" · 메뉴 사이 모두 48 (시안03 과 같게) */
+html[data-sian="1"] .hd__burger{margin-left:-9.6px}
+html[data-sian="1"] .hd__menu{gap:48px;margin-left:38.4px}
+/* 12-16 시안03 햄버거: 바탕 없이 시작 → 마우스 올림 · 펼침에 연회색 바탕 · 아이콘 옆 "전체 카테고리" 글자 (검정 꽉 찬 칸이 튀어서 바꿈) */
+/* 12-17 시안02 햄버거 (사람인 참고): 회색 바탕 삭제 · 열면 세 줄 → X (바로 바뀜 · 효과 없음) */
+html[data-sian="2"] .hd__burger,html[data-sian="2"] .hd__burger[aria-expanded="true"]{background:transparent;color:var(--black)}
+html[data-sian="2"] .hd__burger:hover{color:var(--main)}   /* 12-17 마우스 올리면 아이콘(세 줄 · X) 파랑 — 옆 메뉴 글자(문서서식 …) 마우스 올림 파랑과 같게 */
+.hd__burger .bg-x{display:none}
+.hd__burger .bg-s{display:none}
+/* 12-17 시안02 GNB (사람인 참고): 메뉴 글자 16 SemiBold(600) · 메뉴 사이 40 · 햄버거 ↔ 첫 메뉴 60 — 햄버거 아이콘 · 글자색(검정)은 예스폼 것 그대로 (사람인 아이콘 · 남색은 되돌림) */
+html[data-sian="2"] .hd__menu{gap:40px;margin-left:17px}   /* 12-17 아이콘 끝 ↔ "문서서식" = 메뉴 사이 간격 40 과 같게 (아이콘이 칸 왼쪽에 붙어 있어 칸 끝에서 17) */
+/* 12-17 시안02 햄버거: 누르는 영역 가로 40 (세로 36 그대로) · 아이콘은 왼쪽 끝에 붙여 로고(h1) 왼쪽 끝선에 맞춤 — 세 줄 아이콘의 왼쪽 빈칸 3.6 · X 의 왼쪽 빈칸 5.6 만큼 당김 */
+html[data-sian="2"] .hd__burger{width:40px;justify-content:flex-start}
+html[data-sian="2"] .hd__burger svg{margin-left:-3.6px}
+html[data-sian="2"] .hd__burger .bg-x{transform:translateX(-2px)}
+html[data-sian="2"] .hd__menu a{font-size:16px;font-weight:600;color:var(--black)}   /* 12-17 굵기 700 → 600 (요청) */
+html[data-sian="2"] .hd__menu a:hover{color:var(--main)}
+html[data-sian="2"] .hd__burger:hover,html[data-sian="2"] .hd__burger[aria-expanded="true"]:hover{color:var(--main)}
+/* 12-17 X 위치 바로잡음: 세 줄을 돌려 만들던 X 가 오른쪽 아래로 치우쳐 보여서 → 가운데(12, 12) 기준 X 아이콘을 따로 그려 열렸을 때만 보임 (11 × 11 · 선 1.8) */
+/* 12-17 펼쳐도 X 로 바뀌지 않고 세 줄 모양 그대로 */
+.hd__burger__t{display:none}
+html[data-sian="3"] .hd__burger{width:auto;gap:6px;padding:0 12px 0 6px;background:transparent;color:var(--black);transition:color .15s}
+html[data-sian="3"] .hd__burger:hover,html[data-sian="3"] .hd__burger[aria-expanded="true"]{background:transparent;color:var(--main)}   /* 12-16 회색 바탕 삭제 → 마우스 올림 · 펼침은 아이콘 + 글자만 파랑 */
+html[data-sian="3"] .hd__burger__t{display:inline;font-size:15px;line-height:22px;font-weight:600;white-space:nowrap}
+/* 12-17 시안03: 아이콘 왼쪽 빈칸 없이 로고(h1) 왼쪽 끝선에 맞춤 (안쪽 왼쪽 여백 6 삭제 · 아이콘 속 빈칸 3.6 당김) · "전체 카테고리" 끝 ↔ "문서서식" = 메뉴 사이 60 과 같게 (오른쪽 누르는 여백 12 + 48) */
+html[data-sian="3"] .hd__burger{padding:0 12px 0 0}
+html[data-sian="3"] .hd__burger svg{margin-left:-3.6px}
+html[data-sian="3"] .hd__menu{gap:48px;margin-left:36px}   /* 12-17 메뉴 사이 60 → 48 · "전체 카테고리" 끝 ↔ "문서서식" 도 48 (누르는 여백 12 + 36) */
+.hd__menu{display:flex;gap:60px;margin-left:24px}
+.hd__menu a{font-size:15px;line-height:24px;font-weight:500;color:var(--black)}
+.hd__menu a:hover{color:var(--main)}
+.hd__bn{display:flex;align-items:center;gap:6px;flex:none;height:32px;margin-left:auto;padding:0;font-size:13px;font-weight:600;color:#1D4ED8;white-space:nowrap}   /* 12-18 요청: 알약 바탕(#F3F6FF) 삭제 · 안쪽 여백 0 (오른쪽 끝을 헤더 안쪽 끝에 맞춤) */
+.hd__bn > span{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:#fff}
+.hd__bn > span svg{width:15px;height:15px}
+.hd__bn-arr{width:16px;height:16px}
+
+/* ---------- 전체 메뉴 (12-15 시안) ---------- */
+.mega{position:absolute;left:0;top:calc(100% + 1px);width:1280px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:0 0 10px 10px;background:#fff;box-shadow:0 12px 32px rgba(0,0,0,.12);overflow:hidden;clip-path:inset(0 -48px -64px -48px)}   /* 그림자가 헤더 위로 올라오지 않게 위쪽만 자름 */   /* 12-17 아래 둥글기 12 → 10 (시안01 · 03 · 시안02 는 화면 가로 전체라 0) */
+.mega[hidden]{display:none !important}   /* 12-16 시안02 · 03 의 display:grid 가 [hidden] 을 덮어 햄버거로 닫아도 메뉴가 남던 문제 → !important */
+html:not([data-sian="2"]) .mega{left:-12px;top:100%}   /* 12-17 메뉴바 아래 선과 메뉴판 윗선이 겹쳐 2px 로 보이던 문제 → 1px 위로 */   /* 12-17 메뉴판을 왼쪽으로 12 내보냄 — 바깥선이 로고 · 아이콘 선과 딱 붙어 어색하던 문제 (20은 과해서 12) */
+.mega__body{display:flex;min-height:540px}
+
+.mega__d1{flex:none;width:220px;padding:12px 0;background:var(--bg100)}
+.mega__d1 button{position:relative;display:flex;align-items:center;gap:10px;width:100%;height:40px;padding:0 20px 0 18px;font-size:15px;line-height:22px;font-weight:500;color:var(--t2);text-align:left}
+.mega__d1 button:hover{color:var(--black)}
+.mega__d1 button.is-on{background:#fff;color:var(--black);font-weight:600}
+/* 12-15 선택된 1단계 왼쪽 검정 막대(3px) 삭제 — 시안 공통 */
+.mega__d1 .arr{width:16px;height:16px;margin-left:auto;opacity:0}
+.mega__d1 button.is-on .arr{opacity:1}
+.ic{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px}   /* 12-15: filled 2톤 아이콘 (크몽 참고) · 바탕 타일 없앰 */
+.ic svg,.ic img{width:24px;height:24px;display:block}
+
+.mega__d2{flex:1;min-width:0;padding:28px 28px 32px}
+.mega__head{display:flex;align-items:center;gap:12px}
+.mega__head .ic{width:36px;height:36px}
+.mega__head .ic svg,.mega__head .ic img{width:36px;height:36px}
+.mega__ttl{font-size:18px;line-height:26px;font-weight:700}
+/* 12-16 시안02: 제목 = 전체보기 링크 · 꺾쇠 20 (제목 글자와 같은 색) · 마우스 올리면 제목 · 꺾쇠 파랑 (시안02 글자 포인트 컬러 효과와 같게) */
+.mega__ttl--link{display:inline-flex;align-items:center;gap:2px;color:var(--black);text-decoration:none}
+.mega__ttl--link svg{width:20px;height:20px;fill:none;stroke:currentColor}
+.mega__ttl--link:hover{color:var(--main)}
+html[data-sian="2"] .mega__ttl--link svg{color:#A2A8B1;stroke-width:1.5} html[data-sian="2"] .mega__ttl--link:hover svg{color:var(--main)}   /* 12-17 제목 옆 꺾쇠 위계 낮춤 (시안03 과 같은 #A2A8B1) */
+.mega__all{display:inline-flex;align-items:center;gap:2px;height:30px;margin-left:auto;padding:0 10px 0 12px;border-radius:6px;background:#EAF3FC;font-size:13px;line-height:18px;font-weight:600;color:var(--main)}
+.mega__all:hover{background:#DCEBFB}
+.mega__all svg{width:16px;height:16px}
+.mega__x{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin-left:16px;color:var(--t3)}
+.mega__x:hover{color:var(--black)}
+.mega__x svg{width:20px;height:20px}
+
+.mega__cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+.mega__cats a{display:flex;align-items:center;height:38px;padding:0 12px 0 16px;border:1px solid var(--line);border-radius:6px;font-size:15px;line-height:22px;font-weight:500;color:var(--t1)}
+.mega__cats a:hover{border-color:var(--main);color:var(--main)}
+.mega__cats svg{width:16px;height:16px;margin-left:auto}
+/* 12-15 시안01: 꺽쇠 화살표 모두 삭제 — 1단계 선택 줄 · 2단계 상자 · ○○ 전체보기 */
+html[data-sian="1"] .mega__d1 .arr,html[data-sian="1"] .mega__cats svg,html[data-sian="1"] .mega__all svg{display:none}
+html[data-sian="1"] .mega__all{padding:0 12px}
+/* 12-17 시안01 많이 찾는 → 순위 목록 (번호 · 48 썸네일 · 이름 한 줄) + 오른쪽 배너 · 글자 중심으로 가볍게 */
+html[data-sian="1"] .mega__body{min-height:502px}   /* 2단계 2줄 메뉴 기준 높이로 고정 (1줄 메뉴에서 높이 튐 방지) */
+html[data-sian="1"] .mega__thumbs{grid-template-columns:minmax(0,1fr) 326px;grid-auto-rows:62px;column-gap:40px;row-gap:0;counter-reset:rk}
+html[data-sian="1"] .mega__thumbs .bn{grid-column:2;grid-row:1/span 4;align-self:start;aspect-ratio:4/3}
+html[data-sian="1"] .th{grid-column:1;flex-direction:row;align-items:center;gap:14px;padding:7px 0;border-bottom:1px solid #F3F4F6;counter-increment:rk}
+html[data-sian="1"] .th:nth-child(4){border-bottom:0}
+html[data-sian="1"] .th::before{content:counter(rk);width:14px;flex:none;font-size:15px;line-height:22px;font-weight:600;color:var(--main);text-align:center}
+html[data-sian="1"] .th__img{width:48px;height:48px;flex:none;aspect-ratio:auto;border-radius:6px}
+html[data-sian="1"] .th__img::after{border-radius:6px}
+html[data-sian="1"] .th__img img{object-position:center top;transform:scale(1.14);transform-origin:center 20%}   /* 12-17 썸네일 원본 가장자리(둥근 모서리 · 테두리 · 흰 여백)가 48 칸에서 튀던 문제 → 살짝 확대해 잘라냄 */
+html[data-sian="1"] .th__name{padding:0;text-align:left;font-size:15px;line-height:22px;color:#333;-webkit-line-clamp:1}
+/* 12-17 시안01 메뉴판 1280 → 1600 (헤더 너비 · 양옆 12 씩 바깥) · 3분할: 1단계 220 | 2단계 · 많이 찾는 | Family Site 200 (세로 목록, 아래 고객센터 · 공지사항) */
+html[data-sian="1"] .mega{width:calc(100% + 24px);display:grid;grid-template-columns:220px minmax(0,1fr) 220px}   /* 오른쪽 칸 = 1단계와 같은 220 */
+html[data-sian="1"] .mega__body{display:contents}
+html[data-sian="1"] .mega__d1{grid-column:1;grid-row:1}
+html[data-sian="1"] .mega__d2{grid-column:2;grid-row:1;min-height:502px}
+html[data-sian="1"] .mega__foot{grid-column:3;grid-row:1;flex-direction:column;align-items:stretch;gap:4px;height:auto;padding:24px 0 24px 24px;border-top:0;border-left:1px solid var(--line);background:#fff}
+html[data-sian="1"] .mega__foot > b{margin:0 0 8px}
+html[data-sian="1"] .fam,html[data-sian="1"] .fam:hover{height:40px;padding:0;gap:10px;font-size:13px;line-height:18px}
+html[data-sian="1"] .mega .fam i.yf{width:20px;height:20px;border-radius:3px}   /* 13 글자 기준 20 (시안02 · 03 과 같게) */
+html[data-sian="1"] .mega__links{margin:auto 0 0;padding-top:16px}
+/* 12-17 시안01 정리 — A: 2단계 상자 → 글자 목록 · B: 전체보기 12 회색 글자 버튼 · C: 순위 목록 2칸 + 배너 1칸 (2단계 3열과 세로 줄 통일) · D: 1단계 · 제목 · Family Site 윗선 맞춤 */
+html[data-sian="1"] .mega__cats{column-gap:24px;row-gap:0;margin-top:16px}
+html[data-sian="1"] .mega__cats a{height:36px;padding:0;border:0;border-radius:0;font-size:15px;line-height:22px;font-weight:500;color:#333}
+html[data-sian="1"] .mega__cats a:hover{color:var(--main)}
+html[data-sian="1"] .mega .mega__all{height:auto;padding:0;border-radius:0;background:none;font-size:12px;line-height:18px;font-weight:500;color:#999}
+html[data-sian="1"] .mega .mega__all:hover{background:none;color:var(--main)}
+html[data-sian="1"] .mega .mega__thumbs{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+html[data-sian="1"] .mega .th{grid-column:1/span 2}
+html[data-sian="1"] .mega .mega__thumbs .bn{grid-column:3;grid-row:1/span 4;align-self:stretch;aspect-ratio:auto;height:auto}
+html[data-sian="1"] .mega .mega__d1{padding-top:26px}
+html[data-sian="1"] .mega .mega__foot{padding-top:37px}
+/* 12-17 시안01 너비 1600 → 1080 · 배너 세로형(200 × 280 비율) 이미지 */
+html[data-sian="1"] .mega{width:1080px}
+html[data-sian="1"] .mega .mega__thumbs .bn img{object-position:center top}
+
+.mega__sub{margin-top:24px;font-size:15px;line-height:22px;font-weight:700}
+.mega__thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:10px}
+/* 12-15 "많이 찾는 ○○" 카드 — 개인화 모달(모달_개인화_261211) 추천 서식 카드와 같게
+   썸네일 148 : 209 (A4 비율) · 모서리 10 · 선 1 #EBEDEF · 넓은 그림은 왼쪽 위 기준으로 잘라 제목이 보이게
+   → 8 → 이름 14 / 20 Regular #1D1F20 · 가운데 정렬 · 두 줄까지 (넘치면 말줄임) · 마우스 올리면 이름 파랑 #1B52ED */
+.th{display:flex;flex-direction:column;gap:8px;color:inherit;text-decoration:none}
+.th__img{position:relative;display:block;width:100%;aspect-ratio:148/209;border-radius:10px;overflow:hidden;background:#F3F5F8}
+.th__img img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.th__img::after{content:"";position:absolute;inset:0;border:1px solid #EBEDEF;border-radius:10px}
+.th__name{display:-webkit-box;padding:0 6px;overflow:hidden;font-size:15px;line-height:22px;color:#1D1F20;text-align:center;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.th:hover .th__name{color:#1B52ED}
+/* 12-15 위쪽 2단계 목록 — 시안01 = 선 있는 상자 (그대로) · 시안02 = 선 없는 깔끔한 목록 (글자 + 꺽쇠 · 마우스 올리면 연회색 바탕 + 파랑 글자) */
+html[data-sian="2"] .mega__cats{gap:4px 24px}
+html[data-sian="2"] .mega__cats a{border:0;padding:0 8px;border-radius:6px;color:var(--t1)}
+html[data-sian="2"] .mega__cats svg{color:#B4B4B4}
+html[data-sian="2"] .mega__cats a:hover{background:transparent;color:var(--main)}   /* 12-15 바탕 hover 빼고 글자만 포인트 색 */
+html[data-sian="2"] .mega__cats a:hover svg{color:var(--main)}
+html[data-sian="2"] .mega__sub{margin-top:20px;padding-top:20px;border-top:1px solid #F3F4F6}   /* 12-17 2단계 목록 ↔ 많이 찾는 사이 가로 구분선 */
+.bn{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:6px;background:#EEF2FD;color:#4352C9;aspect-ratio:auto}
+.bn b{font-size:15px;line-height:22px;font-weight:700}
+.bn--img{padding:0;overflow:hidden;background:#EEF2FD}.bn--img img{display:block;width:100%;height:100%;object-fit:cover;object-position:left center}   /* 12-17 임시 배너 이미지 */
+.bn span{font-size:12px;line-height:16px;font-weight:500;color:#6B78D6}
+
+.mega__foot{display:flex;align-items:center;gap:8px;height:60px;padding:0 18px;border-top:1px solid var(--line);background:var(--bg100)}
+.mega__foot > b{margin-right:8px;font-size:13px;line-height:18px;font-weight:700;color:var(--t3)}
+.fam{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 4px;border:1px solid var(--line);border-radius:18px;background:#fff;font-size:13px;line-height:18px;font-weight:600;color:var(--t1)}
+.fam:hover{border-color:var(--line2)}
+.fam i{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-style:normal;font-size:12px;font-weight:700;color:#fff}
+.mega__links{display:flex;align-items:center;gap:12px;margin-left:auto;font-size:12px;line-height:16px;color:var(--t3)}
+.mega__links i{width:1px;height:10px;background:var(--line2)}
+.mega__links a:hover{color:var(--black)}
+
+
+/* 시안 탭 (시안01: 새로 그린 filled 아이콘 · 시안02: 예스폼 기존 SVG 아이콘) */
+.sian{position:fixed;left:0;right:0;top:0;z-index:3000;display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;background:#1D1F20}
+.sian b{margin-right:6px;font-size:12px;line-height:16px;font-weight:600;color:#8A8F94;white-space:nowrap}
+.sian button{display:flex;align-items:center;height:28px;padding:0 12px;border:0;border-radius:5px;background:#2E3134;font:inherit;font-size:13px;line-height:1;font-weight:600;color:#C9CDD1;white-space:nowrap;cursor:pointer}
+.sian button:hover{color:#fff}
+.sian button.is-on{background:#2D62FA;color:#fff;cursor:default}
+/* 시안02: 아이콘마다 그림이 차지하는 크기가 달라서 실제 잉크 크기(약 20)로 맞춤 — 12-15 측정값 기준 */
+.ic img.b-excel,.ic img.b-word{transform:scale(.84)}   /* 24 꽉 참 → 20 */
+.ic img.b-ppt{transform:scale(.86)}
+.ic img.b-worktool{transform:scale(.95)}
+.ic img.b-greeting{transform:scale(1.05)}
+.ic img.b-tool{transform:scale(1.06)}
+.ic img.b-crown{transform:scale(1.08)}
+html[data-sian="1"] .ic img[src*="brand2/"],html[data-sian="2"] .ic img[src*="brand2/"]{transform:none}
+/* ===== 12-15 시안02 — 전체 메뉴를 화면 가로 FULL 로 (내용은 헤더와 같은 가운데 1600) · 3분할: 왼쪽 1단계 220 | 가운데 2단계 · 많이 찾는 | 오른쪽 Family Site 200
+   왼쪽 회색(#F8F8F8)은 화면 왼쪽 끝까지 · 1단계 줄 36 · 글자 14 · 아이콘 왼쪽 끝 = 햄버거 · 로고 왼쪽 끝
+   Family Site 는 오른쪽 칸에 세로 목록 (로고 + 이름) · 아래 고객센터 | 공지사항 */
+html[data-sian="2"] .mega{position:fixed;top:169px;left:0;right:0;width:auto;display:grid;grid-template-columns:220px minmax(0,1fr) 200px;padding:0 max(32px,calc(50% - 640px));border:0;border-top:1px solid var(--line);border-radius:0;background:#fff;box-shadow:0 16px 24px -8px rgba(0,0,0,.12)}
+html[data-sian="2"] .mega{height:549px;grid-template-rows:100%}   /* 12-15 높이 고정 528 — 메뉴마다 2단계 줄 수가 달라도 같은 높이 */
+html[data-sian="2"] .mega__body{display:contents}
+html[data-sian="2"] .mega__d1{grid-column:1;padding:12px 0;border-right:1px solid var(--line);background:#fff}   /* 12-17 1단계 회색 바탕 → 흰색, 오른쪽 가는 선으로 구분 */
+html[data-sian="2"] .mega__d1 button{height:40px;padding:0 20px 0 0;font-size:15px;line-height:22px}   /* 12-15 줄 높이 36 → 40 */
+html[data-sian="2"] .mega__d2{grid-column:2;padding:24px 32px 28px}
+html[data-sian="2"] .mega__foot{grid-column:3;grid-row:1;flex-direction:column;align-items:stretch;gap:4px;height:auto;padding:24px 0 24px 24px;border-top:0;border-left:1px solid var(--line);background:transparent}
+html[data-sian="2"] .mega__foot > b{margin:0 0 8px;font-size:13px;line-height:18px}
+html[data-sian="2"] .fam{height:40px;padding:0;border:0;border-radius:6px;background:none;font-size:15px;line-height:22px;font-weight:500;gap:10px}
+html[data-sian="2"] .fam:hover{color:var(--main)}
+html[data-sian="2"] .fam i{width:20px;height:20px} html[data-sian="2"] .fam{font-size:13px;line-height:18px}   /* 12-17 이름 14 → 13 · 아이콘 칸 28 → 24 */
+html[data-sian="2"] .mega__links{margin:auto 0 0;padding-top:16px}
+/* 폭이 1600 으로 넓어져 카드가 커지면 메뉴가 길어지므로 — 카드는 168 고정 4장 + 남는 폭은 배너 (높이 유지) */
+html[data-sian="2"] .mega__thumbs{grid-template-columns:repeat(4,168px) minmax(0,1fr);gap:16px}
+html[data-sian="2"] .mega__thumbs .bn{grid-column:auto}
+/* 12-17 시안02 많이 찾는 A안 — 썸네일 4 → 3장 · 회색 상자 안에 작게 띄워 이미지 톤 차이 줄임 · 배너는 카드 1.6배 너비로 화면 폭에 맞춰 늘고 줄어듦 */
+html[data-sian="2"] .mega__thumbs{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.6fr)}
+html[data-sian="2"] .mega__thumbs .th:nth-child(4){display:none}
+html[data-sian="2"] .mega__thumbs .bn{aspect-ratio:380/285;align-self:start}
+html[data-sian="2"] .th__img{aspect-ratio:240/228;background:#F4F5F7}
+html[data-sian="2"] .th__img img{width:62%;height:auto;margin:12% auto 0;border-radius:4px 4px 0 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+html[data-sian="2"] .th__img::after{border-color:transparent}
+/* ===== 12-15 시안03 — 오른쪽 배치를 새로 (왼쪽 1단계 패널은 시안02 그대로)
+   머리: 아이콘 40 + 제목 22 + 한 줄 설명 14 #666 · 오른쪽 전체보기 글자 링크 + 닫기
+   몸통 2단: 왼쪽 2단계 목록 240 (줄 44 · 아래 선 #F3F3F3 · 마우스 올리면 파랑 + 꺽쇠) · 오른쪽 '많이 찾는 ○○' 카드 4장 (선 있음) + 아래 가로 배너 1줄 */
+.m3{display:flex;flex-direction:column;height:100%}
+.m3__head{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.m3__head .ic{width:40px;height:40px}
+.m3__head .ic svg,.m3__head .ic img{width:40px;height:40px}
+.m3__tt{display:flex;flex-direction:column;gap:2px}
+.m3__tt b{font-size:22px;line-height:30px;font-weight:700}
+.m3__tt span{font-size:15px;line-height:22px;font-weight:500;color:var(--t3)}
+.m3__all{display:inline-flex;align-items:center;gap:2px;margin-left:auto;font-size:15px;line-height:22px;font-weight:600;color:var(--main)}
+.m3__all svg{width:16px;height:16px}
+.m3__body{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;padding-top:20px}
+.m3__list{display:flex;flex-direction:column}
+.m3__list a{display:flex;align-items:center;height:44px;padding:0 8px 0 4px;border-bottom:1px solid #F3F3F3;font-size:15px;line-height:22px;font-weight:500;color:var(--t1)}
+.m3__list a svg{width:16px;height:16px;margin-left:auto;color:#C4C4C4;opacity:0;transform:translateX(-4px);transition:opacity .15s,transform .15s}
+.m3__list a:hover{color:var(--main)}
+.m3__list a:hover svg{opacity:1;transform:none;color:var(--main)}
+.m3__sub{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;font-size:15px;line-height:22px;font-weight:700}
+.m3__sub small{font-size:13px;line-height:18px;font-weight:500;color:var(--t4)}
+.m3__cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+/* 12-15 배너: 가로 띠 → 왼쪽 2단계 목록 아래 (목록 길이와 상관없이 왼쪽 칸 맨 아래 · 카드 줄 아래 끝과 맞춤) */
+.m3__body{align-items:stretch}
+
+.m3__left{display:flex;flex-direction:column;gap:20px}
+.m3__bn{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:160px;margin-top:auto;padding:20px;border-radius:10px;background:#EEF2FD;color:#4352C9}
+.m3__bn b{font-size:16px;line-height:22px;font-weight:700}
+.m3__bn span{font-size:13px;line-height:18px;font-weight:500;color:#6B78D6}
+.m3__bn i{margin-top:8px;font-style:normal;font-size:13px;line-height:18px;font-weight:600}
+/* 12-15 시안03 정리 (1~6)
+   1 선 줄이기: 2단계 줄 사이 선 삭제 (머리 아래 구분선 하나만)
+   2 시작선: 왼쪽에도 '카테고리' 작은 제목 → 오른쪽 '많이 찾는' 제목과 같은 높이, 첫 줄 · 카드 윗변 맞춤
+   3 파랑은 1단계 선택에만: 2단계 마우스 올림 = 검정 굵게 · 전체보기 회색 · 배너 회색 톤
+   4 머리: 아이콘 32 · 전체보기는 제목 옆 작게 · X 혼자 오른쪽 끝
+   5 여백: 칸 안쪽 24 · 칸 사이 32
+   6 배너: 카드와 같은 둥글기 10 · 아래 끝 = 오른쪽 카드 이름 아래 끝 */
+html[data-sian="3"] .mega__d2{padding:32px}
+.m3__head{padding-bottom:24px}
+.m3__head .ic,.m3__head .ic svg,.m3__head .ic img{width:32px;height:32px}
+.m3__ttl{display:flex;align-items:baseline;gap:10px;margin:0}
+.m3__tt b{font-size:22px;line-height:30px}
+.m3__all{margin-left:0;font-size:13px;line-height:18px;font-weight:500;color:var(--t4)}
+.m3__all:hover{color:var(--black)}
+.m3__head .mega__x{margin-left:auto}
+.m3__body{grid-template-columns:240px minmax(0,1fr);gap:32px;padding-top:24px}
+.m3__left{gap:24px}
+.m3__list a{height:36px;border-bottom:0;padding:0;font-size:15px}   /* 12-15 높이 고정에 맞춰 줄 40 → 36 */
+.m3__list a:hover{color:var(--main);font-weight:500}   /* 12-15 2단계 마우스 올림도 파랑 (요청) */
+/* 12-16 B안: 2단계 목록 #222 · 500 → #666 · 400 (차분하게 · 제목 18 Bold 검정이 가장 위) · 마우스 올림은 파랑, 굵기는 400 그대로 (글자 폭 흔들림 없게) */
+html[data-sian="3"] .m3__list a{color:#666;font-weight:400} html[data-sian="3"] .m3__list a:hover{color:var(--main);font-weight:400}
+.m3__sub{height:22px;margin:0 0 12px}
+/* 12-16 시안03 소제목 ("○○ >" · "많이 찾는 ○○") 15 → 18 · 줄 높이 26 · 전체보기 글자 삭제 (링크 · 꺾쇠는 유지) */
+.m3__sub{height:26px;font-size:18px;line-height:26px}
+/* 12-16 시안03 · 왼쪽(카테고리 · 배너) ↔ 오른쪽(많이 찾는) 사이 세로 구분선 — 패널 위 끝 ~ 아래 끝 (사이 32 의 가운데) · 1px #EBEDEF */
+html[data-sian="3"] .m3__body > div:last-child{position:relative}
+html[data-sian="3"] .m3__body > div:last-child::before{content:"";position:absolute;left:-16px;top:-19px;bottom:-32px;width:1px;background:#EBEDEF}
+/* 12-16 구분선 양옆 여백 16 → 32 (왼쪽 1단계 ↔ 카테고리 32 와 같게) : 두 칸 사이 32 → 64 · 선은 그 가운데 */
+html[data-sian="3"] .m3__body{column-gap:64px} html[data-sian="3"] .m3__body > div:last-child::before{left:-32px}
+/* 12-16 "많이 찾는 ○○" 만 18 → 15 (줄 높이 26 유지 → 왼쪽 "○○ >" 와 같은 줄) */
+html[data-sian="3"] .m3__body > div:last-child > .m3__sub{font-size:15px}
+.m3__bn{height:120px;flex:none;margin-top:auto;justify-content:center;border-radius:10px;background:#F5F6F7;color:var(--t2)}   /* 12-15 높이 고정: 배너 240 × 120 고정 · 늘 패널 맨 아래 (2단계 6줄 메뉴까지 들어가는 크기) */
+/* 12-15 시안03 높이 고정 — 몸통 535 (전체 597, 배너 120 · 2단계 6줄 메뉴까지 들어가게) · 2단계가 6줄인 메뉴도 넘치지 않게 왼쪽 칸 사이 20 */
+html[data-sian="3"] .mega__body{height:382px;min-height:0}   /* 12-16 머리 줄 삭제 → 478 · 소제목 위 여백 정리 → 440 (전체 502 · 가장 긴 AI 인사말에서 목록 ↔ 배너 20) */
+html[data-sian="3"] .mega__d2{padding:19px 32px 32px} html[data-sian="3"] .m3__body{padding-top:0}   /* 12-16 소제목 위 여백 57 → 19 · "워크툴 >" 줄 가운데를 왼쪽 1단계 첫 줄 가운데(33)에 맞춤 */ html[data-sian="3"] .m3__go{display:inline-flex;align-items:center;gap:2px;color:var(--black)} html[data-sian="3"] .m3__go svg{width:20px;height:20px;fill:none;color:#A2A8B1}   /* 12-16 꺾쇠 회색 #A2A8B1 (1단계 아이콘과 같은 회색) · 두께 1.2 */ html[data-sian="3"] .m3__go:hover,html[data-sian="3"] .m3__go:hover svg{color:var(--main)}
+html[data-sian="3"] .mega__d2{overflow:hidden}
+html[data-sian="3"] .m3,html[data-sian="3"] .mega__d2{display:flex;flex-direction:column}
+html[data-sian="3"] .m3{flex:1;min-height:0}
+html[data-sian="3"] .m3__body{flex:1;min-height:0}
+html[data-sian="3"] .m3__left{gap:20px}
+/* 12-15 시안03 1단계 마우스 올림 — 흰 바탕 (선택 줄은 파랑 글자 그대로) */
+html[data-sian="3"] .mega__d1 button{transition:background-color .12s}
+html[data-sian="3"] .mega__d1 button:hover,html[data-sian="3"] .mega__d1 button.is-on:hover{background:#fff}
+.m3__bn span{color:var(--t4)}
+.m3__bn i{display:none}
+/* 12-16 임시 배너 이미지 — 크기 240 × 120 고정 (2배 이미지 480 × 240 · 원본 496 × 328 의 위쪽 제목 부분을 잘라 씀) */
+.m3__bn--img{width:240px;height:120px;padding:0;overflow:hidden;background:#EEF3FE} .m3__bn--img img{display:block;width:240px;height:120px;object-fit:cover}
+/* 12-15 시안03 아이콘 — 면(filled) 단색 · 회색형: 기본 회색 #A2A8B1 → 선택 · 마우스 올림 파랑 / 파랑형: 늘 브랜드 파랑 #0472E3 (선택은 글자로 구분)
+   상단 바 [아이콘 회색형 · 파랑형] 은 시안03 에서만 보임 */
+html[data-sian="3"] .mega__d1 .ic,html[data-sian="3"] .m3__head .ic{color:#A2A8B1}
+html[data-sian="3"] .mega__d1 button:hover .ic,html[data-sian="3"] .mega__d1 button.is-on .ic,html[data-sian="3"] .m3__head .ic{color:var(--main)}
+html[data-sian="3"][data-tone="blue"] .mega__d1 .ic{color:var(--main)}
+html[data-sian="3"] .mega__d1 .ic svg{width:22px;height:22px}
+/* 12-17 시안03 [아이콘 삭제형]: 1단계 아이콘 없이 글자만 (왼쪽 안쪽 여백 18 그대로) */
+html[data-sian="3"][data-tone="none"] .mega__d1 .ic{display:none}
+.sian__tone{display:none;align-items:center;gap:4px;margin-left:12px;padding-left:12px;border-left:1px solid #3A3D42}
+html[data-sian="3"] .sian__tone{display:flex}
+.sian__tone button{height:28px !important;font-size:12px !important}
+html[data-sian="2"] .mega__d1 button,html[data-sian="3"] .mega__d1 button{font-size:15px;line-height:22px}   /* 시안02 · 03: 카테고리 15 */
+/* 12-15 시안02 1단계: 흰 바탕(선택) 빼고 글자만 포인트 색 — 마우스 올림 · 선택 모두 파랑 #0472E3 (꺽쇠도 파랑) */
+html[data-sian="2"] .mega__d1 button.is-on{background:transparent}
+html[data-sian="3"] .mega__d1 button.is-on{background:#fff}   /* 12-15 시안03: 선택된 1단계도 마우스 올림과 같은 흰 바탕 */
+html[data-sian="2"] .mega__d1 button:hover,html[data-sian="2"] .mega__d1 button.is-on,html[data-sian="3"] .mega__d1 button:hover,html[data-sian="3"] .mega__d1 button.is-on{color:var(--main)}
+html[data-sian="2"] .mega__d1 button.is-on .arr,html[data-sian="3"] .mega__d1 button.is-on .arr{color:var(--main)}
+/* 12-15 시안03: 꺽쇠 모두 삭제 (1단계 · 2단계 목록 · 전체보기 · 배너) + 1단계 패널 바탕 #F8F8F8 → 파랑과 어울리는 푸른 기 도는 연회색 #F4F6F9 */
+html[data-sian="3"] .mega__d1 .arr,html[data-sian="3"] .m3__list a svg,html[data-sian="3"] .m3__all svg{display:none}
+html[data-sian="2"] .mega__d1 .arr{display:none}   /* 12-17 시안02 1단계 마우스 올림 · 선택 때 나오던 꺾쇠 삭제 */
+html[data-sian="3"] .mega__d1{background:#F6F7F8}   /* 12-15 #FAFAFB 는 흰 마우스 올림 바탕이 안 보여 한 단계 진하게 → #F6F7F8 */
+/* 12-16 시안03: 1단계 회색 패널을 아래 끝까지 쭉 · Family Site 줄은 2단계 아래로만 (흰 바탕 · 위 선) */
+html[data-sian="3"] .mega{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:382px 44px}   /* 12-16 배너 위치 고정: 440 이면 2단계 6줄(AI 인사말)에서 왼쪽 칸이 5 넘쳐 배너가 아래로 밀림 → 445 (전체 507) */
+/* 12-17 시안03 너비 1280 → 1600 (헤더 너비 · 양옆 12 바깥) · 배너를 많이 찾는 카드 4장 옆 5번째 칸으로 (카드 1.6배 너비 · 높이는 카드 썸네일과 같게) */
+html[data-sian="3"] .mega{width:calc(100% + 24px)}
+/* 12-18 요청: 시안03 메뉴판만 이전 폭(1600 기준) — 헤더 안쪽은 1280 그대로 · 화면 가운데 기준 · 양옆 12 바깥 (100cqw = 헤더 가로 = 스크롤바 뺀 화면 폭) */
+.hd{container-type:inline-size}
+html[data-sian="3"] .hd__in{width:1600px}   /* 12-18 요청: 시안03 은 헤더 안쪽도 1600 (메뉴판과 같은 폭) */
+html[data-sian="3"] .mega{left:calc((100% - min(1600px, 100cqw - 64px)) / 2 - 12px);width:calc(min(1600px, 100cqw - 64px) + 24px)}
+html[data-sian="3"] .m3__cards{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr)}
+html[data-sian="3"] .m3__bn--side{display:block;align-self:start;width:100%;height:auto;aspect-ratio:1.6/1.4142;margin:0;padding:0;border-radius:10px;overflow:hidden;background:#EEF2FD}   /* 높이 = 카드 썸네일 높이 */
+html[data-sian="3"] .m3__bn--side img{display:block;width:100%;height:100%;object-fit:cover;object-position:left center}
+html[data-sian="3"] .mega__body{display:contents}
+html[data-sian="3"] .mega__d1{grid-column:1;grid-row:1 / 3}
+html[data-sian="3"] .mega .mega__d1{background:#fff;border-right:1px solid var(--line)} html[data-sian="3"] .mega .mega__d1 button:hover,html[data-sian="3"] .mega .mega__d1 button.is-on{background:#F6F7F8}   /* 12-17 1단계 바탕 흰색 · 2단계와 세로선으로 구분 · 선택 · 마우스 올림은 연회색 */
+html[data-sian="3"] .mega__d2{grid-column:2;grid-row:1;min-height:0}
+html[data-sian="3"] .mega__foot{grid-column:2;grid-row:2;padding:0 32px;background:#fff}
+/* 12-16 시안03: "Family Site" 글자 삭제 · 알약 바깥 테두리 삭제 (아이콘 + 이름만) */
+html[data-sian="3"] .mega__foot > b{display:none} html[data-sian="3"] .fam{border-color:transparent;padding-left:0} html[data-sian="3"] .fam:hover{border-color:transparent;color:var(--main)}
+html[data-sian="1"] .fam,html[data-sian="1"] .fam:hover{border-color:transparent;background:none;padding:0 6px 0 0} html[data-sian="1"] .fam:hover{color:var(--main)} html[data-sian="1"] .mega .mega__foot{gap:4px} html[data-sian="1"] .mega__foot > b{margin-right:4px}   /* 12-17 시안01 패밀리 사이트 알약 배경 · 테두리 삭제 */
+.fam i img{width:20px;height:20px;display:block}
+html:not([data-sian="2"]) .fam i.yf{width:28px;height:28px;border-radius:4px;background:none !important;border:0;overflow:hidden}
+html:not([data-sian="2"]) .fam i.yf img{width:100%;height:100%}
+html[data-sian="3"] .fam i.yf{width:20px;height:20px} html[data-sian="3"] .mega__foot{height:44px} html[data-sian="3"] .fam{height:32px}   /* 12-17 패밀리 줄 60 → 44 · 로고 30 → 24 */
+html[data-sian="3"] .mega .mega__foot{margin-left:304px;padding-left:32px;border-left:1px solid #EBEDEF}   /* 12-17 패밀리 사이트 줄을 3번째 칸(많이 찾는)부터 시작 — 2단계 칸은 아래까지 이어짐 */
+.mega__foot .fam,html[data-sian] .mega__foot .fam{font-weight:500;color:#666} .mega__foot > b,html[data-sian] .mega__foot > b,.mega__links a{font-weight:500}   /* 12-17 패밀리 사이트 굵기 500 일괄 · 사이트 이름 #666 */
+html[data-sian] .mega__foot .fam:hover{color:var(--main)}
+html[data-sian="2"] .mega__links,html[data-sian="2"] .mega__links a{color:#999}   /* 12-17 시안02 고객센터 · 공지사항 #666 → #999 (사이트 이름보다 한 단계 아래) */
+html:not([data-sian="2"]) .fam[data-name="씽크존"]{order:1} html:not([data-sian="2"]) .fam[data-name="참잘했어요"]{order:2} html:not([data-sian="2"]) .fam[data-name="페이존"]{order:3} html:not([data-sian="2"]) .fam[data-name="기프트"]{order:4} html:not([data-sian="2"]) .fam[data-name="예스폼싸인"]{order:5} html:not([data-sian="2"]) .mega__links{order:6}   /* 12-17 예스폼 홈페이지 Family Site 로고 · 순서 (시안01 · 03) */
+
+.fam i.brand{background:none !important;border:0;border-radius:0}   /* 12-17 시안02 흰 원 삭제 */
+.fam i.brand img{width:20px;height:20px;object-fit:contain}
+.fam i.brand img[src*="chamjal"]{width:18px;height:18px}   /* 12-17 참잘했어요 로고는 면적이 커 보여(잉크 74% vs 다른 로고 55%) 21 로 광학 보정 */
+
+/* 본문 자리 */
+.page{padding:165px 0 0;background:#fff}   /* 시안 바 40 + 헤더 125 (12-18 헤더 B안) */
+.page{min-height:calc(100vh + 400px)}   /* 12-17 스크롤해서 헤더 검색창이 나타나는 걸 볼 수 있게 아래 여백 */
+.page__bg{display:block;width:100%;height:auto}   /* 예스폼 메인 캡처 (2x) */
+.page__ph{height:420px;border-radius:12px;background:var(--bg100);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--t4)}
+.dim{position:fixed;inset:var(--hb) 0 0;z-index:50;background:rgba(0,0,0,.2)}
+html[data-sian="2"] .dim{background:rgba(0,0,0,.4)}   /* 12-15 시안02: 메뉴가 가로 FULL 이라 양옆 딤드가 없어 약해 보임 → 아래 딤드 20% → 40% */
+.dim[hidden]{display:none}
+/* 12-17 시안02 퍼져 보임 개선 — 가로 FULL 바탕은 그대로, 안쪽 내용은 정해진 너비로 모음 */
+html[data-sian="2"] .mega__cats{grid-template-columns:repeat(4,minmax(0,200px));gap:4px 16px}   /* 3칸 늘어남 → 200 고정 4칸 */
+html[data-sian="2"] .mega__cats a{justify-content:flex-start;gap:2px}
+html[data-sian="2"] .mega__cats a svg{margin-left:0}   /* 꺾쇠를 칸 끝 → 글자 바로 옆 */
+html[data-sian="2"] .mega__thumbs{grid-template-columns:repeat(4,minmax(0,180px)) minmax(0,320px);gap:16px}   /* 카드 늘어남 → 180 고정 · 4번째 카드 다시 보임 · 배너 320 */
+html[data-sian="2"] .mega__thumbs .th:nth-child(4){display:flex}
+html[data-sian="2"] .mega__thumbs .bn{width:100%;aspect-ratio:380/285}
+html[data-sian="2"] .mega{height:504px}   /* 내용이 모인 만큼 메뉴판 높이 549 → 504 (아래 빈 공간 줄임) */
+
+/* ===== 12-18 시안01 개편 (요청 이미지) — 메뉴판 1080 · 왼쪽 1단계 220 (흰 바탕 · 오른쪽 선 · 아이콘은 예스폼 기존 SVG (brand · brand2), 선택 = 연회색 줄)
+   오른쪽: 제목 18 + "전체보기 ›" · 2단계 상자 4칸 (이름 15 + 한 줄 설명 12) · 많이 찾는 카드 3 + 세로 배너 · 맨 아래 Family Site 줄 (오른쪽 칸 아래만) */
+html[data-sian="1"] .mega{display:grid;width:1080px;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto 45px}
+html[data-sian="1"] .mega .mega__d1{grid-column:1;grid-row:1/3;padding-top:26px;background:#fff;border-right:1px solid var(--line)}
+html[data-sian="1"] .mega .mega__d1 button.is-on{background:#F5F5F5}
+html[data-sian="1"] .mega .mega__d2{grid-column:2;grid-row:1;min-height:564px;padding:26px 32px 24px}   /* 2단계 2줄 메뉴 기준 높이로 고정 (1줄 메뉴에서 높이 튐 방지 — 12-17 규칙 유지) */
+html[data-sian="1"] .mega .mega__ttl{font-size:19px;line-height:26px}
+html[data-sian="1"] .mega .mega__all svg{display:block;width:12px;height:12px}
+html[data-sian="1"] .mega .mega__cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;margin-top:16px}
+html[data-sian="1"] .mega .mega__cats a{flex-direction:column;align-items:flex-start;justify-content:center;height:58px;padding:0 16px;border:1px solid var(--line);border-radius:8px;font-size:15px;line-height:22px;font-weight:500;color:#111}
+html[data-sian="1"] .mega .mega__cats a small{font-size:12px;line-height:18px;font-weight:400;color:#999}
+html[data-sian="1"] .mega .mega__cats a:hover{border-color:var(--line);color:var(--main)}
+html[data-sian="1"] .mega .mega__thumbs{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;gap:0 12px;margin-top:12px;counter-reset:none}
+html[data-sian="1"] .mega .th{grid-column:auto;flex-direction:column;align-items:stretch;gap:8px;padding:0;border-bottom:0;counter-increment:none}
+html[data-sian="1"] .mega .th::before{content:none}
+html[data-sian="1"] .mega .th:nth-child(4){display:none}
+html[data-sian="1"] .mega .th__img{width:100%;height:auto;aspect-ratio:189/239;border-radius:10px;background:#F5F5F5}
+html[data-sian="1"] .mega .th__img::after{border-color:#ECECEC;border-radius:10px}
+html[data-sian="1"] .mega .th__img img{position:absolute;left:10%;top:50%;width:80%;height:auto;object-fit:fill;border-radius:4px;transform:translateY(-50%)}
+html[data-sian="1"] .mega .th__name{padding:0 4px;text-align:center;font-size:14px;line-height:20px;color:#333;word-break:keep-all;-webkit-line-clamp:2}
+html[data-sian="1"] .mega .mega__thumbs .bn{grid-column:auto;grid-row:auto;align-self:start;width:100%;height:auto;aspect-ratio:189/239;border-radius:10px}
+html[data-sian="1"] .mega .mega__foot{grid-column:2;grid-row:2;flex-direction:row;align-items:center;gap:0;height:45px;padding:0 32px;border-top:1px solid var(--line);border-left:0;background:#fff}
+html[data-sian="1"] .mega .mega__foot > b{margin:0 24px 0 0;font-size:12px;line-height:18px;font-weight:500;color:#B4B4B4}
+html[data-sian="1"] .mega .mega__foot .fam,html[data-sian="1"] .mega .mega__foot .fam:hover{height:auto;margin-right:24px;padding:0;gap:7px;font-size:12px;line-height:18px;color:#999}
+html[data-sian="1"] .mega .fam i.yf{width:16px;height:16px;border-radius:3px}
+html[data-sian="1"] .mega .mega__links{margin:0 0 0 auto;padding-top:0}
+html[data-sian="1"] .mega .mega__links,html[data-sian="1"] .mega .mega__links a{color:#999}
+
+/* ===== 12-18 시안02 개편 (요청 이미지) — 열면 메뉴 줄 자리에 1단계 가로 탭 (16 · 사이 30 · 선택 = 검정 굵게 + 아래 2px 검정 줄 · 내용 너비 1600 아래 선 #EAEAEA)
+   2단계 회색 면 상자 5칸 (높이 50) · 많이 찾는 카드 4 + 배너 (5칸) · 맨 아래 Family Site 가로 띠 (화면 가로 전체 #F5F6F8 · 높이 76) */
+html[data-sian="2"].gnb-open .hd__menu{visibility:hidden}
+html[data-sian="2"].gnb-open .hd__nav{border-color:#E5E7EB}   /* 12-18 열어도 헤더 아래 선을 화면 가로 끝까지 (내용 폭 선이 양옆에서 잘려 보이던 문제) */
+html[data-sian="2"] .mega::before{display:none}
+html[data-sian="2"].gnb-open .hd__bn{visibility:hidden}   /* 12-18 열린 동안 1단계 탭이 아래 줄을 쓰므로 텍스트 배너도 숨김 */
+html[data-sian="2"] .mega{top:125px;display:block;height:auto;padding:0;border:0;overflow:visible;clip-path:none}
+html[data-sian="2"] .mega::before{content:"";position:absolute;top:-1px;left:max(32px,calc(50% - 640px));right:max(32px,calc(50% - 640px));height:1px;background:var(--line)}
+html[data-sian="2"] .mega .mega__body{display:block;min-height:0;padding:32px max(32px,calc(50% - 640px)) 56px}
+html[data-sian="2"] .mega .mega__d1{position:absolute;top:-53px;left:calc(max(32px,50% - 640px) + 57px);z-index:1;display:flex;gap:30px;height:53px;padding:0;border:0;background:none}
+html[data-sian="2"] .mega .mega__d1 button,html[data-sian="2"] .mega .mega__d1 button.is-on{position:relative;width:auto;height:53px;padding:0 0 1px;gap:0;background:none;font-size:16px;line-height:24px;font-weight:500;color:#666;white-space:nowrap}
+html[data-sian="2"] .mega .mega__d1 button.is-on,html[data-sian="2"] .mega .mega__d1 button:hover{font-weight:700;color:#111}
+html[data-sian="2"] .mega .mega__d1 button.is-on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#111}
+html[data-sian="2"] .mega .mega__d1 .ic,html[data-sian="2"] .mega .mega__d1 .arr{display:none}
+html[data-sian="2"] .mega .mega__d2{padding:0}
+html[data-sian="2"] .mega .mega__cats{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:0}
+html[data-sian="2"] .mega .mega__cats a{justify-content:center;height:50px;padding:0 12px;border:0;border-radius:8px;background:#F7F8FA;font-size:15px;line-height:22px;font-weight:500;color:#333}
+html[data-sian="2"] .mega .mega__cats a:hover{background:#F7F8FA;color:var(--main)}
+html[data-sian="2"] .mega .mega__cats a svg{display:none}
+html[data-sian="2"] .mega .mega__cats:has(> a:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}   /* 2단계 6개(AI 인사말)도 한 줄 — 메뉴판 높이 고정 */
+html[data-sian="2"] .mega .mega__sub{margin-top:48px;padding-top:0;border-top:0;font-size:15px;line-height:22px;font-weight:700;color:#111}
+html[data-sian="2"] .mega .mega__thumbs{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:14px}
+html[data-sian="2"] .mega .mega__thumbs .th:nth-child(4){display:flex}
+html[data-sian="2"] .mega .th__img{aspect-ratio:307/192;border-radius:10px;background:#fff}
+html[data-sian="2"] .mega .th__img::after{border-color:#E3E5E8;border-radius:10px}
+html[data-sian="2"] .mega .th__img img{width:62.5%;height:auto;margin:0 auto;border-radius:0;box-shadow:none}
+html[data-sian="2"] .mega .th__name{padding:0;font-size:14px;line-height:20px;color:#333;-webkit-line-clamp:1}
+html[data-sian="2"] .mega .mega__thumbs .bn{width:100%;aspect-ratio:307/192;align-self:start;border-radius:10px}
+html[data-sian="2"] .mega .mega__foot{flex-direction:row;align-items:center;gap:32px;height:76px;padding:0 max(32px,calc(50% - 640px));border:0;background:#F5F6F8}
+html[data-sian="2"] .mega .mega__foot > b{margin:0 12px 0 0;font-size:14px;line-height:20px;font-weight:700;color:#333}
+html[data-sian="2"] .mega .mega__foot .fam{height:auto;gap:12px;font-size:13px;line-height:18px;font-weight:500;color:#333}
+html[data-sian="2"] .mega .mega__links{margin:0 0 0 auto;padding-top:0}
+
+/* ===== 12-18 새 기획안 (I안 · 카테고리 확정안) — 2그룹 (파워포인트 · 문서서식) · 업무 도구 · 프리미엄 전용관 */
+.bl{display:flex;flex-direction:column;gap:8px;min-width:0;color:inherit}
+.bl__img{position:relative;display:block;overflow:hidden;aspect-ratio:1200/630;border-radius:8px;background:#F3F4F6}   /* 12-18 블로그 썸네일 비율 1200 × 630 (16:9 로 자르면 왼쪽 글자가 잘려서 원본 비율 그대로) */
+.bl__img img{display:block;width:100%;height:100%;object-fit:cover}
+.bl__img::after{content:"";position:absolute;inset:0;border:1px solid rgba(0,0,0,.06);border-radius:inherit}   /* 밝은 썸네일이 흰 바탕에 묻히지 않게 아주 연한 테두리 */
+.bl__t{display:-webkit-box;overflow:hidden;font-size:14px;line-height:20px;color:#333;word-break:keep-all;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bl:hover .bl__t{color:var(--main)}
+
+/* 시안01 */
+html[data-sian="1"] .mega .mega__grps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:0}   /* 12-18 두 그룹 사이 12 → 24 (바깥 여백 32 보다 좁게) */
+html[data-sian="1"] .mega__grp{min-width:0}
+html[data-sian="1"] .mega__grp-h{display:flex;align-items:center;height:26px;margin-bottom:16px}   /* 2그룹 제목 = 다른 메뉴의 제목 줄과 같은 자리 · 같은 크기 */
+html[data-sian="1"] .mega__grp-h b{font-size:19px;line-height:26px;font-weight:700;color:#000}
+html[data-sian="1"] .mega__grp-h a,html[data-sian="1"] .mega__more{display:inline-flex;align-items:center;gap:2px;font-size:12px;line-height:18px;font-weight:500;color:#999}
+html[data-sian="1"] .mega__grp-h a svg,html[data-sian="1"] .mega__more svg{width:12px;height:12px}
+html[data-sian="1"] .mega__grp-h a:hover,html[data-sian="1"] .mega__more:hover{color:var(--main)}
+html[data-sian="1"] .mega .mega__grp .mega__cats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+html[data-sian="1"] .mega__subrow{display:flex;align-items:center;justify-content:space-between;margin-top:24px}
+html[data-sian="1"] .mega .mega__subrow .mega__sub{margin:0}
+html[data-sian="1"] .mega__sub small{margin-left:8px;font-size:13px;line-height:18px;font-weight:500;color:#999}
+html[data-sian="1"] .mega__sub small b{font-weight:700;color:var(--main)}
+html[data-sian="1"] .mega .mega__thumbs--prem .th:nth-child(4){display:flex}
+html[data-sian="1"] .svc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px;margin-top:16px}
+html[data-sian="1"] .svc a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;border-radius:8px}
+html[data-sian="1"] .svc__hl{grid-column:span 3;height:88px;padding:0 20px;background:#F5F5F5}
+html[data-sian="1"] .svc__hl b{font-size:16px;line-height:24px;font-weight:700;color:#111}
+html[data-sian="1"] .svc__hl span{font-size:13px;line-height:20px;color:#666;word-break:keep-all}
+html[data-sian="1"] .svc__it{grid-column:span 2;height:58px;padding:0 16px;border:1px solid var(--line)}
+html[data-sian="1"] .svc__it b{font-size:15px;line-height:22px;font-weight:500;color:#111}
+html[data-sian="1"] .svc__it span{overflow:hidden;font-size:12px;line-height:18px;color:#999;white-space:nowrap;text-overflow:ellipsis}
+html[data-sian="1"] .svc a:hover b{color:var(--main)}
+html[data-sian="1"] .blog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+
+/* 시안02 — 2그룹은 위아래로 (12-18 요청: 옆으로 나란히 → 위아래) · 그룹마다 이름 + 전체보기 줄 → 상자 5칸 줄 */
+html[data-sian="2"] .mega .mega__grps{display:flex;flex-direction:column;gap:24px;margin-top:-4px}   /* 12-18 위 여백 눈으로 맞춤: 그룹 이름 글자 윗선 = 다른 메뉴 상자 윗선 (탭 줄에서 32) */   /* 12-18 그룹 사이 16 → 24 (아래 많이 찾는 앞 간격 24 와 같게 · 그룹핑) */
+html[data-sian="2"] .mega__grp{min-width:0}
+html[data-sian="2"] .mega__grp-h{display:flex;align-items:center;gap:8px;height:20px;margin-bottom:8px}
+html[data-sian="2"] .mega__grp-h b{font-size:15px;line-height:20px;font-weight:700;color:#111}
+html[data-sian="2"] .mega__grp-h a,html[data-sian="2"] .mega__more{display:inline-flex;align-items:center;gap:2px;font-size:13px;line-height:18px;font-weight:500;color:#999}
+html[data-sian="2"] .mega__grp-h a svg,html[data-sian="2"] .mega__more svg{width:14px;height:14px}
+html[data-sian="2"] .mega__grp-h a:hover,html[data-sian="2"] .mega__more:hover{color:var(--main)}
+html[data-sian="2"] .mega .mega__grps + .mega__sub{margin-top:48px}   /* 12-18 2단계 ↔ 많이 찾는 32 / 24 → 48 (요청 · 그룹 사이 24 보다 넓게) */
+html[data-sian="2"] .mega__subrow{display:flex;align-items:center;justify-content:space-between;margin-top:48px}
+html[data-sian="2"] .mega .mega__subrow .mega__sub{margin:0}
+html[data-sian="2"] .mega__sub small{margin-left:8px;font-size:13px;line-height:18px;font-weight:500;color:#999}
+html[data-sian="2"] .mega__sub small b{font-weight:700;color:var(--main)}
+html[data-sian="2"] .mega .mega__body{min-height:426px}   /* 업무 도구도 다른 메뉴와 같은 높이 */
+html[data-sian="2"] .svc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+html[data-sian="2"] .svc a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;height:80px;padding:0 20px;border-radius:8px;background:#F7F8FA}
+html[data-sian="2"] .svc a.svc__hl{background:#EEF4FD}   /* 위 강조 2개 (온라인 도장 · 블로그) */
+html[data-sian="2"] .svc b{font-size:15px;line-height:22px;font-weight:600;color:#111}
+html[data-sian="2"] .svc span{display:-webkit-box;overflow:hidden;font-size:13px;line-height:18px;color:#666;word-break:keep-all;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html[data-sian="2"] .svc a:hover b{color:var(--main)}
+html[data-sian="2"] .svc + .mega__subrow{margin-top:20px}
+html[data-sian="2"] .blog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:14px}
+html[data-sian="2"] .bl__img{border-radius:10px}
+html[data-sian="2"] .bl__t{text-align:center;-webkit-line-clamp:1}
+
+/* 시안03 — 2그룹은 왼쪽 칸에 목록 2개 (줄 36 → 30) · 업무 도구는 왼쪽 목록(이름 + 설명) + 오른쪽 강조 2 + 블로그 · 프리미엄은 카드 6장 */
+html[data-sian="3"] .m3--grp .m3__left{gap:28px}   /* 12-18 요청: 두 번째 그룹 제목(영문 서식 · 사업계획서) 위 여백 12 → 28 */
+html[data-sian="3"] .m3--grp .m3__list a{height:28px}   /* 12-18 그룹 사이를 넓힌 만큼 줄 30 → 28 (문서서식 8줄이 메뉴판 안에 들어가게 · 메뉴판 높이 그대로) */
+html[data-sian="3"] .m3__list--desc a{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;height:auto;padding:6px 0}
+html[data-sian="3"] .m3__list--desc b{font-size:15px;line-height:22px;font-weight:400;color:#666}
+html[data-sian="3"] .m3__list--desc span{font-size:12px;line-height:18px;color:#999}
+html[data-sian="3"] .m3__list--desc a:hover b{color:var(--main)}
+html[data-sian="3"] .m3__hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:24px}
+html[data-sian="3"] .m3__hl a{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;height:88px;padding:0 24px;border-radius:10px;background:#F6F7F8}
+html[data-sian="3"] .m3__hl b{font-size:16px;line-height:24px;font-weight:700;color:#111}
+html[data-sian="3"] .m3__hl span{font-size:14px;line-height:20px;color:#666;word-break:keep-all}
+html[data-sian="3"] .m3__hl a:hover b{color:var(--main)}
+html[data-sian="3"] .m3__subrow{display:flex;align-items:center;justify-content:space-between;height:26px;margin:0 0 12px}
+html[data-sian="3"] .m3__subrow .m3__sub{height:auto;margin:0;font-size:15px}
+html[data-sian="3"] .m3__sub small b{font-weight:700;color:var(--main)}
+html[data-sian="3"] .m3__more{display:inline-flex;align-items:center;gap:2px;font-size:13px;line-height:18px;font-weight:500;color:#929292}
+html[data-sian="3"] .m3__more svg{width:14px;height:14px}
+html[data-sian="3"] .m3__more:hover{color:var(--main)}
+html[data-sian="3"] .blog--m3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+html[data-sian="3"] .blog--m3 .bl__img{border-radius:10px}
+html[data-sian="3"] .blog--m3 .bl__t{-webkit-line-clamp:2}   /* 12-18 썸네일 비율이 낮아져 두 줄까지 들어감 (시안03 카드 이름과 같게) */
+html[data-sian="3"] .m3__cards.m3__cards--prem{grid-template-columns:repeat(6,minmax(0,1fr))}
+
+/* 12-18 시안01 — "전체보기" 글자 삭제 → 제목 자체가 링크 + 제목 옆 꺾쇠 (시안03 꺾쇠와 같은 #A2A8B1 · 선 1.2) · 마우스 올리면 제목 · 꺾쇠 파랑 */
+html[data-sian="1"] .mega__go{display:inline-flex;align-items:center;gap:2px;color:#000}
+html[data-sian="1"] .mega__go svg{flex:none;width:20px;height:20px;fill:none;color:#A2A8B1}
+html[data-sian="1"] .mega__go:hover,html[data-sian="1"] .mega__go:hover svg{color:var(--main)}
+html[data-sian="1"] .mega__grp-h .mega__go{font-size:19px;line-height:26px;font-weight:700;color:#000}
+html[data-sian="1"] .mega__grp-h .mega__go:hover{color:var(--main)}
+html[data-sian="1"] .mega__subrow{justify-content:flex-start}
+html[data-sian="1"] .mega__subrow .mega__go{color:#111}
+html[data-sian="1"] .mega__subrow .mega__go svg{width:16px;height:16px}
+html[data-sian="1"] .mega__meta{margin-left:8px;font-size:13px;line-height:18px;font-weight:500;color:#999}
+html[data-sian="1"] .mega__meta b{font-weight:700;color:var(--main)}
+
+/* 12-18 시안01 AI 인사말 — 새 기획안 배치: 큰 카드 (회색 면 #F5F5F5 · 업무 도구 강조 상자와 같은 톤) + 하위 3개 (2단계 선 상자와 같은 모양) */
+html[data-sian="1"] .ai-hero{display:flex;align-items:center;gap:24px;margin-top:16px;padding:32px 36px;border-radius:10px;background:#F5F5F5}
+html[data-sian="1"] .ai-hero__ic{flex:none;display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:16px;background:#fff}
+html[data-sian="1"] .ai-hero__ic img{width:40px;height:40px}
+html[data-sian="1"] .ai-hero__tx{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+html[data-sian="1"] .ai-hero__tx small{font-size:13px;line-height:18px;font-weight:600;color:#999}
+html[data-sian="1"] .ai-hero__tx b{font-size:22px;line-height:30px;font-weight:700;color:#111}
+html[data-sian="1"] .ai-hero__tx span{font-size:15px;line-height:22px;color:#666;word-break:keep-all}
+html[data-sian="1"] .ai-hero__cta{flex:none;display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 16px 0 20px;border-radius:8px;background:#111;font-size:15px;line-height:22px;font-weight:700;color:#fff}
+html[data-sian="1"] .ai-hero__cta svg{width:16px;height:16px}
+html[data-sian="1"] .svc--ai{margin-top:12px}
+
+/* 12-18 시안01 에디터 — 새 기획안 배치: 템플릿 · 프롬프트 큰 카드 2 (업무 도구 강조 상자와 같은 회색 면 88) + 추천 프롬프트 3 (선 상자 · 분야 태그 연파랑 · 제목 15 · 프롬프트 13 #666 두 줄) */
+html[data-sian="1"] .prm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+html[data-sian="1"] .prm__it{display:flex;flex-direction:column;gap:6px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:8px}
+html[data-sian="1"] .prm__tag{display:flex;align-items:center;gap:6px;font-size:12px;line-height:18px;color:#999}
+html[data-sian="1"] .prm__tag em{padding:0 6px;border-radius:4px;background:#EAF3FC;font-style:normal;font-weight:600;color:var(--main)}
+html[data-sian="1"] .prm__it b{overflow:hidden;font-size:15px;line-height:22px;font-weight:500;color:#111;white-space:nowrap;text-overflow:ellipsis}
+html[data-sian="1"] .prm__d{display:-webkit-box;overflow:hidden;font-size:13px;line-height:20px;color:#666;word-break:keep-all;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html[data-sian="1"] .prm__it:hover b{color:var(--main)}
+
+/* 12-18 시안01 AI 인사말 제안 반영 — 큰 카드: AI 인사말 아이콘 색(파랑 → 보라 → 분홍)을 아주 연하게 깐 그라데이션 · 높이 142 → 192 · 아이콘 칸 80 · 작은 글은 흰 알약
+   하위 3개: 세로형 카드 152 (연파랑 아이콘 칸 40 + 이름 16 Bold + 설명 13 #666) · 12-18 카드 안 꺾쇠 삭제 */
+html[data-sian="1"] .ai-hero{padding:56px 48px;background:linear-gradient(110deg,#EEF4FD 0%,#F3EFFC 55%,#FBEFF6 100%)}
+html[data-sian="1"] .ai-hero__ic{width:80px;height:80px;border-radius:20px;box-shadow:0 4px 12px rgba(91,92,200,.10)}
+html[data-sian="1"] .ai-hero__ic img{width:46px;height:46px}
+html[data-sian="1"] .ai-hero__tx small{align-self:flex-start;padding:0 8px;border-radius:10px;background:#fff;line-height:20px;color:#6D5BD0}
+html[data-sian="1"] .ai-hero__tx b{font-size:24px;line-height:32px}
+html[data-sian="1"] .svc--ai a.svc__it{position:relative;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;height:152px;padding:20px}
+html[data-sian="1"] .svc--ai .ic2{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:#F2F7FE;font-size:0;color:var(--main)}
+html[data-sian="1"] .svc--ai .ic2 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html[data-sian="1"] .svc--ai .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+html[data-sian="1"] .svc--ai .tx b{font-size:16px;line-height:24px;font-weight:700;color:#111}
+html[data-sian="1"] .svc--ai .tx > span{font-size:13px;line-height:20px;color:#666;white-space:normal;word-break:keep-all}
+/* 12-18 [인사말 만들기] 검정 → 예스폼 버튼 (Figma 디자인가이드 button Grade=yesform · Size=large 3277:1590): 높이 50 · 좌우 20 · 둥글기 5 · 그라데이션 #3893F1 → #0472E3 · 15 SemiBold 흰색 · 꺾쇠 없음 · 12-18 그림자 삭제 (요청) */
+html[data-sian="1"] .ai-hero__cta{height:40px;padding:0 20px;border-radius:5px;background:linear-gradient(90deg,#3893F1 0%,#0472E3 100%);font-size:15px;line-height:22px;font-weight:600;color:#fff}
+
+/* ===== 12-18 시안01 업무 도구 · 에디터 (제안 A 반영) — 아이콘 대신 실제 이미지로 채운 큰 카드 + 군더더기 없는 목록 · 꺾쇠 없음 · 둥글기 12 */
+html[data-sian="1"] .vx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+html[data-sian="1"] .vx__c{position:relative;display:flex;overflow:hidden;height:156px;padding:28px;border-radius:12px;background:#F5F6F8}
+html[data-sian="1"] .vx--ed .vx__c{height:176px}
+html[data-sian="1"] .vx__tx{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;max-width:176px}
+html[data-sian="1"] .vx__tx b{font-size:18px;line-height:26px;font-weight:700;color:#111}
+html[data-sian="1"] .vx__tx span{font-size:14px;line-height:21px;color:#666;word-break:keep-all}
+html[data-sian="1"] .vx__c:hover .vx__tx b{color:var(--main)}
+html[data-sian="1"] .vx__art{position:absolute;inset:0;pointer-events:none}
+/* 온라인 도장: 실제 도장 이미지 100 · -12° 기울임 · 연한 분홍 바탕 */
+html[data-sian="1"] .vx__c--stamp{background:#FBF3F3}
+html[data-sian="1"] .vx__c--stamp img{position:absolute;right:44px;top:28px;width:100px;height:100px;transform:rotate(-12deg);filter:drop-shadow(0 8px 14px rgba(225,43,60,.18))}
+/* 블로그: 블로그 썸네일 2장 150 · 겹쳐 기울임 · 아래로 잘림 · 연파랑 바탕 */
+html[data-sian="1"] .vx__c--blog{background:#F1F5FC}
+html[data-sian="1"] .vx__c--blog img{position:absolute;width:150px;height:auto;border-radius:8px;box-shadow:0 8px 20px rgba(20,40,80,.16)}
+html[data-sian="1"] .vx__c--blog img:nth-child(1){right:-26px;top:20px;transform:rotate(7deg)}
+html[data-sian="1"] .vx__c--blog img:nth-child(2){right:22px;top:66px;transform:rotate(-4deg)}
+/* 템플릿: 서식 썸네일 3장 88 · 부채꼴 · 아래로 잘림 · 연파랑 바탕 */
+html[data-sian="1"] .vx__c--tpl{background:#F1F5FC}
+html[data-sian="1"] .vx__c--tpl img{position:absolute;bottom:-46px;width:88px;height:auto;border-radius:6px;box-shadow:0 6px 16px rgba(20,40,80,.14);transform-origin:50% 100%}
+html[data-sian="1"] .vx__c--tpl img:nth-child(1){right:100px;transform:rotate(-12deg)}
+html[data-sian="1"] .vx__c--tpl img:nth-child(2){right:16px;transform:rotate(10deg)}
+html[data-sian="1"] .vx__c--tpl img:nth-child(3){right:54px;bottom:-30px;transform:none;z-index:1}
+/* 프롬프트: AI 입력창 모양 그림 184 (AI 초안 칩 · 예시 문장 · 예스폼 파랑 그라데이션 보내기 버튼 26) · 연보라 바탕 */
+html[data-sian="1"] .vx__c--prm{background:#F4F2FD}
+html[data-sian="1"] .vx__in{position:absolute;right:-10px;bottom:-14px;display:flex;flex-direction:column;gap:6px;width:184px;padding:14px 14px 40px;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(60,50,140,.12)}
+html[data-sian="1"] .vx__in em{align-self:flex-start;padding:0 7px;border-radius:9px;background:#EEEAFD;font-style:normal;font-size:11px;line-height:18px;font-weight:700;color:#6D5BD0}
+html[data-sian="1"] .vx__in > span{font-size:13px;line-height:19px;color:#333;word-break:keep-all}
+html[data-sian="1"] .vx__in i{position:absolute;right:12px;bottom:10px;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(90deg,#3893F1,#0472E3)}
+html[data-sian="1"] .vx__in svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 업무 도구 아래 3개: 테두리 하나 안 3칸 · 사이 세로선 · 이름 15 SemiBold + 설명 13 #888 */
+html[data-sian="1"] .vl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;border:1px solid var(--line);border-radius:12px}
+html[data-sian="1"] .vl a{display:flex;flex-direction:column;gap:2px;min-width:0;padding:16px 20px}
+html[data-sian="1"] .vl a + a{border-left:1px solid var(--line)}
+html[data-sian="1"] .vl b{font-size:15px;line-height:22px;font-weight:600;color:#111}
+html[data-sian="1"] .vl span{font-size:13px;line-height:19px;color:#888;word-break:keep-all;text-wrap:balance}
+html[data-sian="1"] .vl a:hover b{color:var(--main)}
+html[data-sian="1"] .blog .bl__img{border-radius:10px}
+/* 추천 프롬프트: 제목 15 SemiBold → 문장 13/20 #666 세 줄 → 맨 아래 태그 */
+html[data-sian="1"] .pq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+html[data-sian="1"] .pq__it{display:flex;flex-direction:column;gap:6px;min-width:0;padding:18px 18px 16px;border:1px solid var(--line);border-radius:12px}
+html[data-sian="1"] .pq__it b{overflow:hidden;font-size:15px;line-height:22px;font-weight:600;color:#111;white-space:nowrap;text-overflow:ellipsis}
+html[data-sian="1"] .pq__d{display:-webkit-box;overflow:hidden;font-size:13px;line-height:20px;color:#666;word-break:keep-all;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+html[data-sian="1"] .pq__tag{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;line-height:18px;color:#999}
+html[data-sian="1"] .pq__tag em{padding:0 6px;border-radius:4px;background:#EAF3FC;font-style:normal;font-weight:600;color:var(--main)}
+html[data-sian="1"] .pq__it:hover b{color:var(--main)}
+
+/* ===== 12-18 시안02 마우스 올릴 때 안정화
+   1) 1단계 탭: 선택 · 마우스 올림에 굵어지면 글자 폭이 늘어 옆 탭이 밀리던 문제 → 굵은 글자 폭을 미리 잡아 둠 (보이지 않는 굵은 글자 한 줄)
+   2) 메뉴판 높이: 2그룹(파워포인트 · 문서서식)만 높아지던 문제 → 모든 메뉴를 2그룹 높이로 고정 (카드 높이가 화면 폭 따라 바뀌어서 폭에 맞춰 계산) */
+html[data-sian="2"] .mega .mega__d1 .t{display:inline-flex;flex-direction:column;align-items:flex-start}
+html[data-sian="2"] .mega .mega__d1 .t::after{content:attr(data-t);height:0;overflow:hidden;visibility:hidden;font-weight:700;pointer-events:none;user-select:none}
+html[data-sian="2"] .mega{container-type:inline-size}
+html[data-sian="2"] .mega .mega__body{min-height:0}   /* 12-18 요청: 높이 고정 안 함 → 내용 높이만큼 (hug) */
+
+/* ===== 12-18 시안02 AI 인사말 · 업무 도구 · 에디터 정리 — 세 메뉴 같은 틀
+   5칸 격자 (사이 16) · 왼쪽 2칸 = 대표 카드 (연파랑 #F1F5FC · AI 만 그라데이션) · 오른쪽 3칸 = 목록 (회색 면 #F7F8FA) · 선 없음 · 둥글기 10
+   메뉴판 안쪽 높이를 꽉 채움 (다른 메뉴와 같은 높이 계산식) */
+html[data-sian="2"] .mega__d2.d2--fill{height:auto}   /* 12-18 hug: 메뉴판 높이 고정 없앰 → 아래 줄 높이를 정해 둠 */
+html[data-sian="2"] .s2x{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;height:100%}
+html[data-sian="2"] .s2x__l{grid-column:1 / 3;display:flex;flex-direction:column;gap:16px;min-height:0}
+html[data-sian="2"] .s2x__r{grid-column:3 / 6;display:flex;flex-direction:column;min-width:0;min-height:0}
+/* 대표 카드 */
+html[data-sian="2"] .fc{position:relative;flex:1;display:flex;overflow:hidden;min-height:0;padding:28px 32px;border-radius:10px;background:#F1F5FC;container-type:inline-size}
+html[data-sian="2"] .fc__tx{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;max-width:min(260px, 46cqw)}
+html[data-sian="2"] .fc__tx b{font-size:18px;line-height:26px;font-weight:700;color:#111}
+html[data-sian="2"] .fc__tx > span{font-size:14px;line-height:21px;color:#666;word-break:keep-all}
+html[data-sian="2"] .fc:hover .fc__tx b{color:var(--main)}
+html[data-sian="2"] .fc__art{position:absolute;inset:0;pointer-events:none}
+html[data-sian="2"] .fc--stamp img{position:absolute;right:56px;top:50%;width:112px;height:112px;margin-top:-56px;transform:rotate(-12deg);filter:drop-shadow(0 8px 14px rgba(225,43,60,.18))}
+html[data-sian="2"] .fc--blog img{position:absolute;width:168px;height:auto;border-radius:8px;box-shadow:0 8px 20px rgba(20,40,80,.16)}
+html[data-sian="2"] .fc--blog img:nth-child(1){right:-16px;top:24px;transform:rotate(7deg)}
+html[data-sian="2"] .fc--blog img:nth-child(2){right:64px;top:64px;transform:rotate(-4deg)}
+html[data-sian="2"] .fc--tpl img{position:absolute;bottom:-56px;width:100px;height:auto;border-radius:6px;box-shadow:0 6px 16px rgba(20,40,80,.14);transform-origin:50% 100%}
+html[data-sian="2"] .fc--tpl img:nth-child(1){right:144px;transform:rotate(-12deg)}
+html[data-sian="2"] .fc--tpl img:nth-child(2){right:32px;transform:rotate(10deg)}
+html[data-sian="2"] .fc--tpl img:nth-child(3){right:88px;bottom:-40px;z-index:1}
+html[data-sian="2"] .fc--prm .vx__in{position:absolute;right:32px;bottom:-14px;display:flex;flex-direction:column;gap:6px;width:240px;padding:16px 16px 44px;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(20,40,80,.10)}
+html[data-sian="2"] .fc--prm .vx__in em{align-self:flex-start;padding:0 7px;border-radius:9px;background:#EAF3FC;font-style:normal;font-size:11px;line-height:18px;font-weight:700;color:var(--main)}
+html[data-sian="2"] .fc--prm .vx__in > span{font-size:14px;line-height:20px;color:#333;word-break:keep-all}
+html[data-sian="2"] .fc--prm .vx__in i{position:absolute;right:12px;bottom:10px;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(90deg,#3893F1,#0472E3)}
+html[data-sian="2"] .fc--prm .vx__in svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* AI 인사말 대표 카드: 왼쪽 2칸 전체 높이 · 아이콘 위 · 글과 버튼 아래 */
+html[data-sian="2"] .fc--ai{flex-direction:column;justify-content:space-between;padding:32px;background:linear-gradient(135deg,#EEF4FD 0%,#F3EFFC 55%,#FBEFF6 100%)}
+html[data-sian="2"] .fc__ic{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:18px;background:#fff}
+html[data-sian="2"] .fc__ic img{width:44px;height:44px}
+html[data-sian="2"] .fc--ai .fc__tx{max-width:none;gap:8px}
+html[data-sian="2"] .fc--ai .fc__tx small{align-self:flex-start;padding:0 8px;border-radius:10px;background:#fff;font-size:13px;line-height:20px;font-weight:600;color:#6D5BD0}
+html[data-sian="2"] .fc--ai .fc__tx b{font-size:24px;line-height:32px}
+html[data-sian="2"] .fc--ai .fc__tx > span{font-size:15px;line-height:22px}
+html[data-sian="2"] .fc__cta{align-self:flex-start;display:inline-flex;align-items:center;height:50px;padding:0 20px;border-radius:5px;background:linear-gradient(90deg,#3893F1 0%,#0472E3 100%);font-size:15px;line-height:22px;font-weight:600;color:#fff}
+/* 오른쪽 목록 */
+html[data-sian="2"] .s2x__h{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
+html[data-sian="2"] .s2x__h p{font-size:15px;line-height:22px;font-weight:700;color:#111}
+html[data-sian="2"] .s2x__h a{display:inline-flex;align-items:center;gap:2px;font-size:13px;line-height:18px;font-weight:500;color:#999}
+html[data-sian="2"] .s2x__h a svg{width:14px;height:14px}
+html[data-sian="2"] .s2x__h a:hover{color:var(--main)}
+html[data-sian="2"] .s2x__rows{flex:1;display:grid;grid-template-rows:repeat(3,112px);gap:16px;min-height:0}
+html[data-sian="2"] .s2x__rows > a{display:flex;align-items:center;gap:20px;min-width:0;padding:0 28px;border-radius:10px;background:#F7F8FA}
+html[data-sian="2"] .s2x__rows > a:hover b{color:var(--main)}
+html[data-sian="2"] .rw .ic2{flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;background:#fff;color:var(--main)}
+html[data-sian="2"] .rw .ic2 svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html[data-sian="2"] .rw .tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+html[data-sian="2"] .rw .tx b{font-size:18px;line-height:26px;font-weight:700;color:#111}
+html[data-sian="2"] .rw .tx > span{font-size:14px;line-height:21px;color:#666}
+html[data-sian="2"] .pr{flex-direction:column;align-items:flex-start !important;justify-content:center;gap:6px !important}
+html[data-sian="2"] .pr__tag{display:flex;align-items:center;gap:6px;font-size:12px;line-height:18px;color:#999}
+html[data-sian="2"] .pr__tag em{padding:0 6px;border-radius:4px;background:#EAF3FC;font-style:normal;font-weight:600;color:var(--main)}
+html[data-sian="2"] .pr b{max-width:100%;overflow:hidden;font-size:16px;line-height:24px;font-weight:600;color:#111;white-space:nowrap;text-overflow:ellipsis}
+html[data-sian="2"] .pr__d{max-width:100%;overflow:hidden;font-size:14px;line-height:21px;color:#666;white-space:nowrap;text-overflow:ellipsis}
+/* 업무 도구 오른쪽: 위 3칸 (오른쪽 세 칸 격자와 맞춤) → 블로그 최신 글 2 × 2 */
+html[data-sian="2"] .s2x__sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}
+html[data-sian="2"] .s2x__sub a{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;height:96px;padding:0 24px;border-radius:10px;background:#F7F8FA}
+html[data-sian="2"] .s2x__sub b{font-size:16px;line-height:24px;font-weight:700;color:#111}
+html[data-sian="2"] .s2x__sub span{overflow:hidden;font-size:13px;line-height:19px;color:#666;white-space:nowrap;text-overflow:ellipsis}
+html[data-sian="2"] .s2x__sub a:hover b{color:var(--main)}
+html[data-sian="2"] .s2x__posts{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,128px);gap:16px;min-height:0}
+html[data-sian="2"] .s2x__posts a{display:flex;align-items:center;gap:16px;min-width:0;min-height:0}
+html[data-sian="2"] .s2x__posts .pi{flex:none;height:100%;aspect-ratio:1200 / 630;overflow:hidden;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+html[data-sian="2"] .s2x__posts .pi img{display:block;width:100%;height:100%;object-fit:cover}
+html[data-sian="2"] .s2x__posts .pt{display:-webkit-box;overflow:hidden;font-size:15px;line-height:22px;font-weight:500;color:#111;word-break:keep-all;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+html[data-sian="2"] .s2x__posts a:hover .pt{color:var(--main)}
+
+/* 12-18 시안02 AI 인사말 짧게 (요청 "쓸데없이 길어서") — 메뉴판 높이까지 늘이지 않음 · 오른쪽 3줄 88 · 왼쪽 큰 카드는 같은 높이(296) · 버튼 40 (시안01 과 같게) */
+html[data-sian="2"] .s2x--ai{height:auto}
+html[data-sian="2"] .s2x--ai .s2x__rows{grid-template-rows:repeat(3,88px)}
+html[data-sian="2"] .s2x--ai .fc--ai{padding:28px 32px}
+html[data-sian="2"] .s2x--ai .fc__ic{width:56px;height:56px;border-radius:14px}
+html[data-sian="2"] .s2x--ai .fc__ic img{width:34px;height:34px}
+html[data-sian="2"] .s2x--ai .fc__cta{height:40px}
+
+/* ===== 12-18 시안02 업무 도구 · 에디터 레이아웃 변경 (요청) — 다른 메뉴와 같은 짜임
+   위: 회색 상자 5칸 격자 (이름 15 + 설명 12 · 높이 72) / 48 아래: 소제목 + 더보기 / 카드 줄 */
+html[data-sian="2"] .mega .mega__cats--d a{flex-direction:column;gap:4px;height:auto;min-height:72px;padding:14px 16px;text-align:center}
+html[data-sian="2"] .mega .mega__cats--d b{max-width:100%;overflow:hidden;font-size:15px;line-height:22px;font-weight:500;color:#333;white-space:nowrap;text-overflow:ellipsis}
+html[data-sian="2"] .mega .mega__cats--d span{display:-webkit-box;max-width:100%;overflow:hidden;font-size:12px;line-height:18px;color:#888;word-break:keep-all;-webkit-line-clamp:2;-webkit-box-orient:vertical}   /* 긴 설명은 두 줄까지 */
+html[data-sian="2"] .mega .mega__cats--d a:hover b{color:var(--main)}
+/* 업무 도구 — 블로그 최신 글 4개 (썸네일 1200 × 630 · 제목 한 줄) */
+html[data-sian="2"] .s2b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+html[data-sian="2"] .s2b a{display:flex;flex-direction:column;gap:10px;min-width:0}
+html[data-sian="2"] .s2b__img{display:block;aspect-ratio:1200 / 630;overflow:hidden;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+html[data-sian="2"] .s2b__img img{display:block;width:100%;height:100%;object-fit:cover}
+html[data-sian="2"] .s2b__t{overflow:hidden;font-size:14px;line-height:20px;color:#333;white-space:nowrap;text-overflow:ellipsis}
+html[data-sian="2"] .s2b a:hover .s2b__t{color:var(--main)}
+/* 에디터 — 추천 프롬프트 3개 (5칸 격자 왼쪽부터 · 회색 면 카드: 분야 태그 → 제목 → 프롬프트 두 줄) */
+html[data-sian="2"] .s2p{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:14px}
+html[data-sian="2"] .s2p a{display:flex;flex-direction:column;gap:6px;min-width:0;padding:18px 20px 20px;border-radius:10px;background:#F7F8FA}
+html[data-sian="2"] .s2p__tag{display:flex;align-items:center;gap:6px;font-size:12px;line-height:18px;color:#999}
+html[data-sian="2"] .s2p__tag em{padding:0 6px;border-radius:4px;background:#EAF3FC;font-style:normal;font-weight:600;color:var(--main)}
+html[data-sian="2"] .s2p b{overflow:hidden;font-size:15px;line-height:22px;font-weight:600;color:#111;white-space:nowrap;text-overflow:ellipsis}
+html[data-sian="2"] .s2p__d{display:-webkit-box;overflow:hidden;font-size:13px;line-height:19px;color:#666;word-break:keep-all;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html[data-sian="2"] .s2p a:hover b{color:var(--main)}
+
+/* ===== 12-18 시안02 에디터 = 안 A-1 (선택) — 템플릿 · 프롬프트 이미지 카드 반반 (높이 128 · 사이 12) → 48 → 추천 프롬프트 + 더보기 → 카드 3개 가로 꽉 (흰 바탕 · 선 #EAEAEA) */
+html[data-sian="2"] .oa__2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html[data-sian="2"] .oa__2 .fc{flex:none;height:116px;padding:24px 28px}
+html[data-sian="2"] .oa__2--ed .fc{height:128px}
+html[data-sian="2"] .oa__2--ed .fc--prm{background:#F4F2FD}
+html[data-sian="2"] .oa__2--ed .fc--tpl img{width:86px;bottom:-20px}   /* 12-18 요청: 템플릿 썸네일 40 위로 (-60 → -20) */
+html[data-sian="2"] .oa__2--ed .fc--prm .vx__in{bottom:-24px}
+html[data-sian="2"] .s2p--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-sian="2"] .s2p a{background:#fff;border:1px solid #EAEAEA}   /* 12-18 요청: 추천 프롬프트 카드 흰 바탕 */
+
+/* 12-18 시안02 업무 도구 — 온라인 도장 · 블로그만 상자 (5칸 격자의 1 · 2칸 그대로) · AI 인사말 · 맞춤 서식 큐레이션 · 종합 상담실은 상자 없이 글자 목록 위아래로 (3칸째부터) */
+html[data-sian="2"] .mega .s2t{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}   /* 12-18 아래 블로그 썸네일과 같은 4칸 격자 */
+html[data-sian="2"] .mega .s2t__box{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}   /* 12-18 온라인 도장 · 블로그 = 썸네일 카드 1장 너비 (1440: 308) */
+html[data-sian="2"] .mega .s2t__box > a{flex:none;gap:20px;min-width:0;aspect-ratio:6 / 5;padding:28px;text-decoration:none}   /* 12-18 바탕 · 배치는 AI 인사말 큰 카드(.fc--ai) 그대로 — 그라데이션 · 아이콘 위 · 글자 아래 */
+html[data-sian="2"] .mega .s2t__box > a:hover b{color:var(--main)}
+html[data-sian="2"] .mega .s2t__box .fc__ic{width:56px;height:56px;border-radius:14px}
+html[data-sian="2"] .mega .s2t__box .fc__ic img{width:34px;height:34px}
+html[data-sian="2"] .mega .s2t__box .fc__tx > span{min-height:44px;text-wrap:balance}
+html[data-sian="2"] .mega .s2t__rows{grid-column:span 2;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));margin-left:16px}   /* 12-18 업무 도구 오른쪽 3개 = AI 인사말 오른쪽 줄처럼 (상자 높이 3등분 · 줄 사이 선 · 상자와 선 시작 사이 32) */
+html[data-sian="2"] .mega .s2t__rows > a{display:flex;align-items:center;gap:20px;min-width:0;padding:0 8px;text-decoration:none}
+html[data-sian="2"] .mega .s2t__rows > a + a{border-top:1px solid #EAEAEA}
+html[data-sian="2"] .mega .s2t__rows > a:hover b{color:var(--main)}
+html[data-sian="2"] .rw--tx{padding-top:0;padding-bottom:0}
+
+/* 12-18 시안02 AI 인사말 — 오른쪽 3줄을 회색 상자로 감싸지 않고 밖으로 빼서 가는 선으로 나눔 (줄 높이 = 왼쪽 큰 카드 높이 3등분) · 아이콘 칸은 흰 바탕 위라 연회색으로 */
+html[data-sian="2"] .s2x--ai .s2x__rows{grid-template-rows:repeat(3,minmax(0,1fr));gap:0;min-height:296px}   /* 왼쪽 큰 카드 높이는 전과 같이 296 */
+html[data-sian="2"] .s2x--ai .s2x__rows > a{padding:0 8px;border-radius:0;background:transparent}
+html[data-sian="2"] .s2x--ai .s2x__rows > a + a{border-top:1px solid #EAEAEA}
+html[data-sian="2"] .s2x--ai{column-gap:32px}   /* 12-18 요청: 왼쪽 큰 카드와 오른쪽 줄 사이 16 → 32 */
+html[data-sian="2"] .s2x--ai .rw .ic2{background:#F7F8FA}
+
+/* 12-18 요청: 업무 도구 카드 색을 AI 인사말과 똑같이 쓰지 않고 카드마다 따로 — 온라인 도장 = 코랄 · 빨강 (도장 인주) · 블로그 = 파랑 · 청록 */
+html[data-sian="2"] .mega .s2t__box .s2c--stamp{background:linear-gradient(135deg,#FFF4F1 0%,#FDEFF1 100%)}
+html[data-sian="2"] .mega .s2t__box .s2c--blog{background:linear-gradient(135deg,#EEF6FF 0%,#EAF7F5 100%)}
+
+/* 12-18 요청: 에디터 카드 2개에도 그라데이션 (업무 도구 · AI 인사말 카드와 같은 방식 · 색은 카드마다 따로) — 템플릿 = 파랑 → 남색빛 · 프롬프트 = 보라 → 연분홍 */
+html[data-sian="2"] .oa__2--ed .fc--tpl{background:linear-gradient(135deg,#EEF5FF 0%,#ECEFFC 100%)}
+html[data-sian="2"] .oa__2--ed .fc--prm{background:linear-gradient(135deg,#F4F0FE 0%,#FAEFF8 100%)}
+
+/* 12-18 요청: 시안02 엑셀템플릿 옆 NEW 배지 — 10 Bold · 파랑 알약 (높이 16 · 좌우 6) · 이름과 4 띄움 */
+html[data-sian="2"] .mega .mega__cats a .nb{flex:none;display:inline-flex;align-items:center;height:16px;margin-left:4px;padding:0 6px;border-radius:8px;background:var(--main);font-style:normal;font-size:10px;line-height:16px;font-weight:700;letter-spacing:.02em;color:#fff}
+
+/* 12-18 요청 "여기만 개선": 시안03 업무 도구 카드 2개 — 시안02 업무 도구 카드와 같은 색 · 아이콘 (가로형: 아이콘 칸 왼쪽 · 이름 + 설명 오른쪽) */
+html[data-sian="3"] .m3__hl a.m3c{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;height:auto;min-height:88px;padding:12px 24px}   /* 설명 한 줄이면 높이 88 (전과 같음 · 메뉴판 안에 들어감) */
+html[data-sian="3"] .m3__hl .m3c--stamp{background:linear-gradient(135deg,#FFF4F1 0%,#FDEFF1 100%)}
+html[data-sian="3"] .m3__hl .m3c--blog{background:linear-gradient(135deg,#EEF6FF 0%,#EAF7F5 100%)}
+html[data-sian="3"] .m3__hl .m3c__ic{flex:none;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:14px;background:#fff}
+html[data-sian="3"] .m3__hl .m3c__ic img{display:block;width:34px;height:34px}
+html[data-sian="3"] .m3__hl .m3c__tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+html[data-sian="3"] .m3__hl .m3c__tx b{font-size:18px;line-height:26px}
+html[data-sian="3"] .m3__hl .m3c__tx > span{text-wrap:balance}
+
+/* 12-18 시안02 2그룹 제목 = 전체보기 링크 + 제목 옆 꺾쇠 (시안01과 같은 방식 · 크기는 시안02 제목 15 에 맞춤) */
+html[data-sian="2"] .mega__grp-h .mega__go{display:inline-flex;align-items:center;gap:2px;font-size:15px;line-height:20px;font-weight:700;color:#111}
+html[data-sian="2"] .mega__grp-h .mega__go svg{flex:none;width:16px;height:16px;fill:none;color:#A2A8B1}
+html[data-sian="2"] .mega__grp-h .mega__go:hover,html[data-sian="2"] .mega__grp-h .mega__go:hover svg{color:var(--main)}
+
