@@ -2,6 +2,35 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261218-143432-yesformsign-shortcut-icons",
+      "title": "[예스폼싸인] 바탕화면 바로가기 아이콘",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "윈도우 바탕화면 바로가기 아이콘 시안 3종 (목업 · ICO)",
+      "created": "2026.12.18",
+      "updated": "2026.12.18",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261218-143432-yesformsign-shortcut-icons",
+          "label": "v1",
+          "title": "[예스폼싸인] 바탕화면 바로가기 아이콘",
+          "desc": "시안 3종 바탕화면 목업, 아이콘별 ICO 파일 추가 (유영경)",
+          "created": "2026.12.18",
+          "folder": "archive/20261218-143432-yesformsign-shortcut-icons",
+          "preview": "archive/20261218-143432-yesformsign-shortcut-icons/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "바로가기 아이콘",
+              "href": "archive/20261218-143432-yesformsign-shortcut-icons/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261215-095006-261215",
       "title": "[예스폼] 이용요금 - 결제완료페이지",
       "team": "design",
