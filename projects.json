@@ -29,22 +29,6 @@
           ]
         },
         {
-          "id": "20261218-165939-yesformsign-shortcut-icons-v2",
-          "label": "v2",
-          "title": "[예스폼싸인] 바탕화면 바로가기 아이콘",
-          "desc": "탈락한 시안 1·2 제외, 기존 시안 3을 시안 1로 변경. 도장만 바꾼 시안 2(사각 직인)·시안 3(예스폼인 원형 도장) 추가 (유영경)",
-          "created": "2026.12.18",
-          "folder": "archive/20261218-165939-yesformsign-shortcut-icons-v2",
-          "preview": "archive/20261218-165939-yesformsign-shortcut-icons-v2/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "바로가기 아이콘",
-              "href": "archive/20261218-165939-yesformsign-shortcut-icons-v2/index.html"
-            }
-          ]
-        },
-        {
           "id": "20261218-170106-yesformsign-shortcut-icons-v2",
           "label": "v2",
           "title": "[예스폼싸인] 바탕화면 바로가기 아이콘",
@@ -6162,6 +6146,27 @@
     }
   ],
   "trash": [
+    {
+      "type": "version",
+      "projectId": "20261218-143432-yesformsign-shortcut-icons",
+      "deleted": "2026.12.18",
+      "version": {
+        "id": "20261218-165939-yesformsign-shortcut-icons-v2",
+        "label": "v2",
+        "title": "[예스폼싸인] 바탕화면 바로가기 아이콘",
+        "desc": "탈락한 시안 1·2 제외, 기존 시안 3을 시안 1로 변경. 도장만 바꾼 시안 2(사각 직인)·시안 3(예스폼인 원형 도장) 추가 (유영경)",
+        "created": "2026.12.18",
+        "folder": "archive/20261218-165939-yesformsign-shortcut-icons-v2",
+        "preview": "archive/20261218-165939-yesformsign-shortcut-icons-v2/index.html",
+        "hidden": false,
+        "items": [
+          {
+            "label": "바로가기 아이콘",
+            "href": "archive/20261218-165939-yesformsign-shortcut-icons-v2/index.html"
+          }
+        ]
+      }
+    },
     {
       "type": "version",
       "projectId": "20261215-095006-261215",
