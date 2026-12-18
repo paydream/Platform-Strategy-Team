@@ -2,6 +2,35 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261218-101150-design",
+      "title": "[예스폼] 계약서 검색결과 화면 배너",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.18",
+      "updated": "2026.12.18",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261218-101150-design",
+          "label": "v1",
+          "title": "[예스폼] 계약서 검색결과 화면 배너",
+          "desc": "",
+          "created": "2026.12.18",
+          "folder": "archive/20261218-101150-design",
+          "preview": "archive/20261218-101150-design/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261218-101150-design/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261211-164136-design",
       "title": "워크툴 이벤트",
       "team": "planning",

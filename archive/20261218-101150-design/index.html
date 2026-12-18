@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>예스폼 · 검색 결과 · 예스폼싸인 광고 카드</title>
+<!--
+  예스폼 검색 결과 ("계약서") — 문서서식 목록 4 · 5번째 칸에 예스폼싸인 광고 카드 2장
+  · Figma 디자인가이드_2025 › 261217 (6932:13589) — 바탕은 사이트 검색 결과 화면 캡처 + 광고 카드 2장(6942:16529 · 6932:13588)
+  · 화면 캡처 부분은 실제 사이트(yesform.com 검색 "계약서")의 글자 · 수치 · 썸네일로 다시 만듦
+  · 광고 카드 2장은 Figma 이미지 그대로 (2배 이미지)
+-->
+<link rel="stylesheet" href="css/font.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 헤더 (맨 위 고정 110) -->
+<header class="hd">
+  <div class="hd__inner">
+    <a class="hd__logo" href="#"><img src="images/logo-yesform.svg" alt="예스폼" width="76" height="33"></a>
+    <form class="hd__search" action="#" onsubmit="return false">
+      <label class="hd__field">
+        <input type="text" value="계약서" aria-label="검색어">
+        <img src="images/ic-search-30.svg" alt="검색" width="30" height="30">
+      </label>
+      <label class="hd__re"><input type="checkbox"><i aria-hidden="true"></i><span>결과내검색</span></label>
+    </form>
+    <nav class="hd__menu" aria-label="회원 메뉴">
+      <a href="#"><img src="images/ic-join-24.svg" alt="" width="24" height="24">회원가입</a>
+      <a href="#"><img src="images/ic-charge-24.svg" alt="" width="24" height="24">이용요금</a>
+      <a href="#"><img src="images/ic-call-24.svg" alt="" width="24" height="24">고객센터</a>
+      <a href="#"><img src="images/ic-login-24.svg" alt="" width="24" height="24">로그인</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="left">
+
+    <!-- 추천 프롬프트 -->
+    <section class="prompt">
+      <h2 class="sec-tit">추천 프롬프트</h2>
+      <div class="prompt__row">
+        <div class="prompt__list">
+          <a class="pcard" href="#"><span class="pcard__badge">법무·계약·지식재산</span><span class="pcard__body"><strong>표준 계약서<img src="images/ic-chevron-right-16.svg" alt="" width="16" height="16"></strong><span>표준 항목으로 구성한 범용 계약서 양식을 제작해 주세요.</span></span></a>
+          <a class="pcard" href="#"><span class="pcard__badge">법무·계약·지식재산</span><span class="pcard__body"><strong>임대차계약서<img src="images/ic-chevron-right-16.svg" alt="" width="16" height="16"></strong><span>보증금·차임·기간·특약 포함 임대차계약서를 작성해줘.</span></span></a>
+          <a class="pcard" href="#"><span class="pcard__badge">법무·계약·지식재산</span><span class="pcard__body"><strong>가맹계약서<img src="images/ic-chevron-right-16.svg" alt="" width="16" height="16"></strong><span>가맹금·영업지역·교육·로열티·기간 담은 가맹계약서를 작성해줘.</span></span></a>
+          <a class="pcard" href="#"><span class="pcard__badge">법무·계약·지식재산</span><span class="pcard__body"><strong>손익 배분 약정서<img src="images/ic-chevron-right-16.svg" alt="" width="16" height="16"></strong><span>배분기준·정산주기·지급방법 명시한 손익 배분 약정서를 작성해줘.</span></span></a>
+        </div>
+        <button type="button" class="prompt__next" aria-label="다음 프롬프트"><img src="images/ic-chevron-right-20.svg" alt="" width="20" height="20"></button>
+      </div>
+    </section>
+
+    <!-- 문서서식 -->
+    <section class="docs">
+      <div class="docs__head">
+        <h2 class="sec-tit">문서서식 <span class="sec-tit__num">13,810</span></h2>
+        <a class="go-link" href="#">전체보기<img src="images/ic-chevron-right-20.svg" alt="" width="20" height="20"></a>
+      </div>
+
+      <ul class="grid">
+        <li class="doc">
+          <a href="#">
+            <span class="doc__img"><img src="images/thumb-01.png" alt="" width="334" height="472"></span>
+            <span class="doc__txt">
+              <span class="doc__tit">[2027년] 표준근로<strong>계약서</strong> (수습기간이 있는 경우)</span>
+              <span class="doc__meta"><span class="tag tag--charge">유료</span><span class="tag tag--review">후기 4</span><span class="doc__view"><img src="images/ic-view-16.svg" alt="조회" width="15" height="15">23,115</span></span>
+            </span>
+          </a>
+          <button type="button" class="doc__fav" aria-label="찜하기"><img src="images/ic-heart-24.svg" alt="" width="28" height="28"></button>
+        </li>
+        <li class="doc">
+          <a href="#">
+            <span class="doc__img"><img src="images/thumb-02.png" alt="" width="334" height="472"></span>
+            <span class="doc__txt">
+              <span class="doc__tit">프리랜서 고용<strong>계약서</strong></span>
+              <span class="doc__meta"><span class="tag tag--charge">유료</span><span class="tag tag--review">후기 7</span><span class="doc__view"><img src="images/ic-view-16.svg" alt="조회" width="15" height="15">11,484</span></span>
+            </span>
+          </a>
+          <button type="button" class="doc__fav" aria-label="찜하기"><img src="images/ic-heart-24.svg" alt="" width="28" height="28"></button>
+        </li>
+        <li class="doc">
+          <a href="#">
+            <span class="doc__img"><img src="images/thumb-03.png" alt="" width="334" height="472"></span>
+            <span class="doc__txt">
+              <span class="doc__tit">아르바이트 근로<strong>계약서</strong>(요일별 휴게시간)</span>
+              <span class="doc__meta"><span class="tag tag--premium">프리미엄</span><span class="tag tag--review">후기 5</span><span class="doc__view"><img src="images/ic-view-16.svg" alt="조회" width="15" height="15">10,655</span></span>
+            </span>
+          </a>
+          <button type="button" class="doc__fav" aria-label="찜하기"><img src="images/ic-heart-24.svg" alt="" width="28" height="28"></button>
+        </li>
+        <!-- 예스폼싸인 광고 카드 (Figma 6942:16529 · 도장 그림) -->
+        <li class="ad">
+          <a href="#"><img src="images/ad-sign-stamp.png" alt="예스폼싸인 — 01 계약서 양식 선택, 02 내용 작성, 03 전자서명 요청. 근로부터 임대차, 용역계약까지 예스폼싸인에서 쉽고 빠르게! 30일 무료체험 시작하기" width="227" height="440"></a>
+        </li>
+        <!-- 예스폼싸인 광고 카드 (Figma 6932:13588 · 폼 그림) -->
+        <li class="ad">
+          <a href="#"><img src="images/ad-sign-form.png" alt="예스폼싸인 — 01 계약서 양식 선택, 02 내용 작성, 03 전자서명 요청. 근로부터 임대차, 용역계약까지 예스폼싸인에서 쉽고 빠르게! 30일 무료체험 시작하기" width="226" height="440"></a>
+        </li>
+
+        <li class="doc">
+          <a href="#">
+            <span class="doc__img"><img src="images/thumb-06.png" alt="" width="334" height="472"></span>
+            <span class="doc__txt">
+              <span class="doc__tit">학원강사 근로<strong>계약서</strong></span>
+              <span class="doc__meta"><span class="tag tag--premium">프리미엄</span><span class="tag tag--review">후기 2</span><span class="doc__view"><img src="images/ic-view-16.svg" alt="조회" width="15" height="15">10,881</span></span>
+            </span>
+          </a>
+          <button type="button" class="doc__fav" aria-label="찜하기"><img src="images/ic-heart-24.svg" alt="" width="28" height="28"></button>
+        </li>
+        <li class="doc">
+          <a href="#">
+            <span class="doc__img"><img src="images/thumb-07.png" alt="" width="334" height="472"></span>
+            <span class="doc__txt">
+              <span class="doc__tit">프리랜서 용역<strong>계약서</strong>(재택근무)</span>
+              <span class="doc__meta"><span class="tag tag--premium">프리미엄</span><span class="doc__view"><img src="images/ic-view-16.svg" alt="조회" width="15" height="15">3,881</span></span>
+            </span>
+          </a>
+          <button type="button" class="doc__fav" aria-label="찜하기"><img src="images/ic-heart-24.svg" alt="" width="28" height="28"></button>
+        </li>
+        <li class="doc">
+          <a href="#">
+            <span class="doc__img"><img src="images/thumb-08.png" alt="" width="334" height="472"></span>
+            <span class="doc__txt">
+              <span class="doc__tit">[2027년] 2차전지 제조업 표준 하도급<strong>계약서</strong></span>
+              <span class="doc__meta"><span class="tag tag--charge">유료</span><span class="doc__view"><img src="images/ic-view-16.svg" alt="조회" width="15" height="15">7,242</span></span>
+            </span>
+          </a>
+          <button type="button" class="doc__fav" aria-label="찜하기"><img src="images/ic-heart-24.svg" alt="" width="28" height="28"></button>
+        </li>
+        <li class="doc">
+          <a href="#">
+            <span class="doc__img"><img src="images/thumb-09.png" alt="" width="334" height="472"></span>
+            <span class="doc__txt">
+              <span class="doc__tit">[2025년 개정] 의류사이트 가맹<strong>계약서</strong></span>
+              <span class="doc__meta"><span class="tag tag--charge">유료</span><span class="doc__view"><img src="images/ic-view-16.svg" alt="조회" width="15" height="15">5,633</span></span>
+            </span>
+          </a>
+          <button type="button" class="doc__fav" aria-label="찜하기"><img src="images/ic-heart-24.svg" alt="" width="28" height="28"></button>
+        </li>
+        <li class="doc">
+          <a href="#">
+            <span class="doc__img"><img src="images/thumb-10.png" alt="" width="334" height="472"></span>
+            <span class="doc__txt">
+              <span class="doc__tit">[2027년] 표준 공사 하도급<strong>계약서</strong></span>
+              <span class="doc__meta"><span class="tag tag--charge">유료</span><span class="tag tag--review">후기 2</span><span class="doc__view"><img src="images/ic-view-16.svg" alt="조회" width="15" height="15">165k</span></span>
+            </span>
+          </a>
+          <button type="button" class="doc__fav" aria-label="찜하기"><img src="images/ic-heart-24.svg" alt="" width="28" height="28"></button>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- 오른쪽 (스크롤해도 붙어 있음) -->
+  <aside class="side">
+    <a class="side__banner" href="#"><img src="images/banner-worktool.png" alt="2027 NEW 설치 없이 바로 쓰는 실무 필수 워크툴" width="336" height="150"></a>
+    <div class="filter">
+      <div class="filter__top">
+        <p class="filter__tit">Filters</p>
+        <button type="button" class="btn-reset"><img src="images/ic-refresh-20.svg" alt="" width="20" height="20">초기화</button>
+      </div>
+      <div class="filter__box">
+        <p class="filter__tit">보기형식</p>
+        <div class="filter__view">
+          <label><input type="radio" name="view"><img src="images/ic-view-grid-20.svg" alt="썸네일형" width="20" height="20"></label>
+          <label><input type="radio" name="view"><img src="images/ic-view-list-20.svg" alt="목록형" width="20" height="20"></label>
+          <label><input type="radio" name="view"><img src="images/ic-view-text-20.svg" alt="글자형" width="20" height="20"></label>
+        </div>
+      </div>
+      <div class="filter__box">
+        <p class="filter__tit">정렬순서</p>
+        <div class="filter__order">
+          <label><input type="radio" name="order"><span>추천순</span></label>
+          <label><input type="radio" name="order"><span>다운로드 순</span></label>
+          <label><input type="radio" name="order"><span>정확도순</span></label>
+          <label><input type="radio" name="order"><span>최신순</span></label>
+        </div>
+      </div>
+      <div class="filter__box">
+        <p class="filter__tit">포맷</p>
+        <div class="filter__fmt">
+          <label><input type="checkbox"><span>한글 <em>32,679</em></span></label>
+          <label><input type="checkbox"><span>워드 <em>16,193</em></span></label>
+          <label><input type="checkbox"><span>엑셀 <em>1,386</em></span></label>
+          <label><input type="checkbox"><span>파워포인트 <em>227</em></span></label>
+          <label><input type="checkbox"><span>아크로뱃 <em>12,219</em></span></label>
+          <label><input type="checkbox"><span>노션 <em>0</em></span></label>
+          <label><input type="checkbox"><span>구글 닥스 <em>3,194</em></span></label>
+          <label><input type="checkbox"><span>구글 시트 <em>919</em></span></label>
+          <label><input type="checkbox"><span>구글 슬라이드 <em>2</em></span></label>
+          <label><input type="checkbox"><span>기타 <em>110</em></span></label>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+</body>
+</html>

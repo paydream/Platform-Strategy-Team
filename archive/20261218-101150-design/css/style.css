@@ -1,0 +1,106 @@
+/* 예스폼 검색 결과 · 예스폼싸인 광고 카드 — Figma 261217 (6932:13589 · 1701 × 896)
+   · 배치 폭은 Figma (헤더 · 본문 1600 · 오른쪽 336) · 글자 크기 · 색 · 카드 크기는 실제 사이트 검색 결과 화면(yesform.com) 값
+   · PC 1686 이상 기준 — 이보다 좁은 창에서는 가로로 밀어서 봄 (body min-width) */
+*{box-sizing:border-box}
+html{scroll-padding-top:110px}                       /* 고정 헤더 높이만큼 */
+html,body{margin:0;background:#fff;color:#000}
+body{min-width:1686px;padding-top:110px;font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;font-size:15px;line-height:24px;font-weight:500;-webkit-font-smoothing:antialiased}
+h2,p,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{margin:0;padding:0;border:0;background:none;cursor:pointer}
+img{display:block}
+:focus-visible{outline:2px solid #7DB5F2;outline-offset:2px}
+
+/* ---------- 헤더 110 · 흰색 · 아래 선 1 #EAEAEA · 안쪽 1600 ---------- */
+.hd{position:fixed;top:0;left:0;right:0;z-index:50;height:110px;padding:0 43px;background:#fff;box-shadow:inset 0 -1px 0 #EAEAEA}
+.hd__inner{display:flex;align-items:center;max-width:1600px;height:110px;margin:0 auto}
+.hd__logo{flex:none}
+.hd__logo img{width:76px;height:auto}
+.hd__search{display:flex;align-items:center;margin-left:30px}
+.hd__field{display:flex;align-items:center;justify-content:space-between;gap:4px;width:408px;height:50px;padding:10px 5px;border-bottom:2px solid #0472E3;cursor:text}
+.hd__field input{flex:1;min-width:0;height:28px;padding:0;border:0;outline:0;background:#fff;font-size:18px;line-height:28px;font-weight:500}
+.hd__field img{flex:none;width:30px;height:30px}
+.hd__re{display:flex;align-items:center;margin-left:30px;padding:7px 0;font-size:15px;line-height:24px;cursor:pointer}
+.hd__re input{position:absolute;opacity:0;pointer-events:none}
+.hd__re i{flex:none;width:22px;height:22px;border:1px solid #C2C2C2;border-radius:4px;background:#fff}
+.hd__re span{padding-left:7px}
+.hd__menu{display:flex;align-items:center;gap:25px;margin-left:auto}
+.hd__menu a{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;line-height:17px;white-space:nowrap}
+.hd__menu img{width:24px;height:24px}
+
+/* ---------- 본문 1600 (헤더와 같은 폭) = 왼쪽 1214 + 오른쪽 336 · 사이는 남는 폭 (Figma 50) ---------- */
+.wrap{display:flex;align-items:flex-start;justify-content:space-between;width:1600px;margin:0 auto;padding:40px 0 80px}
+.left{flex:none;width:1214px}
+.sec-tit{display:flex;align-items:baseline;gap:10px;font-size:20px;line-height:32px;font-weight:600}
+.sec-tit__num{font-size:15px;line-height:24px;font-weight:600;color:#739DCB}
+
+/* 추천 프롬프트 — 카드 303.5 × 150 · 사이 12 · 넘치면 숨김 + 다음 버튼 40 */
+.prompt{margin-bottom:50px}
+.prompt .sec-tit{margin-bottom:14px}
+.prompt__row{position:relative}
+.prompt__list{display:flex;gap:12px;overflow:hidden}
+.pcard{flex:none;display:flex;flex-direction:column;width:303.5px;height:150px;padding:4px;border:1px solid #F1F2F4;border-radius:12px;background:#fff}
+.pcard__badge{display:block;height:32px;padding:0 12px;border-radius:8px;background:#F3EEE5;font-size:13px;line-height:32px;color:#4A2500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard__body{display:flex;flex-direction:column;gap:4px;padding:14px 12px}
+.pcard__body strong{display:flex;align-items:center;gap:2px;font-size:17px;line-height:22px;font-weight:600;color:#1D1F20}
+.pcard__body span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:13px;line-height:18px;font-weight:400;color:#888F95;word-break:keep-all}
+.prompt__next{position:absolute;top:55px;right:0;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid #C2C2C2;border-radius:50%;background:#fff}
+
+/* 문서서식 */
+.docs__head{position:relative;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.go-link{display:flex;align-items:center;gap:5px;font-size:15px;line-height:24px;font-weight:600;color:#666}
+.go-link img{width:20px;height:20px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+
+/* 서식 카드 226.8 × 441 · 선 1 #EAEAEA · 둥글기 5 */
+.doc{position:relative;height:441px;border:1px solid #EAEAEA;border-radius:5px;background:#fff;text-align:center}
+.doc > a{position:relative;display:block;height:100%;border-radius:5px;overflow:hidden}
+.doc__img{display:flex;align-items:center;justify-content:center;height:329px;padding:10px;background:#fff}
+.doc__img img{width:100%;height:100%;object-fit:contain}
+.doc__txt{position:absolute;left:0;right:0;top:329px;height:110px;padding:14px 12px;background:#fff;box-shadow:1px 1px 10px 0 rgba(0,0,0,.16)}
+.doc__tit{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:44px;margin-bottom:15px;font-size:15px;line-height:22px;color:#444}
+.doc__tit strong{font-weight:600;color:#0472E3}
+.doc__meta{display:flex;align-items:center;gap:3px;height:20px}
+.doc__view{display:flex;align-items:center;gap:2px;margin-left:auto;font-size:13px;line-height:20px;color:#979797}
+.doc__view img{width:15px;height:15px}
+.doc__fav{position:absolute;top:10px;right:10px;z-index:1;display:flex;align-items:center;justify-content:center;width:34px;height:34px}
+.doc__fav img{width:28px;height:28px}
+
+/* 등급 · 후기 표시 — 높이 20 · 선 1 · 둥글기 3 · 글자 12 */
+.tag{display:flex;align-items:center;justify-content:center;height:20px;border:1px solid;border-radius:3px;font-size:12px;line-height:12px;font-weight:400;white-space:nowrap}
+.tag--charge{width:55px;color:#05B113;border-color:#05B113}      /* 유료 */
+.tag--premium{width:55px;color:#E12B5F;border-color:#E12B5F}     /* 프리미엄 */
+.tag--review{padding:0 5px;color:#6E3FFD;border-color:#6E3FFD}   /* 후기 */
+
+/* 예스폼싸인 광고 카드 — Figma: 선 1 #EAEAEA · 둥글기 5 · 이미지 채움 */
+.ad{height:441px;border:1px solid #EAEAEA;border-radius:5px;overflow:hidden}
+.ad a{display:block;height:100%}
+.ad img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- 오른쪽 336 (Figma) — 스크롤해도 헤더 아래 44 에 붙어 있음 (Figma 배너 위치 154) ---------- */
+.side{position:sticky;top:154px;flex:none;width:336px}
+.side__banner img{width:336px;height:auto;border-radius:10px}
+.filter__top{display:flex;align-items:center;justify-content:space-between;padding:25px 18px}
+.filter__tit{font-size:16px;line-height:19px;font-weight:600}
+.btn-reset{display:flex;align-items:center;justify-content:center;gap:5px;height:30px;padding:0 15px 0 10px;border:1px solid #C2C2C2;border-radius:15px;background:#fff;font-size:15px;line-height:20px;color:#666}
+.btn-reset img{width:20px;height:20px}
+.filter__box{padding:25px 18px;border-top:1px solid #EDEDED}
+.filter__box .filter__tit{margin-bottom:25px}
+.filter__view{display:flex;gap:10px}
+.filter__view label{display:flex;align-items:center;justify-content:center;width:37px;height:37px;border:1px solid #D0D0D0;border-radius:3px;cursor:pointer}
+.filter__view input{position:absolute;opacity:0;pointer-events:none}
+.filter__order{display:grid;grid-template-columns:130px 130px;gap:10px}
+.filter__order label,.filter__fmt label{display:flex;align-items:center;gap:8px;height:24px;cursor:pointer}
+.filter__order input{flex:none;appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border:1px solid #BDBDBD;border-radius:50%;background:#fff}
+.filter__fmt{display:flex;flex-direction:column;gap:10px}
+.filter__fmt label{gap:6px}
+.filter__fmt input{flex:none;appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border:1px solid #C2C2C2;border-radius:4px;background:#fff}
+.filter__fmt em{font-style:normal;font-size:13px;color:#739DCB}
+
+/* 고른 상태 — 시안에 없어 새로 정함 (눌렀을 때 바뀐 것이 보이게 · 브랜드 파랑) */
+.hd__re input:checked + i,
+.filter__fmt input:checked{border-color:#0472E3;background:#0472E3 url("../images/ic-check-white-14.svg") center/14px no-repeat}
+.filter__order input:checked{border:6px solid #0472E3}
+.filter__view label:has(input:checked){border-color:#0472E3}
