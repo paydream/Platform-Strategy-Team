@@ -1,0 +1,40 @@
+/* ==========================================================================
+   12-18 기획안 3 「업종별 프리미엄 혜택」 — 가로로 넘기는 업종 카드 (기획안 2와 다른 형태)
+   · 업종 13개를 카드 한 장씩 (한 화면 4장) · 좌우 버튼 · 트랙패드로 넘김
+   · 카드: 번호 · 업종 · 한 줄 요약 / 혜택 3개 (아이콘 · 활용 · 설명)
+   · 아래 맞춤 추천에서 업종을 저장하면 그 카드에 「내 업종」 표시 + 카드로 이동
+   ========================================================================== */
+.p3-head{display:flex;align-items:center;justify-content:space-between;height:28px}
+.p3-nav{display:flex;align-items:center;gap:8px}
+.p3-count{margin-right:4px;font-size:13px;line-height:18px;font-weight:500;color:#929292}
+.p3-count b{font-weight:700;color:#383B3E}
+.p3-btn{display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid #E3E5E8;border-radius:50%;background:#fff;cursor:pointer;transition:border-color .2s,opacity .2s}
+.p3-btn img{width:16px;height:16px}
+.p3-btn--prev img{transform:rotate(180deg)}
+.p3-btn:disabled{opacity:.35;cursor:default}
+@media (hover:hover){ .p3-btn:not(:disabled):hover{border-color:#0472E3} }
+
+.p3-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px) / 4);gap:16px;margin:0;padding:2px 0 6px;list-style:none;
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.p3-track::-webkit-scrollbar{display:none}
+.p3-track > li{scroll-snap-align:start}
+
+.p3-card{position:relative;display:flex;flex-direction:column;height:100%;border:1px solid #EAEAEA;border-radius:12px;background:#fff;overflow:hidden;box-sizing:border-box;transition:border-color .2s,box-shadow .2s}
+@media (hover:hover){ .p3-card:hover{border-color:#C9DDF6;box-shadow:0 6px 18px rgba(4,114,227,.08)} }
+.p3-card.is-mine{border-color:#0472E3;box-shadow:0 0 0 1px #0472E3}
+
+.p3-top{padding:18px 20px 16px;background:linear-gradient(180deg,#F3F8FF 0%,#FFFFFF 100%)}
+.p3-no{display:flex;align-items:center;justify-content:space-between;font-size:12px;line-height:16px;font-weight:700;color:#0472E3;letter-spacing:.2px}
+.p3-mine{display:none;height:20px;padding:0 8px;border-radius:10px;background:#0472E3;color:#fff;font-size:11px;line-height:20px;font-weight:700}
+.p3-card.is-mine .p3-mine{display:inline-block}
+.p3-ind{margin:8px 0 0;font-size:18px;line-height:26px;font-weight:700;color:#000;white-space:nowrap}
+.p3-hook{margin:2px 0 0;font-size:13px;line-height:19px;font-weight:500;color:#666;word-break:keep-all}
+
+.p3-list{display:flex;flex-direction:column;gap:14px;margin:0;padding:16px 20px 20px;list-style:none;border-top:1px solid #F0F1F3}
+.p3-item{display:flex;gap:10px}
+.p3-ic{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:#F5F7FA}
+.p3-ic img{width:20px;height:20px;object-fit:contain}
+.p3-ic--ai{background:#0472E3;color:#fff;font-size:11px;line-height:1;font-weight:800}
+.p3-txt{display:flex;flex-direction:column;min-width:0}
+.p3-t{font-size:14px;line-height:20px;font-weight:600;color:#000;word-break:keep-all}
+.p3-d{margin-top:1px;font-size:12px;line-height:17px;font-weight:400;color:#888;word-break:keep-all}
