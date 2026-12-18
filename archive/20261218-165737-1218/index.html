@@ -1,0 +1,763 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>워크툴 맞춤 제작 이벤트</title><meta name="claude:search" content="예스폼 워크툴 맞춤 제작 이벤트 페이지 프로토타입. 이벤트 안내, 워크툴 사용법, 대표 워크툴 4종 체험판, 3단계 응모 모달과 완료 화면을 직접 눌러 볼 수 있다. 이벤트 랜딩 페이지.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+body{margin:0;background:#F6F7F9}
+a{color:#2557D6}a:hover{color:#1A43AA}
+textarea,input{font-family:inherit}
+</style>
+<style>.tcard{display:flex;gap:24px;padding:20px;background:#fff;border:1px solid #E5E7EB;border-radius:20px;color:#111827;text-align:left;font:inherit;cursor:pointer;width:100%;transition:border-color .2s,box-shadow .2s,transform .2s}
+.tcard:hover{border-color:#2557D6;box-shadow:0 12px 32px rgba(37,87,214,.12);transform:translateY(-2px)}
+.tcard:focus-visible{outline:3px solid #2557D6;outline-offset:3px}
+.tthumb{flex:none;width:150px;aspect-ratio:3/4;border-radius:10px;background:#F3F6FC;border:1px solid #E5E7EB;position:relative;overflow:hidden;padding:12px 10px;display:flex;flex-direction:column;gap:6px}
+.tthumb i{display:block;height:7px;border-radius:3px;background:#DCE3F0}
+.tthumb i.h{height:14px;background:#2557D6;width:70%}
+.tthumb i.s{width:55%}
+.tthumb .play{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#2557D6;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(37,87,214,.35);transition:transform .2s}
+.tcard:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.tbody{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;flex:1}
+.ttag{font-size:14px;font-weight:700;color:#1A43AA;background:#EAF0FF;padding:6px 12px;border-radius:8px}
+.tname{font-size:18px;line-height:1.5;font-weight:700}
+.tdesc{font-size:15px;color:#4B5563;line-height:1.6}
+.tgo{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:800;color:#2557D6}
+.tcard:hover .tgo{text-decoration:underline}
+/* overlay */
+#dm{position:fixed;inset:0;z-index:70;background:#EEF2F8;display:flex;flex-direction:column}
+#dm[hidden]{display:none!important}
+.dmbar{flex:none;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#0B1A45;color:#fff;flex-wrap:wrap}
+.dmbadge{font-size:13px;font-weight:800;color:#0B1A45;background:#22D3EE;padding:5px 10px;border-radius:999px}
+.dmtitle{font-size:16px;font-weight:700;min-width:0;flex:1 1 280px}
+.dmnote{font-size:13px;color:#BFD0F5}
+.dmcta{height:44px;padding:0 18px;border:0;border-radius:10px;background:#22D3EE;color:#0B1A45;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.dmx{width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dmx:focus-visible,.dmcta:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dmstage{flex:1;min-height:0;overflow:auto;padding:28px 24px 48px}
+.app{max-width:1120px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(15,23,42,.08);overflow:hidden}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 28px;border-bottom:1px solid #E5E7EB}
+.apphead h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.apphead p{margin:4px 0 0;font-size:14px;color:#6B7280}
+.appbody{padding:24px 28px 32px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:#F6F8FC;border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:13px;color:#6B7280;font-weight:600}
+.kpi span{display:block;margin-top:4px;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi.main{background:#2557D6;color:#fff}.kpi.main b{color:#CFDBFF}
+.tbl{overflow-x:auto;border:1px solid #E5E7EB;border-radius:12px}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px;min-width:720px}
+.tbl th{background:#F6F8FC;color:#1A43AA;font-weight:700;font-size:13px;text-align:left;padding:10px 10px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.tbl td{padding:6px 10px;border-bottom:1px solid #F0F2F5;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.num,.tbl th.num{text-align:right}
+.tbl td.calc{padding-left:18px;padding-right:14px;background:#F8FAFF;font-weight:700;color:#1A43AA}
+.tbl input{width:100%;min-width:72px;height:38px;border:1px solid #D1D5DB;border-radius:8px;padding:0 10px;font:inherit;font-size:15px;background:#fff;color:#111827}
+.tbl input[type=number]{text-align:right}
+.tbl input:focus{outline:2px solid #2557D6;outline-offset:-1px;border-color:#2557D6}
+.del{width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:#9CA3AF;cursor:pointer;font-size:18px}
+.del:hover{background:#FEE2E2;color:#DC2626}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{height:40px;padding:0 14px;border-radius:9px;border:1px solid #D1D5DB;background:#fff;font:inherit;font-size:14px;font-weight:700;color:#374151;cursor:pointer}
+.btn.pri{background:#2557D6;border-color:#2557D6;color:#fff}
+.btn:focus-visible{outline:3px solid #93B4FF;outline-offset:2px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px}
+.chip.ok{background:#DCFCE7;color:#15803D}.chip.warn{background:#FEF3C7;color:#B45309}.chip.bad{background:#FEE2E2;color:#B91C1C}
+.hint{margin:14px 0 0;font-size:13px;color:#6B7280}
+.bar{height:10px;border-radius:99px;background:#EEF2F8;overflow:hidden;min-width:120px}
+.bar i{display:block;height:100%;border-radius:99px;background:#2557D6;transition:width .3s}
+.bar i.over{background:#16A34A}.bar i.low{background:#F59E0B}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:18px}
+.qgrid label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#374151}
+.qgrid input{height:42px;border:1px solid #D1D5DB;border-radius:8px;padding:0 12px;font:inherit;font-size:15px}
+.qsum{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.qwords{background:#F6F8FC;border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.6}
+.qwords b{display:block;font-size:20px;color:#1A43AA;margin-top:4px}
+.qtot{border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+.qtot div{display:flex;justify-content:space-between;padding:11px 16px;font-size:15px;border-bottom:1px solid #F0F2F5;font-variant-numeric:tabular-nums}
+.qtot div:last-child{border:0;background:#2557D6;color:#fff;font-weight:800;font-size:18px}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#374151;cursor:pointer}
+.toggle input{width:18px;height:18px}
+@media(max-width:760px){.qsum{grid-template-columns:1fr}.dmnote{display:none}.dmstage{padding:16px 12px 32px}.appbody,.apphead{padding-left:16px;padding-right:16px}}
+@media (prefers-reduced-motion:reduce){.tcard,.tthumb .play,.bar i{transition:none}}
+
+.tx{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;align-items:stretch}
+.txlist{display:flex;flex-direction:column;gap:8px;margin:0;padding:0}
+.txitem{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:14px 18px;border:1px solid #E5E7EB;border-radius:14px;background:#fff;font:inherit;text-align:left;cursor:pointer;color:#111827;transition:border-color .2s,background .2s,box-shadow .2s}
+.txitem:hover{border-color:#9DB5F0}
+.txitem[aria-selected=true]{border-color:#2557D6;background:#EAF0FF;box-shadow:0 6px 18px rgba(37,87,214,.12)}
+.txitem:focus-visible{outline:3px solid #2557D6;outline-offset:2px}
+.txitem .ttag{flex:none;min-width:80px;padding:6px 10px;text-align:center}
+.txitem[aria-selected=true] .ttag{background:#2557D6;color:#fff}
+.txname{font-size:17px;font-weight:700;line-height:1.4;min-width:0}
+.txitem .arr{margin-left:auto;flex:none;color:#9CA3AF}
+.txitem[aria-selected=true] .arr{color:#2557D6}
+.txpanel{position:relative;border-radius:20px;overflow:hidden;background:#EEF2F8;border:1px solid #E5E7EB;min-height:360px;aspect-ratio:16/9}
+.txprev{position:absolute;top:0;left:0;width:1200px;transform-origin:0 0;padding:24px;filter:blur(2.5px);pointer-events:none;user-select:none}
+.txprev .app{box-shadow:none}
+.txshade{position:absolute;inset:0;background:rgba(238,242,248,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+.txcap{font-size:15px;font-weight:700;color:#1F2937;background:rgba(255,255,255,.85);padding:6px 14px;border-radius:999px}
+.txgo{display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 28px;border:0;border-radius:14px;background:#2557D6;color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 12px 28px rgba(37,87,214,.35);transition:transform .2s,background .2s}
+.txgo:hover{background:#1A43AA;transform:translateY(-2px)}
+.txgo:focus-visible{outline:3px solid #0B1A45;outline-offset:3px}
+@media(max-width:900px){.tx{grid-template-columns:1fr}.txlist{flex-direction:row;overflow-x:auto;padding-bottom:4px}.txitem{flex:none;width:auto;min-height:56px}.txitem .arr{display:none}.txpanel{aspect-ratio:4/3}}
+@media (prefers-reduced-motion:reduce){.txitem,.txgo{transition:none}}
+.tx>*{min-width:0}
+
+.tx{align-items:stretch}
+.txlist{height:100%}
+.txitem{flex:1 1 0;align-items:center;padding:16px 20px;gap:12px}
+.txtext{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.txitem .ttag{min-width:0;font-size:14px;padding:4px 10px;border-radius:6px}
+.txname{font-size:19px;font-weight:800;line-height:1.35}
+.txdesc{font-size:14px;line-height:1.5;color:#4B5563}
+.txpanel{aspect-ratio:auto;height:100%;min-height:420px}
+@media(max-width:900px){.txlist{height:auto}.txpanel{height:auto;aspect-ratio:4/3;min-height:0}.txitem{flex:none}}
+.txpanel{box-sizing:border-box;min-height:0;height:auto}.txitem{box-sizing:border-box}@media(max-width:900px){.txpanel{aspect-ratio:4/3}}
+.txitem{min-height:104px}
+.txitem{padding:18px 22px}.txtext{gap:5px}.txitem .ttag{font-size:12px;padding:3px 8px}.txname{font-size:17px;font-weight:700}.txdesc{font-size:12px;color:#6B7280}
+.txband{background:#EAF0FC;border-top:1px solid #DCE5F7;border-bottom:1px solid #DCE5F7}.txpanel{background:#DDE6F6;border-color:#D0DBF0}.txitem{border-color:#D9E2F3}
+.txitem{background:rgba(255,255,255,.55)}.txitem:hover{background:#fff}.txitem[aria-selected=true]{background:#fff;border:1.5px solid #2557D6;box-shadow:0 8px 22px rgba(37,87,214,.16)}
+.txprev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;filter:blur(3px);transform:scale(1.04);transform-origin:left top;padding:0}
+.dmstage{padding:0!important;overflow:hidden;position:relative;background:#fff}
+.dmframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.dmload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#6B7280}
+.dmnote b{color:#fff;font-weight:700}
+.dmre{height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.dmre:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#dm{position:fixed}
+.dmfab{position:absolute;right:24px;bottom:24px;z-index:5;width:248px;display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden;text-decoration:none;color:#111827;box-shadow:0 14px 36px rgba(15,23,42,.28),0 0 0 1px rgba(15,23,42,.06);transition:transform .2s,box-shadow .2s}
+.dmfab:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,23,42,.32),0 0 0 1px rgba(37,87,214,.4)}
+.dmfab:focus-visible{outline:3px solid #2557D6;outline-offset:3px}
+.dmfab-th{display:block;height:104px;overflow:hidden;background:#EEF2F8}
+.dmfab-th img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.dmfab-tx{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:12px 14px;font-size:14px;line-height:1.45;font-weight:500;color:#374151}
+.dmfab-tx b{color:#111827;font-weight:800}
+.dmfab-tx svg{color:#2557D6;margin-left:auto}
+@media(max-width:760px){.dmfab{width:200px;right:12px;bottom:12px}.dmfab-th{height:76px}.dmfab-tx{font-size:13px;padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){.dmfab{transition:none}}
+.dmfab{width:150px;transition:width .3s cubic-bezier(.2,.7,.2,1),transform .2s,box-shadow .2s}
+.dmfab-th{height:86px;transition:height .3s cubic-bezier(.2,.7,.2,1)}
+.dmfab-tx{max-height:0;padding-top:0;padding-bottom:0;opacity:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease,opacity .2s ease}
+.dmfab:hover,.dmfab:focus-visible{width:248px}
+.dmfab:hover .dmfab-th,.dmfab:focus-visible .dmfab-th{height:104px}
+.dmfab:hover .dmfab-tx,.dmfab:focus-visible .dmfab-tx{max-height:64px;padding-top:12px;padding-bottom:12px;opacity:1;transition:max-height .3s ease,padding .3s ease,opacity .25s ease .1s}
+@media (hover:none){.dmfab{width:200px}.dmfab-tx{max-height:64px;padding-top:10px;padding-bottom:10px;opacity:1}}
+@media (prefers-reduced-motion:reduce){.dmfab,.dmfab-th,.dmfab-tx{transition:none}}
+
+.dmbox{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;overflow:hidden}
+.dmfoot,.dmx2{display:none}
+/* 2안: 모달 */
+#dm.m2{background:rgba(15,23,42,.62);align-items:center;justify-content:center;padding:0}
+#dm.m2 .dmbox{position:relative;inset:auto;width:min(1600px,88vw);height:86vh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#dm.m2 .dmbar{padding:12px 20px}
+#dm.m2 .dmbar .dmx,#dm.m2 .dmbar .dmcta,#dm.m2 .dmfab{display:none}
+#dm.m2 .dmfoot{display:flex;align-items:center;gap:12px;flex:none;padding:14px 20px;border-top:1px solid #E5E7EB;background:#fff}
+.dmfoot-note{font-size:14px;color:#6B7280;margin-right:auto}
+.dmgo{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:12px;border:1.5px solid #2557D6;color:#2557D6;background:#fff;font-size:15px;font-weight:800;text-decoration:none}
+.dmgo:hover{background:#EAF0FF}
+.dmapply2{height:48px;padding:0 22px;border:0;border-radius:12px;background:#2557D6;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.dmapply2:hover{background:#1A43AA}
+.dmgo:focus-visible,.dmapply2:focus-visible{outline:3px solid #93B4FF;outline-offset:2px}
+#dm.m2 .dmx2{display:flex;position:absolute;top:calc(7vh - 26px);right:calc(6vw - 26px);width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#111827;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:3}
+#dm.m2 .dmx2:hover{background:#111827;color:#fff}
+#dm.m2 .dmx2:focus-visible{outline:3px solid #22D3EE;outline-offset:3px}
+@media(max-width:760px){#dm.m2 .dmbox{width:94vw;height:88vh}#dm.m2 .dmx2{top:calc(6vh - 26px);right:calc(3vw - 10px);width:44px;height:44px}.dmfoot-note{display:none}#dm.m2 .dmfoot{flex-wrap:wrap}.dmgo,.dmapply2{flex:1 1 auto;justify-content:center}}
+.dmmode{display:inline-flex;align-items:center;gap:4px;margin-top:14px;padding:4px;border:1px dashed #9CA3AF;border-radius:10px;background:#fff}
+.dmmode span{font-size:12px;color:#6B7280;padding:0 8px}
+.dmmode button{height:32px;padding:0 12px;border:0;border-radius:7px;background:transparent;font:inherit;font-size:13px;font-weight:700;color:#374151;cursor:pointer}
+.dmmode button[aria-checked=true]{background:#2557D6;color:#fff}
+
+/* 상단 탭의 시안 선택 */
+nav[aria-label="이벤트 페이지 바로가기"] .dmmode{margin:0 0 0 auto;align-self:center;flex:none}
+.dmmode{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px dashed #9CA3AF;border-radius:9px;background:#fff;margin-top:0}
+.dmmode span{font-size:12px;color:#6B7280;padding:0 6px 0 8px;white-space:nowrap}
+.dmmode button{height:30px;padding:0 10px;font-size:12px;white-space:nowrap}
+/* 2안: X는 모달 바깥 위쪽 */
+#dm.m2{padding-top:64px;padding-bottom:16px}
+#dm.m2 .dmbox{overflow:visible;height:min(86vh,calc(100vh - 96px));background:transparent;box-shadow:none}
+#dm.m2 .dmbar{border-radius:18px 18px 0 0}
+#dm.m2 .dmstage{background:#fff}
+#dm.m2 .dmfoot{border-radius:0 0 18px 18px}
+#dm.m2 .dmbox::before{content:"";position:absolute;inset:0;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.35);pointer-events:none}
+#dm.m2 .dmx2{position:absolute;top:-60px;right:0}
+@media(max-width:760px){#dm.m2{padding-top:58px}#dm.m2 .dmx2{top:-52px;right:0}}
+
+.pbar{position:sticky;top:0;z-index:40;height:57px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 24px;background:#fff;border-bottom:3px solid #4B5563;font-family:inherit}
+.pbar-t{font-size:16px;font-weight:800;color:#111827;white-space:nowrap;margin-right:4px}
+.pbar-g{display:flex;gap:6px}
+.pbar-g button{height:36px;padding:0 16px;border-radius:999px;border:1px solid #D1D5DB;background:#fff;color:#111827;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.pbar-g button[aria-checked=true]{background:#111827;border-color:#111827;color:#fff}
+.pbar-g button:focus-visible{outline:3px solid #93B4FF;outline-offset:2px}
+.pbar-d{font-size:13px;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+section[id]{scroll-margin-top:130px!important}
+@media(max-width:760px){.pbar-t,.pbar-d{display:none}}
+
+.sp{margin-top:72px}
+.sp-e{margin:0;font-size:15px;font-weight:700;color:#2557D6}
+.sp h3{margin:8px 0 0;font-size:26px;line-height:1.35;font-weight:800;letter-spacing:-.01em}
+.sp-g{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(196px,100%),1fr));gap:14px}
+.spc{background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.spc-ic{width:48px;height:48px;border-radius:14px;background:#EAF0FF;color:#2557D6;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.spc-w{font-size:12px;font-weight:700;color:#6B7280;background:#F3F4F6;border-radius:6px;padding:3px 8px}
+.spc h4{margin:2px 0 0;font-size:17px;font-weight:800;line-height:1.4}
+.spc p{margin:0;font-size:14px;line-height:1.6;color:#4B5563}
+.sp-n{margin:14px 0 0;font-size:13px;color:#6B7280}
+.dmload{flex-direction:column;gap:12px;background:#fff}.dmretry{height:40px;padding:0 16px;border:1px solid #D1D5DB;border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+
+.sp2{margin-top:88px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;align-items:start}
+.sp2-l{position:sticky;top:150px}
+.sp2-l h3{margin:10px 0 0;font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.01em}
+.sp2-d{margin:16px 0 0;font-size:16px;line-height:1.7;color:#4B5563}
+.sp2-r{list-style:none;margin:0;padding:0;border-top:2px solid #111827}
+.spr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;padding:24px 0;border-bottom:1px solid #E5E7EB}
+.spr-n{font-size:28px;font-weight:800;color:#2557D6;line-height:1.1;font-variant-numeric:tabular-nums}
+.spr-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spr-t h4{margin:0;font-size:19px;font-weight:800;line-height:1.4}
+.spr-w{font-size:12px;font-weight:700;color:#6B7280;background:#F3F4F6;border-radius:6px;padding:3px 8px}
+.spr p{margin:6px 0 0;font-size:15px;line-height:1.65;color:#4B5563}
+@media(max-width:860px){.sp2{grid-template-columns:1fr;gap:24px}.sp2-l{position:static}.sp2-l h3 br{display:none}.spr{grid-template-columns:52px minmax(0,1fr)}.spr-n{font-size:22px}}
+
+.spr{grid-template-columns:72px minmax(0,1fr) auto;align-items:center}
+.spr-n{align-self:start}
+.spr-a{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 14px 0 16px;border:1px solid #D1D5DB;border-radius:999px;color:#374151;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
+.spr-a:hover{border-color:#2557D6;color:#2557D6;background:#EAF0FF}
+.spr-a:focus-visible{outline:3px solid #93B4FF;outline-offset:2px}
+@media(max-width:860px){.spr{grid-template-columns:52px minmax(0,1fr)}.spr-a{grid-column:2;justify-self:start;margin-top:4px}}
+.fline i{background:#2557D6!important}
+.sp2-l h3{margin-top:10px}
+.spr-ic{align-self:start;width:52px;height:52px;border-radius:14px;background:#EAF0FF;color:#2557D6;display:flex;align-items:center;justify-content:center}
+@media(max-width:860px){.spr-ic{width:44px;height:44px;border-radius:12px}.spr-ic svg{width:22px;height:22px}}
+.sp2{margin-top:112px}
+.spr{grid-template-columns:72px minmax(0,1fr)}
+@media(max-width:860px){.spr{grid-template-columns:52px minmax(0,1fr)}}
+.ft{display:flex;gap:16px;height:440px}
+.fc{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;background:#fff;cursor:pointer;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;text-align:left}
+.fc.on{flex-grow:2.2;border-color:#2557D6;box-shadow:0 14px 34px rgba(37,87,214,.14);cursor:default}
+.fc:focus-visible{outline:3px solid #2557D6;outline-offset:3px}
+.fm{position:relative;flex:1 1 auto;min-height:0;background:#13235A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;overflow:hidden}
+.fm svg{transition:transform .6s,opacity .3s}
+.fc:not(.on) .fm svg{opacity:.55}
+.fm .lab{font-size:12px;color:#9FB3E8;text-align:center;line-height:1.5}
+.fm .gif{position:absolute;top:12px;left:12px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#0B1A45;background:#22D3EE;border-radius:6px;padding:3px 7px}
+.fc:not(.on) .fm .gif{background:rgba(255,255,255,.18);color:#C7D4F5}
+.fm .live{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(34,211,238,.10) 50%,transparent 70%);background-size:250% 100%;opacity:0}
+.ft.play .fc.on .live{opacity:1;animation:shim 2.4s linear infinite}
+@keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
+.fctl{display:flex;align-items:center;gap:18px;margin-top:28px}
+.fline{flex:1;height:2px;background:#E5E7EB;position:relative;overflow:hidden}
+.fline i{position:absolute;left:0;top:0;bottom:0;width:0;background:#111827}
+.fnav{display:flex;align-items:center;gap:2px;flex:none}
+.fnav button{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:#6B7280;cursor:pointer;border-radius:6px;padding:0}
+.fnav button:hover{color:#111827}
+.fnav button:focus-visible{outline:2px solid #2557D6;outline-offset:1px}
+.fcount{font-size:14px;color:#9CA3AF;font-variant-numeric:tabular-nums;min-width:52px;text-align:center;letter-spacing:.02em}
+.fcount b{color:#111827;font-weight:600}
+.fbar{display:none}
+@media(max-width:900px){.ft{flex-direction:column;height:auto}.fc.on{flex-grow:1}.fm{min-height:180px}}
+@media (prefers-reduced-motion:reduce){.fc,.fm svg,.ftx p,.fdots i{transition:none}.ft.play .fc.on .live{animation:none}}
+.ftx{flex:none;position:relative;height:156px;overflow:hidden}
+.tl{position:absolute;top:0;left:0;padding:20px 22px;box-sizing:border-box}
+.tl .no{display:block;font-size:13px;font-weight:800;color:#2557D6;margin-bottom:6px}
+.tl h3{margin:0;font-size:17px;line-height:1.45;font-weight:800;letter-spacing:-.02em}
+.tl p{margin:10px 0 0;font-size:15px;line-height:1.7;color:#4B5563}
+.tc{width:var(--cw,200px)}
+.te{width:var(--ew,440px)}
+.te h3{font-size:20px;white-space:nowrap}
+.fc.on .tc{opacity:0;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease}
+.fc:not(.on) .tc{opacity:1;transform:none;transition:opacity .35s ease .3s,transform .35s ease .3s}
+.fc.on .te{opacity:1;transform:none;transition:opacity .4s ease .28s,transform .4s ease .28s}
+.fc:not(.on) .te{opacity:0;transform:translateY(6px);transition:opacity .12s ease,transform .12s ease}
+@media (prefers-reduced-motion:reduce){.tl{transition:none!important;transform:none!important}}
+.fm{padding:0;background:#E9EEF7;display:block}
+.fst,.fvd{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fst{transform:scale(var(--z,1.3));transition:opacity .25s ease .35s}
+.fvd{object-position:center top;opacity:0;transition:opacity .25s ease}
+.fc.on .fvd{opacity:1;transition:opacity .35s ease .3s}
+.fc.on .fst{opacity:0;transition:opacity .2s ease .5s}
+.fc:not(.on) .fm::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,35,90,0) 55%,rgba(19,35,90,.18));pointer-events:none}
+@media (prefers-reduced-motion:reduce){.fst,.fvd{transition:none}}
+.fst{filter:blur(0)}
+.fc:not(.on) .fst{filter:blur(2.5px)}
+.fc:not(.on) .fm::after{background:rgba(233,238,247,.35)}
+.fic{position:absolute;left:50%;top:50%;z-index:2;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:#13235A;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(19,35,90,.3);opacity:1;transform:scale(1);transition:opacity .3s ease .35s,transform .3s ease .35s}
+.fc.on .fic{opacity:0;transform:scale(.85);transition:opacity .15s ease,transform .15s ease}
+@media (prefers-reduced-motion:reduce){.fic{transition:none}}
+.fc:not(.on) .fm .fic svg{opacity:1}
+@media(max-width:900px){
+.ft{flex-direction:column;height:auto;gap:12px}
+.fc{flex:none}
+.fm{flex:none;min-height:0;height:120px;transition:height .45s cubic-bezier(.2,.7,.2,1)}
+.fc.on .fm{height:auto;aspect-ratio:1360/850}
+.ftx{height:auto}
+.tl{position:static;width:auto!important;padding:16px 18px}
+.fc:not(.on) .te,.fc.on .tc{display:none}
+.te h3{white-space:normal}
+.fic{width:56px;height:56px;margin:-28px 0 0 -28px}
+.fic svg{width:26px;height:26px}
+.fctl{gap:12px}
+}
+
+.fpb{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(17,24,39,.12);z-index:3;opacity:0;transition:opacity .25s}
+.fpb i{display:block;height:100%;width:0;background:#2557D6}
+.fc.on .fpb{opacity:1;transition:opacity .3s ease .5s}
+.fline{display:none}
+.fctl{justify-content:flex-end}
+</style><style>html{scroll-behavior:smooth}body{word-break:keep-all;overflow-wrap:break-word}[hidden]{display:none!important}[data-rv]{opacity:0;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}[data-rv=down]{transform:translateY(-40px)}[data-rv=ltr]{transform:translateX(-64px)}[data-rv=rtl]{transform:translateX(64px)}[data-rv].rv-in{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){[data-rv]{opacity:1!important;transform:none!important}}</style></head><body>
+<div style="font-family: 'Pretendard', 'Noto Sans KR', system-ui, sans-serif; color: #111827; background: #F6F7F9; min-height: 100vh">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<div style="font-weight: 800; font-size: 20px; color: #111827">예스폼</div>
+<nav style="display: flex; gap: 24px; font-size: 14px; color: #4B5563; flex-wrap: wrap"><span>서식</span><span>워크툴</span><span>이용요금</span><span style="color: #2557D6; font-weight: 700">이벤트</span></nav>
+</div>
+</header>
+
+<section style="background: #FFFFFF">
+<div style="max-width: 1120px; margin: 0 auto; padding: 44px 24px 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span style="font-size: 13px; font-weight: 700; color: #2557D6; background: #EAF0FF; padding: 6px 12px; border-radius: 999px">워크툴 오픈 기념 이벤트</span>
+<p style="margin: 0; font-size: 18px; font-weight: 700; color: #2557D6">프리미엄 멤버십 가입하고, 맞춤 워크툴 받으세요!</p>
+
+<h1 style="margin: 0; font-size: 36px; line-height: 1.28; font-weight: 800; letter-spacing: -0.02em">매일 반복하던 그 일,<br>예스폼이 워크툴로 만들어 드립니다</h1>
+<table style="width: 100%; max-width: 494px; box-sizing: border-box; border-collapse: separate; border-spacing: 0; border: 1px solid #D1D5DB; border-radius: 12px; overflow: hidden; background: #FFFFFF; font-size: 15px">
+<tbody>
+<tr><th scope="row" style="width: 104px; padding: 7px 14px; background: #F3F6FD; color: #1A43AA; font-size: 14px; font-weight: 700; text-align: left">응모 기간</th><td style="padding: 7px 14px; font-weight: 700">2027년 1월 11일 (월) ~ 2027년 2월 5일 (금)</td></tr>
+<tr><th scope="row" style="padding: 7px 14px; background: #F3F6FD; color: #1A43AA; font-size: 14px; font-weight: 700; text-align: left; border-top: 1px solid #E5E7EB">선정 인원</th><td style="padding: 7px 14px; font-weight: 700; border-top: 1px solid #E5E7EB">10명</td></tr>
+<tr><th scope="row" style="padding: 7px 14px; background: #F3F6FD; color: #1A43AA; font-size: 14px; font-weight: 700; text-align: left; border-top: 1px solid #E5E7EB">선정자 발표</th><td style="padding: 7px 14px; font-weight: 700; border-top: 1px solid #E5E7EB">2027년 2월 15일 (월)</td></tr>
+</tbody>
+</table>
+<button type="button" data-act="openModal" style="display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 32px; border-radius: 12px; background: #2557D6; color: #FFFFFF; font-size: 17px; font-weight: 700; border: 0; font-family: inherit; cursor: pointer; width: 100%; max-width: 494px; box-sizing: border-box">워크툴 맞춤 제작 이벤트 응모하기</button>
+</div>
+<div aria-hidden="true" style="flex: 1 1 420px; min-width: 0; background: #F3F6FD; border-radius: 20px; padding: 18px; box-sizing: border-box">
+<div style="background: #FFFFFF; border-radius: 14px; border: 1px solid #DCE3F2; overflow: hidden">
+<div style="display: flex; gap: 6px; padding: 12px 14px; border-bottom: 1px solid #E5E7EB"><span style="width: 10px; height: 10px; border-radius: 50%; background: #D1D5DB"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #D1D5DB"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #D1D5DB"></span></div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+<div style="font-weight: 700; font-size: 15px">거래처 미수금 관리</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="background: #EAF0FF; border-radius: 8px; padding: 10px"><div style="color: #4B5563">이번 달 청구</div><div style="font-weight: 800; font-size: 16px">12,400,000</div></div>
+<div style="background: #EAF0FF; border-radius: 8px; padding: 10px"><div style="color: #4B5563">입금 완료</div><div style="font-weight: 800; font-size: 16px">9,150,000</div></div>
+<div style="background: #2557D6; color: #FFFFFF; border-radius: 8px; padding: 10px"><div>남은 금액</div><div style="font-weight: 800; font-size: 16px">3,250,000</div></div>
+</div>
+<div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0; border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden">
+<div style="padding: 8px 10px; background: #F9FAFB; color: #4B5563">거래처</div><div style="padding: 8px 10px; background: #F9FAFB; color: #4B5563">청구</div><div style="padding: 8px 10px; background: #F9FAFB; color: #4B5563">상태</div>
+<div style="padding: 8px 10px; border-top: 1px solid #E5E7EB">○○상사</div><div style="padding: 8px 10px; border-top: 1px solid #E5E7EB">3,200,000</div><div style="padding: 8px 10px; border-top: 1px solid #E5E7EB; color: #047857">완료</div>
+<div style="padding: 8px 10px; border-top: 1px solid #E5E7EB">△△유통</div><div style="padding: 8px 10px; border-top: 1px solid #E5E7EB">2,050,000</div><div style="padding: 8px 10px; border-top: 1px solid #E5E7EB; color: #B45309">미입금</div>
+<div style="padding: 8px 10px; border-top: 1px solid #E5E7EB">□□공업</div><div style="padding: 8px 10px; border-top: 1px solid #E5E7EB">1,200,000</div><div style="padding: 8px 10px; border-top: 1px solid #E5E7EB; color: #B45309">미입금</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+<nav aria-label="이벤트 페이지 바로가기" style="position: sticky; top: 0; z-index: 10; background: #FFFFFF; border-top: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 4px; overflow-x: auto">
+<a href="#what" style="flex: none; display: inline-flex; align-items: center; height: 56px; padding: 0 16px; font-size: 15px; font-weight: 700; color: #2557D6; text-decoration: none; border-bottom: 3px solid #2557D6; box-sizing: border-box">워크툴이란?</a><a href="#tools" style="flex: none; display: inline-flex; align-items: center; height: 56px; padding: 0 16px; font-size: 15px; font-weight: 500; color: #374151; text-decoration: none; border-bottom: 3px solid transparent; box-sizing: border-box">워크툴 체험</a><a href="#howto" style="flex: none; display: inline-flex; align-items: center; height: 56px; padding: 0 16px; font-size: 15px; font-weight: 500; color: #374151; text-decoration: none; border-bottom: 3px solid transparent; box-sizing: border-box">핵심 기능</a><a href="#faq" style="flex: none; display: inline-flex; align-items: center; height: 56px; padding: 0 16px; font-size: 15px; font-weight: 500; color: #374151; text-decoration: none; border-bottom: 3px solid transparent; box-sizing: border-box">자주 묻는 질문</a><a href="#notice" style="flex: none; display: inline-flex; align-items: center; height: 56px; padding: 0 16px; font-size: 15px; font-weight: 500; color: #374151; text-decoration: none; border-bottom: 3px solid transparent; box-sizing: border-box">유의사항</a>
+
+</div>
+</nav>
+
+<section id="what" style="scroll-margin-top: 72px; max-width: 1120px; margin: 0 auto; padding: 72px 24px 72px">
+<p style="margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #2557D6">워크툴이란?</p>
+<h2 style="margin: 0; font-size: 30px; line-height: 1.4; font-weight: 800; letter-spacing: -0.02em">오피스가 없어도, 함수를 몰라도 OK!<br><span style="box-shadow: inset 0 -16px 0 #A5F3FC; padding: 0 4px">브라우저만 있으면 바로 쓰는 업무 도구</span></h2>
+<div style="height: 28px"></div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px">
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 24px 28px; display: flex; flex-direction: column; gap: 14px">
+<div><span style="display: inline-block; font-size: 14px; font-weight: 700; color: #1A43AA; background: #EAF0FF; padding: 6px 12px; border-radius: 8px">엑셀 서식</span><h3 style="margin: 10px 0 0; font-size: 20px; line-height: 1.4; font-weight: 800">내 방식대로 자유롭게 다듬고 싶을 때</h3></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #1F2937"><li style="display: flex; gap: 14px; align-items: center"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #EAF0FF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2557D6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"></polyline></svg></span>익숙한 엑셀에서 바로 열기</li><li style="display: flex; gap: 14px; align-items: center"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #EAF0FF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2557D6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"></polyline></svg></span>수식과 서식을 내 업무에 맞게 직접 고치기</li><li style="display: flex; gap: 14px; align-items: center"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #EAF0FF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2557D6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"></polyline></svg></span>한글 · 워드 등 다양한 형식으로 받기</li></ul>
+</div>
+<div style="background: #2B2F2F; color: #FFFFFF; border-radius: 20px; padding: 24px 28px; display: flex; flex-direction: column; gap: 14px">
+<div><span style="display: inline-block; font-size: 14px; font-weight: 700; color: #0B1A45; background: #22D3EE; padding: 6px 12px; border-radius: 8px">워크툴</span><h3 style="margin: 10px 0 0; font-size: 20px; line-height: 1.4; font-weight: 800">설치 없이 바로 쓰고 싶을 때</h3></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px"><li style="display: flex; gap: 14px; align-items: center"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #22D3EE; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#13235A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"></polyline></svg></span>브라우저에서 바로 열기</li><li style="display: flex; gap: 14px; align-items: center"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #22D3EE; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#13235A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"></polyline></svg></span>사이트처럼 보기 편한 화면에서 입력하고 한눈에 확인</li><li style="display: flex; gap: 14px; align-items: center"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #22D3EE; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#13235A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"></polyline></svg></span>계산과 정리는 입력하는 대로 자동으로</li></ul>
+</div>
+</div>
+</section>
+<div class="txband"><section id="tools" style="scroll-margin-top: 72px; max-width: 1120px; margin: 0 auto; padding: 112px 24px 128px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 32px">
+<div style="flex: 1 1 520px; min-width: 0"><p style="margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #2557D6">워크툴 체험</p><h2 style="margin: 0 0 10px; font-size: 30px; line-height: 1.35; font-weight: 800; letter-spacing: -0.02em">대표 워크툴 미리 체험하기</h2><p style="margin: 0; font-size: 17px; color: #4B5563">왼쪽에서 워크툴을 고르고 대표 화면을 직접 체험할 수 있습니다.</p></div>
+<a href="#" style="flex: none; font-size: 16px; font-weight: 700; text-decoration: none; padding-bottom: 4px">워크툴 전체 보기 →</a>
+</div>
+<div class="tx"><div class="txlist" role="tablist" aria-label="체험할 워크툴 선택" aria-orientation="vertical"><button type="button" role="tab" class="txitem" id="tx-habit" data-pick="habit" aria-controls="txpanel" aria-selected="true" tabindex="0"><span class="txtext"><span class="ttag">자기계발</span><span class="txname">목표관리 · 습관 트래커</span><span class="txdesc">할 일 달력과 습관 체크로 목표 달성까지 한눈에</span></span><svg class="arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></button><button type="button" role="tab" class="txitem" id="tx-estimate" data-pick="estimate" aria-controls="txpanel" aria-selected="false" tabindex="-1"><span class="txtext"><span class="ttag">영업</span><span class="txname">견적서 · 거래명세서 관리</span><span class="txdesc">품목만 넣으면 금액 계산부터 문서 작성까지 완성</span></span><svg class="arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></button><button type="button" role="tab" class="txitem" id="tx-payroll" data-pick="payroll" aria-controls="txpanel" aria-selected="false" tabindex="-1"><span class="txtext"><span class="ttag">인사 · 노무</span><span class="txname">급여 관리</span><span class="txdesc">근무 기록부터 급여명세서까지 자동 계산</span></span><svg class="arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></button><button type="button" role="tab" class="txitem" id="tx-travel" data-pick="travel" aria-controls="txpanel" aria-selected="false" tabindex="-1"><span class="txtext"><span class="ttag">생활</span><span class="txname">여행 계획 · 경비 관리</span><span class="txdesc">일정과 경비를 한 번에, 환율 계산까지 자동</span></span><svg class="arr" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></button></div><div class="txpanel" id="txpanel" role="tabpanel"><img class="txprev" id="txprev" alt="" src="media/p_habit.jpg"><div class="txshade"><span class="txcap" id="txcap"></span><button type="button" class="txgo" id="txgo" data-demo="habit" aria-haspopup="dialog">워크툴 체험하기 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></button></div></div></div>
+</section></div>
+
+<section id="howto" style="scroll-margin-top: 72px; background: #FFFFFF; padding: 112px 0">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px">
+<p style="margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #2557D6">워크툴 핵심 기능</p>
+<h2 style="margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.02em">복잡한 계산부터 현황 · 공유까지, 파일 하나로</h2>
+<p style="margin: 16px 0 48px; font-size: 18px; color: #4B5563">내려받은 파일을 크롬 · 엣지로 열기만 하면 됩니다. 계산 · 정리 · 공유까지 워크툴 안에서 끝납니다.</p>
+<div class="ft" id="ft" aria-roledescription="carousel" aria-label="워크툴 핵심 기능"><div class="fc" role="button" tabindex="0" aria-current="false" aria-label="1번째 기능: 어려운 계산도 법 기준으로 자동 계산"><div class="fm"><img class="fst" src="media/s01.jpg" alt="" style="object-position:50% 42%;transform-origin:50% 42%;--z:1.35"><span class="fic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"></rect><rect x="8" y="5.5" width="8" height="4" rx="1"></rect><line x1="8.5" y1="13" x2="8.51" y2="13"></line><line x1="12" y1="13" x2="12.01" y2="13"></line><line x1="15.5" y1="13" x2="15.51" y2="13"></line><line x1="8.5" y1="17" x2="8.51" y2="17"></line><line x1="12" y1="17" x2="12.01" y2="17"></line><line x1="15.5" y1="17" x2="15.51" y2="17"></line></svg></span><span class="fpb" aria-hidden="true"><i></i></span><video class="fvd" muted playsinline preload="metadata" aria-label="어려운 계산도 법 기준으로 자동 계산 시연 영상"><source src="media/f01.mp4" type="video/mp4"><source src="media/f01.webm" type="video/webm"></video></div><div class="ftx"><div class="tl tc" aria-hidden="true"><span class="no">01</span><span style="display:block;margin:0;font-size:17px;line-height:1.45;font-weight:800;letter-spacing:-.02em">어려운 계산도<br>법 기준으로 자동 계산</span></div><div class="tl te"><span class="no">01</span><h3>어려운 계산도 법 기준으로 자동 계산</h3><p>연차 · 급여 · 주휴수당처럼 까다로운 계산도 관련 법령에 맞춰 자동으로 계산합니다.</p></div></div></div><div class="fc" role="button" tabindex="0" aria-current="false" aria-label="2번째 기능: 다양한 화면으로 한눈에"><div class="fm"><img class="fst" src="media/s02.jpg" alt="" style="object-position:22% 45%;transform-origin:22% 45%;--z:1.25"><span class="fic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="20"></line><rect x="5.5" y="11" width="3" height="7" rx="0.5"></rect><rect x="10.5" y="6" width="3" height="12" rx="0.5"></rect><rect x="15.5" y="13" width="3" height="5" rx="0.5"></rect></svg></span><span class="fpb" aria-hidden="true"><i></i></span><video class="fvd" muted playsinline preload="metadata" aria-label="다양한 화면으로 한눈에 시연 영상"><source src="media/f02.mp4" type="video/mp4"><source src="media/f02.webm" type="video/webm"></video></div><div class="ftx"><div class="tl tc" aria-hidden="true"><span class="no">02</span><span style="display:block;margin:0;font-size:17px;line-height:1.45;font-weight:800;letter-spacing:-.02em">다양한 화면으로 한눈에</span></div><div class="tl te"><span class="no">02</span><h3>다양한 화면으로 한눈에</h3><p>입력한 내용을 종합현황 · 대시보드 · 간트차트 · 달력으로 원하는 화면으로 골라 볼 수 있습니다.</p></div></div></div><div class="fc" role="button" tabindex="0" aria-current="false" aria-label="3번째 기능: 인쇄 · 복사 · 내려받기까지"><div class="fm"><img class="fst" src="media/s03.jpg" alt="" style="object-position:88% 22%;transform-origin:88% 22%;--z:1.7"><span class="fic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"></circle><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="19" r="2.6"></circle><line x1="8.3" y1="10.7" x2="15.7" y2="6.3"></line><line x1="8.3" y1="13.3" x2="15.7" y2="17.7"></line></svg></span><span class="fpb" aria-hidden="true"><i></i></span><video class="fvd" muted playsinline preload="metadata" aria-label="인쇄 · 복사 · 내려받기까지 시연 영상"><source src="media/f03.mp4" type="video/mp4"><source src="media/f03.webm" type="video/webm"></video></div><div class="ftx"><div class="tl tc" aria-hidden="true"><span class="no">03</span><span style="display:block;margin:0;font-size:17px;line-height:1.45;font-weight:800;letter-spacing:-.02em">인쇄 · 복사 ·<br>내려받기까지</span></div><div class="tl te"><span class="no">03</span><h3>인쇄 · 복사 · 내려받기까지</h3><p>인쇄는 물론, 이미지로 바로 복사해 메신저에 붙여 넣고 워드 · 엑셀 · 한글 파일로도 받을 수 있습니다.</p></div></div></div><div class="fc" role="button" tabindex="0" aria-current="false" aria-label="4번째 기능: 차곡차곡 쌓고, 파일 하나로 보관"><div class="fm"><img class="fst" src="media/s04.jpg" alt="" style="object-position:72% 8%;transform-origin:72% 8%;--z:1.5"><span class="fic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span class="fpb" aria-hidden="true"><i></i></span><video class="fvd" muted playsinline preload="metadata" aria-label="차곡차곡 쌓고, 파일 하나로 보관 시연 영상"><source src="media/f04.mp4" type="video/mp4"><source src="media/f04.webm" type="video/webm"></video></div><div class="ftx"><div class="tl tc" aria-hidden="true"><span class="no">04</span><span style="display:block;margin:0;font-size:17px;line-height:1.45;font-weight:800;letter-spacing:-.02em">차곡차곡 쌓고,<br>파일 하나로 보관</span></div><div class="tl te"><span class="no">04</span><h3>차곡차곡 쌓고, 파일 하나로 보관</h3><p>등록한 내용은 목록에 쌓이고, [저장] 한 번이면 내 PC에 파일 하나로 남습니다. [불러오기]로 이어 쓰면 됩니다.</p></div></div></div></div><div class="fctl"><div class="fline" aria-hidden="true"><i id="fline"></i></div><div class="fnav"><button type="button" id="fplay" aria-label="자동 재생 정지"><svg class="ipa" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="3.5" height="16" rx="1"></rect><rect x="14.5" y="4" width="3.5" height="16" rx="1"></rect></svg><svg class="ip" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20"></polygon></svg></button><button type="button" id="fprev" aria-label="이전 기능"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"></polyline></svg></button><span class="fcount" aria-live="polite"><b id="fnow">01</b>/04</span><button type="button" id="fnext" aria-label="다음 기능"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></button></div></div>
+<div class="sp2"><div class="sp2-l"><h3>워크툴에만 있는 특별한 기능</h3><p class="sp2-d">자동 계산과 정리 말고도 워크툴마다<br>업무에 도움이 되는 특별한 기능을 담았습니다.</p></div><ul class="sp2-r"><li class="spr"><span class="spr-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg></span><div class="spr-b"><div class="spr-t"><h4>이미지로 복사</h4><span class="spr-w">모든 워크툴</span></div><p>화면을 이미지로 복사해 메신저에 바로 붙여 넣을 수 있습니다.</p></div></li><li class="spr"><span class="spr-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><polyline points="14 3 14 8 19 8"></polyline><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="13" y2="17"></line></svg></span><div class="spr-b"><div class="spr-t"><h4>서식 편집</h4><span class="spr-w">문서형 워크툴</span></div><p>문서 양식의 문구와 항목을 내 업무에 맞게 고칠 수 있습니다.</p></div></li><li class="spr"><span class="spr-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 13.5c0-2-1.5-3-1.5-5a4 4 0 0 1 8 0c0 2-1.5 3-1.5 5"></path><rect x="5" y="13.5" width="14" height="4" rx="1"></rect><line x1="5" y1="20.5" x2="19" y2="20.5"></line></svg></span><div class="spr-b"><div class="spr-t"><h4>도장 · 서명 자동 만들기</h4><span class="spr-w">견적서 · 거래명세서 등</span></div><p>이름만 넣으면 도장과 서명을 만들어 문서에 넣어 줍니다.</p></div></li><li class="spr"><span class="spr-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><line x1="9" y1="8" x2="15" y2="8"></line><line x1="9" y1="12" x2="15" y2="12"></line><line x1="9" y1="16" x2="12" y2="16"></line></svg></span><div class="spr-b"><div class="spr-t"><h4>영수증 인식</h4><span class="spr-w">법인카드 관리대장</span></div><p>영수증 사진을 올리면 내용을 읽어 입력을 도와줍니다.</p></div></li><li class="spr"><span class="spr-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"></path><line x1="9" y1="4" x2="9" y2="17.5"></line><line x1="15" y1="6.5" x2="15" y2="20"></line></svg></span><div class="spr-b"><div class="spr-t"><h4>구글 지도 연동</h4><span class="spr-w">여행 계획 · 경비 관리</span></div><p>장소를 검색하면 지도에서 위치를 바로 확인할 수 있습니다.</p></div></li></ul></div>
+</div>
+</section>
+
+
+
+
+
+<section id="apply" style="scroll-margin-top: 72px; max-width: 1120px; margin: 0 auto; padding: 112px 24px 0">
+<div style="background: #13235A; color: #FFFFFF; border-radius: 24px; padding: 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 480px; min-width: 0">
+<p style="margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #22D3EE">응모하기</p>
+<h2 style="margin: 0 0 12px; font-size: 30px; line-height: 1.35; font-weight: 800; letter-spacing: -0.02em">선정되면 내 업무에 맞는 워크툴을 만들어 드립니다</h2>
+<p style="margin: 0 0 20px; font-size: 17px; color: #C9D3F2">회원 정보는 자동으로 불러옵니다. 필요한 워크툴만 적어 주세요.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px"><span style="border: 1px solid #3A4C8C; border-radius: 999px; padding: 6px 14px"><b>응모</b> 1.11(월) ~ 2.5(금)</span><span style="border: 1px solid #3A4C8C; border-radius: 999px; padding: 6px 14px"><b>발표</b> 2.15(월)</span></div>
+</div>
+<button type="button" data-act="openModal" style="flex: none; height: 60px; padding: 0 48px; border: 0; border-radius: 12px; background: #22D3EE; color: #0B1A45; font-size: 18px; font-weight: 800; font-family: inherit; cursor: pointer">응모하기</button>
+</div>
+</section>
+
+<section id="faq" style="scroll-margin-top: 72px; max-width: 1120px; margin: 0 auto; padding: 112px 24px 0">
+<h2 style="margin: 0 0 20px; font-size: 26px; font-weight: 800">자주 묻는 질문</h2>
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 4px 28px">
+<details style="padding: 20px 0; border-bottom: 1px solid #E5E7EB"><summary style="font-size: 17px; font-weight: 700; cursor: pointer">워크툴은 무엇인가요?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #4B5563">워크툴은 내려받아 브라우저에서 바로 여는 업무용 파일(HTML)입니다. 사이트처럼 보기 편한 화면에서 입력하면 계산과 정리가 자동으로 이루어집니다.</p></details>
+<details style="padding: 20px 0; border-bottom: 1px solid #E5E7EB"><summary style="font-size: 17px; font-weight: 700; cursor: pointer">별도 프로그램 없이도 사용할 수 있나요?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #4B5563">네. 오피스 프로그램 없이 크롬·엣지 등 브라우저만 있으면 사용할 수 있고, 인터넷이 연결되지 않아도 됩니다(지도 · 영수증 인식 등 일부 기능 제외). 다만 입력한 내용은 자동으로 저장되지 않으니 다 쓴 뒤 내 PC에 저장해 주시기 바랍니다.</p></details>
+<details style="padding: 20px 0; border-bottom: 1px solid #E5E7EB"><summary style="font-size: 17px; font-weight: 700; cursor: pointer">예스폼 멤버십이 없어도 참여할 수 있나요?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #4B5563">본 이벤트는 응모 시점에 프리미엄·기업 멤버십을 이용 중인 회원만 참여할 수 있습니다. 멤버십이 없으신 경우 프리미엄 멤버십에 가입하신 뒤 응모해 주시기 바랍니다.</p></details>
+<details style="padding: 20px 0; border-bottom: 1px solid #E5E7EB"><summary style="font-size: 17px; font-weight: 700; cursor: pointer">워크툴을 써 본 적이 없는데, 응모할 때 무엇을 적어야 하나요?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #4B5563">지금 반복하고 있는 업무를 평소 말하듯 적어 주시면 됩니다. 예를 들어 '매달 거래처별 미수금을 정리하고 남은 금액을 확인한다'처럼 적어 주시면 충분합니다. 세부 내용은 선정 후 상담에서 함께 정합니다.</p></details>
+<details style="padding: 20px 0"><summary style="font-size: 17px; font-weight: 700; cursor: pointer">선정되면 다른 사람에게 양도할 수 있나요?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #4B5563">아니요. 선정 혜택은 타인에게 양도하거나 다른 상품·현금으로 교환할 수 없습니다.</p></details>
+</div>
+</section>
+
+<section id="notice" style="scroll-margin-top: 72px; max-width: 1120px; margin: 0 auto; padding: 88px 24px 120px">
+<div style="background: #ECEEF1; border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 800">유의사항</h2>
+<div><h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 800; color: #111827">이벤트 진행 일정 및 유의사항</h3><ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: #4B5563"><li><b style="color: #111827">응모 기간:</b> 2027.1.11 (월) 10:00 ~ 2027.2.5 (금) 23:59</li><li><b style="color: #111827">선정자 발표:</b> 2027.2.15 (월)</li><li>본 이벤트는 예스폼 사정에 따라 사전 고지 없이 변경되거나 종료될 수 있습니다.</li><li>이벤트 관련 문의는 고객센터(1588-2390)로 해 주시기 바랍니다.</li></ul></div>
+<div><h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 800; color: #111827">응모 관련</h3><ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: #4B5563"><li>본 이벤트는 응모 시점에 프리미엄·기업 멤버십을 이용 중인 회원만 참여할 수 있으며, 계정당 1회 응모할 수 있습니다.</li><li>응모 내용은 응모 마감일(2월 5일)까지 수정할 수 있으며, 마감 이후에는 수정할 수 없습니다.</li><li>선정자 발표일(2월 15일)까지 멤버십을 유지해야 하며, 환불·중도 해지 또는 멤버십 기간이 끝난 경우 응모가 취소됩니다.</li><li>동일인이 여러 계정으로 응모하거나 부정한 방법으로 참여한 사실이 확인되면 응모 및 선정이 취소될 수 있습니다.</li></ul></div>
+<div><h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 800; color: #111827">선정 및 안내 관련</h3><ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: #4B5563"><li>선정자는 응모 내용을 바탕으로 예스폼 내부 기준에 따라 결정합니다.</li><li>선정 결과는 응모 시 입력한 휴대폰 번호로 개별 안내드립니다.</li><li>선정 안내 후 7일 이내 회신이 없으면 선정이 자동 취소되며, 예비 선정자에게 기회가 넘어갑니다.</li><li>선정자 본인 확인을 위해 실명 확인을 요청드릴 수 있습니다.</li><li>응모 시 입력한 휴대폰 번호가 정확하지 않으면 안내를 받지 못해 선정이 취소될 수 있으니, 꼭 확인해 주시기 바랍니다.</li><li>선정 혜택은 타인에게 양도하거나 다른 상품·현금으로 교환할 수 없습니다.</li></ul></div>
+<div><h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 800; color: #111827">워크툴 제작 관련</h3><ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: #4B5563"><li>맞춤 워크툴은 선정자와의 상담을 통해 요구사항을 확정한 뒤 제작하며, 확정 후 [최대 4주] 안에 전달합니다.</li><li>수정은 최대 3회까지 제공하며, 초기 확정 범위와 다른 경우 수정이 제한될 수 있습니다.</li><li>워크툴로 구현하기 어려운 기능(외부 프로그램 연동, 자동 저장 등)은 제작 범위에서 제외됩니다.</li><li>상담 시 참고 자료를 전달할 경우 민감한 정보는 제거 후 전달해 주시기 바랍니다. 제출 자료에 포함된 정보에 대해 예스폼은 책임지지 않습니다.</li><li>결과물 전달 후 선정자가 동의한 경우에 한해 제작 사례를 콘텐츠로 소개할 수 있습니다.</li></ul></div>
+<div><h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 800; color: #111827">개인정보 관련</h3><ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: #4B5563"><li>응모 시 수집한 개인정보는 이벤트 운영 목적으로만 이용하며, 미선정자는 발표 후 1개월, 선정자는 워크툴 완성 후 파기합니다.</li><li>마케팅 정보 수신에 동의하지 않아도 응모할 수 있습니다.</li></ul></div>
+</div>
+</section>
+
+<div style="position: sticky; bottom: 0; z-index: 10; background: #2B2F2F; color: #FFFFFF; box-shadow: 0 -8px 24px rgba(17,24,39,0.18)">
+<div style="max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; min-width: 0"><span style="font-size: 13px; font-weight: 700; color: #0B1A45; background: #22D3EE; padding: 6px 12px; border-radius: 999px">워크툴 오픈 기념 이벤트</span><span style="font-size: 20px; font-weight: 800; letter-spacing: -0.01em">프리미엄 · 기업 회원 전용 · 응모 마감까지 <span role="timer" aria-label="응모 마감 2027년 2월 5일 23시 59분" data-deadline="2027-02-05T23:59:59+09:00" style="color: #22D3EE; font-variant-numeric: tabular-nums; display: inline-block; min-width: 9.5ch">00:00:00</span></span></div>
+<button type="button" data-act="openModal" style="display: inline-flex; align-items: center; justify-content: center; height: 60px; padding: 0 40px; border-radius: 12px; background: #22D3EE; color: #0B1A45; font-size: 18px; font-weight: 800; border: 0; font-family: inherit; cursor: pointer">워크툴 맞춤 제작 이벤트 응모하기</button>
+</div>
+</div>
+
+<div data-if="modalOpen" hidden style="display:contents">
+<div class="ovl" style="position: fixed; inset: 0; z-index: 50; background: rgba(17,24,39,0.55); display: flex; align-items: center; justify-content: center; padding: 24px">
+<div data-if="isStep1" hidden style="display:contents">
+<div role="dialog" aria-modal="true" aria-labelledby="apply-title-1" style="width: min(680px, 100%); max-height: calc(100vh - 48px); background: #FFFFFF; border-radius: 20px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(17,24,39,0.25)">
+<div style="flex: none; padding: 24px 28px 20px; border-bottom: 1px solid #E5E7EB">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+<div><h2 id="apply-title-1" style="margin: 0; font-size: 22px; font-weight: 800">내 정보를 확인해 주세요</h2></div>
+<button type="button" aria-label="닫기" data-act="closeModal" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: #F3F4F6; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+</div>
+<ol aria-label="응모 단계" style="list-style: none; margin: 16px 0 0; padding: 0; display: flex; align-items: center; gap: 10px"><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: #111827" aria-current="step"><span style="width: 26px; height: 26px; border-radius: 50%; background: #2557D6; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">1</span>내 정보</li><li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #E5E7EB"></li><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #6B7280"><span style="width: 26px; height: 26px; border-radius: 50%; background: #E5E7EB; color: #6B7280; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span>관심분야·업종</li><li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #E5E7EB"></li><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #6B7280"><span style="width: 26px; height: 26px; border-radius: 50%; background: #E5E7EB; color: #6B7280; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span>필요한 워크툴</li></ol>
+</div>
+<form style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px"><legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">내 정보</legend><p style="margin: 0; font-size: 14px; color: #2557D6">회원 정보를 자동으로 불러왔습니다. 이름과 연락처는 수정할 수 있습니다.</p>
+<div style="display: grid; grid-template-columns: 1fr; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">이름<input value="홍길동" style="height: 48px; border: 1px solid #D1D5DB; border-radius: 10px; padding: 0 14px; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">휴대폰번호<input value="010-0000-0000" style="height: 48px; border: 1px solid #D1D5DB; border-radius: 10px; padding: 0 14px; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">이메일<input value="name@example.com" style="height: 48px; border: 1px solid #D1D5DB; border-radius: 10px; padding: 0 14px; font-size: 16px"></label>
+</div></fieldset>
+</form>
+<div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 28px; border-top: 1px solid #E5E7EB; background: #FFFFFF">
+<button type="button" data-act="closeModal" style="height: 52px; padding: 0 24px; border-radius: 12px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer">취소</button><button type="button" data-act="nextStep" style="height: 52px; padding: 0 36px; border: 0; border-radius: 12px; background: #2557D6; color: #FFFFFF; font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer">다음 단계</button>
+</div>
+</div>
+</div>
+<div data-if="isStep2" hidden style="display:contents">
+<div role="dialog" aria-modal="true" aria-labelledby="apply-title-2" style="width: min(680px, 100%); max-height: calc(100vh - 48px); background: #FFFFFF; border-radius: 20px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(17,24,39,0.25)">
+<div style="flex: none; padding: 24px 28px 20px; border-bottom: 1px solid #E5E7EB">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+<div><h2 id="apply-title-2" style="margin: 0; font-size: 22px; font-weight: 800">관심분야와 업종을 골라 주세요</h2></div>
+<button type="button" aria-label="닫기" data-act="closeModal" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: #F3F4F6; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+</div>
+<ol aria-label="응모 단계" style="list-style: none; margin: 16px 0 0; padding: 0; display: flex; align-items: center; gap: 10px"><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #2557D6"><span style="width: 26px; height: 26px; border-radius: 50%; background: #2557D6; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">✓</span>내 정보</li><li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #2557D6"></li><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: #111827" aria-current="step"><span style="width: 26px; height: 26px; border-radius: 50%; background: #2557D6; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span>관심분야·업종</li><li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #E5E7EB"></li><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #6B7280"><span style="width: 26px; height: 26px; border-radius: 50%; background: #E5E7EB; color: #6B7280; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span>필요한 워크툴</li></ol>
+</div>
+<form style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px"><legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">관심분야와 업종</legend><p style="margin: 0; font-size: 14px; color: #2557D6">회원 정보에 저장된 값이 있으면 미리 선택되어 있습니다.</p>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700">관심분야<span style="font-weight: 400; color: #6B7280">(복수 선택 가능)</span><span style="font-size: 12px; font-weight: 700; color: #1A43AA; background: #EAF0FF; padding: 2px 8px; border-radius: 6px">필수</span></div><div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">HR 관리·채용</button>
+<button type="button" aria-pressed="true" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #2557D6; background: #EAF0FF; color: #1A43AA; font-size: 15px; font-weight: 700; font-family: inherit">회계·경리·재무 실무</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">현장·공사·부동산 관리</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">법무·계약·지식재산</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">공공행정·생활·서비스</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">총무·경영지원·일반사무</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">AI·IT</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">생산·구매·자재·SCM 관리</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">영업·마케팅·사업기획</button>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700">업종<span style="font-weight: 400; color: #6B7280">(복수 선택 가능)</span><span style="font-size: 12px; font-weight: 700; color: #1A43AA; background: #EAF0FF; padding: 2px 8px; border-radius: 6px">필수</span></div><div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">IT·SW·정보통신</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">제조·화학·에너지</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">법률·회계·노무</button>
+<button type="button" aria-pressed="true" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #2557D6; background: #EAF0FF; color: #1A43AA; font-size: 15px; font-weight: 700; font-family: inherit">유통·무역·소매</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">건설·시공</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">부동산·중개·임대</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">의료·바이오·헬스케어</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">금융·보험·증권</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">교육·학교·학원</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">광고·홍보·미디어</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">문화·예술·종교</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">생활·여가</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">공공·행정·비영리</button>
+</div></div></fieldset>
+</form>
+<div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 28px; border-top: 1px solid #E5E7EB; background: #FFFFFF">
+<button type="button" data-act="prevStep" style="height: 52px; padding: 0 24px; border-radius: 12px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer">이전</button><button type="button" data-act="nextStep" style="height: 52px; padding: 0 36px; border: 0; border-radius: 12px; background: #2557D6; color: #FFFFFF; font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer">다음 단계</button>
+</div>
+</div>
+</div>
+<div data-if="isStep3" hidden style="display:contents">
+<div role="dialog" aria-modal="true" aria-labelledby="apply-title-3" style="width: min(680px, 100%); max-height: calc(100vh - 48px); background: #FFFFFF; border-radius: 20px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(17,24,39,0.25)">
+<div style="flex: none; padding: 24px 28px 20px; border-bottom: 1px solid #E5E7EB">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+<div><h2 id="apply-title-3" style="margin: 0; font-size: 22px; font-weight: 800">어떤 워크툴이 필요하신가요?</h2></div>
+<button type="button" aria-label="닫기" data-act="closeModal" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: #F3F4F6; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+</div>
+<ol aria-label="응모 단계" style="list-style: none; margin: 16px 0 0; padding: 0; display: flex; align-items: center; gap: 10px"><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #2557D6"><span style="width: 26px; height: 26px; border-radius: 50%; background: #2557D6; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">✓</span>내 정보</li><li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #2557D6"></li><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #2557D6"><span style="width: 26px; height: 26px; border-radius: 50%; background: #2557D6; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">✓</span>관심분야·업종</li><li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #2557D6"></li><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: #111827" aria-current="step"><span style="width: 26px; height: 26px; border-radius: 50%; background: #2557D6; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span>필요한 워크툴</li></ol>
+</div>
+<form style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px">
+<legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">나에게 필요한 워크툴</legend>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 700"><span style="display: flex; align-items: center; gap: 8px">1. 어떤 업무에 쓰실 워크툴인가요?<span style="font-size: 12px; font-weight: 700; color: #1A43AA; background: #EAF0FF; padding: 2px 8px; border-radius: 6px">필수</span></span><input placeholder="예) 매달 거래처 미수금 정리" style="height: 48px; border: 1px solid #D1D5DB; border-radius: 10px; padding: 0 14px; font-size: 16px; font-weight: 400"></label>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; font-weight: 700">2. 지금은 어떻게 작업하고 계신가요? <span style="font-weight: 400; color: #6B7280">(복수 선택 가능)</span><span style="font-size: 12px; font-weight: 700; color: #1A43AA; background: #EAF0FF; padding: 2px 8px; border-radius: 6px">필수</span></div><div class="msel"><button type="button" class="msel-b" aria-haspopup="true" aria-expanded="false" aria-controls="mselHow" aria-label="지금 작업하는 방식 선택, 복수 선택 가능"><span class="msel-v ph">선택해 주세요</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div class="msel-p" id="mselHow" role="group" aria-label="지금 작업하는 방식" hidden><label class="msel-o"><input type="checkbox" name="howNow" value="엑셀">엑셀</label><label class="msel-o"><input type="checkbox" name="howNow" value="한글·워드">한글·워드</label><label class="msel-o"><input type="checkbox" name="howNow" value="종이·수기">종이·수기</label><label class="msel-o"><input type="checkbox" name="howNow" value="다른 프로그램">다른 프로그램</label><div class="msel-sep" aria-hidden="true"></div><label class="msel-o"><input type="checkbox" name="howNow" value="따로 관리하지 않음" data-solo>따로 관리하지 않음</label></div></div></div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 700"><span style="display: flex; align-items: center; gap: 8px">3. 매번 입력하는 내용은 무엇인가요?<span style="font-size: 12px; font-weight: 700; color: #4B5563; background: #F3F4F6; padding: 2px 8px; border-radius: 6px">선택</span></span><input placeholder="예) 날짜, 금액, 단가 등" style="height: 48px; border: 1px solid #D1D5DB; border-radius: 10px; padding: 0 14px; font-size: 16px; font-weight: 400"></label>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; font-weight: 700">4. 입력한 내용이 어떤 모습으로 정리되면 좋을까요? <span style="font-weight: 400; color: #6B7280">(복수 선택 가능)</span><span style="font-size: 12px; font-weight: 700; color: #4B5563; background: #F3F4F6; padding: 2px 8px; border-radius: 6px">선택</span></div><div role="group" aria-label="정리되면 좋을 모습" style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">표·목록</button><button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">합계 요약</button><button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">그래프·대시보드</button><button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">인쇄용 문서</button></div></div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 700"><span style="display: flex; align-items: center; gap: 8px">5. 꼭 필요한 기능이나 조건을 적어 주세요.<span style="font-size: 12px; font-weight: 700; color: #1A43AA; background: #EAF0FF; padding: 2px 8px; border-radius: 6px">필수</span></span><textarea placeholder="예) 미입금 거래처 표시, 월말 합계 인쇄" style="height: 88px; border: 1px solid #D1D5DB; border-radius: 10px; padding: 12px 14px; font-size: 16px; font-weight: 400; resize: vertical"></textarea></label>
+</fieldset>
+<fieldset style="border: 0; border-top: 1px solid #E5E7EB; margin: 0; padding: 24px 0 0; display: flex; flex-direction: column; gap: 12px">
+<legend style="font-size: 17px; font-weight: 800; padding: 0; float: left; width: 100%; margin-bottom: 4px">약관 동의</legend>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 16px; font-weight: 700; padding-bottom: 12px; border-bottom: 1px solid #F3F4F6"><input type="checkbox" style="width: 20px; height: 20px">전체 동의</label>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox" style="width: 20px; height: 20px">[필수] 이벤트 참여를 위한 개인정보 수집·이용</label><a href="#" style="font-size: 14px; color: #4B5563">내용 보기</a></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox" style="width: 20px; height: 20px">[선택] 마케팅 정보 수신 </label><a href="#" style="font-size: 14px; color: #4B5563">내용 보기</a></div>
+
+</fieldset>
+</form>
+<div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 28px; border-top: 1px solid #E5E7EB; background: #FFFFFF">
+<button type="button" data-act="prevStep" style="height: 52px; padding: 0 24px; border-radius: 12px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer">이전</button><button type="button" data-act="submitApply" style="height: 52px; padding: 0 36px; border: 0; border-radius: 12px; background: #2557D6; color: #FFFFFF; font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer">응모하기</button>
+</div>
+</div>
+</div>
+<div data-if="isDone" hidden style="display:contents">
+<div role="dialog" aria-modal="true" aria-labelledby="apply-done-title" style="width: min(560px, 100%); max-height: calc(100vh - 48px); background: #FFFFFF; border-radius: 20px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(17,24,39,0.25)">
+<div style="flex: none; display: flex; justify-content: flex-end; padding: 16px 16px 0">
+<button type="button" aria-label="닫기" data-act="closeModal" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: #F3F4F6; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+</div>
+<div style="flex: 1 1 auto; min-height: 0; padding: 4px 40px 32px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #EAF0FF; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2557D6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7.5"></polyline></svg></div>
+<h2 id="apply-done-title" style="margin: 20px 0 0; font-size: 24px; font-weight: 800; line-height: 1.4">응모가 완료되었습니다</h2>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: #4B5563">응모 내용은 응모 마감 전까지 수정 가능합니다. [응모하기]를 다시 누르면 입력한 내용을 확인하고 고칠 수 있습니다.</p>
+<dl style="margin: 28px 0 0; width: 100%; border: 1px solid #E5E7EB; border-radius: 14px; overflow: hidden; text-align: left; font-size: 15px">
+<div style="display: flex; border-bottom: 1px solid #E5E7EB"><dt style="flex: none; width: 128px; padding: 14px 16px; background: #F6F8FC; color: #1A43AA; font-weight: 700">응모 일시</dt><dd style="margin: 0; padding: 14px 16px; font-weight: 500">2027년 1월 18일 (월) 14:32</dd></div>
+<div style="display: flex; border-bottom: 1px solid #E5E7EB"><dt style="flex: none; width: 128px; padding: 14px 16px; background: #F6F8FC; color: #1A43AA; font-weight: 700">선정자 발표</dt><dd style="margin: 0; padding: 14px 16px; font-weight: 500">2027년 2월 15일 (월)</dd></div>
+<div style="display: flex"><dt style="flex: none; width: 128px; padding: 14px 16px; background: #F6F8FC; color: #1A43AA; font-weight: 700">안내 방법</dt><dd style="margin: 0; padding: 14px 16px; font-weight: 500">응모 시 입력한 휴대폰 번호로 개별 연락</dd></div>
+</dl>
+</div>
+<div style="flex: none; display: flex; gap: 12px; padding: 8px 40px 32px">
+<a href="#tools" data-act="closeModal" style="flex: 1 1 0; height: 52px; border-radius: 12px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box">워크툴 둘러보기</a><button type="button" data-act="closeModal" style="flex: 1 1 0; height: 52px; border: 0; border-radius: 12px; background: #2557D6; color: #FFFFFF; font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer">확인</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="dm" role="dialog" aria-modal="true" aria-labelledby="dmt" hidden><div class="dmbox"><button type="button" class="dmx2" data-dm="close" aria-label="체험판 닫기"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button><div class="dmbar"><span class="dmbadge">체험판</span><span class="dmtitle" id="dmt"></span><span class="dmnote">체험판에서는 입력한 내용이 저장되지 않습니다.</span><button type="button" class="dmcta" data-dm="apply">워크툴 맞춤 제작 이벤트 응모하기</button><button type="button" class="dmx" data-dm="close" aria-label="체험판 닫기"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div><div class="dmstage" id="dms"></div><div class="dmfoot"><span class="dmfoot-note">마음에 드셨다면 예스폼에서 바로 받아 쓸 수 있습니다.</span><a class="dmgo" id="dmgo" href="#" target="_blank" rel="noopener"><span id="dmgot"></span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><line x1="20" y1="4" x2="11" y2="13"></line><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"></path></svg></a><button type="button" class="dmapply2" data-dm="apply">워크툴 맞춤 제작 이벤트 응모하기</button></div><a class="dmfab" id="dmfab" href="#" target="_blank" rel="noopener"><span class="dmfab-th"><img src="media/thumb_sample.png" alt=""></span><span class="dmfab-tx">예스폼에서 <b id="dmfabt"></b> 상세보기<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></span></a></div></div>
+</div><script>
+window.__keep=(function(){
+ function els(){return [].slice.call(document.querySelectorAll('.ovl input:not([readonly]), .ovl textarea, .ovl button[aria-pressed]'));}
+ function read(){return els().map(function(e){return e.tagName==='BUTTON'?e.getAttribute('aria-pressed'):(e.type==='checkbox'?e.checked:e.value);});}
+ function paint(p,on){p.setAttribute('aria-pressed',on);p.style.border=on?'1.5px solid #2557D6':'1px solid #D1D5DB';p.style.background=on?'#EAF0FF':'#FFFFFF';p.style.color=on?'#1A43AA':'#374151';p.style.fontWeight=on?'700':'400';}
+ var k={snap:null,
+  save:function(){k.snap=read();},
+  changed:function(){return JSON.stringify(read())!==JSON.stringify(k.snap);},
+  restore:function(){var s=k.snap;els().forEach(function(e,i){var v=s[i];if(e.tagName==='BUTTON')paint(e,v==='true');else if(e.type==='checkbox')e.checked=v;else e.value=v;});}};
+ return k;})();
+</script>
+
+<script>
+(function(){
+var st={modalOpen:false,step:1};
+function render(){
+  var v={modalOpen:st.modalOpen,isStep1:st.step===1,isStep2:st.step===2,isStep3:st.step===3,isDone:st.step===4};
+  document.querySelectorAll('[data-if]').forEach(function(el){el.hidden=!v[el.getAttribute('data-if')];});
+  document.documentElement.style.overflow=st.modalOpen?'hidden':'';
+  if(st.modalOpen){var d=[].slice.call(document.querySelectorAll('[role=dialog]')).filter(function(x){return x.offsetParent!==null||x.getClientRects().length;})[0];
+    if(d){var f=d.querySelector('h2');if(f){f.setAttribute('tabindex','-1');f.focus({preventScroll:true});}}}
+}
+function dirty(){if(__keep.snap)return st.step<4&&__keep.changed();return st.step<4 && [].some.call(document.querySelectorAll('.ovl input:not([readonly]), .ovl textarea'),function(i){return i.type==='checkbox'?i.checked:(i.value&&!i.defaultValue)});}
+var A={
+  openModal:function(){st={modalOpen:true,step:1};},
+  closeModal:function(){ if(dirty()){ askClose(); return false; } st={modalOpen:false,step:1}; resetForm(); },
+  nextStep:function(){st.step=Math.min(3,st.step+1);},
+  prevStep:function(){st.step=Math.max(1,st.step-1);},
+  submitApply:function(){__keep.save();st={modalOpen:true,step:4};}
+};
+function askClose(){var c=document.getElementById('cf');c.hidden=false;c.querySelector('button').focus();}
+document.addEventListener('DOMContentLoaded',function(){});
+function resetForm(){if(__keep.snap){__keep.restore();window.__mselSync&&__mselSync();return;}setTimeout(function(){window.__mselSync&&__mselSync();});document.querySelectorAll('.ovl input:not([readonly]), .ovl textarea').forEach(function(i){if(i.type==='checkbox')i.checked=false;else i.value=i.defaultValue;});}
+document.body.insertAdjacentHTML('beforeend','<div id="cf" hidden style="position:fixed;inset:0;z-index:80;background:rgba(17,24,39,.35);display:flex;align-items:center;justify-content:center;padding:24px"><div role="alertdialog" aria-modal="true" aria-labelledby="cft" style="width:min(400px,100%);background:#fff;border-radius:16px;padding:28px 24px 20px;box-shadow:0 24px 64px rgba(17,24,39,.3);font-family:inherit"><p id="cft" style="margin:0;font-size:18px;font-weight:800;color:#111827">작성 중인 내용이 사라집니다</p><p style="margin:8px 0 0;font-size:15px;color:#4B5563;line-height:1.6">지금 닫으면 입력한 내용이 저장되지 않습니다. 닫으시겠습니까?</p><div style="display:flex;gap:8px;margin-top:20px"><button type="button" id="cfk" style="flex:1;height:48px;border-radius:10px;border:1px solid #D1D5DB;background:#fff;color:#374151;font:inherit;font-size:15px;font-weight:700;cursor:pointer">계속 작성</button><button type="button" id="cfy" style="flex:1;height:48px;border-radius:10px;border:0;background:#2557D6;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer">닫기</button></div></div></div>');
+document.addEventListener('click',function(e){
+  if(e.target.id==='cfk'||e.target.id==='cf'){document.getElementById('cf').hidden=true;return;}
+  if(e.target.id==='cfy'){document.getElementById('cf').hidden=true;st={modalOpen:false,step:1};resetForm();render();return;}
+  var h=e.target.closest('a[href^="#"]');
+  if(h){e.preventDefault();var id=h.getAttribute('href').slice(1);var tg=id&&document.getElementById(id);
+    if(h.hasAttribute('data-act')){var r=A[h.getAttribute('data-act')]();if(r===false)return;render();}
+    if(tg)tg.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  var t=e.target.closest('[data-act]');
+  if(t){var fn=A[t.getAttribute('data-act')]; if(fn){ var r=fn(); if(r===false){e.preventDefault();return;} render(); if(t.tagName!=='A')e.preventDefault(); } return;}
+  if(e.target.classList&&e.target.classList.contains('ovl')){ if(A.closeModal()!==false) render(); return;}
+  var p=e.target.closest('button[aria-pressed]');
+  if(p){var on=p.getAttribute('aria-pressed')!=='true';p.setAttribute('aria-pressed',on);
+    p.style.border=on?'1.5px solid #2557D6':'1px solid #D1D5DB';p.style.background=on?'#EAF0FF':'#FFFFFF';p.style.color=on?'#1A43AA':'#374151';p.style.fontWeight=on?'700':'400';}
+  var all=e.target.closest('label');
+  if(all && /전체 동의/.test(all.textContent) && e.target.type==='checkbox'){
+    var fs=all.closest('fieldset'); fs.querySelectorAll('input[type=checkbox]').forEach(function(c){c.checked=e.target.checked;});
+  }
+});
+document.addEventListener('keydown',function(e){var cf=document.getElementById('cf');if(e.key==='Escape'&&!cf.hidden){cf.hidden=true;return;}if(e.key==='Escape'&&st.modalOpen){if(A.closeModal()!==false)render();}});
+// active tab
+var nav=document.querySelector('nav[aria-label="이벤트 페이지 바로가기"]');
+if(nav){var links=[].slice.call(nav.querySelectorAll('a[href^="#"]'));
+  function setActive(id){links.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.style.color=on?'#2557D6':'#374151';a.style.fontWeight=on?'700':'500';a.style.borderBottomColor=on?'#2557D6':'transparent';if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
+  function onScroll(){if(st.modalOpen)return;var y=nav.getBoundingClientRect().bottom+40,cur=links[0].getAttribute('href').slice(1);
+    links.forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s&&s.getBoundingClientRect().top<=y)cur=s.id;});
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=links[links.length-1].getAttribute('href').slice(1);
+    setActive(cur);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();}
+render();
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var start=document.getElementById('tools')||document.getElementById('howto');if(!start)return;
+  var secs=[],n=start;
+  [].forEach.call(document.querySelectorAll('section[id]'),function(x){if(x===start||(start.compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING))secs.push(x);});
+  var items=[];
+  function add(el,dir,delay){el.setAttribute('data-rv',dir);el.style.transitionDelay=delay+'ms';items.push(el);}
+  function isGrid(el){return getComputedStyle(el).display.indexOf('grid')>-1;}
+  function hasGrid(el){return [].some.call(el.querySelectorAll('*'),isGrid);}
+  function collect(c){
+    var kids=[].slice.call(c.children).filter(function(k){return !/^(SCRIPT|STYLE)$/.test(k.tagName);});
+    if(kids.length>1&&kids.every(function(k){return k.tagName==='DETAILS';})){kids.forEach(function(k,i){add(k,'down',Math.min(i*80,400));});return;}
+    kids.forEach(function(k){
+      if(isGrid(k)){[].forEach.call(k.children,function(g,i){add(g,'down',Math.min(i*100,400));});}
+      else if(hasGrid(k)||[].every.call(k.children,function(x){return x.tagName==='DETAILS';})&&k.children.length>1){collect(k);}
+      else add(k,'down',0);
+    });
+  }
+  secs.forEach(function(sec){
+    if(sec.id==='tips'){
+      [].forEach.call(sec.children,function(k){
+        var cs=getComputedStyle(k),row=(cs.display.indexOf('flex')>-1||cs.display.indexOf('grid')>-1)&&k.children.length===2;
+        if(row){add(k.children[0],'ltr',0);add(k.children[1],'rtl',120);}else add(k,'down',0);
+      });
+    } else if(/^(tools|apply|faq|notice)$/.test(sec.id)){ [].forEach.call(sec.children,function(ch){add(ch,'down',0);}); }
+    else collect(sec);
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -120px 0px'});
+  items.forEach(function(el){io.observe(el);});
+})();
+var p2=function(n){return String(n).padStart(2,'0');};
+document.querySelectorAll('[data-deadline]').forEach(function(el){
+  var end=new Date(el.getAttribute('data-deadline')).getTime();
+  function tick(){var ms=end-Date.now();
+    if(ms<=0){el.parentNode.textContent='응모가 마감되었습니다';return;}
+    var t=Math.floor(ms/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sc=t%60;
+    el.textContent=(d>0?d+'일 ':'')+p2(h)+':'+p2(m)+':'+p2(sc);
+    setTimeout(tick,1000-(Date.now()%1000));}
+  tick();
+});
+})();
+</script><script>(function(){
+var T={habit:{t:'목표관리 · 습관 트래커',f:'tools/habit.html',p:'media/p_habit.jpg'},
+       estimate:{t:'견적서 · 거래명세서 관리',f:'tools/estimate.html',p:'media/p_estimate.jpg'},
+       payroll:{t:'급여 관리',f:'tools/payroll.html',p:'media/p_payroll.jpg'},
+       travel:{t:'여행 계획 · 경비 관리',f:'tools/travel.html',p:'media/p_travel.jpg'}};
+var stage,opener,cur,mode='2';
+function preview(k){var d=T[k];if(!d)return;var im=document.getElementById('txprev');if(im){im.src=d.p;}
+ document.getElementById('txgo').setAttribute('data-demo',k);
+ document.getElementById('txcap').textContent=d.t;
+ [].forEach.call(document.querySelectorAll('.txitem'),function(t){var on=t.getAttribute('data-pick')===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});}
+function open(k,btn){var d=T[k];if(!d)return;opener=btn;cur=k;
+ document.getElementById('dmt').textContent=d.t;
+ document.getElementById('dmfabt').textContent=d.t;document.getElementById('dmgot').textContent='예스폼에서 '+d.t+' 보러 가기';document.getElementById('dmgo').href=d.u||'#';document.getElementById('dm').classList.toggle('m2',mode==='2');document.getElementById('dmfab').setAttribute('aria-label','예스폼에서 '+d.t+' 상세보기 (새 창)');document.getElementById('dmfab').href=d.u||'#';
+ stage.innerHTML='<div class="dmload" id="dml">불러오는 중…</div><iframe class="dmframe" title="'+d.t+' 체험판" src="'+d.f+'?v=1218&fresh='+Date.now()+'"></iframe>';
+ clearTimeout(open._t);open._t=setTimeout(function(){var l=document.getElementById('dml');if(l){l.innerHTML='체험판을 불러오지 못했습니다.<button type="button" class="dmretry" data-dm="reload">다시 시도</button>';l.style.zIndex=2;}},12000);
+ var fr=stage.querySelector('iframe');fr.addEventListener('load',function(){clearTimeout(open._t);var l=document.getElementById('dml');if(l)l.remove();
+   try{fr.contentWindow.addEventListener('keydown',function(e){if(e.key==='Escape'&&!fr.contentDocument.querySelector('.k-menu,.ymt-ov,[role=dialog]:not([hidden])'))close();});}catch(e){}});
+ var o=document.getElementById('dm');o.hidden=false;document.documentElement.style.overflow='hidden';
+ (mode==='2'?document.querySelector('#dm .dmx2'):document.querySelector('#dm .dmx')).focus({preventScroll:true});}
+function close(){var o=document.getElementById('dm');if(o.hidden)return;o.hidden=true;stage.innerHTML='';document.documentElement.style.overflow='';if(opener)opener.focus({preventScroll:true});}
+var inited=false;
+function init(){if(inited)return;inited=true;stage=document.getElementById('dms');
+ var first=document.querySelector('.txitem');if(first)preview(first.getAttribute('data-pick'));
+ var list=document.querySelector('.txlist');if(list)list.addEventListener('keydown',function(e){var it=[].slice.call(document.querySelectorAll('.txitem')),i=it.indexOf(document.activeElement);if(i<0)return;
+   var n=e.key==='ArrowDown'||e.key==='ArrowRight'?i+1:e.key==='ArrowUp'||e.key==='ArrowLeft'?i-1:null;if(n===null)return;e.preventDefault();n=(n+it.length)%it.length;preview(it[n].getAttribute('data-pick'));it[n].focus();});
+ document.addEventListener('click',function(e){var md=e.target.closest('[data-mode]');if(md){mode=md.getAttribute('data-mode');[].forEach.call(document.querySelectorAll('[data-mode]'),function(x){x.setAttribute('aria-checked',x===md);});var pd=document.getElementById('pbard');if(pd)pd.textContent=mode==='2'?'체험판을 화면 위 모달(약 88% 크기)로 엽니다':'체험판을 화면 전체로 엽니다';return;}
+  if(e.target.id==='dm'&&mode==='2'){close();return;}
+  var pk=e.target.closest('[data-pick]');if(pk){preview(pk.getAttribute('data-pick'));return;}
+  var c=e.target.closest('[data-demo]');if(c){e.preventDefault();open(c.getAttribute('data-demo'),c);return;}
+  var b=e.target.closest('[data-dm]');if(!b)return;var a=b.getAttribute('data-dm');
+  if(a==='close')close();
+  else if(a==='reload'&&cur){open(cur,opener);}
+  else if(a==='apply'){close();var o=document.querySelector('[data-act=openModal]');if(o)o.click();}});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('dm').hidden){e.stopImmediatePropagation();close();}},true);}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
+})();
+</script><script>(function(){
+var ft=document.getElementById('ft');if(!ft)return;
+var cards=[].slice.call(ft.querySelectorAll('.fc')),vids=cards.map(function(c){return c.querySelector('video');}),
+ line=document.getElementById('fline'),now=document.getElementById('fnow'),pv=document.getElementById('fprev'),pb=document.getElementById('fplay'),nb=document.getElementById('fnext');
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,cur=0,playing=!RM,inView=false;
+function v(){return vids[cur];}
+function run(){var x=v();if(!x)return;if(playing&&inView){var p=x.play();if(p&&p.catch)p.catch(function(){});}else x.pause();ft.classList.toggle('play',playing&&inView);}
+function show(i){cur=(i+cards.length)%cards.length;
+  cards.forEach(function(c,k){var on=k===cur;c.classList.toggle('on',on);c.setAttribute('aria-current',on?'true':'false');
+    if(!on){vids[k].pause();try{vids[k].currentTime=0;}catch(e){}}});
+  try{v().currentTime=0;}catch(e){}
+  now.textContent=(cur+1<10?'0':'')+(cur+1);run();}
+vids.forEach(function(x,k){x.addEventListener('ended',function(){if(k===cur&&playing)show(cur+1);});});
+function setPlay(p){playing=p;pb.setAttribute('aria-label',p?'자동 재생 정지':'자동 재생 시작');
+  pb.querySelector('.ip').style.display=p?'none':'';pb.querySelector('.ipa').style.display=p?'':'none';run();}
+pb.addEventListener('click',function(){setPlay(!playing);});
+nb.addEventListener('click',function(){show(cur+1);});pv.addEventListener('click',function(){show(cur-1);});
+cards.forEach(function(c,k){c.addEventListener('click',function(){if(k!==cur)show(k);});
+  c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(k!==cur)show(k);}});});
+function tick(){var x=v(),t=(x&&x.duration)?Math.min(1,x.currentTime/x.duration):0;var pb2=cards[cur].querySelector('.fpb i');if(pb2)pb2.style.width=(t*100)+'%';cards.forEach(function(c,k){if(k!==cur){var q=c.querySelector('.fpb i');if(q&&q.style.width!=='0%')q.style.width='0%';}});requestAnimationFrame(tick);}requestAnimationFrame(tick);
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){inView=e.isIntersecting;run();});},{threshold:0.35}).observe(ft);}else{inView=true;}
+function sizes(){var cs=getComputedStyle(ft),col=cs.flexDirection==='column',W=ft.clientWidth,g=parseFloat(cs.columnGap||cs.gap)||16,n=cards.length;
+  if(col){ft.style.setProperty('--cw',W+'px');ft.style.setProperty('--ew',W+'px');return;}
+  var u=(W-g*(n-1))/(n-1+2.2);ft.style.setProperty('--cw',Math.floor(u)+'px');ft.style.setProperty('--ew',Math.floor(u*2.2)+'px');}
+sizes();if(window.ResizeObserver)new ResizeObserver(sizes).observe(ft);else window.addEventListener('resize',sizes);
+show(0);setPlay(playing);
+})();
+</script><style>
+.msel{position:relative}
+.msel-b{width:100%;height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid #D1D5DB;border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:400;color:#111827;text-align:left;cursor:pointer}
+.msel-b:focus-visible{outline:3px solid #93B4FF;outline-offset:1px}
+.msel-b[aria-expanded=true]{border-color:#2557D6;box-shadow:0 0 0 1px #2557D6}
+.msel-v{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msel-v.ph{color:#9CA3AF}
+.msel-b svg{flex:none;color:#6B7280;transition:transform .15s}
+.msel-b[aria-expanded=true] svg{transform:rotate(180deg)}
+.msel-p{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;margin:0;padding:6px;border:1px solid #E5E7EB;border-radius:12px;background:#fff;box-shadow:0 12px 28px rgba(17,24,39,.14)}
+.msel-p[hidden]{display:none}
+.msel-o{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:8px;font-size:15px;font-weight:400;color:#374151;cursor:pointer}
+.msel-o:hover,.msel-o:focus-within{background:#F3F6FD}
+.msel-o input{width:18px;height:18px;margin:0;accent-color:#2557D6;flex:none}
+.msel-o:has(input:checked){color:#1A43AA;font-weight:700}
+.msel-sep{height:1px;margin:4px 6px;background:#F3F4F6}
+</style>
+<script>
+(function(){
+ function sync(m){var c=[].slice.call(m.querySelectorAll('input:checked')).map(function(i){return i.value});var v=m.querySelector('.msel-v');v.textContent=c.length?c.join(', '):'선택해 주세요';v.classList.toggle('ph',!c.length);}
+ function shut(m,f){if(!m)return;var b=m.querySelector('.msel-b');b.setAttribute('aria-expanded','false');m.querySelector('.msel-p').hidden=true;if(f)b.focus();}
+ function openOne(){return document.querySelector('.msel-b[aria-expanded=true]');}
+ document.addEventListener('click',function(e){
+  var b=e.target.closest('.msel-b');var o=openOne();
+  if(b){var m=b.closest('.msel');var on=b.getAttribute('aria-expanded')!=='true';if(o&&o!==b)shut(o.closest('.msel'));b.setAttribute('aria-expanded',on);m.querySelector('.msel-p').hidden=!on;if(on){var f=m.querySelector('input:checked')||m.querySelector('input');f&&f.focus();}return;}
+  if(o&&!e.target.closest('.msel'))shut(o.closest('.msel'));
+ },true);
+ document.addEventListener('change',function(e){var i=e.target;if(!i.closest||!i.closest('.msel-p'))return;var m=i.closest('.msel');
+  if(i.checked){if(i.hasAttribute('data-solo'))m.querySelectorAll('input:not([data-solo])').forEach(function(x){x.checked=false});else{var s=m.querySelector('input[data-solo]');if(s)s.checked=false;}}
+  sync(m);});
+ window.addEventListener('keydown',function(e){var o=openOne();if(!o)return;var m=o.closest('.msel');
+  if(e.key==='Escape'){e.stopPropagation();e.preventDefault();shut(m,true);return;}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){var l=[].slice.call(m.querySelectorAll('.msel-p input'));var k=l.indexOf(document.activeElement);if(k<0&&e.key==='ArrowUp')k=0;k=(k+(e.key==='ArrowDown'?1:-1)+l.length)%l.length;l[k].focus();e.preventDefault();}
+  if(e.key==='Tab'&&!m.contains(document.activeElement))shut(m);},true);
+ document.addEventListener('focusin',function(e){var o=openOne();if(o&&!o.closest('.msel').contains(e.target))shut(o.closest('.msel'));});
+ window.__mselSync=function(){document.querySelectorAll('.msel').forEach(function(m){shut(m);sync(m);});};
+})();
+</script>
+</body></html>
