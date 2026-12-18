@@ -1,0 +1,83 @@
+/* ==========================================================================
+   12-18 v9 「업무별 프리미엄 콘텐츠」 → 「업종별 추천 콘텐츠」
+   · 왼쪽: 업종 13개 세로 탭 (아래 맞춤 추천의 업종 칩과 같은 이름 · 같은 순서)
+   · 오른쪽: 고른 업종 이름 · 세부 업종 바로가기 · 추천 서식 4장 (썸네일 · 제목 · 세부 업종 · 조회수)
+   · 높이는 v8 영역(392)과 비슷하게 유지
+   ========================================================================== */
+.ind{display:grid;grid-template-columns:232px minmax(0,1fr);border:1px solid #EAEAEA;border-radius:10px;overflow:hidden;background:#fff}
+
+/* 왼쪽 업종 탭 */
+.ind__nav{margin:0;padding:16px 12px;list-style:none;background:#F7F8FA;border-right:1px solid #EEF0F3}
+.ind__tab{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;height:28px;padding:0 12px;border:0;border-radius:6px;background:none;
+  font:inherit;font-size:14px;line-height:20px;font-weight:500;color:#555;text-align:left;cursor:pointer;white-space:nowrap}
+.ind__tab + .ind__tab{margin-top:0}
+.ind__tab img{width:16px;height:16px;opacity:0}
+@media (hover:hover){ .ind__tab:hover{background:#EEF1F5;color:#000} }
+.ind__tab.is-on{background:#fff;color:#0472E3;font-weight:700;box-shadow:0 2px 8px rgba(4,114,227,.10)}
+.ind__tab.is-on img{opacity:1}
+.ind__tab:focus-visible{outline:2px solid #0472E3;outline-offset:-2px}
+.ind__mine{display:none;margin-left:6px;padding:0 6px;height:18px;border-radius:9px;background:#0472E3;color:#fff;font-size:11px;line-height:18px;font-weight:700}
+.ind__tab.is-mine .ind__mine{display:inline-block}
+.ind__tab-l{display:flex;align-items:center}
+
+/* 오른쪽 */
+.ind__body{display:flex;flex-direction:column;gap:18px;min-width:0;padding:24px 24px 24px}
+.ind__head{display:flex;align-items:center;justify-content:space-between;gap:16px;height:32px}
+.ind__ttl-wrap{display:flex;align-items:center;gap:14px;min-width:0}
+.ind__ttl{margin:0;font-size:20px;line-height:28px;font-weight:700;color:#000;white-space:nowrap}
+.ind__subs{display:flex;flex-wrap:nowrap;gap:6px;margin:0;padding:0;list-style:none;overflow:hidden}
+.ind__sub{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border:1px solid #E3E5E8;border-radius:14px;background:#fff;
+  font-size:13px;line-height:18px;font-weight:500;color:#383B3E;text-decoration:none;white-space:nowrap}
+.ind__sub em{font-style:normal;font-weight:600;color:#929292}
+@media (hover:hover){ .ind__sub:hover{border-color:#0472E3;color:#0472E3} .ind__sub:hover em{color:#0472E3} }
+.ind__all{flex:none;display:flex;align-items:center;gap:2px;font-size:14px;line-height:20px;font-weight:600;color:#0472E3;text-decoration:none;white-space:nowrap}
+.ind__all img{width:16px;height:16px}
+
+/* 추천 서식 카드 4장 */
+.ind__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.ind__card{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit}
+.ind__thumb{position:relative;display:flex;align-items:flex-end;justify-content:center;height:168px;padding:16px 20px 0;overflow:hidden;border-radius:8px;background:#F2F4F7}
+.ind__thumb img{display:block;max-width:100%;max-height:100%;object-fit:contain;object-position:center bottom;border-radius:3px 3px 0 0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.10);transition:transform .2s ease}
+.ind__badge{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;background:#0472E3;color:#fff;font-size:11px;line-height:1;font-weight:700}
+.ind__name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:12px;font-size:15px;line-height:21px;font-weight:600;color:#000;word-break:keep-all;min-height:42px}
+.ind__meta{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;line-height:18px;font-weight:500;color:#929292}
+.ind__meta i{width:2px;height:2px;border-radius:50%;background:#C4C4C4}
+@media (hover:hover){
+  .ind__card:hover .ind__thumb img{transform:translateY(-6px)}
+  .ind__card:hover .ind__name{color:#0472E3}
+}
+.ind__card:focus-visible{outline:2px solid #0472E3;outline-offset:4px;border-radius:8px}
+
+/* 탭 바꿀 때 카드 부드럽게 */
+.ind__list.is-swap li{animation:indIn .28s ease both}
+.ind__list.is-swap li:nth-child(2){animation-delay:.03s}
+.ind__list.is-swap li:nth-child(3){animation-delay:.06s}
+.ind__list.is-swap li:nth-child(4){animation-delay:.09s}
+@keyframes indIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .ind__list.is-swap li{animation:none} .ind__thumb img{transition:none} }
+
+/* 12-18 보정: 썸네일 칸 168 → 200 (오른쪽 아래 빈 곳 채움) · 제목과 조회수 사이 붙임 */
+.ind__thumb{height:200px;padding:20px 24px 0}
+.ind__name{min-height:0;margin-top:12px}
+.ind__meta{margin-top:4px}
+/* 탭 한 줄 28 → 26 · 카드 썸네일이 오른쪽 남은 높이를 채움 (아래 빈 곳 없앰) */
+.ind__nav{padding:14px 12px}
+.ind__tab{height:26px}
+.ind__list{flex:1 1 auto;min-height:0}
+.ind__list > li{display:flex;min-height:0}
+.ind__card{width:100%}
+.ind__thumb{flex:1 1 auto;height:auto;min-height:180px}
+/* 썸네일 높이 고정 (그림 크기에 따라 영역이 늘지 않게) · 제목 두 줄 자리 확보 → 탭 높이(366)와 맞춤 */
+.ind__list > li{display:block}
+.ind__thumb{flex:none;height:192px;min-height:0;padding:18px 22px 0}
+.ind__name{min-height:42px}
+
+/* 12-18 공식 분류 반영: 제목 아래 「관심분야」 한 줄 (업종 ↔ 관심분야 매칭, 분류 시트 기준) */
+.ind__head{height:auto;align-items:flex-start}
+.ind__ttl-box{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ind__ints{margin:0;font-size:13px;line-height:18px;font-weight:500;color:#929292}
+.ind__ints b{margin-left:6px;font-weight:600;color:#0472E3}
+.ind__ints b + b::before{content:"·";margin-right:6px;color:#C4C4C4;font-weight:500}
+.ind__all{margin-top:4px}
+.ind__body{gap:16px}
+.ind__thumb{height:178px}
