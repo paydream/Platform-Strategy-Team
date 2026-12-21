@@ -95,6 +95,21 @@
       "kind": "notice",
       "url": "https://www.yesform.com/z_n/ccenter/notice_view.php?rowid=1082",
       "explore": "https://analytics.google.com/analytics/web/?authuser=0#/analysis/a55667387p255821535/edit/QlGMive3RhyxYcw-zgSLcQ"
+    },
+    {
+      "id": "main-header",
+      "title": "예스폼 메인·상세페이지 헤더 사용성",
+      "desc": "예스폼 메인과 서식 상세페이지 헤더 · 무엇을 눌렀나, 메인 카테고리 메뉴를 열고 이동했나, 상세 검색창에서 무엇을 검색했나, 스크롤 후에도 헤더를 쓰나, 헛클릭·연타",
+      "product": "예스폼",
+      "status": "측정 중",
+      "start": "2026-12-18",
+      "events": 13,
+      "gtm": "GTM 버전 60",
+      "thumb": "assets/perf/main-header.jpg",
+      "dash": "perf",
+      "kind": "header",
+      "url": "https://www.yesform.com/",
+      "urlLabel": "메인 보기"
     }
   ]
 }
