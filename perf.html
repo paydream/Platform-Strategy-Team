@@ -327,6 +327,7 @@ function headline(it, d) {
   if (it.kind === 'myresource') { const m = d.myresource || {}; const pc = (k, i) => { const r = (m.events || []).find(x => x[0] === k); return r ? r[i] : 0; }; return `샘플 조회 <b>${fmt(pc('sample_view', 1))}</b>명 · 본 서식 <b>${fmt((m.rank || []).length)}</b>종 · 조회 후 결제 <b>${fmt(pc('sample_purchase', 2))}</b>건`; }
   if (it.kind === 'wfkw') { const C = kwCount(d.wfkw); return `구글 검색어 <b>${fmt(C.g)}</b>개 · 네이버 검색어 <b>${fmt(C.n)}</b>개`; }
   if (it.kind === 'detail') { const k = dtPick(d.detail), n = k.exits; return `상세 진입 <b>${fmt(k.view.u)}</b>명 · 다운로드로 끝남 <b>${n ? pc1(k.oc('download'), n) : '-'}</b> · 헛클릭 <b>${fmt(k.dead.u)}</b>명`; }
+  if (it.kind === 'header') { const k = hdPick(d.header), v = k.view.u; const dt = d.header && d.header.detail && !d.header.detail.error ? hdPick(d.header.detail) : null; return `메인 헤더 클릭 <b>${v ? pct(k.click.u, v) : '-'}</b> · 메뉴 열고 이동 <b>${k.closes ? pc1(k.mc('navigate'), k.closes) : '-'}</b>` + (dt ? ` · 상세 헤더 클릭 <b>${dt.view.u ? pct(dt.click.u, dt.view.u) : '-'}</b> · 상세 검색 <b>${fmt(dt.g('header_search').u)}</b>명` : ''); }
   if (it.kind === 'notice') { const rc = d.notice && d.notice.reach && d.notice.reach.total ? `배너 노출 <b>${pct(d.notice.reach.exposed, d.notice.reach.total)}</b> (활성 ${fmt(d.notice.reach.total)}명 중) · ` : ''; const k = ntBtn(d.notice), b = d.notice && d.notice.banner && !d.notice.banner.error ? ntFlow(d.notice.banner.events, ['mbn_click', 'mbn_pricing_view', 'mbn_settle_view', 'mbn_purchase']) : null; return rc + `공지 버튼 클릭 <b>${fmt(k.click.u)}</b>명 · 결제 <b>${fmt(k.buy.u)}</b>명` + (b ? ` · 직행 배너 클릭 <b>${fmt(b.in.u)}</b>명 · 결제 <b>${fmt(b.buy.u)}</b>명` : ''); }
   if (it.kind === 'autopay') { const a = d.autopay || {}; const pu = k => { const r = (a.events || []).find(x => x[0] === k); return r ? r[1] : 0; }; const sn = pu('autopay_cancel_request'); return `해지 모달 확인 <b>${fmt(sn)}</b>명 · 요금 인상 보고 중단 <b>${fmt(Math.max(sn - pu('autopay_cancel_next'), 0))}</b>명 · 해지 완료 <b>${fmt(pu('autopay_cancel_result'))}</b>명`; }
   return `노출 <b>${fmt(pick(d.events, 'brief_modal_view'))}</b>명 · 서식 클릭 <b>${fmt(pick(d.events, 'brief_modal_form_click'))}</b>명 · 블로그 <b>${fmt(pick(d.events, 'brief_modal_blog_click'))}</b>명`;
@@ -359,13 +360,13 @@ async function select(id) {
     return;
   }
   const head = `<div class="dh big">${it.thumb ? `<a class="shot" href="${esc(it.thumb)}" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="${esc(it.thumb)}" alt="${esc(it.title)} 화면"></a>` : ''}<div class="info"><small>${esc(it.status || '')}</small><p>${it.gtm ? esc(it.gtm) + ' · ' : ''}측정 시작 ${esc(D0(it.start))}${it.events ? ' · 이벤트 ' + esc(it.events) + '종' : ''}</p>
-    <div class="acts">${it.archive ? `<a class="btn" href="${esc(it.archive)}">디자인 시안</a>` : ''}${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">공지 보기</a>` : ''}</div>${it.thumb ? '<p class="hint">화면 이미지를 누르면 원본 크기로 열려요</p>' : ''}</div></div>`;
+    <div class="acts">${it.archive ? `<a class="btn" href="${esc(it.archive)}">디자인 시안</a>` : ''}${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.urlLabel || '공지 보기')}</a>` : ''}</div>${it.thumb ? '<p class="hint">화면 이미지를 누르면 원본 크기로 열려요</p>' : ''}</div></div>`;
   $('#dash').innerHTML = head + '<div class="db"><p class="nod">불러오는 중…</p></div>';
   if (!it.dash) { $('#dash').innerHTML = head + '<div class="db"><div class="empty">이 항목은 아직 대시보드가 없어요.</div></div>'; $('#upd').innerHTML = ''; return; }
   const d = await getData(it.dash);
   window.__series = null;
   await loadNotes();
-  $('#dash').innerHTML = head + weekly(it, d) + `<div class="db">${it.kind === 'autopay' ? dashAutopay(d && d.autopay, it) : it.kind === 'myresource' ? dashMyres(d && d.myresource, it) : it.kind === 'detail' ? dashDetail(d && d.detail, it) : it.kind === 'wfkw' ? dashWfkw(d && d.wfkw, it) : dashBody(d, it)}</div>`;
+  $('#dash').innerHTML = head + weekly(it, d) + `<div class="db">${it.kind === 'autopay' ? dashAutopay(d && d.autopay, it) : it.kind === 'myresource' ? dashMyres(d && d.myresource, it) : it.kind === 'detail' ? dashDetail(d && d.detail, it) : it.kind === 'header' ? dashHeader(d && d.header, it) : it.kind === 'wfkw' ? dashWfkw(d && d.wfkw, it) : dashBody(d, it)}</div>`;
   setUpd(d);
   drawLine();
 }
@@ -382,9 +383,9 @@ const mdLine = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const toText = h => String(h).replace(/<b>(.*?)<\/b>/g, '**$1**').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 function weekly(it, d) {
   try {
-    const W = it.kind === 'autopay' || it.kind === 'notice' ? null : it.kind === 'myresource' ? wkMyres(d && d.myresource) : it.kind === 'detail' ? wkDetail(d && d.detail) : it.kind === 'wfkw' ? wkWfkw(d && d.wfkw) : (it.dash === 'perf' && !it.kind) ? wkBrief(d) : null;
+    const W = it.kind === 'autopay' || it.kind === 'notice' ? null : it.kind === 'myresource' ? wkMyres(d && d.myresource) : it.kind === 'detail' ? wkDetail(d && d.detail) : it.kind === 'header' ? wkHeader(d && d.header) : it.kind === 'wfkw' ? wkWfkw(d && d.wfkw) : (it.dash === 'perf' && !it.kind) ? wkBrief(d) : null;
     if (!W) return '';
-    const end = it.kind === 'autopay' ? d.autopay.range.end : it.kind === 'myresource' ? d.myresource.range.end : it.kind === 'detail' ? d.detail.range.end : it.kind === 'wfkw' ? d.wfkw.range.end : d.range.end;
+    const end = it.kind === 'autopay' ? d.autopay.range.end : it.kind === 'myresource' ? d.myresource.range.end : it.kind === 'detail' ? d.detail.range.end : it.kind === 'header' ? hdData(d.header).range.end : it.kind === 'wfkw' ? d.wfkw.range.end : d.range.end;
     const key = it.id + '|' + monOf(end), N = (NOTES || {})[key] || {};
     if (!W.act.length) W.act = ['지금 수치로는 바로 바꿀 것이 없어요. 다음 주 데이터로 다시 봐요.'];
     WK = { key, W, N };
@@ -579,6 +580,140 @@ function dashDetail(t, it) {
       <div class="box"><h3>회원 등급별</h3>${top(segRows(t.grade, GR), ['회원 등급', ...segCols.slice(1)])}</div>
     </div>
     <div class="grid2" style="grid-template-columns:1fr"><div class="box"><h3>번들·단일 서식별</h3>${top(segRows(t.kind, KD), ['서식 종류', ...segCols.slice(1)])}</div></div>`;
+}
+// 예스폼 메인 헤더 사용성 (GA4 예스폼 255821535, header_* 이벤트, GTM 버전 59~, 2026-12-18)
+// clicks 행: [영역, 항목, 그룹, 사용자, 클릭] · clickPos: [영역, top|sticky, 사용자, 클릭] · menu: [결과, pc|mo, 열림 시간, 사용자, 횟수]
+// menuOpen: [pc|mo, top|sticky, 사용자, 횟수] · bad: [이벤트, 영역, 항목, 사용자, 횟수] · device/grade: [구분, 이벤트, 사용자, 횟수] · view: [banner_on|off, pc|mo, 사용자, 횟수]
+const HD_AREA = { top_banner: '상단 배너', top_banner_close: '상단 배너 닫기', logo: '로고', category_btn: '카테고리 버튼', menu_depth1: '카테고리 메뉴 · 대분류', menu_depth2: '카테고리 메뉴 · 소분류', family_site: '패밀리 사이트', sns: 'SNS', menu_etc: '카테고리 메뉴 · 기타', right_menu: '우측 메뉴', header_etc: '헤더 기타', mo_hamburger: '모바일 메뉴 버튼', mo_quick: '모바일 메뉴 · 퀵메뉴', mo_depth: '모바일 메뉴 · 분류 탭', mo_sub: '모바일 메뉴 · 하위 항목', mo_banner: '모바일 메뉴 · 배너', mo_home: '모바일 메뉴 · 홈', mo_close: '모바일 메뉴 · 닫기', mo_back: '모바일 메뉴 · 뒤로', mo_etc: '모바일 메뉴 · 기타', search_input: '검색창', search_button: '검색 버튼', search_suggest: '검색 자동완성', search_recent: '최근 검색어', search_reset: '최근 검색어 초기화', search_etc: '검색창 주변 빈 곳' };
+const HD_SS = { same_title: '서식 제목 그대로', edited: '검색어 바꿈', empty: '빈 검색어' }, HD_HOW = { enter: 'Enter', button: '검색 버튼' };
+// 메인/상세페이지 전환 (?v=detail). 상세 데이터는 d.header.detail (이벤트 이름은 수집기에서 header_*로 맞춤)
+const hdSel = () => window.__hdSel || (new URLSearchParams(location.search).get('v') === 'detail' ? 'detail' : 'main');
+const hdData = h => !h ? null : hdSel() === 'detail' ? (h.detail && !h.detail.error ? h.detail : null) : h;
+function hdView(k) { window.__hdSel = k; const u = new URL(location.href); if (k === 'detail') u.searchParams.set('v', 'detail'); else u.searchParams.delete('v'); history.replaceState(null, '', u); select(cur); }
+const HD_OUT = { navigate: '메뉴에서 이동', click_no_move: '눌렀지만 이동 안 함', no_click: '그냥 닫음' };
+const hdArea = c => HD_AREA[c] || unset(c);
+const hdMerge = rows => { const o = {}; rows.forEach(r => { const l = hdLbl(r[0], r[1]), k = r[0] + '|' + l + '|' + (r[2] || ''); o[k] = o[k] || [r[0], l, r[2], 0, 0]; o[k][3] += r[3] || 0; o[k][4] += r[4] || 0; }); return Object.values(o); };
+// 로그인 회원 이름·멤버십 남은 기간이 항목 문구로 들어오는 경우 가림 (우측 메뉴·모바일 메뉴)
+const HD_KNOWN = new Set('문서서식 계약서 고객센터 로그인 로그아웃 회원가입 마이페이지 이용요금 관심서식 무료 유료 이력서 자기소개서 인사말 엑셀 파워포인트 사업계획서 서식상담실 참잘했어요 씽크존 페이존 예스폼싸인 에디터 블로그 온라인 도장 홈 닫기 뒤로 메뉴 퀵메뉴 서비스 카테고리 검색창 로고 프리미엄 기업'.split(' '));
+const hdLbl = (a, l) => { if (!l || l === '(not set)') return '빈 곳'; const v = String(l); if (/^(div|ul|li|span|p|a|h\d|form|img|i|button|nav|section)$/i.test(v)) return '빈 곳'; if (!/^(right_menu|mo_|header_etc)/.test(a || '')) return v; if (/님/.test(v)) return '회원 이름 · 멤버십 표시'; if (/^D-\d+$/.test(v)) return '멤버십 남은 기간(D-day)'; if (/^[가-힣]{2,4}$/.test(v) && !HD_KNOWN.has(v)) return '회원 이름'; return v; };
+function hdPick(t) {
+  const ev = Object.fromEntries(((t && t.events) || []).map(r => [r[0], { u: r[1], c: r[2] }]));
+  const g = k => ev[k] || { u: 0, c: 0 };
+  const menu = (t && t.menu) || [];
+  const mc = k => menu.filter(r => !k || r[0] === k).reduce((a, r) => a + (r[4] || 0), 0);
+  const pos = (t && t.clickPos) || [];
+  const pc = k => pos.filter(r => !k || r[1] === k).reduce((a, r) => a + (r[3] || 0), 0);
+  return { g, view: g('header_view'), click: g('header_click'), open: g('header_menu_open'), dead: g('header_dead_click'), rage: g('header_rage_click'), closes: mc(), mc, clicks: pc(), pc };
+}
+function wkHeader(t0) {
+  const t = hdData(t0), isD = hdSel() === 'detail', VW = isD ? '상세 진입' : '메인 방문';
+  if (!t || !t.range || !(t.daily || []).length) return null;
+  const R = wkRange(t.range.end, t.range.start), rows = t.daily;
+  const S = (re, p) => wsum(rows, re, p ? R.ps : R.s, p ? R.pe : R.e, 2);
+  const v = S(/^header_view$/), vp = S(/^header_view$/, 1), c = S(/^header_click$/), cp = S(/^header_click$/, 1);
+  const P = x => R.hasPrev ? x : '';
+  const k = hdPick(t);
+  const ins = [VW + ' <b>' + fmt(v) + '명</b>' + P(chg(v, vp)) + ' · 헤더 클릭 <b>' + fmt(c) + '명</b> (' + pc1(c, v) + ')' + P(chg(c, cp))];
+  const sr = t.search || [], sc = sr.reduce((a, r) => a + (r[4] || 0), 0), same = sr.filter(r => r[2] === 'same_title').reduce((a, r) => a + (r[4] || 0), 0);
+  if (isD && sc) ins.push('헤더 검색 <b>' + fmt(k.g('header_search').u) + '명</b> (' + pc1(k.g('header_search').u, v) + ') · 서식 제목 그대로 검색 ' + pc1(same, sc));
+  if (k.closes) ins.push((isD ? '모바일 메뉴' : '카테고리 메뉴') + ' 열고 이동 <b>' + pc1(k.mc('navigate'), k.closes) + '</b> · 그냥 닫음 ' + pc1(k.mc('no_click'), k.closes));
+  const ar = {}; (t.clicks || []).forEach(r => { ar[r[0]] = (ar[r[0]] || 0) + (r[3] || 0); });
+  const topA = Object.entries(ar).sort((a, b) => b[1] - a[1])[0];
+  const it = hdMerge(t.clicks || []).slice().sort((a, b) => b[3] - a[3])[0];
+  if (topA) ins.push('가장 많이 쓴 영역 <b>' + esc(hdArea(topA[0])) + '</b> ' + fmt(topA[1]) + '명' + (it ? ' · 항목 <b>' + esc(it[1]) + '</b> ' + fmt(it[3]) + '명' : ''));
+  const dd = (t.bad || []).filter(r => r[0] === 'header_dead_click').sort((a, b) => b[3] - a[3])[0];
+  const ddl = dd ? hdLbl(dd[1], String(dd[2]).replace(/^[a-z0-9]+(:|$)/, '')).replace(/^빈 곳$/, '') : '';
+  if (dd) ins.push('헛클릭이 가장 많은 곳 <b>' + esc(hdArea(dd[1])) + (ddl ? ' · ' + esc(ddl) : '') + '</b> ' + fmt(dd[3]) + '명');
+  const act = [];
+  if (isD && sc >= 20 && same / sc > 0.3) act.push('서식 제목 그대로 검색 ' + pc1(same, sc) + ' → 상세 검색창 기본값을 제목 대신 빈 칸(안내 문구)으로 바꾸는 안 검토');
+  if (isD && v && k.g('header_search').u / v < 0.01) act.push('상세에서 헤더 검색 1% 미만 → 상세 하단에 「다른 서식 찾기」 검색 진입점 추가 검토');
+  if (!isD && k.closes >= 20 && k.mc('no_click') / k.closes > 0.6) act.push('메뉴를 열고 그냥 닫는 비율 60% 초과 → 메가메뉴 분류명·순서 점검, 많이 찾는 소분류를 앞으로');
+  if (dd) act.push('「' + esc(ddl || hdArea(dd[1])) + '」 헛클릭 → ' + (dd[1] === 'search_etc' ? '검색창 클릭 영역을 넓히거나 빈 곳 눌러도 검색창에 포커스' : '링크 연결 또는 눌릴 것처럼 보이지 않게 정리'));
+  const cat = (t.clicks || []).filter(r => r[0] === 'category_btn').reduce((a, r) => a + (r[3] || 0), 0);
+  if (cat && c && cat / c > 0.1) act.push('「카테고리」 버튼 클릭 ' + pc1(cat, c) + ' → 누르면 메인으로 새로고침됨, 메뉴 열기로 바꾸는 안 검토');
+  if (k.clicks && k.pc('sticky') / k.clicks < 0.1) act.push('스크롤 후 헤더 사용 10% 미만 → 고정 헤더에 검색창·주요 메뉴 노출 검토');
+  return { label: R.label + (R.hasPrev ? ' · 지난주 대비' : ''), ins, act: act.slice(0, 4) };
+}
+function dashHeader(t0, it) {
+  const isD = hdSel() === 'detail', t = hdData(t0), VW = isD ? '상세 진입' : '메인 방문';
+  const tab = `<div class="mtab"><button type="button" class="${isD ? '' : 'on'}" onclick="hdView('main')">메인</button><button type="button" class="${isD ? 'on' : ''}" onclick="hdView('detail')">상세페이지</button></div>`;
+  const range = t && t.range ? `${D0(t.range.start)} ~ ${D0(t.range.end)}` : '2026.12.18 ~';
+  const k = hdPick(t), vu = k.view.u;
+  const sr = (t && t.search) || [], sc = sr.reduce((a, r) => a + (r[4] || 0), 0), sOf = st => sr.filter(r => r[2] === st).reduce((a, r) => a + (r[4] || 0), 0), su = k.g('header_search');
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="l">${VW}</div><div class="v">${fmt(vu)}<small>명</small></div><div class="s">${fmt(k.view.c)}회 · 헤더 노출 기준</div></div>
+    <div class="kpi hl"><div class="l">헤더 클릭</div><div class="v">${fmt(k.click.u)}<small>명</small></div><div class="s">${isD ? '진입' : '방문'} 대비 ${pct(k.click.u, vu)} · ${fmt(k.click.c)}회</div></div>
+    ${isD ? `<div class="kpi hl"><div class="l">헤더 검색</div><div class="v">${fmt(su.u)}<small>명</small></div><div class="s">진입 대비 ${pct(su.u, vu)} · 제목 그대로 ${sc ? pc1(sOf('same_title'), sc) : '-'}</div></div>`
+      : `<div class="kpi hl"><div class="l">카테고리 메뉴 열고 이동</div><div class="v">${k.closes ? pc1(k.mc('navigate'), k.closes) : '-'}</div><div class="s">열림 ${fmt(k.closes)}회 · 그냥 닫음 ${k.closes ? pc1(k.mc('no_click'), k.closes) : '-'}</div></div>`}
+    <div class="kpi"><div class="l">스크롤 후 헤더 클릭</div><div class="v">${k.clicks ? pc1(k.pc('sticky'), k.clicks) : '-'}</div><div class="s">${fmt(k.pc('sticky'))}회 / 전체 ${fmt(k.clicks)}회</div></div>
+    <div class="kpi"><div class="l">헛클릭 · 연타</div><div class="v">${fmt(k.dead.u)}<small>명</small></div><div class="s">연타 ${fmt(k.rage.u)}명 · ${isD ? '진입' : '방문'} 대비 ${pct(k.dead.u, vu)}</div></div></div>`;
+  const note = isD ? '서식 상세페이지(문서·엑셀·PPT·계약서 등 모든 상세) 헤더의 상단 배너·검색창·우측 메뉴·모바일 메뉴를 집계해요. 상세 검색창에는 처음에 서식 제목이 들어 있어서, 제목을 그대로 검색했는지 따로 셉니다. 측정은 GTM 버전 60(12/18 저녁)부터예요.'
+    : '예스폼 메인(www.yesform.com) 화면의 상단 배너·헤더·카테고리 메뉴·모바일 메뉴만 집계해요. 카테고리 메뉴는 0.4초 이상 열려 있을 때만 1번 셉니다. 측정은 GTM 버전 59(12/18 저녁)부터예요.';
+  if (!t || !(t.events || []).length) return tab + `<p class="upd" style="margin-bottom:10px">기간 ${range}</p>` + kpis + `<div class="empty">아직 수집된 ${isD ? '상세페이지' : '메인'} 헤더 데이터가 없어요. 매일 갱신 때 전날까지 들어와요. ${note}</div>`;
+  window.__line = t.daily || [];
+  window.__series = isD ? [[/^header_view$/, '#e8590c', 2], [/^header_click$/, '#2f6bff', 2], [/^header_search$/, '#12b886', 2]] : [[/^header_view$/, '#e8590c', 2], [/^header_click$/, '#2f6bff', 2], [/^header_menu_open$/, '#12b886', 2]];
+  // 검색어 (상세): 행 [검색어, enter|button, same_title|edited|empty, 사용자, 횟수]
+  const kw = {}; sr.forEach(r => { const key = r[0]; kw[key] = kw[key] || [r[0], 0, 0, {}]; kw[key][1] += r[3] || 0; kw[key][2] += r[4] || 0; kw[key][3][r[2]] = 1; });
+  const kmx = Math.max(0, ...Object.values(kw).map(x => x[1]));
+  const kwRows = Object.values(kw).sort((a, b) => b[1] - a[1] || b[2] - a[2]).map(x => [esc(x[0]), barTd(x[1], kmx), fmt(x[2]), `<small>${esc(Object.keys(x[3]).map(z => HD_SS[z] || z).join(' · '))}</small>`]);
+  const how = {}; sr.forEach(r => { const key = r[1] + '|' + r[2]; how[key] = how[key] || [r[1], r[2], 0]; how[key][2] += r[4] || 0; });
+  const howRows = Object.values(how).sort((a, b) => b[2] - a[2]).map(x => [esc(HD_HOW[x[0]] || unset(x[0])), esc(HD_SS[x[1]] || unset(x[1])), fmt(x[2]), pct(x[2], sc)]);
+  function barTd(v, mx) { return `<span class="bar" style="width:${mx ? Math.max(4, Math.round(v / mx * 70)) : 0}px"></span>${fmt(v)}`; }
+  const top = (rows, cols, n2 = 12) => rows.length ? `<table><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.slice(0, n2).map(r => `<tr>${r.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '<p class="nod">아직 데이터 없음</p>';
+  // 영역별 클릭
+  const ca = {}; (t.clicks || []).forEach(r => { ca[r[0]] = ca[r[0]] || [0, 0, []]; ca[r[0]][0] += r[3] || 0; ca[r[0]][1] += r[4] || 0; ca[r[0]][2].push([hdLbl(r[0], r[1]), r[3]]); });
+  const cRows = Object.entries(ca).sort((a, b) => b[1][0] - a[1][0]);
+  const cmx = cRows.length ? cRows[0][1][0] : 0;
+  const areaRows = cRows.map(([a, v]) => [esc(hdArea(a)), barTd(v[0], cmx), fmt(v[1]), pct(v[0], vu), esc([...new Set(v[2].sort((x, y) => y[1] - x[1]).map(x => x[0]))].slice(0, 3).join(' · '))]);
+  // 항목 순위
+  const imx = Math.max(0, ...(t.clicks || []).map(r => r[3] || 0));
+  const itemRows = hdMerge(t.clicks || []).slice().sort((a, b) => b[3] - a[3] || b[4] - a[4]).map(r => [esc(r[1]), `<small>${esc(hdArea(r[0]))}${r[2] && r[2] !== r[1] && !hdArea(r[0]).includes(r[2]) ? ' · ' + esc(HD_SS[r[2]] || r[2]) : ''}</small>`, barTd(r[3], imx), fmt(r[4])]);
+  // 카테고리 메뉴 결과·열림 시간
+  const DW = ['0-1s', '1-3s', '3-10s', '10s+'], DWN = { '0-1s': '1초 미만', '1-3s': '1~3초', '3-10s': '3~10초', '10s+': '10초 이상' };
+  const DV = { pc: 'PC', mo: '모바일' };
+  const mo = {}; (t.menu || []).forEach(r => { const key = r[0] + '|' + r[1]; mo[key] = mo[key] || [r[0], r[1], 0]; mo[key][2] += r[4] || 0; });
+  const devTot = d => (t.menu || []).filter(r => r[1] === d).reduce((a, r) => a + (r[4] || 0), 0);
+  const outRows = Object.values(mo).sort((a, b) => b[2] - a[2]).map(r => [esc(HD_OUT[r[0]] || unset(r[0])), esc(DV[r[1]] || unset(r[1])), fmt(r[2]), pct(r[2], devTot(r[1]))]);
+  const dw = {}; (t.menu || []).forEach(r => { dw[r[2]] = dw[r[2]] || [0, 0]; dw[r[2]][0] += r[4] || 0; if (r[0] === 'navigate') dw[r[2]][1] += r[4] || 0; });
+  const dwRows = DW.filter(x => dw[x]).map(x => [esc(DWN[x]), fmt(dw[x][0]), pct(dw[x][0], k.closes), pct(dw[x][1], dw[x][0])]);
+  // 스크롤 위치별
+  const ps = {}; (t.clickPos || []).forEach(r => { ps[r[0]] = ps[r[0]] || { top: 0, sticky: 0 }; ps[r[0]][r[1] === 'sticky' ? 'sticky' : 'top'] += r[3] || 0; });
+  const posRows = Object.entries(ps).sort((a, b) => (b[1].top + b[1].sticky) - (a[1].top + a[1].sticky)).map(([a, v]) => [esc(hdArea(a)), fmt(v.top), fmt(v.sticky), pct(v.sticky, v.top + v.sticky)]);
+  const badRows = (t.bad || []).slice().sort((a, b) => b[3] - a[3]).map(r => [r[0] === 'header_rage_click' ? '연타' : '헛클릭', esc(hdArea(r[1])), esc(hdLbl(r[1], String(unset(r[2])).replace(/^[a-z0-9]+(:|$)/, '')) || '빈 곳'), fmt(r[3]), fmt(r[4])]);
+  const seg = (rows, map) => { const o = {}; (rows || []).forEach(r => { o[r[0]] = o[r[0]] || {}; o[r[0]][r[1]] = r[2] || 0; }); return Object.entries(o).sort((a, b) => (b[1].header_view || 0) - (a[1].header_view || 0)).map(([g, v]) => [esc(map[g] || unset(g)), fmt(v.header_view || 0), fmt(v.header_click || 0), pct(v.header_click || 0, v.header_view || 0), v.header_menu_open !== undefined ? fmt(v.header_menu_open) : '-']); };
+  const segG = rows => seg(rows, GR).map(r => r.slice(0, 4));
+  const DEV = { desktop: 'PC', mobile: '모바일', tablet: '태블릿' };
+  const GR = { guest: '비회원', free: '무료', paid: '유료', premium: '프리미엄', company: '기업', naver: '네이버' };
+  const vb = {}; (t.view || []).forEach(r => { vb[r[0]] = (vb[r[0]] || 0) + (r[2] || 0); });
+  const bClose = (t.clicks || []).filter(r => r[0] === 'top_banner_close').reduce((a, r) => a + (r[3] || 0), 0);
+  const bClick = (t.clicks || []).filter(r => r[0] === 'top_banner').reduce((a, r) => a + (r[3] || 0), 0);
+  const bannerRows = [['상단 배너 보임', fmt(vb.banner_on || 0), pct(vb.banner_on || 0, vu)], [isD ? '배너 닫은 상태로 진입' : '배너 닫은 상태로 방문', fmt(vb.banner_off || 0), pct(vb.banner_off || 0, vu)], ['배너 클릭', fmt(bClick), pct(bClick, vb.banner_on || 0)], ['배너 닫기', fmt(bClose), pct(bClose, vb.banner_on || 0)]];
+  const searchBox = isD ? `<div class="grid2">
+      <div class="box key"><h3>무엇을 검색했나 <span>상세 헤더 검색어 · 사용자 순</span></h3>${top(kwRows, ['검색어', '사용자', '검색', '검색어 상태'], 20)}</div>
+      <div class="box"><h3>어떻게 검색했나 <span>검색 방식 · 검색어 상태</span></h3>${top(howRows, ['방식', '검색어 상태', '검색', '비율'])}</div>
+    </div>` : '';
+  const menuBox = (!isD || (t.menu || []).length) ? `<div class="grid2">
+      <div class="box key"><h3>${isD ? '모바일 메뉴' : '카테고리 메뉴'} 열고 어떻게 닫았나 <span>열림 횟수 기준</span></h3>${top(outRows, ['결과', '기기', '횟수', '기기 안 비율'])}</div>
+      <div class="box"><h3>메뉴를 열어 둔 시간 <span>열림 시간별 이동률</span></h3>${top(dwRows, ['열림 시간', '횟수', '비율', '이동률'])}</div>
+    </div>` : '';
+  return tab + `<p class="upd" style="margin-bottom:10px">기간 ${range} · 사용자는 기간 안 순 사용자</p>` + kpis +
+    `<p class="nod">${note}</p>
+    <div class="grid2">
+      <div class="box key"><h3>어디를 눌렀나 <span>영역별 · ${isD ? '진입' : '방문'} 사용자 대비</span></h3>${top(areaRows, ['영역', '사용자', '클릭', isD ? '진입 대비' : '방문 대비', '많이 누른 항목'], 20)}</div>
+      <div class="box key"><h3>많이 누른 항목 <span>사용자 순</span></h3>${top(itemRows, ['항목', '위치', '사용자', '클릭'], 20)}</div>
+    </div>
+    ${searchBox}
+    <div class="chart"><h3>일별 추이 <span>사용자</span></h3><div class="lg"><span><i style="background:#e8590c"></i>${VW}</span><span><i style="background:#2f6bff"></i>헤더 클릭</span><span><i style="background:#12b886"></i>${isD ? '헤더 검색' : '카테고리 메뉴 열림'}</span></div><svg class="ln" id="ln"></svg></div>
+    ${menuBox}
+    <div class="grid2">
+      <div class="box"><h3>헛클릭·연타 <span>안 눌리는 곳 · 답답한 곳</span></h3>${top(badRows, ['종류', '영역', '누른 곳', '사용자', '횟수'], 15)}</div>
+      <div class="box"><h3>스크롤 위치별 클릭 <span>첫 화면 vs 스크롤 후(고정 헤더)</span></h3>${top(posRows, ['영역', '첫 화면', '스크롤 후', '스크롤 후 비율'], 15)}</div>
+    </div>
+    <div class="grid2">
+      <div class="box"><h3>상단 배너</h3>${top(bannerRows, ['', '사용자', '비율'])}</div>
+      <div class="box"><h3>기기별</h3>${top(seg(t.device, DEV), ['기기', VW.slice(-2), '헤더 클릭', '이용률', '메뉴 열림'])}</div>
+    </div>
+    <div class="grid2" style="grid-template-columns:1fr"><div class="box"><h3>회원 등급별</h3>${top(segG(t.grade), ['회원 등급', VW.slice(-2), '헤더 클릭', '이용률'])}</div></div>`;
 }
 // 싸인 문서계약 자료실 (GA4 예스폼싸인 528546773, sample_view / sample_purchase, GTM 버전 14~)
 // rank/buy 행: [서식명, 카테고리, keyn, 이벤트, 사용자, 횟수] · cate 행: [카테고리, 이벤트, 사용자, 횟수] · daily 행: [날짜, 이벤트, 사용자, 횟수]
