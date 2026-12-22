@@ -1,0 +1,106 @@
+/* ==========================================================================
+   12-14 시안02(폴더 sian03) 변경
+   · 아래 영역 폭 1280 · 좌우 여백 10 (안쪽 1260) — 헤더 안쪽 1280 과 맞춤
+   · "지금 바로 업무에 활용해 보세요" 목록 → 카드 5장 (참고: 기능 소개 카드 — 제목·설명 위, 그림 아래, 옅은 색 번짐 바탕)
+   ========================================================================== */
+
+.tcard{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.tcard__a{position:relative;display:flex;flex-direction:column;height:300px;padding:24px 22px 0;overflow:hidden;background:#fff;border:1px solid #EAEAEA;border-radius:16px;text-decoration:none;color:inherit;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+/* 위쪽 옅은 색 번짐 (카드마다 색) */
+.tcard__a::before{content:"";position:absolute;inset:0 0 auto;height:100%;pointer-events:none;opacity:.9;
+  background:radial-gradient(120% 70% at 100% 100%,var(--c1) 0%,transparent 60%),radial-gradient(90% 60% at 0% 100%,var(--c2) 0%,transparent 65%)}
+.tcard--xls{--c1:#DDF3E6;--c2:#EAF7F0;--k:#107C41}
+.tcard--ppt{--c1:#FDE4DA;--c2:#FFF1EA;--k:#C43E1C}
+.tcard--wt{--c1:#E2E8F5;--c2:#EEF1F8;--k:#383B3E}
+.tcard--doc{--c1:#DCE9FB;--c2:#EDF3FD;--k:#185ABD}
+.tcard--sign{--c1:#E6E2FB;--c2:#E7F0FE;--k:#0472E3}
+.tcard__a > *{position:relative}
+.tcard__hd{display:flex;align-items:center;gap:8px}
+.tcard__ic{flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px}
+.tcard__ic img{width:26px;height:26px}
+.tcard__hd strong{font-size:18px;line-height:26px;font-weight:700;color:#000}
+.tcard__d{margin-top:8px;font-size:14px;line-height:21px;font-weight:500;color:#666;word-break:keep-all}
+.tcard__go{position:absolute;right:16px;top:24px;display:flex;align-items:center;gap:2px;font-size:13px;line-height:20px;font-weight:600;color:#0472E3;opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
+@media (hover:hover){
+  .tcard__a:hover{transform:translateY(-4px);border-color:#CFE3FA;box-shadow:0 14px 30px rgba(4,114,227,.10)}
+  .tcard__a:hover .tcard__go{opacity:1;transform:none}
+}
+.tcard__a:focus-visible{outline:2px solid #0472E3;outline-offset:2px}
+
+/* 아래 그림 영역 — 카드 바닥에 붙은 흰 미니 화면 */
+.tcard__v{position:absolute;left:22px;right:22px;bottom:0;height:150px;font-size:8px;line-height:1.3;color:#383B3E}
+.tv-ln{display:block;height:4px;margin:6px 0 0;background:#E3E6EC;border-radius:2px}
+.tv-win{position:absolute;inset:16px 0 0;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 6px 18px rgba(0,0,0,.08);overflow:hidden}
+.tv-bar{display:flex;align-items:center;gap:4px;height:20px;padding:0 10px;font-size:8px;font-weight:600;color:#fff}
+.tv-bar--g{background:#107C41}
+.tv-bar--d{background:#383B3E}
+.tv-bar--d i{width:6px;height:6px;border-radius:50%;background:#ED1C24}
+.tv-bar--d i:nth-child(2){background:#FBB03B}.tv-bar--d i:nth-child(3){background:#3FB74F}
+.tv-xls{display:flex;gap:10px;padding:10px}
+.tv-rows{flex:1}
+.tv-chart{flex:none;display:flex;align-items:flex-end;gap:4px;width:56px;height:80px;border-bottom:1px solid #D9D9D9}
+.tv-chart i{flex:1;background:#21A366;border-radius:2px 2px 0 0}
+.tv-chart i:nth-child(odd){background:#9BD3B3}
+.tv-sl{position:absolute;bottom:22px;width:62%;height:96px;padding:10px;background:#fff;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.tv-sl--l{left:-4px;transform:rotate(-9deg)}
+.tv-sl--r{right:-4px;transform:rotate(9deg)}
+.tv-sl--c{left:50%;bottom:14px;width:70%;height:104px;transform:translateX(-50%);display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(135deg,#D24726,#F08A5D);color:#fff}
+.tv-sl--c b{font-size:12px;font-weight:700}
+.tv-sl--c span{font-size:8px;opacity:.85}
+.tv-kpi{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 10px 4px}
+.tv-kpi div{padding:6px;border:1px solid #EEF0F3;border-radius:5px}
+.tv-kpi small{display:block;font-size:7px;color:#929292}
+.tv-kpi strong{font-size:11px;font-weight:700;color:#000}
+.tv-line{display:block;width:calc(100% - 20px);height:44px;margin:4px 10px 0}
+.tv-paper{position:absolute;left:50%;bottom:0;width:72%;height:134px;transform:translateX(-50%);padding:14px 14px 0;background:#fff;border-radius:6px 6px 0 0;box-shadow:0 6px 18px rgba(0,0,0,.09)}
+.tv-paper b{display:block;margin-bottom:4px;text-align:center;font-size:10px;font-weight:700;color:#000}
+.tv-sign{display:flex;justify-content:space-between;margin-top:12px;font-size:7px;color:#666}
+.tv-done{margin-top:12px;padding:5px 0;border:1px dashed #0472E3;border-radius:4px;text-align:center;font-size:9px;font-weight:700;color:#0472E3}
+.tv-stamp{position:absolute;right:6%;bottom:14px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:2px solid #DA034A;border-radius:50%;font-style:normal;font-size:7px;line-height:1.1;font-weight:700;color:#DA034A;text-align:center;transform:rotate(-12deg);background:rgba(255,255,255,.7)}
+.tcard__hd{gap:6px}.tcard__ic{width:22px;height:22px}.tcard__ic img{width:20px;height:20px}   /* 12-14 아이콘 26 → 20 */
+/* 12-14 바로가기: 설명 아래로 · 항상 보임 / 호버 효과(떠오름 · 그림자 · 테두리) 없앰 */
+.tcard__a{transition:none}
+.tcard__go{position:static;margin-top:10px;opacity:1;transform:none;transition:none;align-self:flex-start}
+@media (hover:hover){
+  .tcard__a:hover{transform:none;border-color:#EAEAEA;box-shadow:none}
+  .tcard__a:hover .tcard__go{opacity:1;transform:none}
+}
+.tcard__a,.rcpt,.pick3{border-radius:10px}   /* 12-14 카드 둥글기 16 → 10 */
+/* 12-14 바로가기: 평소 회색 · 카드에 마우스 올리면 파랑 */
+.tcard__go{color:#929292}
+.tcard__go .go-b{display:none}
+@media (hover:hover){
+  .tcard__a:hover .tcard__go{color:#0472E3}
+  .tcard__a:hover .go-g{display:none}
+  .tcard__a:hover .go-b{display:inline}
+}
+.tcard__a:focus-visible .tcard__go{color:#0472E3}
+.tcard__a:focus-visible .go-g{display:none}
+.tcard__a:focus-visible .go-b{display:inline}
+
+/* 시안01 폭 900 에 맞춤 — 카드 5장 · 사이 12 · 높이 280 · 안쪽 여백 18 */
+.tcard{gap:12px}
+.tcard__a{height:280px;padding:20px 16px 0}
+.tcard__hd strong{font-size:16px;line-height:24px}
+.tcard__d{font-size:13px;line-height:19px}
+.tcard__v{left:16px;right:16px;height:130px}
+.tv-sl--c b{font-size:10px;white-space:nowrap}
+/* 12-14 폭 1260 으로 넓힘 — 시안02 때 크기로 되돌림 */
+.tcard{gap:16px}
+.tcard__a{height:300px;padding:24px 22px 0}
+.tcard__hd strong{font-size:18px;line-height:26px}
+.tcard__d{font-size:14px;line-height:21px}
+.tcard__v{left:22px;right:22px;height:150px}
+.tv-sl--c b{font-size:12px}
+/* 12-14 호버로 올라와도 아래가 끊겨 보이지 않게: 미니 화면을 카드 아래로 16 더 길게 (카드 밖은 가려짐) */
+.tcard__v{bottom:-16px;height:166px}
+/* 위치는 그대로 두고 종이만 아래로 길게 */
+.tv-paper{height:150px}
+.tv-sl{bottom:38px}
+.tv-sl--c{bottom:30px}
+.tv-stamp{bottom:30px}
+/* 12-14 예스폼싸인 도장 = 받은 이미지 (빨간 원 도장) */
+.tv-stamp--img{width:44px;height:44px;border:0;border-radius:50%;background:none;padding:0;transform:rotate(-10deg);opacity:.92}
+/* 12-14 도장: 흰 바탕 + 둥근 모서리 테두리 칸 안에 */
+.tv-stamp--img{width:48px;height:48px;padding:5px;background:#fff;border:1px solid #EAEAEA;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.08);transform:none;opacity:1;box-sizing:border-box}

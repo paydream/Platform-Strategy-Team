@@ -263,6 +263,22 @@
               "href": "archive/20261222-160606-pay-done-plan-v15/index.html"
             }
           ]
+        },
+        {
+          "id": "20261222-163127-pay-done-plan-v16",
+          "label": "v16",
+          "title": "[예스폼] 이용요금 - 결제완료페이지",
+          "desc": "기획안 1 시안 3 문구 정리: 설명을 한 줄로 줄이고 AI 설명 문단 삭제, 메인 메시지·단계 제목·추천 안내 간결화. 시안 1·2와 레이아웃은 그대로 (유영경)",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-163127-pay-done-plan-v16",
+          "preview": "archive/20261222-163127-pay-done-plan-v16/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "기획안 1 (시안 1·2·3)",
+              "href": "archive/20261222-163127-pay-done-plan-v16/index.html"
+            }
+          ]
         }
       ]
     },

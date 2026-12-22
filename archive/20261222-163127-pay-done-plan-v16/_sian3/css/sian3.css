@@ -1,0 +1,67 @@
+/* 기획안 1 시안 3 (2026-12-22) — 왼쪽 결제 영수증 고정 / 오른쪽 업무 순서 1·2·3 · 전체 폭 1000 */
+.s3{background:#F5F7FA}
+.s3__wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:start;width:1000px;margin:0 auto;padding:40px 0 64px}
+/* 영수증 */
+.s3r{position:sticky;top:142px;border-radius:14px;background:#fff;box-shadow:0 6px 24px rgba(20,50,90,.08);overflow:hidden}
+.s3r__top{padding:28px 24px 26px;background:#0472E3;color:#fff}
+.s3r__top .done-ck{width:40px;height:40px}
+.s3r__ttl{margin:16px 0 0;font-size:21px;line-height:30px;font-weight:700}
+.s3r__sum{position:relative;margin:0;padding:18px 24px 6px}
+.s3r__sum::before{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;background:radial-gradient(circle at 6px 6px,#fff 5px,transparent 5.5px) 0 0/15px 12px repeat-x}
+.s3r__sum > div{display:flex;align-items:center;justify-content:space-between;height:38px;font-size:14px;line-height:20px}
+.s3r__sum dt{font-weight:500;color:#666}
+.s3r__sum dd{margin:0;font-weight:600;color:#000}
+.s3r__sum .is-total{height:56px;margin-top:8px;border-top:1px dashed #D9DEE4}
+.s3r__sum .is-total dd{font-size:20px;line-height:28px;font-weight:700}
+.s3r__btns{display:flex;flex-direction:column;gap:8px;padding:6px 24px 24px}
+.s3r__btns .btn{width:100%;height:46px}
+/* 오른쪽 */
+.s3m{display:flex;flex-direction:column;gap:44px;min-width:0}
+.s3m__msg{font-size:26px;line-height:38px;font-weight:700;letter-spacing:-.01em;color:#000}
+.s3m__msg em{color:#0472E3}
+.s3m__ttl{margin-top:28px;font-size:16px;line-height:24px;font-weight:600;color:#383B3E}
+.s3f{margin:16px 0 0;padding:0;list-style:none}
+.s3f__step{position:relative;padding:0 0 32px 44px}
+.s3f__step:last-child{padding-bottom:0}
+.s3f__step:not(:last-child)::before{content:"";position:absolute;left:13px;top:34px;bottom:6px;width:2px;background:#CFE0F3}
+.s3f__no{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#0472E3;font-size:14px;line-height:1;font-weight:700;color:#fff}
+.s3f__hd{display:flex;align-items:center;gap:10px;min-height:28px}
+.s3f__hd b{flex:none;font-size:13px;line-height:20px;font-weight:700;color:#0472E3}
+.s3f__hd strong{font-size:17px;line-height:26px;font-weight:700;color:#000}
+.s3f__d{margin-top:4px;font-size:13px;line-height:20px;font-weight:500;color:#666;word-break:keep-all;text-wrap:balance}
+.s3f ul{margin:14px 0 0}
+.s3f a:focus-visible{outline:2px solid #0472E3;outline-offset:2px}
+.s3go{flex:none}
+/* 1 초안: 칸 3개를 선으로만 나눈 한 판 */
+.s3ai{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:12px;background:#E6F1FD}
+.s3ai li + li{border-left:1px solid #CFE0F3}
+.s3ai a{display:flex;flex-direction:column;height:100%;padding:18px 18px 20px;border-radius:12px}
+.s3ai strong{margin-top:10px;font-size:15px;line-height:22px;font-weight:700;color:#000}
+.s3ai span{margin-top:2px;font-size:13px;line-height:19px;font-weight:500;color:#55606B;word-break:keep-all;text-wrap:balance}
+/* 2 작성·정리: 구분선 목록 */
+.s3f .s3ls{padding:0 18px;border-radius:12px;background:#fff}
+.s3ls li + li{border-top:1px solid #EDF0F3}
+.s3ls a{display:grid;grid-template-columns:24px 58px minmax(0,1fr) 16px;column-gap:10px;align-items:center;padding:14px 0}
+.s3ls strong{font-size:15px;line-height:22px;font-weight:700}
+.s3ls span{font-size:13px;line-height:19px;font-weight:500;color:#666;word-break:keep-all;text-wrap:balance}
+/* 3 계약·서명: 두 장이 이어지는 카드 */
+.s3ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.s3ct li{position:relative}
+.s3ct li:first-child::after{content:"";position:absolute;left:100%;top:50%;width:20px;height:2px;margin-top:-1px;background:#0472E3}
+.s3ct a{display:block;height:100%;padding:16px 18px 18px;border-radius:12px;background:#fff}
+.s3ct__hd{display:flex;align-items:center;gap:8px}
+.s3ct__hd strong{flex:1 1 auto;font-size:15px;line-height:22px;font-weight:700}
+.s3ct__d{display:block;margin-top:8px;font-size:13px;line-height:19px;font-weight:500;color:#666;word-break:keep-all;text-wrap:balance}
+@media (hover:hover){ .s3ai a:hover{background:#D8E9FB} .s3ls a:hover strong,.s3ct a:hover strong{color:#0472E3} }
+/* 맞춤 추천: 질문 두 개를 위아래로 */
+.s3p{padding-top:36px;border-top:1px solid #DDE3EA}
+.s3p .done__sec-head{height:auto}
+.s3p .pick3{margin-top:18px;padding:0;background:transparent}
+.s3p .pick3__cols{grid-template-columns:minmax(0,1fr);gap:22px}
+.s3p .pick3__col{gap:10px;padding:0}
+.s3p .chip4{height:34px;padding:0 12px;font-size:13px}
+.s3p .pick3__chips{gap:6px}
+.s3p .pick3__foot{border-top:0;margin-top:22px;padding:0}
+.s3p .pick3__note{word-break:keep-all;text-wrap:balance}
+.s3p .btn{flex:none}
+.s3p .btn--primary:disabled,.s3p .btn--primary:disabled:hover{background:#E3E7EC;color:#8E959C}
