@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>팀 WBS | 플랫폼전략팀 업무 아카이브</title>
+<title>팀 일정/목표 | 플랫폼전략팀 업무 아카이브</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="gnb.css">
 <style>
@@ -171,25 +171,35 @@
   .rules code{background:#f3f5f7;border-radius:4px;padding:0 5px;font-size:12px}
   .loading{padding:60px 0;text-align:center;color:var(--sub)}
 </style>
+<link rel="stylesheet" href="css/team-kpi.css">
+<script src="js/team-kpi.js" defer></script>
 </head>
 <body>
 <header class="gnb"><div class="wrap gnb-top"><a class="gnb-logo" href="./" title="메인 홈으로"><strong>플랫폼전략팀</strong></a><div class="gnb-util"></div></div><nav class="wrap gnb-nav" data-current="wbs" aria-label="주요 메뉴"></nav><script src="gnb.js"></script></header>
 
 <main class="wrap">
-  <div class="hero">
-    <div>
-      <h1>팀 WBS</h1>
-    </div>
-    <div class="src" id="src"><span><span class="dot warn"></span>불러오는 중…</span></div>
-  </div>
-  <div id="notice" class="notice" hidden></div>
+  <div class="hero team-hero"><h1>팀 일정/목표</h1></div>
+  <section class="team-schedule" aria-labelledby="team-schedule-title">
+    <div class="team-section-head"><h2 id="team-schedule-title">팀 일정 요약</h2><div><a href="calendar.html">캘린더</a><button type="button" id="to-wbs-detail">전체 일정</button></div></div>
+    <div id="team-schedule-summary" aria-live="polite"><span class="team-state">캘린더 불러오는 중</span></div>
+  </section>
 
-  <div id="app"><div class="loading">현황판에서 일정을 불러오고 있어요…</div></div>
+  <section class="team-kpi" id="team-kpi" aria-labelledby="team-kpi-title">
+    <div class="team-section-head"><div><span class="team-quarter">2027년 1분기</span><h2 id="team-kpi-title">스쿼드별 KPI</h2></div><a id="team-kpi-source" target="_blank" rel="noopener noreferrer" hidden>직무기술서 원본 ↗</a></div>
+    <div id="team-kpi-app"><p class="team-state" role="status">KPI 불러오는 중</p></div>
+  </section>
+
+  <details class="team-wbs-detail" id="wbs-detail">
+    <summary>전체 일정 · 팀 WBS <span>일정 확인 · 휴가 · 간트</span></summary>
+    <div class="src" id="src"><span><span class="dot warn"></span>불러오는 중…</span></div>
+    <div id="notice" class="notice" hidden></div>
+    <div id="app"><div class="loading">현황판에서 일정을 불러오고 있어요…</div></div>
+  </details>
 </main>
 
 <script>
 (function(){
-  const STORE = '/api/wbs';   // 매일 17:00 루틴이 갱신하는 저장본(현황판 WBS + 예스폼 관리자 휴가)
+  const STORE = '/api/wbs';
   const API = 'https://yesform-bs-dashboard.vercel.app/api/master?tab=';
   const BOARD = 'https://yesform-schedule-board.vercel.app/';
   const PEOPLE = [
@@ -495,7 +505,7 @@
       rows=d.wbs.rows; setLeaves(d.leaves.items);
       info={ at:d.updatedAt, sheet:d.wbs.sheetCollected||'', leavesAt:d.leaves.fetchedAt||'' };
       if(d.leaves.ok===false) warn='예스폼 관리자 휴가 일정을 이번 갱신에서 못 가져와 이전 휴가 정보를 보여줘요.';
-      const age=(Date.now()-new Date(d.updatedAt))/36e5; if(age>48) warn=(warn?warn+' ':'')+`마지막 갱신이 ${Math.floor(age/24)}일 전이에요. 매일 17:00 자동 갱신이 멈췄는지 확인이 필요해요.`;
+      const age=(Date.now()-new Date(d.updatedAt))/36e5; if(age>168) warn=(warn?warn+' ':'')+`마지막 갱신이 ${Math.floor(age/24)}일 전이에요. 마지막 저장 일정을 확인해 주세요.`;
     }catch(err){
       mode='live'; setLeaves([]);
       try{
@@ -505,10 +515,13 @@
       }catch(e2){ mode='snap'; rows=SNAPSHOT.rows; warn=`일정을 불러오지 못해 ${SNAPSHOT.at} 저장본을 보여줘요. 휴가 일정은 빠져 있어요.`; }
     }
     TASKS=classify(rows);
+    const compact=PEOPLE.flatMap(p => units(TASKS,p.id).filter(t=>t.state==='now'||t.state==='plan').map(t=>({title:t.name,start:t.s,end:t.e,team:[p.name],st:t.state==='now'?'진행 중':'예정'})));
+    window.teamWbsSummary={rows:compact,updated:String(info.at||'').slice(0,10),mode};
+    window.dispatchEvent(new Event('team-wbs-summary'));
     $('#notice').hidden=!warn; $('#notice').textContent=warn;
     const f=x=>{ const t=new Date(x); return `${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`; };
     $('#src').innerHTML = (mode==='store'
-      ? `<span><span class="dot ${warn?'warn':''}"></span>매일 17:00 갱신 · 마지막 ${f(info.at)} (현황판 WBS + 예스폼 관리자 휴가)</span>`
+      ? `<span><span class="dot ${warn?'warn':''}"></span>마지막 갱신 ${f(info.at)} (현황판 WBS + 예스폼 관리자 휴가)</span>`
       : `<span><span class="dot warn"></span>${mode==='live'?'현황판 실시간':'저장본 '+SNAPSHOT.at}</span>`)
       + `<button class="hbtn" id="rl">새로고침</button><a class="lnk" href="${BOARD}" target="_blank" rel="noopener">현황판 열기 ↗</a>`;
     $('#rl').onclick=load;

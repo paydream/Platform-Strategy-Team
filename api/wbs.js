@@ -15,6 +15,7 @@ function same(given, secret) {
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 module.exports = async (req, res) => {
+  if (req.query?.view === 'team-kpi') return require('./_team-kpi')(req, res);
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'GET') {
     try {
