@@ -7,8 +7,8 @@ const START = '2027-01-01', END = '2027-03-31';
 // 분기 시작 전 지표 확인용 집계. 공식 실적(snapshots)과 섞지 않고 checks에 따로 둔다.
 const CHECK_START = '2026-12-01', CHECK_END = '2026-12-31';
 const DAYS = ['2027-01','2027-02','2027-03'];
-const IDS = new Set(['cancel-defense','cancel-low-use','yesform-join','yesform-first-pay','sign-pay','contribution-sales','combined-pay','sign-pay-rate','pricing-reach','sign-direct-join','pricing-pay','referral-pay','sign-api-review','paydream-design','paydream-review','paydream-handoff','individual-kpi','monthly-one-one']);
-const autoIds = [...IDS].slice(0,12);
+const IDS = new Set(['cancel-defense','yesform-join','yesform-first-pay','sign-pay','contribution-sales','combined-pay','sign-pay-rate','pricing-reach','sign-direct-join','pricing-pay','referral-pay','sign-api-review','paydream-design','paydream-review','paydream-handoff','individual-kpi','monthly-one-one']);
+const autoIds = [...IDS].slice(0,11);
 const stat = new Set(['pending','progress','done']);
 const available = new Set(['ok','undefined','waiting','unavailable']);
 const now = () => new Date(Date.now()+9*3600000).toISOString().slice(0,10);
@@ -66,7 +66,7 @@ module.exports=async (req,res)=>{
     if(req.method==='GET'){
       if(!L.siteOk(req)&&!auth(req.headers?.['x-pst-key'])) return fail(401,'로그인이 필요합니다.');
       const [sc,ma]=await Promise.all([latest(SNAP),latest(MAN)]);
-      return res.status(200).json({config:sc.data?.config||null,snapshots:sc.data?.snapshots||[],checks:sc.data?.checks||[],manual:ma.data?.items||{}});
+      return res.status(200).json({config:sc.data?.config?{...sc.data.config,metrics:sc.data.config.metrics.filter(m=>IDS.has(m.id))}:null,snapshots:sc.data?.snapshots||[],checks:sc.data?.checks||[],manual:ma.data?.items||{}});
     }
     if(req.method!=='POST') return fail(405,'허용되지 않는 요청입니다.');
     if(!process.env.STATS_UPDATE_KEY||!process.env.GITHUB_TOKEN) return fail(503,'저장이 설정되지 않았습니다.');
