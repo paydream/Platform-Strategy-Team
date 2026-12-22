@@ -1,0 +1,75 @@
+/* ==========================================================================
+   12-17 업무별 프리미엄 콘텐츠 배치 변경 (손 스케치 기준)
+   · 왼쪽: 예스폼 AI 큰 카드 (두 줄 높이) — 왼쪽 글 · 오른쪽 AI 메뉴 3개 세로
+   · 오른쪽 위: 워크툴 · 예스폼싸인 (2칸) / 오른쪽 아래: 엑셀 · PPT · 계약서 (3칸)
+   ========================================================================== */
+.tbento{display:grid;grid-template-columns:404px minmax(0,1fr);gap:16px}
+.tbento .tcard{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,270px);gap:16px}
+.tbento .tcard > li{grid-column:span 2}
+.tbento .tcard > li.is-wide{grid-column:span 3}
+.tbento .tcard__a{height:100%}
+
+/* 아래 3칸 카드: 바로가기와 그림 사이 여유 */
+.tbento .tcard{grid-template-rows:repeat(2,284px)}
+
+/* ==========================================================================
+   12-17 v8 영역 높이 약 1/3 줄임 (584 → 392)
+   · 카드 한 줄 높이 284 → 188
+   · 그림은 원래 모양 그대로 축소해 카드 오른쪽 아래에 붙임 (글은 왼쪽 위)
+   · 예스폼 AI: 위 글(배지·제목·설명) / 아래 AI 메뉴 3개 가로폭 가득 세로 목록
+   ========================================================================== */
+.tbento .tcard{grid-template-rows:repeat(2,188px)}
+.tbento .tcard__a{padding:20px 20px 0}
+.tbento .tcard__hd strong{font-size:17px;line-height:24px}
+.tbento .tcard__d{margin-top:6px;font-size:13px;line-height:19px}
+.tbento .tcard__go{position:absolute;left:20px;bottom:18px;margin:0}
+/* 미니 화면: 원래 크기(폭 200 · 높이 166)로 그린 뒤 줄임 */
+.tbento .tcard__v{--vs:.45;left:auto;right:20px;bottom:0;width:200px;height:166px;transform:scale(var(--vs));transform-origin:right bottom}   /* 크기는 --vs 로만 바꿈 */
+@media (hover:hover){ .tbento .tcard__a:hover .tcard__v{transform:scale(var(--vs)) translateY(-10px)} }
+/* 위 2칸(워크툴·예스폼싸인): 넓은 카드 — 설명은 왼쪽 폭만 */
+.tbento .is-wide .tcard__d{max-width:200px}
+
+/* 바로가기 위치 고정 (원래 top 값 지움) */
+.tbento .tcard__go{top:auto;right:auto}
+
+/* 12-22 요청: 워크툴 카드 — 설명 한 줄 + 태그 3개 한 줄 (높이 24 · 선 없이 면 #F3F3F3 — 다른 카드에도 같이 쓰는 회색 · 예스폼 AI 배지와 같은 둥근 모양) */
+.tcard__tags{display:flex;gap:4px;margin-top:10px}
+.tcard__tags > span{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:12px;background:#F3F3F3;font-size:12px;line-height:1;font-weight:500;color:#666;white-space:nowrap}
+.tbento .is-wide .tcard--wt .tcard__d{max-width:none}
+
+/* 12-22 요청: 예스폼싸인 · 엑셀 · PPT · 계약서 카드도 설명 한 줄 + 태그 3개 (태그 디자인은 워크툴과 같음) */
+.tbento .is-wide .tcard--sign .tcard__d{max-width:none}
+
+/* 12-22 요청: 그림 줄 맞추기 — 오른쪽 여백 모두 20 · 시작 높이 위 2칸 88 / 아래 3칸 120 (카드 위에서)
+   그림마다 안쪽 빈 칸이 달라서 right · bottom 값으로 맞춤 */
+.tbento .is-wide .tcard__v{--vs:.66}
+.tbento .tcard--sign .tcard__v{right:12px}
+.tbento .tcard--ppt .tcard__v{--vs:.6;right:26px;bottom:-20px}
+.tbento .tv-sl{bottom:22px;height:112px;transform-origin:50% 48px}   /* 슬라이드 아래만 16 길게 (글자 위치 그대로) */
+.tbento .tv-sl--c{bottom:14px;height:120px;padding-bottom:26px}
+.tbento .tcard--doc .tcard__v{right:7px}
+.tbento .tv-win,.tbento .tv-paper{box-shadow:0 12px 0 #fff,0 6px 18px rgba(0,0,0,.08)}   /* 마우스를 올려 그림이 떠도 아래가 비지 않게 */
+
+/* 12-22 요청: 예스폼 AI 카드 — 제안 2안(딥 블루 글래스)의 별 타일 · 빛 번짐 · 그림자만 가져오고 바탕은 밝게
+   가운데 정렬: 별 타일 56 (위 빈칸 auto · 설명→메뉴 36) → 예스폼 AI → 제목 → 설명 / 아래 메뉴 3칸 한 판(흰 바탕 · 칸 사이 세로선 · 아이콘 32 + 이름 · 둥글기 10) */
+.aicard{position:relative;display:flex;flex-direction:column;align-items:stretch;height:100%;padding:0 24px 24px;overflow:hidden;border:1px solid #DBE7F8;border-radius:10px;text-align:center;
+  background:radial-gradient(80% 60% at 88% -6%,#D6E7FF 0%,transparent 60%),radial-gradient(70% 50% at -8% 108%,#E6E2FF 0%,transparent 62%),linear-gradient(180deg,#FDFEFF 0%,#F2F7FF 100%)}
+.aicard__glow{position:absolute;left:50%;top:-84px;width:300px;height:220px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(110,170,255,.14) 0%,rgba(110,170,255,0) 70%);pointer-events:none}
+.aicard__tile{position:relative;align-self:center;width:56px;height:56px;margin-top:auto;filter:drop-shadow(0 8px 16px rgba(25,95,230,.08))}
+.aicard__s1,.aicard__s2{position:absolute;pointer-events:none}
+.aicard__s1{left:calc(50% - 76px);top:52px;width:16px;height:16px}
+.aicard__s2{left:calc(50% + 56px);top:88px;width:10px;height:10px;opacity:.75}
+.aicard__txt{position:relative;margin-top:16px;display:flex;flex-direction:column;align-items:center}
+.aicard__badge{font-size:14px;line-height:20px;font-weight:700;color:#0472E3}
+.aicard__ttl{margin-top:4px;font-size:22px;line-height:32px;font-weight:700;color:#000;word-break:keep-all}
+.aicard__d{margin-top:8px;font-size:13.5px;line-height:20px;font-weight:500;color:#666;word-break:keep-all;text-wrap:balance}
+.aicard__list{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:36px 0 0;padding:0;list-style:none;border-radius:10px;background:#fff;box-shadow:0 4px 14px rgba(20,80,180,.08)}
+.aicard__list li{position:relative}
+.aicard__list li + li::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:1px;background:#F1F2F4}   /* 12-22 더 연하게 — 페이지 구분선 색 재사용 (아래 "내 업무에 맞는 도구 추천받기" 상자 가로선과 같음) */
+.aicard__pill{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 0 16px;text-decoration:none}
+.aicard__mi{width:32px;height:32px}
+.aicard__ml{display:inline-flex;align-items:center;font-size:14px;line-height:20px;font-weight:600;color:#111;white-space:nowrap}
+.aicard__ml img{width:14px;height:14px;margin-right:-4px}
+.aicard__ml .go-b{display:none}
+@media (hover:hover){ .aicard__pill:hover .aicard__ml{color:#0472E3} .aicard__pill:hover .go-g{display:none} .aicard__pill:hover .go-b{display:block} }   /* 12-22 마우스 올리면 꺾쇠도 파랑 */
+.aicard__pill:focus-visible{outline:2px solid #0472E3;outline-offset:2px}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 결제 완료 · 기획안 1 (v8 · 업무별 프리미엄 콘텐츠) — 아카이브 "[예스폼] 이용요금 - 결제완료페이지" v11 저장본에서 기획안 1 화면만 옮김
+     원본: archive/20261217-105215-pay-done-compact-v8 · 문구 · 배치 · 동작 그대로 · 링크는 시안용이라 눌러도 이동하지 않음 -->
+<title>예스폼 · 결제 완료 · 기획안 1 시안 2</title>
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="css/font.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tools-card.css">
+<link rel="stylesheet" href="css/tools-bento.css">
+</head>
+<body>
+<!-- 헤더 (header-main · sub_mypage · PC · logout) — 높이 110 · 화면 위에 고정 · 안쪽 1280 -->
+<header class="hd">
+  <div class="hd__inner">
+    <div class="hd__left">
+      <div class="hd__h1">
+        <h1 class="hd__logo"><a href="#"><img src="images/logo-yesform.svg" width="78" height="34" alt="예스폼"></a></h1>
+        <a class="hd__cat" href="#">MEMBERSHIP</a>
+      </div>
+    </div>
+    <nav class="hd__right" aria-label="회원 메뉴">
+      <a href="#"><img src="images/ic-join-24.svg" width="24" height="24" alt="">회원가입</a>
+      <a href="#"><img src="images/ic-charge-24.svg" width="24" height="24" alt="">이용요금</a>
+      <a href="#"><img src="images/ic-call-24.svg" width="24" height="24" alt="">고객센터</a>
+      <a href="#"><img src="images/ic-login-24.svg" width="24" height="24" alt="">로그인</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pay done" data-done="" aria-labelledby="done-ttl">
+<div class="done__inner">
+  <div class="done__top">
+    <div class="done__head">
+      <svg class="done-ck" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle class="done-ck__c" cx="24" cy="24" r="24" fill="#0472E3"></circle><path class="done-ck__p" d="M13 24.5l7 7L35 16.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <h2 class="done__ttl" id="done-ttl"><span data-d="plan">프리미엄</span> 결제가 완료되었습니다<br><em class="done__msg">일하는 방식은 바뀌어도, 업무의 기준은 예스폼</em></h2>
+    </div>
+    <div class="done__sum">
+      <dl class="sum">
+        <div><dt>멤버십 등급</dt><dd data-d="grade">프리미엄 (연 결제)</dd></div>
+        <div><dt>결제 금액</dt><dd data-d="amount">110,000원</dd></div>
+        <div><dt>다음 결제일</dt><dd>2027.11.23</dd></div>
+      </dl>
+      <div class="done__btns">
+        <a class="btn btn--line" href="#">결제 내역 확인</a>
+        <a class="btn btn--primary" href="#">예스폼 메인으로 가기</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="done__more">
+    <section class="done__sec" aria-labelledby="done-tools">
+      <div class="done__sec-head"><h3 class="done__sec-ttl" id="done-tools">업무 생산성을 높이는 프리미엄 콘텐츠</h3></div>
+    <div class="tbento">
+      <div class="aicard">
+        <span class="aicard__glow" aria-hidden="true"></span><img class="aicard__tile" src="images/ai-tile.svg" width="56" height="56" alt=""><img class="aicard__s1" src="images/ai-star.svg" width="16" height="16" alt=""><img class="aicard__s2" src="images/ai-star.svg" width="10" height="10" alt="">
+        <div class="aicard__txt"><span class="aicard__badge">예스폼 AI</span><strong class="aicard__ttl">빈 화면에서 시작할 때, 예스폼 AI</strong><span class="aicard__d">간단한 인사말과 발표용 스피치, 작성하기 어려운 콘텐츠를 상황에 맞춰 예스폼 AI로 초안을 생성할 수 있습니다.</span></div>
+        <ul class="aicard__list">
+          <li><a class="aicard__pill" href="#"><img class="aicard__mi" src="images/ai-ic-editor.svg" width="32" height="32" alt=""><span class="aicard__ml">AI 에디터<img class="go-g" src="images/ic-chevron-right-20.svg" width="14" height="14" alt=""><img class="go-b" src="images/ic-chevron-right-blue-20.svg" width="14" height="14" alt=""></span></a></li>
+          <li><a class="aicard__pill" href="#"><img class="aicard__mi" src="images/ai-ic-greeting.svg" width="32" height="32" alt=""><span class="aicard__ml">AI 인사말<img class="go-g" src="images/ic-chevron-right-20.svg" width="14" height="14" alt=""><img class="go-b" src="images/ic-chevron-right-blue-20.svg" width="14" height="14" alt=""></span></a></li>
+          <li><a class="aicard__pill" href="#"><img class="aicard__mi" src="images/ai-ic-speech.svg" width="32" height="32" alt=""><span class="aicard__ml">AI 스피치<img class="go-g" src="images/ic-chevron-right-20.svg" width="14" height="14" alt=""><img class="go-b" src="images/ic-chevron-right-blue-20.svg" width="14" height="14" alt=""></span></a></li>
+        </ul>
+      </div>
+      <ul class="tcard">
+        <li class="is-wide"><a class="tcard__a tcard--wt" href="#"><span class="tcard__hd"><span class="tcard__ic"><img src="images/fmt-worktool-32.svg" width="26" height="26" alt=""></span><strong>워크툴</strong></span><span class="tcard__d">별도 설치 없이 웹에서 시작하는 스마트 업무 관리</span><span class="tcard__tags"><span>업무 자동화</span><span>데이터 관리</span><span>실시간 현황</span></span><span class="tcard__v" aria-hidden="true"><div class="tv-win"><b class="tv-bar tv-bar--d"><i></i><i></i><i></i></b><div class="tv-kpi"><div><small>이번 달 지출</small><strong>4,280,000</strong></div><div><small>결재 대기</small><strong>3건</strong></div></div><svg class="tv-line" viewBox="0 0 200 40" preserveAspectRatio="none"><polyline points="0,32 30,26 60,29 90,18 120,21 150,10 200,6" fill="none" stroke="#0472E3" stroke-width="2"></polyline></svg></div></span><span class="tcard__go">바로가기<img class="go-g" src="images/ic-chevron-right-20.svg" width="16" height="16" alt=""><img class="go-b" src="images/ic-chevron-right-blue-20.svg" width="16" height="16" alt=""></span></a></li>
+        <li class="is-wide"><a class="tcard__a tcard--sign" href="#"><span class="tcard__hd"><span class="tcard__ic"><img src="images/logo-yesformsign-61.png" width="26" height="26" alt=""></span><strong>예스폼싸인</strong></span><span class="tcard__d">계약부터 서명까지 한 번에 해결하는 전자계약</span><span class="tcard__tags"><span>전자계약</span><span>비대면 서명</span><span>계약 관리</span></span><span class="tcard__v" aria-hidden="true"><div class="tv-paper"><b>전자계약서</b><i class="tv-ln" style="width:100%"></i><i class="tv-ln" style="width:85%"></i><i class="tv-ln" style="width:95%"></i><i class="tv-ln" style="width:60%"></i><div class="tv-done">✓ 서명 완료</div></div><img class="tv-stamp tv-stamp--img" src="images/stamp-yesformsign.png" alt=""></span><span class="tcard__go">바로가기<img class="go-g" src="images/ic-chevron-right-20.svg" width="16" height="16" alt=""><img class="go-b" src="images/ic-chevron-right-blue-20.svg" width="16" height="16" alt=""></span></a></li>
+        <li><a class="tcard__a tcard--xls" href="#"><span class="tcard__hd"><span class="tcard__ic"><img src="images/fmt-excel-35.svg" width="26" height="26" alt=""></span><strong>엑셀</strong></span><span class="tcard__d">반복 업무를 줄이는 엑셀 자동화 프로그램</span><span class="tcard__tags"><span>자동 계산</span><span>데이터 분석</span><span>업무 자동화</span></span><span class="tcard__v" aria-hidden="true"><div class="tv-win"><b class="tv-bar tv-bar--g">급여관리 프로그램</b><div class="tv-xls"><div class="tv-rows"><i class="tv-ln" style="width:90%"></i><i class="tv-ln" style="width:70%"></i><i class="tv-ln" style="width:80%"></i><i class="tv-ln" style="width:60%"></i></div><div class="tv-chart"><i style="height:55%"></i><i style="height:40%"></i><i style="height:85%"></i><i style="height:62%"></i></div></div></div></span><span class="tcard__go">바로가기<img class="go-g" src="images/ic-chevron-right-20.svg" width="16" height="16" alt=""><img class="go-b" src="images/ic-chevron-right-blue-20.svg" width="16" height="16" alt=""></span></a></li>
+        <li><a class="tcard__a tcard--ppt" href="#"><span class="tcard__hd"><span class="tcard__ic"><img src="images/fmt-ppt-35.svg" width="26" height="26" alt=""></span><strong>PPT</strong></span><span class="tcard__d">발표 준비를 줄이는 PPT 디자인 템플릿</span><span class="tcard__tags"><span>사업계획서</span><span>제안서</span><span>회사소개서</span></span><span class="tcard__v" aria-hidden="true"><div class="tv-sl tv-sl--l"><i class="tv-ln" style="width:70%"></i><i class="tv-ln" style="width:90%"></i><i class="tv-ln" style="width:60%"></i></div><div class="tv-sl tv-sl--r"><i class="tv-ln" style="width:80%"></i><i class="tv-ln" style="width:60%"></i><i class="tv-ln" style="width:70%"></i></div><div class="tv-sl tv-sl--c"><b>2027 사업계획서</b><span>주식회사 예스폼</span></div></span><span class="tcard__go">바로가기<img class="go-g" src="images/ic-chevron-right-20.svg" width="16" height="16" alt=""><img class="go-b" src="images/ic-chevron-right-blue-20.svg" width="16" height="16" alt=""></span></a></li>
+        <li><a class="tcard__a tcard--doc" href="#"><span class="tcard__hd"><span class="tcard__ic"><img src="images/fmt-word-35.svg" width="26" height="26" alt=""></span><strong>계약서</strong></span><span class="tcard__d">계약 목적에 맞춘 전문 비즈니스 콘텐츠</span><span class="tcard__tags"><span>근로계약</span><span>용역계약</span><span>임대차계약</span></span><span class="tcard__v" aria-hidden="true"><div class="tv-paper"><b>근로계약서</b><i class="tv-ln" style="width:100%"></i><i class="tv-ln" style="width:85%"></i><i class="tv-ln" style="width:95%"></i><i class="tv-ln" style="width:70%"></i><i class="tv-ln" style="width:100%"></i><div class="tv-sign"><span>사업주 (인)</span><span>근로자 (인)</span></div></div></span><span class="tcard__go">바로가기<img class="go-g" src="images/ic-chevron-right-20.svg" width="16" height="16" alt=""><img class="go-b" src="images/ic-chevron-right-blue-20.svg" width="16" height="16" alt=""></span></a></li>
+      </ul>
+    </div>
+    </section>
+
+    <section class="done__sec" aria-labelledby="done-pick">
+      <!-- 12-16 맞춤 추천 → 시안02 버전으로 교체: 관심 분야 | 업종 좌우 2단 · 두 질문 모두 답하면 [저장하기] · 저장하면 "저장되었습니다" 로 끝 -->
+      <div class="done__sec-head"><h3 class="done__sec-ttl" id="done-pick">내 업무에 맞는 도구 추천받기</h3></div>
+      <!-- 12-16 "관심사 추가 설정…" 링크는 제목 옆에서 뺌 → 저장하면 [저장하기] 자리에 부드럽게 나타남 (칩을 먼저 고르게) -->
+    <div class="pick3">
+      <div class="pick3__cols">
+        <div class="pick3__col">
+          <p class="pick3__label">관심 분야<span>중복 선택 가능</span></p>
+          <div class="pick3__chips" data-chips="multi">
+      <button type="button" class="chip4" aria-pressed="false">HR 관리·채용</button>
+      <button type="button" class="chip4" aria-pressed="false">총무·경영·일반사무</button>
+      <button type="button" class="chip4" aria-pressed="false">회계·경리·재무 실무</button>
+      <button type="button" class="chip4" aria-pressed="false">AI·IT</button>
+      <button type="button" class="chip4" aria-pressed="false">현장·공사·부동산 관리</button>
+      <button type="button" class="chip4" aria-pressed="false">법무·계약·지식재산</button>
+      <button type="button" class="chip4" aria-pressed="false">영업·마케팅·사업기획</button>
+      <button type="button" class="chip4" aria-pressed="false">공공행정·생활·서비스</button>
+      <button type="button" class="chip4" aria-pressed="false">생산·구매·자재·SCM 관리</button>
+          </div>
+        </div>
+        <div class="pick3__col">
+          <p class="pick3__label">업종<span>1개 선택</span></p>
+          <div class="pick3__chips" data-chips="single">
+      <button type="button" class="chip4" aria-pressed="false">교육·학교·학원</button>
+      <button type="button" class="chip4" aria-pressed="false">건설·시공</button>
+      <button type="button" class="chip4" aria-pressed="false">부동산·중개·임대</button>
+      <button type="button" class="chip4" aria-pressed="false">금융·보험·증권</button>
+      <button type="button" class="chip4" aria-pressed="false">문화·예술·종교</button>
+      <button type="button" class="chip4" aria-pressed="false">광고·홍보·미디어</button>
+      <button type="button" class="chip4" aria-pressed="false">제조·화학·에너지</button>
+      <button type="button" class="chip4" aria-pressed="false">생활·여가</button>
+      <button type="button" class="chip4" aria-pressed="false">유통·무역·소매</button>
+      <button type="button" class="chip4" aria-pressed="false">의료·바이오·헬스케어</button>
+      <button type="button" class="chip4" aria-pressed="false">법률·회계·노무</button>
+      <button type="button" class="chip4" aria-pressed="false">공공·행정·비영리</button>
+      <button type="button" class="chip4" aria-pressed="false">IT·SW·정보통신</button>
+          </div>
+        </div>
+      </div>
+      <div class="pick3__foot">
+        <p class="pick3__note" data-note="">관심 분야와 업종을 선택하고, 나에게 딱 맞는 업무 도구를 추천해 드립니다.</p>
+        <button type="button" class="btn btn--primary btn--md" data-save="" disabled="">저장하기</button>
+        <a class="pick3__next" href="#" data-next-link="" hidden="">맞춤 추천 상세 설정<img src="images/ic-chevron-right-blue-20.svg" width="20" height="20" alt=""></a>
+      </div>
+    </div>
+    </section>
+  </div>
+  </div>
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>
