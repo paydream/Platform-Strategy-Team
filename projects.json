@@ -2,35 +2,6 @@
   "version": 2,
   "projects": [
     {
-      "id": "20261222-171049-2-261222",
-      "title": "[예스폼] 워크툴 이벤트 페이지",
-      "team": "design",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.22",
-      "updated": "2026.12.22",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261222-171049-2-261222",
-          "label": "v1",
-          "title": "[예스폼] 워크툴 이벤트 페이지",
-          "desc": "1안 : 제품 중심 비주얼, 실제 화면 강조형, 강렬하고 전문적인 느낌의 시안입니다.\n\n2안 : 이벤트, AI 스러운 혜택 중심, 기능을 강조한 디자인 시안입니다.",
-          "created": "2026.12.22",
-          "folder": "archive/20261222-171049-2-261222",
-          "preview": "archive/20261222-171049-2-261222/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261222-171049-2-261222/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "20261222-125000-sign-resource-open",
       "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
       "team": "design",
@@ -118,6 +89,51 @@
             {
               "label": "시안 01",
               "href": "archive/20261222-165633-sign-resource-open-v5/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261222-172520-sign-resource-open-v6",
+          "label": "v6",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "문서/계약 자료실 화면만 남기고 다른 메뉴 화면은 제거. 왼쪽 30일 무료 체험 배너의 도장 이미지를 빨간 바탕에 흰 글씨 도장으로 교체.",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-172520-sign-resource-open-v6",
+          "preview": "archive/20261222-172520-sign-resource-open-v6/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261222-172520-sign-resource-open-v6/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20261222-171049-2-261222",
+      "title": "[예스폼] 워크툴 이벤트 페이지",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.22",
+      "updated": "2026.12.22",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261222-171049-2-261222",
+          "label": "v1",
+          "title": "[예스폼] 워크툴 이벤트 페이지",
+          "desc": "1안 : 제품 중심 비주얼, 실제 화면 강조형, 강렬하고 전문적인 느낌의 시안입니다.\n\n2안 : 이벤트, AI 스러운 혜택 중심, 기능을 강조한 디자인 시안입니다.",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-171049-2-261222",
+          "preview": "archive/20261222-171049-2-261222/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261222-171049-2-261222/index.html"
             }
           ]
         }
