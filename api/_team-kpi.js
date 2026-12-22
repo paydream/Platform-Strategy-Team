@@ -4,6 +4,8 @@ const L = require('./_lib');
 const F = require('./_statsfile');
 const SNAP = 'team-kpi-2027q1', MAN = 'team-kpi-manual-2027q1';
 const START = '2027-01-01', END = '2027-03-31';
+// 분기 시작 전 지표 확인용 집계. 공식 실적(snapshots)과 섞지 않고 checks에 따로 둔다.
+const CHECK_START = '2026-12-01', CHECK_END = '2026-12-31';
 const DAYS = ['2027-01','2027-02','2027-03'];
 const IDS = new Set(['cancel-defense','cancel-low-use','yesform-join','yesform-first-pay','sign-pay','contribution-sales','combined-pay','sign-pay-rate','pricing-reach','sign-direct-join','pricing-pay','referral-pay','sign-api-review','paydream-design','paydream-review','paydream-handoff','individual-kpi','monthly-one-one']);
 const autoIds = [...IDS].slice(0,12);
@@ -37,8 +39,8 @@ function config(raw) {
   });
   return list.includes(null)||new Set(list.map(m=>m.id)).size!==IDS.size?null:{schema:1,from:START,to:END,source,squads,metrics:list};
 }
-function snapshot(raw) {
-  if (!ymd(raw?.end)||raw.end<START||raw.end>END||raw.end>=now()||raw.start!==START || (new Date(raw.end).getUTCDay()!==0 && raw.end!==END)) return null;
+function snapshot(raw, first=START, last=END) {
+  if (!ymd(raw?.end)||raw.end<first||raw.end>last||raw.end>=now()||raw.start!==first || (new Date(raw.end).getUTCDay()!==0 && raw.end!==last)) return null;
   const nums=x=>Number.isFinite(x)&&x>=0&&x<=1e11;
   const entries=autoIds.map(k=>{
     const r=raw.metrics?.[k];
@@ -46,7 +48,7 @@ function snapshot(raw) {
     return [k,{status:r.status,value:r.status==='ok'?r.value:null,...(nums(r.n)&&nums(r.d)?{n:r.n,d:r.d}:{}),...(r.note?{note:allowedNote(r.note)}:{})}];
   });
   if(entries.some(([_,x])=>!x)) return null;
-  return {start:START,end:raw.end,updated:now(),metrics:Object.fromEntries(entries)};
+  return {start:first,end:raw.end,updated:now(),metrics:Object.fromEntries(entries)};
 }
 async function latest(id) { const f=await L.readJson(F.pathOf(id),null); return {data:f.data?F.open(f.data):null,sha:f.sha}; }
 async function mutate(id, build) {
@@ -64,7 +66,7 @@ module.exports=async (req,res)=>{
     if(req.method==='GET'){
       if(!L.siteOk(req)&&!auth(req.headers?.['x-pst-key'])) return fail(401,'로그인이 필요합니다.');
       const [sc,ma]=await Promise.all([latest(SNAP),latest(MAN)]);
-      return res.status(200).json({config:sc.data?.config||null,snapshots:sc.data?.snapshots||[],manual:ma.data?.items||{}});
+      return res.status(200).json({config:sc.data?.config||null,snapshots:sc.data?.snapshots||[],checks:sc.data?.checks||[],manual:ma.data?.items||{}});
     }
     if(req.method!=='POST') return fail(405,'허용되지 않는 요청입니다.');
     if(!process.env.STATS_UPDATE_KEY||!process.env.GITHUB_TOKEN) return fail(503,'저장이 설정되지 않았습니다.');
@@ -80,8 +82,21 @@ module.exports=async (req,res)=>{
       await mutate(MAN,data=>({data:{items:{...(data?.items||{}),[m.id]:item}},msg:'팀 KPI 상태 기록 (유영경)'}));
       return res.status(200).json({ok:true,item});
     }
-    if(b.action!=='publish') return fail(400,'요청 형식이 올바르지 않습니다.');
+    if(b.action!=='publish'&&b.action!=='check') return fail(400,'요청 형식이 올바르지 않습니다.');
     if(!auth(b.key)){await new Promise(r=>setTimeout(r,800));return fail(401,'갱신 권한이 없습니다.');}
+    if(b.action==='check'){
+      const one=snapshot(b.snapshot,CHECK_START,CHECK_END);
+      if(!one) return fail(400,'KPI 데이터 형식이 올바르지 않습니다.');
+      const done=await mutate(SNAP,data=>{
+        if(!data?.config) return {error:'직무기술서 목표가 먼저 연결되어야 합니다.'};
+        const list=data.checks||[], old=list.find(x=>x.end===one.end);
+        if(old) for(const id of autoIds) if(old.metrics[id]?.status==='ok'&&one.metrics[id]?.status==='unavailable') one.metrics[id]=old.metrics[id];
+        if(old&&JSON.stringify(old.metrics)===JSON.stringify(one.metrics)) return {same:true};
+        return {data:{...data,checks:[one,...list.filter(x=>x.end!==one.end)].sort((a,b)=>b.end.localeCompare(a.end)).slice(0,5)},msg:`팀 KPI 지표 확인용 집계 ${one.end} (유영경)`};
+      });
+      if(done.error) return fail(409,done.error);
+      return res.status(200).json({ok:true,unchanged:!!done.same,end:one.end});
+    }
     const c=b.config?config(b.config):null, ss=b.snapshot?snapshot(b.snapshot):null;
     if((b.config&&!c)||(b.snapshot&&!ss)||(!c&&!ss)) return fail(400,'KPI 데이터 형식이 올바르지 않습니다.');
     const ans=await mutate(SNAP,data=>{
@@ -93,7 +108,7 @@ module.exports=async (req,res)=>{
       const configChanged=!!c&&JSON.stringify(c)!==JSON.stringify(data?.config);
       if(!changed&&!configChanged)return {same:true};
       const snaps=changed?[ss,...history.filter(x=>x.end!==ss.end)].sort((a,b)=>b.end.localeCompare(a.end)).slice(0,16):history;
-      return {data:{config:cfg,snapshots:snaps},msg:ss?`스쿼드 KPI 주간 갱신 ${ss.end} (유영경)`:'스쿼드 KPI 1분기 목표 연결 (유영경)'};
+      return {data:{...(data||{}),config:cfg,snapshots:snaps},msg:ss?`스쿼드 KPI 주간 갱신 ${ss.end} (유영경)`:'스쿼드 KPI 1분기 목표 연결 (유영경)'};
     });
     if(ans.error)return fail(409,ans.error);
     return res.status(200).json({ok:true,unchanged:!!ans.same,end:ss?.end??null});

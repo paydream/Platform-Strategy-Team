@@ -13,59 +13,96 @@
   };
   const detail = $('wbs-detail');
   $('to-wbs-detail').addEventListener('click', () => { detail.open = true; detail.scrollIntoView({block:'start'}); detail.querySelector('summary').focus({preventScroll:true}); });
-  const persons = [['유영경','#4774cb'],['심현지','#7954c5'],['박채은','#087c70']];
+  const root=$('team-kpi-app'); let state, failed=false, trial=false, selected='';
+  const persons = [{name:'유영경',key:'yu',role:'팀장',color:'#4774cb'},{name:'심현지',key:'sim',role:'디자인',color:'#7954c5'},{name:'박채은',key:'park',role:'기획',color:'#087c70'}];
+  const byHash = () => persons.find(p=>'#'+p.key===location.hash)?.name || '';
+  let person=byHash();
+  window.teamMember=person;
+
+  /* 일정·휴가 */
   let calendar=null, calendarFailed=false;
-  function renderSchedule() {
-    const d=calendar || {};
-    if(!calendar&&!window.teamWbsSummary&&!calendarFailed)return;
-    const now = dayKst();
-    const seen=new Set();
-    const rows = [...(d.manual || []), ...(window.teamWbsSummary?.rows || []), ...(d.flow?.items || [])].flatMap(x => {
+  function scheduleRows() {
+    const d=calendar || {}, now=dayKst(), seen=new Set();
+    return [...(d.manual || []), ...(window.teamWbsSummary?.rows || []), ...(d.flow?.items || [])].flatMap(x => {
       if (!isDate(x.start) && !isDate(x.end)) return [];
       const s = isDate(x.start) ? x.start : x.end, e = isDate(x.end) && x.end >= s ? x.end : s;
       if(e < now || /완료|취소/.test(x.st || '') || !x.title || !Array.isArray(x.team)) return [];
       const team=x.team.filter(n=>{const k=[n,x.title.trim(),s,e].join('|');if(seen.has(k))return false;seen.add(k);return true;});
       return team.length?[{...x,team,s,e}]:[];
     }).sort((a,b) => Number(a.s > now) - Number(b.s > now) || (a.s > now ? a.s.localeCompare(b.s) : a.e.localeCompare(b.e)));
-    $('team-schedule-summary').innerHTML = `<div class="team-schedules">${persons.map(([n,c]) => {
-      const r = rows.filter(x => x.team?.includes(n)); const one = r[0];
-      return `<article class="team-person" style="--person:${c}"><div><strong>${n}</strong><small>${r.length ? `${r.length}건 · ${r.filter(x=>x.s<=now).length}건 진행` : '기록 없음'}</small></div><p${one ? ` title="${esc(one.title)}"` : ''}>${one ? `${esc(one.title)} · ${short(one.s)}${one.e===one.s ? '' : `~${short(one.e)}`}` : '저장본에 진행·예정 일정 없음'}</p></article>`;
-    }).join('')}</div>`;
-    const w=window.teamWbsSummary;
-    const labels=[d.updated?'플로우 '+short(d.updated)+' 저장본':calendarFailed?'캘린더 조회 실패':'캘린더 조회 중', w?.updated?'WBS '+short(w.updated)+' 저장본':w?.mode==='live'?'WBS 현황판':w?.mode==='snap'?'WBS 백업본':''];
-    $('team-schedule-summary').insertAdjacentHTML('beforeend',`<p class="team-schedule-source">${labels.filter(Boolean).map(esc).join(' · ')}</p>`);
   }
-  window.addEventListener('team-wbs-summary',renderSchedule);
-  renderSchedule();
-  from('/api/calendar').then(d=>{calendar=d;renderSchedule();}).catch(()=>{calendarFailed=true;renderSchedule();});
+  function fillSchedules() {
+    const ready=calendar||calendarFailed, w=window.teamWbsSummary, now=dayKst(), rows=scheduleRows();
+    root.querySelectorAll('[data-schedule]').forEach(box=>{
+      const name=box.dataset.schedule, mine=rows.filter(x=>x.team.includes(name));
+      const list=person?mine:mine.slice(0,3), off=w?.leaves?.find(x=>x.name===name)?.items || [];
+      box.innerHTML=`<h4>일정${mine.length?` <span>${mine.length}건</span>`:''}</h4>${list.length?`<ul>${list.map(x=>`<li><i class="${x.s<=now?'now':''}">${x.s<=now?'진행':'예정'}</i><b>${link(x.link)?`<a href="${esc(link(x.link))}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`:esc(x.title)}</b><time>${short(x.s)}${x.e===x.s?'':`~${short(x.e)}`}</time></li>`).join('')}</ul>${mine.length>list.length?`<p>외 ${mine.length-list.length}건</p>`:''}`:`<p>${ready||w?(calendarFailed?'캘린더 조회 실패':'진행·예정 일정 없음'):'불러오는 중'}</p>`}${off.length?`<div class="team-off"><span>휴가</span>${off.map(x=>`<em class="${x.half?'half':''}">${esc(x.text)}</em>`).join('')}</div>`:''}`;
+    });
+    const labels=[calendar?.updated?'플로우 '+short(calendar.updated)+' 저장본':calendarFailed?'캘린더 조회 실패':'', w?.updated?'WBS '+short(w.updated)+' 저장본':w?.mode==='live'?'WBS 현황판':w?.mode==='snap'?'WBS 백업본':''].filter(Boolean);
+    const src=$('team-schedule-source'); if(src) src.textContent=labels.length?'일정 '+labels.join(' · '):'';
+  }
+  window.addEventListener('team-wbs-summary',fillSchedules);
+  from('/api/calendar').then(d=>{calendar=d;fillSchedules();}).catch(()=>{calendarFailed=true;fillSchedules();});
 
   const endpoint='/api/wbs?view=team-kpi';
-  const root=$('team-kpi-app'); let state, squad='B', person='', selected='';
   const statuses = {pending:'미착수',progress:'진행 중',done:'완료'};
   const rateText = n => `${n.toLocaleString('ko-KR',{maximumFractionDigits:2})}%`;
   const fmt = (n, unit) => unit==='%' ? rateText(n) : `${n.toLocaleString('ko-KR')}${unit}`;
   const allMonths=['2027-01','2027-02','2027-03'];
   const stage = (m, v) => m.kind==='monthly' ? (v?.months || []).length : v?.status || '';
+  /* 한 사람이 맡은 KPI를 스쿼드 순서로 묶는다 */
+  function groups(name) {
+    return Object.entries(state?.config?.squads || {}).flatMap(([k,label])=>{
+      const items=state.config.metrics.filter(m=>m.squad===k && (m.owners || []).some(o=>o.name===name));
+      return items.length ? [{k,label,items,share:items[0].owners.find(o=>o.name===name).share}] : [];
+    });
+  }
+  const groupHead = g => `<h4><b>${esc(g.k)}</b> ${esc(g.label)}${g.share!=null?`<span>비중 ${esc(g.share)}%</span>`:''}</h4>`;
+  function choose(name) {
+    const key=persons.find(p=>p.name===name)?.key;
+    try { history.pushState(null,'',key?'#'+key:location.pathname+location.search); } catch {}
+    apply(name,`[data-member="${name}"]`);
+  }
+  function apply(name,focus) {
+    person=name; window.teamMember=person;
+    draw(focus);
+    window.dispatchEvent(new CustomEvent('team-member',{detail:person}));
+  }
+  window.addEventListener('popstate',()=>apply(byHash()));
   function draw(keepFocus) {
-    const conf=state.config;
-    if (!conf || !Array.isArray(conf.metrics)) { root.innerHTML='<p class="team-state" role="status">KPI 목표 연결 대기</p>'; return; }
-    const src=$('team-kpi-source'); if (link(conf.source)) { src.href=link(conf.source); src.hidden=false; }
-    const scans=state.snapshots || [];
+    const conf=state?.config, ok=conf && Array.isArray(conf.metrics);
+    const src=$('team-kpi-source'); if (ok && link(conf.source)) { src.href=link(conf.source); src.hidden=false; }
+    // 1분기 실적이 쌓이기 전에는 확인용 집계를 보여주고, 첫 공식 집계부터 자동으로 바뀐다
+    trial=!state?.snapshots?.length && !!state?.checks?.length;
+    const scans=trial ? state.checks : state?.snapshots || [];
     const i=selected ? scans.findIndex(x=>x.end===selected) : 0;
     const snap=scans[i], prev=scans[i+1];
-    const ms=conf.metrics.filter(x=>x.squad===squad && (!person || (x.owners || []).some(o=>o.name===person)));
-    const tabs=Object.entries(conf.squads).map(([k,v])=>`<button type="button" data-squad="${esc(k)}" aria-pressed="${k===squad}">${esc(k)} ${esc(v)}</button>`).join('');
-    const scheduled=state.preview?'화요일 자동 갱신 예정':'매주 화요일 10:00 갱신';
-    const range = snap ? `분기 누계 <b>${esc(conf.from)} ~ ${esc(snap.end)}</b> · 갱신 ${esc(short(snap.updated))}` : `목표 적용 <b>${esc(conf.from)} ~ ${esc(conf.to)}</b>`;
-    const readiness=state.preview?'미리보기 · 운영 미반영':(dayKst()<conf.from?'분기 시작 전':snap?'':'첫 집계 대기');
-    root.innerHTML=`<div class="team-tools"><div class="team-tabs" role="group" aria-label="스쿼드 선택">${tabs}</div><div class="team-control"><label for="team-kpi-person">담당자</label><select id="team-kpi-person"><option value="">전체</option>${persons.map(([n])=>`<option ${n===person?'selected':''}>${n}</option>`).join('')}</select><label for="team-kpi-week">갱신 회차</label><select id="team-kpi-week" ${scans.length<2?'disabled':''}>${scans.length?scans.map((x,index)=>`<option value="${esc(x.end)}" ${x.end===snap?.end?'selected':''}>${esc(short(x.end))} 누계${index===0?' (최신)':''}</option>`).join(''):'<option>첫 집계 대기</option>'}</select></div></div><div class="team-range"><span>${range}${readiness ? ` · <span class="${state.preview?'team-preview':''}">${readiness}</span>` : ''}</span><span>${scheduled}</span></div><div class="team-cards">${ms.map(m=>card(m,snap,prev)).join('')}</div>${ms.length?'':'<p class="team-state">이 스쿼드에 선택한 담당자의 KPI가 없습니다.</p>'}`;
-    root.querySelectorAll('[data-squad]').forEach(b=>b.onclick=()=>{squad=b.dataset.squad; draw(`[data-squad="${squad}"]`);});
-    $('team-kpi-person').onchange=e=>{person=e.target.value;draw('#team-kpi-person');};
-    $('team-kpi-week').onchange=e=>{selected=e.target.value;draw('#team-kpi-week');};
+    // 유영경 일정은 현황판 WBS 수집 대상이 아니다
+    const noWbs=person==='유영경'; detail.hidden=noWbs; $('to-wbs-detail').hidden=noWbs;
+    const tabs=['',...persons.map(p=>p.name)].map(n=>`<button type="button" data-member="${n}" aria-pressed="${n===person}">${n||'전체'}</button>`).join('');
+    const range=!ok ? '' : trial ? `<em class="team-trial">지표 확인용</em> <b>${esc(snap.start)} ~ ${esc(snap.end)}</b> 누계 · 갱신 ${esc(short(snap.updated))} · 1분기 실적 미포함` : `${snap ? `분기 누계 <b>${esc(conf.from)} ~ ${esc(snap.end)}</b> · 갱신 ${esc(short(snap.updated))}` : `목표 적용 <b>${esc(conf.from)} ~ ${esc(conf.to)}</b>`}${dayKst()<conf.from?' · 분기 시작 전':snap?'':' · 첫 집계 대기'} · 매주 화요일 10:00 갱신`;
+    const week=scans.length?`<div class="team-control"><label for="team-kpi-week">갱신 회차</label><select id="team-kpi-week" ${scans.length<2?'disabled':''}>${scans.map((x,index)=>`<option value="${esc(x.end)}" ${x.end===snap?.end?'selected':''}>${esc(short(x.end))} 누계${index===0?' (최신)':''}</option>`).join('')}</select></div>`:'';
+    const wait=`<p class="team-state" role="status">${failed?'KPI를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.':state?'KPI 목표 연결 대기':'KPI 불러오는 중'}</p>`;
+    const body=p=>{
+      const gs=groups(p.name);
+      if(!ok) return wait;
+      if(!gs.length) return '<p class="team-state">등록된 KPI 없음</p>';
+      return person
+        ? gs.map(g=>`<section class="team-group">${groupHead(g)}<div class="team-cards">${g.items.map(m=>card(m,snap,prev)).join('')}</div></section>`).join('')
+        : gs.map(g=>`<section class="team-group">${groupHead(g)}<table><thead><tr><th scope="col">KPI</th><th scope="col">${trial?'12월':'실적'}</th><th scope="col">${trial?'1분기 목표':'목표'}</th></tr></thead><tbody>${g.items.map(m=>line(m,snap,prev)).join('')}</tbody></table></section>`).join('');
+    };
+    root.innerHTML=`<div class="team-tools"><div class="team-tabs" role="group" aria-label="구성원 선택">${tabs}</div>${week}</div><div class="team-range"><span>${range}</span><span id="team-schedule-source"></span></div><div class="team-members ${person?'one':''}">${persons.filter(p=>!person||p.name===person).map(p=>{
+      const n=groups(p.name).reduce((t,g)=>t+g.items.length,0);
+      return `<article class="team-member" style="--person:${p.color}"><header><h3>${person?p.name:`<button type="button" data-open="${p.name}">${p.name}</button>`}</h3><span>${p.role}</span>${ok?`<small>KPI ${n}개</small>`:''}</header><div class="team-plan" data-schedule="${p.name}"></div>${body(p)}</article>`;
+    }).join('')}</div>`;
+    fillSchedules();
+    root.querySelectorAll('[data-member]').forEach(b=>b.onclick=()=>choose(b.dataset.member));
+    root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>choose(b.dataset.open));
+    if($('team-kpi-week')) $('team-kpi-week').onchange=e=>{selected=e.target.value;draw('#team-kpi-week');};
     root.querySelectorAll('form[data-metric]').forEach(f=>f.onsubmit=save);
     if(keepFocus) root.querySelector(keepFocus)?.focus({preventScroll:true});
   }
-  function card(m,snap,prev) {
+  function read(m,snap,prev) {
     const auto=m.kind==='auto', monthly=m.kind==='monthly', result=snap?.metrics?.[m.id], v=state.manual?.[m.id];
     const value=Number.isFinite(result?.value) ? result.value : null, old=prev?.metrics?.[m.id]?.value;
     const manualStatus=monthly ? stage(m,v) : (statuses[stage(m,v)] || '기록 전');
@@ -73,10 +110,19 @@
     const goal=auto?`${m.dir==='lte'?'≤ ':''}${fmt(m.target,m.unit)}`:monthly?'월 1회':'완료';
     const resultGoal=value!==null ? (m.dir==='lte'?(value===0?100:m.target/value*100):value/m.target*100) : null;
     const delta=Number.isFinite(old)&&value!==null ? value-old:null;
-    const reach=resultGoal===null?'':m.dir==='lte'?(value<=m.target?'목표 충족':'목표 초과'):`달성 ${Math.round(resultGoal).toLocaleString('ko-KR')}%`;
+    const reach=resultGoal===null||trial?'':m.dir==='lte'?(value<=m.target?'목표 충족':'목표 초과'):`달성 ${Math.round(resultGoal).toLocaleString('ko-KR')}%`;
     const change=delta===null?'':`직전 ${delta>0?'+':delta<0?'−':''}${fmt(Math.abs(Number(delta.toFixed(2))),m.unit==='%'?'%p':m.unit)}`;
+    const closed=/^([\d월·]+) 마감 기준$/.exec(result?.note || '')?.[1] || '';
+    return {auto,v,value,shown,goal,resultGoal,reach,change,result,closed};
+  }
+  function line(m,snap,prev) {
+    const x=read(m,snap,prev), idle=/^(집계 전|집계 대기|마감 대기)$/.test(x.shown);
+    return `<tr><th scope="row">${esc(m.title)}</th><td class="${x.auto&&x.value!==null?'on':''}">${idle?`<span title="${esc(x.shown)}" aria-label="${esc(x.shown)}">–</span>`:esc(x.shown)}${x.reach||x.closed?`<small>${esc([x.closed&&`${x.closed} 마감`,x.reach].filter(Boolean).join(' · '))}</small>`:''}</td><td>${m.due?`${esc(short(m.due))}까지`:esc(x.goal)}</td></tr>`;
+  }
+  function card(m,snap,prev) {
+    const {auto,v,value,shown,goal,resultGoal,reach,change,result,closed}=read(m,snap,prev);
     const source=[m.baseline!=null?`기준 ${fmt(m.baseline,m.unit)}`:'',m.formula,m.source,result?.note].filter(Boolean);
-    return `<article class="team-metric" data-kind="${auto?'auto':'manual'}"><div class="team-owner"><span>${m.owners.map(o=>`${esc(o.name)}${o.share!=null?` ${esc(o.share)}%`:''}`).join(' · ')}</span><span class="team-mode ${auto?'':'manual'}">${auto?(m.collectible===false?'연동 확인':'자동'):'수동 확인'}</span></div><h3>${esc(m.title)}</h3><div class="team-values"><strong class="${auto&&value===null?'empty':''}">${esc(shown)}</strong><small>${esc(m.due ? `기한 ${short(m.due)}` : `목표 ${goal}`)}</small></div>${auto && m.dir!=='lte' ? `<div class="team-meter" aria-hidden="true"><span style="width:${Math.max(0,Math.min(100,resultGoal || 0))}%"></span></div>`:''}${auto ? `<div class="team-foot">${reach?`<b>${esc(reach)}</b>`:''}${change?`<span>${esc(change)}</span>`:''}${result?.n!=null&&result?.d!=null?`<span>${result.n.toLocaleString('ko-KR')} / ${result.d.toLocaleString('ko-KR')}</span>`:''}</div>`:''}${source.length?`<details class="team-note"><summary>${auto?'측정 기준':'확인 기준'}</summary>${source.map(s=>`<p>${esc(s)}</p>`).join('')}</details>`:''}${!auto?manual(m,v):''}</article>`;
+    return `<article class="team-metric" data-kind="${auto?'auto':'manual'}"><div class="team-owner"><h5>${esc(m.title)}</h5><span class="team-mode ${auto?'':'manual'}">${auto?(m.collectible===false?'연동 확인':'자동'):'수동 확인'}</span></div><div class="team-values"><strong class="${(auto&&value===null)||shown==='기록 전'?'empty':''}">${esc(shown)}</strong><small>${esc(m.due ? `기한 ${short(m.due)}` : `${trial&&auto?'1분기 ':''}목표 ${goal}`)}</small></div>${auto && m.dir!=='lte' && !trial ? `<div class="team-meter" aria-hidden="true"><span style="width:${Math.max(0,Math.min(100,resultGoal || 0))}%"></span></div>`:''}${auto ? `<div class="team-foot">${reach?`<b>${esc(reach)}</b>`:''}${closed?`<span>${esc(closed)} 마감</span>`:''}${change?`<span>${esc(change)}</span>`:''}${result?.n!=null&&result?.d!=null?`<span>${result.n.toLocaleString('ko-KR')} / ${result.d.toLocaleString('ko-KR')}</span>`:''}</div>`:''}${source.length?`<details class="team-note"><summary>${auto?'측정 기준':'확인 기준'}</summary>${source.map(s=>`<p>${esc(s)}</p>`).join('')}</details>`:''}${!auto?manual(m,v):''}</article>`;
   }
   function manual(m,v) {
     const evidence=link(v?.url); const label=state.preview?'기록 방식 미리보기':'상태 기록';
@@ -93,5 +139,6 @@
       const newF=root.querySelector(`form[data-metric="${f.dataset.metric}"]`); newF.closest('details').open=true; newF.querySelector('[role=status]').textContent='저장 완료'; newF.querySelector('button').focus({preventScroll:true});
     } catch { status.textContent='저장하지 못했습니다. 로그인 상태를 확인해 주세요.'; b.disabled=false; }
   }
-  from(endpoint).then(d=>{state=d;state.manual ||= {};draw();}).catch(()=>{ root.innerHTML='<p class="team-state" role="status">KPI를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>'; });
+  draw();
+  from(endpoint).then(d=>{state=d;state.manual ||= {};draw();}).catch(()=>{failed=true;draw();});
 })();

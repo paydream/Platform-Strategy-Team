@@ -179,14 +179,9 @@
 
 <main class="wrap">
   <div class="hero team-hero"><h1>팀 일정/목표</h1></div>
-  <section class="team-schedule" aria-labelledby="team-schedule-title">
-    <div class="team-section-head"><h2 id="team-schedule-title">팀 일정 요약</h2><div><a href="calendar.html">캘린더</a><button type="button" id="to-wbs-detail">전체 일정</button></div></div>
-    <div id="team-schedule-summary" aria-live="polite"><span class="team-state">캘린더 불러오는 중</span></div>
-  </section>
-
-  <section class="team-kpi" id="team-kpi" aria-labelledby="team-kpi-title">
-    <div class="team-section-head"><div><span class="team-quarter">2027년 1분기</span><h2 id="team-kpi-title">스쿼드별 KPI</h2></div><a id="team-kpi-source" target="_blank" rel="noopener noreferrer" hidden>직무기술서 원본 ↗</a></div>
-    <div id="team-kpi-app"><p class="team-state" role="status">KPI 불러오는 중</p></div>
+  <section class="team-kpi" id="team-members" aria-labelledby="team-members-title">
+    <div class="team-section-head"><div><span class="team-quarter">2027년 1분기</span><h2 id="team-members-title">구성원별 일정·KPI</h2></div><div><a href="calendar.html">캘린더</a><button type="button" id="to-wbs-detail">전체 일정</button><a id="team-kpi-source" target="_blank" rel="noopener noreferrer" hidden>직무기술서 원본 ↗</a></div></div>
+    <div id="team-kpi-app"><p class="team-state" role="status">불러오는 중</p></div>
   </section>
 
   <details class="team-wbs-detail" id="wbs-detail">
@@ -313,6 +308,8 @@
 
   let TASKS=[], META={};
   const ui = { who:'all', hideDone:false, a:null, b:null };
+  let member = window.teamMember || '';
+  const shown = () => { const r=PEOPLE.filter(p=>p.name===member); return r.length ? r : PEOPLE; };
 
   function personCard(p){
     const mine=TASKS.filter(t=>t.who===p.id), leaves=units(TASKS,p.id);
@@ -354,7 +351,7 @@
 
   function planBlock(){
     const a=ui.a, b=ui.b;
-    const res = PEOPLE.map(p=>{
+    const res = shown().map(p=>{
       const ov=busyTasks(TASKS,p.id).filter(t=>overlap(t,a,b)).sort((x,y)=>D(x.s)-D(y.s));
       const fr=freeRanges(TASKS,p.id,a,b), tot=wdCount(a,b), lg=leaveGroups(leavesIn(p.id,a,b));
       const v = ov.length===0 ? (fr.days.length===tot ? `<b class="ok">비어 있어요</b> · 평일 ${tot}일 모두 가능` : `업무 없음 · 휴가 빼고 가능한 평일 <b class="ok">${fr.days.length}일</b> / ${tot}일`) :
@@ -373,7 +370,7 @@
     const W=16, w0=mon(TODAY);
     const weeks=[...Array(W)].map((_,k)=>addD(w0,7*k));
     const head = `<tr><th></th>${weeks.map((w,k)=>`<th class="${k===0?'me':''}">${k===0?'이번 주':md(w)+'~'}</th>`).join('')}</tr>`;
-    const rows = PEOPLE.map(p=>{
+    const rows = shown().map(p=>{
       const bt=busyTasks(TASKS,p.id), [c1]=COLOR[p.id];
       return `<tr><td class="who">${p.name}</td>${weeks.map(w=>{
         const f=addD(w,4), ov=bt.filter(t=>overlap(t,w,f));
@@ -439,7 +436,7 @@
 
   function render(){
     $('#app').innerHTML = `
-      <div class="people">${PEOPLE.map(personCard).join('')}</div>
+      <div class="people ${shown().length===1?'one':''}">${shown().map(personCard).join('')}</div>
 
       <section class="blk">
         <h2>새 일정 잡기 전에 확인</h2>
@@ -451,7 +448,7 @@
               <button class="chipb" data-q="next2">다음 2주</button><button class="chipb" data-q="month">다음 달</button>
             </div>
           </div>
-          <div class="plan-res" id="planres">${planBlock()}</div>
+          <div class="plan-res ${shown().length===1?'one':''}" id="planres">${planBlock()}</div>
         </div>
         <div class="card">${heatBlock()}</div>
       </section>
@@ -459,7 +456,7 @@
       <section class="blk">
         <h2>전체 일정</h2>
         <div class="g-ctrl">
-          <div class="seg" role="tablist">
+          <div class="seg" role="tablist" ${shown().length===1?'hidden':''}>
             <button role="tab" data-who="all" aria-selected="${ui.who==='all'}">전체</button>
             ${PEOPLE.map(p=>`<button role="tab" data-who="${p.id}" aria-selected="${ui.who===p.id}">${p.name} · ${p.role}</button>`).join('')}
           </div>
@@ -469,6 +466,12 @@
       </section>`;
     bind();
   }
+
+  function setMember(name){
+    member=name||''; const one=shown().length===1; ui.who=one?shown()[0].id:'all';
+    if(ui.a) render();
+  }
+  window.addEventListener('team-member',e=>setMember(e.detail));
 
   function setQuick(q){
     const w=mon(TODAY);
@@ -516,7 +519,8 @@
     }
     TASKS=classify(rows);
     const compact=PEOPLE.flatMap(p => units(TASKS,p.id).filter(t=>t.state==='now'||t.state==='plan').map(t=>({title:t.name,start:t.s,end:t.e,team:[p.name],st:t.state==='now'?'진행 중':'예정'})));
-    window.teamWbsSummary={rows:compact,updated:String(info.at||'').slice(0,10),mode};
+    const leaveRows=PEOPLE.map(p=>({name:p.name,items:leaveGroups(leavesIn(p.id,TODAY,addD(TODAY,92))).map(g=>({text:`${+g.s===+g.e?mdw(g.s):`${mdw(g.s)}~${mdw(g.e)}`} ${g.t}`,half:g.frac<1}))}));
+    window.teamWbsSummary={rows:compact,leaves:leaveRows,updated:String(info.at||'').slice(0,10),mode};
     window.dispatchEvent(new Event('team-wbs-summary'));
     $('#notice').hidden=!warn; $('#notice').textContent=warn;
     const f=x=>{ const t=new Date(x); return `${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`; };
@@ -526,7 +530,7 @@
       + `<button class="hbtn" id="rl">새로고침</button><a class="lnk" href="${BOARD}" target="_blank" rel="noopener">현황판 열기 ↗</a>`;
     $('#rl').onclick=load;
     if(!ui.a){ setQuick('next'); }
-    render();
+    setMember(window.teamMember);
   }
   load();
 })();
