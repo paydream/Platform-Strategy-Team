@@ -215,6 +215,22 @@
               "href": "archive/20261222-125737-pay-done-plan-v12/index.html"
             }
           ]
+        },
+        {
+          "id": "20261222-130055-pay-done-plan-v13",
+          "label": "v13",
+          "title": "[예스폼] 이용요금 - 결제완료페이지",
+          "desc": "기획안 1에 시안 3 추가: 왼쪽 결제 영수증 고정, 오른쪽 업무 순서(초안 → 작성·정리 → 계약·서명)로 도구 배치, 맞춤 추천 위아래 배치. 시안 1·2와 기획안 2·3은 그대로 (유영경)",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-130055-pay-done-plan-v13",
+          "preview": "archive/20261222-130055-pay-done-plan-v13/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "기획안 1·2·3",
+              "href": "archive/20261222-130055-pay-done-plan-v13/index.html"
+            }
+          ]
         }
       ]
     },
