@@ -2,6 +2,35 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261222-171049-2-261222",
+      "title": "[예스폼] 워크툴 이벤트 페이지",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.22",
+      "updated": "2026.12.22",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261222-171049-2-261222",
+          "label": "v1",
+          "title": "[예스폼] 워크툴 이벤트 페이지",
+          "desc": "1안 : 제품 중심 비주얼, 실제 화면 강조형, 강렬하고 전문적인 느낌의 시안입니다.\n\n2안 : 이벤트, AI 스러운 혜택 중심, 기능을 강조한 디자인 시안입니다.",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-171049-2-261222",
+          "preview": "archive/20261222-171049-2-261222/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261222-171049-2-261222/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261222-125000-sign-resource-open",
       "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
       "team": "design",
