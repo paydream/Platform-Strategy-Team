@@ -14,8 +14,8 @@
       svg: '<path d="M4 19.5h16"/><path d="M5 15.5l4.2-4.4 3.3 2.8L19 7" stroke-width="2.4"/><path d="M14.8 7H19v4.2" stroke-width="2.4"/>' },
     { id: 'auto', href: 'auto.html', label: '자동관리', title: '자동관리 · 시트·데이터 연동 관리 화면', kw: '자동관리 자동 관리 콘텐츠 관리 대시보드 시트 모달', fg: '#1b52ed', bg: '#ebf1ff',
       svg: '<rect x="3" y="4" width="18" height="16" rx="2.5"' + F + '/><path d="M3 9h18M8 9v11"/><path d="M12 14.5l2 2 4-4" stroke-width="2.2"/>' },
-    { id: 'wbs', href: 'wbs.html', label: '팀 일정/목표', title: '팀 일정 · 스쿼드 KPI · 캘린더', kw: '팀 WBS 캘린더 일정 휴가 업데이트 스쿼드 목표 KPI 성과', group: ['wbs', 'calendar'],
-      sub: [{ id: 'wbs', href: 'wbs.html', label: '일정·목표 요약' }, { id: 'calendar', href: 'calendar.html', label: '캘린더' }], fg: '#7c4dff', bg: '#f0eaff',
+    { id: 'wbs', href: 'wbs.html', label: '팀 일정/목표', title: '팀 일정 · 캘린더 · 구성원별 KPI', kw: '팀 WBS 캘린더 일정 휴가 업데이트 스쿼드 목표 KPI 성과', group: ['wbs', 'calendar', 'kpi'],
+      sub: [{ id: 'wbs', href: 'wbs.html', label: '일정' }, { id: 'calendar', href: 'calendar.html', label: '캘린더' }, { id: 'kpi', href: 'kpi.html', label: 'KPI', kw: '스쿼드 목표 성과' }], fg: '#7c4dff', bg: '#f0eaff',
       svg: '<rect x="3" y="4.5" width="18" height="16" rx="2.5"' + F + '/><path d="M3 9.5h18M8 3v3M16 3v3"/><path d="M7 13.2h6M10 16.8h7" stroke-width="2.6"/>' },
     { id: 'tracking', href: 'tracking.html', label: 'GA', title: 'GA4·GTM 측정 관리', kw: '측정 관리 GA4 GTM 이벤트', fg: '#f07800', bg: '#fff1e0',
       svg: '<circle cx="12" cy="12" r="9"' + F + '/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>' },
@@ -46,6 +46,8 @@
       var q = input.value.trim(), words = q.toLowerCase().split(/\s+/).filter(Boolean);
       if (!words.length) { close(); return; }
       var menus = MENU.filter(function (m) { return !m.hidden && hit(m.label + ' ' + (m.kw || ''), words); }).map(function (m) {
+        var s = (m.sub || []).filter(function (t) { return t.kw && hit(t.label + ' ' + t.kw, words); })[0];
+        if (s) return { href: s.href, title: m.label + ' · ' + s.label, sub: '', fg: m.fg, bg: m.bg, svg: m.svg };
         return { href: m.href, title: m.label, sub: m.title && m.title !== m.label ? m.title : '', fg: m.fg, bg: m.bg, svg: m.svg };
       });
       var projs = (P || []).filter(function (p) {

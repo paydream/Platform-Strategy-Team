@@ -14,3 +14,4 @@
 @media(max-width:980px){.team-members{grid-template-columns:1fr}}
 .team-group table{table-layout:fixed}.team-group thead th:nth-child(n+2){width:27%}.team-group~.team-group thead th{height:0;padding:0;line-height:0;font-size:0}
 .team-trial{font-style:normal;font-weight:700;color:#7a4b00;background:#fff1d6;border-radius:5px;padding:2px 7px;margin-right:3px}
+#team-schedule .team-tools{padding-top:0}#team-schedule .team-plan{background:none;padding:0;font-size:13px}#team-schedule .team-plan li{padding:7px 0;margin:0;border-bottom:1px solid #f0f2f6}#team-schedule .team-off{margin-top:10px}

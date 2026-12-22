@@ -11,38 +11,10 @@
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.json();
   };
-  const detail = $('wbs-detail');
-  $('to-wbs-detail').addEventListener('click', () => { detail.open = true; detail.scrollIntoView({block:'start'}); detail.querySelector('summary').focus({preventScroll:true}); });
   const root=$('team-kpi-app'); let state, failed=false, trial=false, selected='';
   const persons = [{name:'유영경',key:'yu',role:'팀장',color:'#4774cb'},{name:'심현지',key:'sim',role:'디자인',color:'#7954c5'},{name:'박채은',key:'park',role:'기획',color:'#087c70'}];
   const byHash = () => persons.find(p=>'#'+p.key===location.hash)?.name || '';
   let person=byHash();
-  window.teamMember=person;
-
-  /* 일정·휴가 */
-  let calendar=null, calendarFailed=false;
-  function scheduleRows() {
-    const d=calendar || {}, now=dayKst(), seen=new Set();
-    return [...(d.manual || []), ...(window.teamWbsSummary?.rows || []), ...(d.flow?.items || [])].flatMap(x => {
-      if (!isDate(x.start) && !isDate(x.end)) return [];
-      const s = isDate(x.start) ? x.start : x.end, e = isDate(x.end) && x.end >= s ? x.end : s;
-      if(e < now || /완료|취소/.test(x.st || '') || !x.title || !Array.isArray(x.team)) return [];
-      const team=x.team.filter(n=>{const k=[n,x.title.trim(),s,e].join('|');if(seen.has(k))return false;seen.add(k);return true;});
-      return team.length?[{...x,team,s,e}]:[];
-    }).sort((a,b) => Number(a.s > now) - Number(b.s > now) || (a.s > now ? a.s.localeCompare(b.s) : a.e.localeCompare(b.e)));
-  }
-  function fillSchedules() {
-    const ready=calendar||calendarFailed, w=window.teamWbsSummary, now=dayKst(), rows=scheduleRows();
-    root.querySelectorAll('[data-schedule]').forEach(box=>{
-      const name=box.dataset.schedule, mine=rows.filter(x=>x.team.includes(name));
-      const list=person?mine:mine.slice(0,3), off=w?.leaves?.find(x=>x.name===name)?.items || [];
-      box.innerHTML=`<h4>일정${mine.length?` <span>${mine.length}건</span>`:''}</h4>${list.length?`<ul>${list.map(x=>`<li><i class="${x.s<=now?'now':''}">${x.s<=now?'진행':'예정'}</i><b>${link(x.link)?`<a href="${esc(link(x.link))}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`:esc(x.title)}</b><time>${short(x.s)}${x.e===x.s?'':`~${short(x.e)}`}</time></li>`).join('')}</ul>${mine.length>list.length?`<p>외 ${mine.length-list.length}건</p>`:''}`:`<p>${ready||w?(calendarFailed?'캘린더 조회 실패':'진행·예정 일정 없음'):'불러오는 중'}</p>`}${off.length?`<div class="team-off"><span>휴가</span>${off.map(x=>`<em class="${x.half?'half':''}">${esc(x.text)}</em>`).join('')}</div>`:''}`;
-    });
-    const labels=[calendar?.updated?'플로우 '+short(calendar.updated)+' 저장본':calendarFailed?'캘린더 조회 실패':'', w?.updated?'WBS '+short(w.updated)+' 저장본':w?.mode==='live'?'WBS 현황판':w?.mode==='snap'?'WBS 백업본':''].filter(Boolean);
-    const src=$('team-schedule-source'); if(src) src.textContent=labels.length?'일정 '+labels.join(' · '):'';
-  }
-  window.addEventListener('team-wbs-summary',fillSchedules);
-  from('/api/calendar').then(d=>{calendar=d;fillSchedules();}).catch(()=>{calendarFailed=true;fillSchedules();});
 
   const endpoint='/api/wbs?view=team-kpi';
   const statuses = {pending:'미착수',progress:'진행 중',done:'완료'};
@@ -64,9 +36,8 @@
     apply(name,`[data-member="${name}"]`);
   }
   function apply(name,focus) {
-    person=name; window.teamMember=person;
+    person=name;
     draw(focus);
-    window.dispatchEvent(new CustomEvent('team-member',{detail:person}));
   }
   window.addEventListener('popstate',()=>apply(byHash()));
   function draw(keepFocus) {
@@ -77,8 +48,6 @@
     const scans=trial ? state.checks : state?.snapshots || [];
     const i=selected ? scans.findIndex(x=>x.end===selected) : 0;
     const snap=scans[i], prev=scans[i+1];
-    // 유영경 일정은 현황판 WBS 수집 대상이 아니다
-    const noWbs=person==='유영경'; detail.hidden=noWbs; $('to-wbs-detail').hidden=noWbs;
     const tabs=['',...persons.map(p=>p.name)].map(n=>`<button type="button" data-member="${n}" aria-pressed="${n===person}">${n||'전체'}</button>`).join('');
     const range=!ok ? '' : trial ? `<em class="team-trial">지표 확인용</em> <b>${esc(snap.start)} ~ ${esc(snap.end)}</b> 누계 · 갱신 ${esc(short(snap.updated))} · 1분기 실적 미포함` : `${snap ? `분기 누계 <b>${esc(conf.from)} ~ ${esc(snap.end)}</b> · 갱신 ${esc(short(snap.updated))}` : `목표 적용 <b>${esc(conf.from)} ~ ${esc(conf.to)}</b>`}${dayKst()<conf.from?' · 분기 시작 전':snap?'':' · 첫 집계 대기'} · 매주 화요일 10:00 갱신`;
     const week=scans.length?`<div class="team-control"><label for="team-kpi-week">갱신 회차</label><select id="team-kpi-week" ${scans.length<2?'disabled':''}>${scans.map((x,index)=>`<option value="${esc(x.end)}" ${x.end===snap?.end?'selected':''}>${esc(short(x.end))} 누계${index===0?' (최신)':''}</option>`).join('')}</select></div>`:'';
@@ -91,11 +60,10 @@
         ? gs.map(g=>`<section class="team-group">${groupHead(g)}<div class="team-cards">${g.items.map(m=>card(m,snap,prev)).join('')}</div></section>`).join('')
         : gs.map(g=>`<section class="team-group">${groupHead(g)}<table><thead><tr><th scope="col">KPI</th><th scope="col">${trial?'12월':'실적'}</th><th scope="col">${trial?'1분기 목표':'목표'}</th></tr></thead><tbody>${g.items.map(m=>line(m,snap,prev)).join('')}</tbody></table></section>`).join('');
     };
-    root.innerHTML=`<div class="team-tools"><div class="team-tabs" role="group" aria-label="구성원 선택">${tabs}</div>${week}</div><div class="team-range"><span>${range}</span><span id="team-schedule-source"></span></div><div class="team-members ${person?'one':''}">${persons.filter(p=>!person||p.name===person).map(p=>{
+    root.innerHTML=`<div class="team-tools"><div class="team-tabs" role="group" aria-label="구성원 선택">${tabs}</div>${week}</div><div class="team-range"><span>${range}</span></div><div class="team-members ${person?'one':''}">${persons.filter(p=>!person||p.name===person).map(p=>{
       const n=groups(p.name).reduce((t,g)=>t+g.items.length,0);
-      return `<article class="team-member" style="--person:${p.color}"><header><h3>${person?p.name:`<button type="button" data-open="${p.name}">${p.name}</button>`}</h3><span>${p.role}</span>${ok?`<small>KPI ${n}개</small>`:''}</header><div class="team-plan" data-schedule="${p.name}"></div>${body(p)}</article>`;
+      return `<article class="team-member" style="--person:${p.color}"><header><h3>${person?p.name:`<button type="button" data-open="${p.name}">${p.name}</button>`}</h3><span>${p.role}</span>${ok?`<small>KPI ${n}개</small>`:''}</header>${body(p)}</article>`;
     }).join('')}</div>`;
-    fillSchedules();
     root.querySelectorAll('[data-member]').forEach(b=>b.onclick=()=>choose(b.dataset.member));
     root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>choose(b.dataset.open));
     if($('team-kpi-week')) $('team-kpi-week').onchange=e=>{selected=e.target.value;draw('#team-kpi-week');};
