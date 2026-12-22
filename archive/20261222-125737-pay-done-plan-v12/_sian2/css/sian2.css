@@ -1,0 +1,34 @@
+/* 12-22 v4: 폭 1000 · 왼쪽 예스폼 AI(메뉴 3줄) / 오른쪽 업무 도구 5줄 */
+.done__more{width:1000px;max-width:100%;margin-left:auto;margin-right:auto}
+.tbento{grid-template-columns:392px minmax(0,1fr);gap:16px;align-items:stretch}
+.aicard--row{flex-direction:column;align-items:stretch;justify-content:space-between;gap:16px;height:auto;padding:22px 20px 20px;box-sizing:border-box}
+.aicard--row .aicard__txt{flex:none;padding:0 4px}
+.aicard--row .aicard__badge{height:24px;padding:0 10px;font-size:12px}
+.aicard--row .aicard__ttl{margin-top:10px;font-size:19px;line-height:27px}
+.aicard--row .aicard__d{margin-top:6px;font-size:13px;line-height:19px}
+.aif{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.aif__a{display:grid;grid-template-columns:36px minmax(0,1fr) 16px;column-gap:12px;align-items:center;box-sizing:border-box;padding:10px 12px;border:1px solid #CFE3FA;border-radius:10px;background:#fff;color:inherit;text-decoration:none;transition:border-color .2s}
+.aif__ic{grid-row:1/3;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#EAF3FE}
+.aif__a strong{grid-column:2;font-size:15px;line-height:21px;font-weight:700;color:#000}
+.aif__d{grid-column:2;font-size:12px;line-height:17px;font-weight:500;color:#666;word-break:keep-all;text-wrap:balance}
+.aif__go{grid-column:3;grid-row:1/3;display:flex;font-size:0}
+@media (hover:hover){ .aif__a:hover{border-color:#0472E3} }
+.aif__a:focus-visible{outline:2px solid #0472E3;outline-offset:2px}
+.tbento .tcard{display:flex;flex-direction:column;gap:8px}
+.tbento .tcard > li{flex:1 1 0;min-height:70px}
+.tbento .tcard__a{display:grid;grid-template-columns:112px minmax(0,1fr) 92px;column-gap:12px;align-items:center;height:100%;box-sizing:border-box;padding:0 16px}
+.tbento .tcard__hd strong{font-size:15px;line-height:21px;white-space:nowrap}
+.tbento .tcard__d,.tbento .is-wide .tcard__d{margin:0;max-width:none;font-size:13px;line-height:19px;text-wrap:balance}
+.tbento .tcard__go{display:none}
+.tbento .tcard__v,.tbento .is-wide .tcard__v,.tbento li:not(.is-wide) .tcard__v{position:absolute;left:auto;right:16px;bottom:-12px;transform:scale(.44);transform-origin:right bottom}
+@media (hover:hover){ .tbento .tcard__a:hover .tcard__v,.tbento .is-wide .tcard__a:hover .tcard__v,.tbento li:not(.is-wide) .tcard__a:hover .tcard__v{transform:scale(.44) translateY(-6px)} .tbento .tcard__a:hover{border-color:#CFE3FA} }
+.tbento{grid-template-columns:444px minmax(0,1fr)}
+.aicard--row{gap:14px;padding:20px 18px 18px}
+.aif{gap:6px}
+.aif__a{padding:9px 12px}
+.aif__d{text-wrap:wrap;letter-spacing:-.01em}
+.tbento .tcard{gap:6px}
+.tbento .tcard > li{min-height:64px}
+.tbento .tcard__a{grid-template-columns:104px minmax(0,1fr) 88px;column-gap:10px}
+.chip4{height:32px;padding:0 11px;font-size:13px}
+.pick3{padding:28px 28px 20px}

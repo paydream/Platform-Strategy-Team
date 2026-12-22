@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결제완료 · 기획안 1</title>
+<!-- 기획안 확인용 상단 바: 기획안 1 = 시안 1(v8) · 시안 2(_sian2/), 기획안 2 = v9, 기획안 3 = v11/_plan3 (원본 폴더를 그대로 불러옴) -->
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+.sian-bar{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;background:#1D1F20;box-sizing:border-box}
+.sian-bar__label{margin-right:6px;font-size:12px;line-height:16px;font-weight:600;color:#8A8F94}
+.sian-bar__group{font-size:13px;line-height:28px;font-weight:600;color:#fff}
+.sian-bar__line{width:1px;height:16px;margin:0 6px;background:#3A3E42}
+.sian-bar__tab{position:relative;height:28px;padding:0 12px;border:0;border-radius:5px;background:transparent;font:inherit;font-size:13px;line-height:28px;font-weight:600;color:#C9CDD1;cursor:pointer}
+.sian-bar__tab:hover{background:#2E3134;color:#fff}
+.sian-bar__tab.is-on{background:#2D62FA;color:#fff}
+.sian-bar__tip{position:absolute;left:0;top:calc(100% + 6px);padding:4px 8px;border-radius:4px;background:#1D1F20;font-size:12px;line-height:16px;font-weight:500;color:#fff;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.sian-bar__tab:hover .sian-bar__tip,.sian-bar__tab:focus-visible .sian-bar__tip{opacity:1}
+.sian-bar__tab:focus-visible{outline:2px solid #7DA2FF;outline-offset:1px}
+.sian-frame{position:fixed;left:0;right:0;top:40px;bottom:0;width:100%;height:calc(100% - 40px);border:0;display:none}
+.sian-frame.is-on{display:block}
+</style>
+</head>
+<body>
+<div class="sian-bar" role="tablist" aria-label="기획안 선택">
+  <span class="sian-bar__label">결제완료</span>
+  <span class="sian-bar__group">기획안 1</span>
+  <button class="sian-bar__tab" type="button" role="tab" data-go="1-1">시안 1<span class="sian-bar__tip">v8 · 업무별 프리미엄 콘텐츠</span></button>
+  <button class="sian-bar__tab" type="button" role="tab" data-go="1-2">시안 2<span class="sian-bar__tip">문구 보강 · 폭 1000 좌우 2단</span></button>
+  <span class="sian-bar__line" aria-hidden="true"></span>
+  <button class="sian-bar__tab" type="button" role="tab" data-go="2">기획안 2<span class="sian-bar__tip">v9 · 업종별 추천 콘텐츠</span></button>
+  <button class="sian-bar__tab" type="button" role="tab" data-go="3">기획안 3<span class="sian-bar__tip">업종별 프리미엄 혜택</span></button>
+</div>
+<iframe class="sian-frame" data-n="1-1" title="기획안 1 시안 1" src="../20261217-105215-pay-done-compact-v8/index.html"></iframe>
+<iframe class="sian-frame" data-n="1-2" title="기획안 1 시안 2" src="_sian2/index.html"></iframe>
+<iframe class="sian-frame" data-n="2" title="기획안 2" src="../20261218-114436-pay-done-industry-v9/index.html"></iframe>
+<iframe class="sian-frame" data-n="3" title="기획안 3" src="../20261218-154840-pay-done-plan-v11/_plan3/index.html"></iframe>
+<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('[data-go]'));
+  var frames = [].slice.call(document.querySelectorAll('.sian-frame'));
+  var keys = frames.map(function (f) { return f.getAttribute('data-n'); });
+  var FIRST = '1-2', cur = '';
+  function show(k) {
+    if (k === '1') k = '1-1';
+    if (keys.indexOf(k) < 0) k = FIRST;
+    cur = k;
+    tabs.forEach(function (t) { var on = t.getAttribute('data-go') === k; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    frames.forEach(function (f) { var on = f.getAttribute('data-n') === k; f.classList.toggle('is-on', on); if (on) document.title = '결제완료 · ' + f.title; });
+    if (location.hash !== '#' + k) history.replaceState(null, '', '#' + k);
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-go')); }); });
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var i = keys.indexOf(cur);
+    if (e.key === 'ArrowRight' && i < keys.length - 1) show(keys[i + 1]);
+    if (e.key === 'ArrowLeft' && i > 0) show(keys[i - 1]);
+  });
+  window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (h && h !== cur) show(h); });
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
