@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+<meta name="robots" content="noindex">
+<title>이용 요금 안내 - 누구나 간편하게 예스폼싸인</title>
+<!-- 운영 화면 재현 (https://www.yesformsign.com/payment/ · 2026-12-22 기준). 달라진 점: 상단 메뉴에 「문서/계약 자료실」 추가, 통계 스크립트 제거 -->
+<link rel="stylesheet" href="css/yesformsign-reset.css">
+<link rel="stylesheet" href="css/yessign-2023.css">
+<link rel="stylesheet" href="css/pretendard.css">
+<link rel="stylesheet" href="css/yesformsign-layout-header-footer.css">
+<link rel="stylesheet" href="css/yesformsign-sidebar.css">
+<link rel="stylesheet" href="css/swiper.6.4.8.min.css">
+<link rel="stylesheet" href="css/aos.2.3.1.css">
+<link rel="stylesheet" href="css/yesformsign-modal.css">
+</head>
+<body>
+<div id="modal--dg-bg" style="display: none;"></div><div class="header">
+  <nav class="gnbM ver_02 o">
+    <div class="gnbM-wrap">
+      
+      <div class="nav-top__button">
+                <button class="btnLogin btn-main--line_v3" data-go="login">로그인</button>
+                <button class="home">
+          <svg class="gicon">
+            <use href="#gicon-Home"></use>
+          </svg>
+        </button>
+        <button class="x">
+          <svg class="gicon">
+            <use href="#gicon-Close"></use>
+          </svg>
+        </button>
+      </div>
+      
+
+              <div class="user-info">
+          <b class="nonmember-title">환영합니다.</b>
+          <p class="nonmember-text">
+            제약 없이 간편하게, 예스폼싸인으로<br> 5분 만에 전자 계약 완료!
+          </p>
+          <div class="user-info__button-wrap">
+            <div class="user-info__button user-info__button--start flex-center-center">
+              <a class="btn-member--grd free btn-default" href="#">
+                <span class="btn-grd undefined"></span>
+                <span class="ft-color undefined">무료 체험 시작하기</span>
+              </a>
+            </div>
+          </div>
+
+
+        </div>
+      
+      
+      <ul>
+        
+        <li><a href="#" data-go="guide">서비스가이드</a></li>
+        <li><a href="#" data-go="signature">전자서명 만들기</a></li><li><a href="#" data-go="list">문서/계약 자료실</a></li>
+        <li><a href="#" data-go="payment">이용요금</a></li>
+        <li><a href="#" data-go="support">고객센터</a></li>
+      </ul>
+
+      
+      <div class="m_logMenu bt">
+              </div>
+    </div>
+  </nav>
+</div><header class="headerWrap sticky-top ver_02 ver_ys">
+  <div class="header content">
+    <div class="clearfix leftWrap">
+      <button class="btn btn-menu hamburger"><svg class="gicon">
+          <use href="#gicon-Menu"></use>
+        </svg></button>
+            <button class="btn-login btn-main--line_v3 max-TABL" data-go="login">로그인</button>
+            <div class="header__logoWrap">
+        <a href="#" class="float-left header__logo">
+          <img src="a/yesformSign-logo.png" alt="YESFORMSIGN">
+        </a>
+
+        <ul class="header__gnb v2">
+          
+          <li><a href="#" class="header__gnb" data-go="guide">서비스가이드</a></li>
+          <li><a href="#" class="header__gnb" data-go="signature">전자서명 만들기</a></li><li><a href="#" class="header__gnb" data-go="list">문서/계약 자료실</a></li>
+          <li><a href="#" class="header__gnb" data-go="payment">이용요금</a></li>
+          <li><a href="#" class="header__gnb" data-go="support">고객센터</a></li>
+        </ul>
+      </div>
+
+
+
+    </div>
+
+          <div class="header__right--menu rightWrap d-flex">
+        <a href="#" class="join icon" rel="nofollow"><svg class="gicon">
+            <use href="#gicon-Person_add"></use>
+          </svg>1개월 무료 체험
+          <div class="header__right-betaBubble"><img src="a/header__right-betaBubble.svg" alt="OPEN BETA 30일 전자계약 무료 체험"></div>
+        </a>
+
+        <a href="#" class="login icon" rel="nofollow" data-go="login"><svg class="gicon">
+            <use href="#gicon-Login"></use>
+          </svg>로그인</a>
+      </div>
+      </div>
+</header><main class="pricing" style="overflow-x: clip;">
+  
+  <div class="pricing-main-section01">
+    <div class="pricing-layout">
+      <div class="pricing__title-wrap">
+        <div class="pricing__title-img">
+          <img class="NO-CACHE" src="a/hello_motion_once.gif" alt="">
+        </div>
+        <strong class="pricing__title pricing__title--large" data-aos="fade-up" data-aos-delay="200" data-aos-duration="600">예스폼싸인 요금 안내</strong>
+      </div>
+      <p class="pricing__text pricing__text--large" data-aos="fade-up" data-aos-delay="400" data-aos-duration="600">
+        신규 가입하면 1개월 동안 모든 기능이 무료!<br> 합리적인 가격으로 지금 시작하세요.
+      </p>
+      <div class="btn-wrap" data-aos="fade-up" data-aos-delay="500" data-aos-duration="600">
+        <a href="#" class="btn-dg-blue" data-go="login">자동결제 없는 30일 무료 체험하기</a>
+        <div class="btn-hover-info">
+          <p><svg class="gicon">
+              <use href="#gicon-Error"></use>
+            </svg>무료 체험이 종료되어도 자동으로<br> 결제되지 않습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="pricing-main-section02" data-aos="fade-up" data-aos-duration="600">
+    <div class="pricing-layout">
+      <div class="pricing-plan" data-anchor-id="1" data-aos="fade-up" data-aos-delay="200" data-aos-duration="600">
+        <div class="pricing__title-wrap" data-aos-anchor="[data-anchor-id='1']" data-aos="fade-up" data-aos-delay="50" data-aos-duration="600">
+          <strong class="pricing__title pricing__title--medium">
+            사용량 맞춤 요금제
+          </strong>
+          <p class="pricing__text pricing__text--medium">
+            결제일로부터 1년동안 사용 가능한 요금제로<br>
+            필요한 계약 건수를 선택해 사용할 수 있습니다.
+          </p>
+        </div>
+        <ul class="pricing-plan__list">
+          <li data-aos-anchor="[data-anchor-id='1']" data-aos="fade-right" data-aos-delay="100" data-aos-duration="600">
+            <a href="#" name="payPlan" data-plan="SIGN0010">
+              <span class="pricing-plan__number">10건</span>
+              <strong class="pricing-plan__price"><b>12,000</b><span>원</span></strong>
+              <span class="pricing-plan__each">(건당 1,200원)</span>
+            </a>
+          </li>
+          <li data-aos-anchor="[data-anchor-id='1']" data-aos="fade-right" data-aos-delay="200" data-aos-duration="600">
+            <a href="#" name="payPlan" data-plan="SIGN0020">
+              <span class="pricing-plan__number">20건</span>
+              <strong class="pricing-plan__price"><b>22,000</b><span>원</span></strong>
+              <span class="pricing-plan__each">(건당 1,100원)</span>
+            </a>
+          </li>
+          <li class="default" data-aos-anchor="[data-anchor-id='1']" data-aos="fade-right" data-aos-delay="300" data-aos-duration="600">
+            <a href="#" name="payPlan" data-plan="SIGN0050">
+              <span class="pricing-plan__number">50건</span>
+              <strong class="pricing-plan__price"><b>50,000</b><span>원</span></strong>
+              <span class="pricing-plan__each">(건당 1,000원)</span>
+            </a>
+          </li>
+          <li data-aos-anchor="[data-anchor-id='1']" data-aos="fade-right" data-aos-delay="400" data-aos-duration="600">
+            <a href="#" name="payPlan" data-plan="SIGN0100">
+              <span class="pricing-plan__number">100건</span>
+              <strong class="pricing-plan__price"><b>70,000</b><span>원</span></strong>
+              <span class="pricing-plan__each">(건당 700원)</span>
+            </a>
+          </li>
+          <li data-aos-anchor="[data-anchor-id='1']" data-aos="fade-right" data-aos-delay="500" data-aos-duration="600">
+            <a href="#" name="payPlan" data-plan="SIGN0300">
+              <span class="pricing-plan__number">300건</span>
+              <strong class="pricing-plan__price"><b>180,000</b><span>원</span></strong>
+              <span class="pricing-plan__each">(건당 600원)</span>
+            </a>
+          </li>
+          <li data-aos-anchor="[data-anchor-id='1']" data-aos="fade-right" data-aos-delay="600" data-aos-duration="600">
+            <a href="#" name="payPlan" data-plan="SIGN0500">
+              <span class="pricing-plan__number">500건</span>
+              <strong class="pricing-plan__price"><b>200,000</b><span>원</span></strong>
+              <span class="pricing-plan__each">(건당 400원)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="pricing-banner-wrap" data-aos-anchor="[data-anchor-id='1']" data-aos="fade-up" data-aos-delay="700" data-aos-duration="600">
+      <div class="pricing-layout">
+        <a href="#" class="pricing-banner">
+          <div class="pricing-banner__text">
+            <p>월 9,900원으로 비즈니스 생산성 UP!</p>
+            <strong>
+              <span class="point">100만 서식 + 전자계약을 한 번에!</span><br>
+              <span class="mo-hidden">이 모든 혜택을 놓치지 마세요</span>
+            </strong>
+            
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="pricing-main-section03">
+    <div class="pricing-layout">
+      <strong class="pricing__title pricing__title--small" data-aos="fade-up" data-aos-duration="600">주요 기능</strong>
+      <div class="pricing-table-wrap" data-aos="fade-up" data-aos-duration="600">
+        <div class="pricing-table">
+          <span class="pricing-table__cell">비대면 계약</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">계약 상대방과 직접 만나지 않고 원격으로 전자계약을 체결할 수 있는 기능입니다.</span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">다자 간 계약</span>
+          <span class="pricing-table__cell">최대 10명</span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">최대 10명이 동시에 참여하는 다자 간 계약을 지원합니다.</span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">이메일 / 카카오톡 지원</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">이메일, 카카오톡을 통해 계약 진행 상황을 빠르고 정확하게 전달해 드립니다.</span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">주소록</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">자주 연락하는 분들의 정보를 편리하게 관리할 수 있습니다.</span>
+        </div>
+      </div>
+      <strong class="pricing__title pricing__title--small" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">전자 계약</strong>
+      <div class="pricing-table-wrap" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+        <div class="pricing-table">
+          <span class="pricing-table__cell">계약서 샘플 양식</span>
+          <span class="pricing-table__cell">240건</span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">주요 계약서를 검색으로 간편하게 찾아 활용하고 바로 계약을 진행할 수 있습니다.</span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">계약당 첨부파일</span>
+          <span class="pricing-table__cell">최대 20건</span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">서명 요청 시, 계약서 외에도 추가 파일을 첨부하여 서명자에게 전달할 수 있습니다.</span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">온라인 도장 / 서명</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">온라인에서 나만의 도장이나 서명을 직접 만들고 바로 사용할 수 있습니다.</span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">다양한 파일 지원</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">5MB 이하의 다양한 파일 형식을 지원합니다. (HWP, DOC, DOCX, XLS, XLSX, PPT, PPTX, PDF, JPG, JPEG, PNG, GIF, BMP, TIFF)</span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">다양한 작성란</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">문서 내 필요한 부분에 도장, 텍스트, 날짜 등을 기입할 수 있는 입력란을 지원합니다.</span>
+        </div>
+        
+        <div class="pricing-table">
+          <span class="pricing-table__cell">서명 유효기간 설정</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">서명 요청 시, 서명자가 서명할 수 있는기간을 직접 설정할 수 있습니다. </span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">개별 메시지</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">서명 요청을 보낼 때, 각 서명자에게 개별적인 메시지를 남길 수 있습니다.</span>
+        </div>
+      </div>
+      <strong class="pricing__title pricing__title--small" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">인증 및 보안</strong>
+      <div class="pricing-table-wrap" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+        <div class="pricing-table">
+          <span class="pricing-table__cell">감사추적인증서</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">서명 진행 시 IP 주소, 접속 시간, 인증 정보 등 상세 기록이 담긴 문서가 발급되어 안전하게 관리됩니다.</span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">휴대폰 인증</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">서명 요청 시, 요청자가 입력한 서명자의 이름과 휴대폰 번호를 활용하여 본인 인증을 강화할 수 있습니다.</span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">이메일 인증</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">기본적으로 이메일을 통해 본인 인증을 진행합니다.</span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">비밀번호 인증</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">당사자끼리 미리 정한 암호를 사용하여 본인 인증을 강화할 수 있습니다.</span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">저장 데이터 암호화</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">모든 저장 데이터를 암호화 알고리즘 (AES 등)을 사용해 처리하여, 외부 침입에 대한 보안을 강화하고 데이터 유출을 방지합니다.</span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">전송 구간 TLS/HTTPS 보호</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">데이터 서버 전송 과정에서 데이터가 중간에 탈취되거나 변조되는 것을 방지합니다.</span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">역할 기반 접근 제어</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">스템 내 각 사용자에게 역할별 권한을 부여해 필요한 정보만 열람·처리할 수 있도록 하고, 민감한 정보 접근을 제한합니다</span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">허용 IP 제한</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">허용된 IP 주소에서만 시스템에 접근할 수 있도록 제한해 불법적 접근을 예방하고 내부 시스템을 보호합니다.</span>
+        </div>
+        <div class="pricing-table">
+          <span class="pricing-table__cell">책임 보험제</span>
+          <span class="pricing-table__cell"><svg class="gicon gicon-Check_small">
+              <use href="#gicon-Check_small"></use>
+            </svg></span>
+          <svg class="gicon">
+            <use href="#gicon-Keyboard_arrow_down"></use>
+          </svg>
+          <span class="pricing-table__cell">개인정보 유출로 인한 사고 발생 시, 피해 보상이 가능하도록 개인정보보호 배상책임보험에 가입하고 있습니다.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="pricing-main-section04" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+    <div class="pricing-banner-wrap">
+      <div class="pricing-layout">
+        <a href="#" class="pricing-banner" data-go="login">
+          <div class="pricing-banner__text">
+            <p>자동 결제 걱정 없이, 30일 무료 체험</p>
+            <strong><span class="grad">예스폼싸인의 모든 기능을 30일 동안 이용해 보세요.</span></strong>
+          </div>
+          <div class="btn-wrap" data-aos="fade-left" data-aos-delay="400" data-aos-duration="600">
+            자동결제 없는 30일 무료 체험하기
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="pricing-main-section05">
+    <div class="pricing-layout">
+      <div class="pricing__title-wrap" data-aos="fade-left" data-aos-duration="600" data-aos-delay="200">
+        <div class="pricing__title">
+          <strong class="pricing__title pricing__title--medium">자주 묻는 질문</strong>
+        </div>
+        <p class="pricing__text pricing__text--medium">
+          찾으시는 질문이 없으신가요?<br>
+          궁금한 점이 있다면 언제든지 고객센터를 방문해주세요.
+        </p>
+        <div class="btn-wrap">
+          <a href="#" class="btn-member--gray"><span>고객센터 바로가기</span></a>
+        </div>
+      </div>
+      <ul class="pricing-accordion" data-aos="fade-left" data-aos-duration="600" data-aos-delay="400">
+        
+        <li class="pricing-accordion__list">
+          <div class="question">
+            <strong><b>Q.</b>예스폼싸인 계약 1건당 비용은 얼마인가요?</strong><svg class="gicon"><use href="#gicon-Keyboard_arrow_down"></use></svg>
+          </div>
+          <div class="answer">
+            <p></p><p>예스폼싸인은 계약 1건 진행하는 최소 비용은 1건당 400원입니다.<br>계약 건수, 서비스 옵션, 추가 기능 이용 여부에 따라 요금이 달라질 수 있으며, 자세한 요금 정보와 결제 방식은 <a href="#"><span style="color:hsl( 210, 97%, 45% );"><span class="color-main--force"><strong>[이용요금]</strong></span></span></a> 페이지에서 확인하실 수 있습니다. &nbsp;<br><br>📌&nbsp;<a class="text-blue-500" href="#"><span class="text-blue-500"><strong class="text-blue-500">이용요금 자세히 보기 &gt;</strong></span></a><br><br>또한 예스폼 프리미엄 회원의 경우에는 계약을 진행할 수 있는 예스폼싸인 건수 혜택이 제공되므로 예스폼 문서와 함께 전자 계약을 &nbsp;같이 사용하고 싶으신 경우 프리미엄 가입으로 효율적 인 비용으로 예스폼의 서비스를 이용할 수 있습니다. &nbsp;<br>&nbsp;</p><p>📌 <a class="text-blue-500" href="#"><span><strong class="text-blue-500">예스폼 이용요금 자세히 보기 &gt;</strong></span></a></p><p>&nbsp;</p><p></p>
+          </div>
+        </li>
+        <li class="pricing-accordion__list">
+          <div class="question">
+            <strong><b>Q.</b>예스폼 멤버십을 이용 중인데 건수 추가 구매가 가능한가요?</strong><svg class="gicon"><use href="#gicon-Keyboard_arrow_down"></use></svg>
+          </div>
+          <div class="answer">
+            <p></p><p>예스폼 멤버십에서 제공된 기본 계약 건수를 모두 소진한 경우, 건수를 추가로 구매하실 수 있습니다.</p><p>&nbsp;</p><p>추가 구매는 로그인 후 [대시보드 &gt; 요금제 구매] 메뉴를 통해 간편하게 진행할 수 있으며, 건수별 할인 혜택이 동일하게 적용됩니다.<br>구매한 계약 건수는 결제일로부터 1년간 유효하여 기간 내 자유롭게 사용할 수 있습니다.</p><p></p>
+          </div>
+        </li>
+        <li class="pricing-accordion__list">
+          <div class="question">
+            <strong><b>Q.</b>기간이 다른 요금제를 보유하고 있으면 어떤 순서로 차감되나요?</strong><svg class="gicon"><use href="#gicon-Keyboard_arrow_down"></use></svg>
+          </div>
+          <div class="answer">
+            <p></p><p>예스폼싸인 계약 횟수 차감 순서는 다음과 같습니다.</p><p><br></p><p>1. 예스폼 멤버십 건수 : 예스폼에서 결제한 멤버십에서 제공하는 건수<br>2. 예스폼싸인 건수 : 예스폼싸인의 사용량 맞춤 요금제의 건수</p><p><br></p><p>예스폼싸인에서 제공하는 무료 건수는 멤버십 또는 요금제를 결제하신 경우 소멸됩니다.</p><p></p>
+          </div>
+        </li>
+        <li class="pricing-accordion__list">
+          <div class="question">
+            <strong><b>Q.</b>결제 내역은 어디서 확인할 수 있나요?</strong><svg class="gicon"><use href="#gicon-Keyboard_arrow_down"></use></svg>
+          </div>
+          <div class="answer">
+            <p></p><p>예스폼싸인 사용량 맞춤 요금제 결제 완료 후 결제 내역 확인을 원하시면, <a href="#"><span style="color:hsl( 210, 97%, 45% );"><span class="color-main--force"><strong>[마이페이지] &gt; [회원정보 관리] &gt; [결제 관리]</strong></span></span></a><span style="color:hsl( 210, 97%, 45% );"> </span>에서 결제한 요금제 목록을 확인할 수 있습니다.</p><p></p>
+          </div>
+        </li>
+        <li class="pricing-accordion__list">
+          <div class="question">
+            <strong><b>Q.</b>일부 건수만 사용했는데 환불이 가능한가요?</strong><svg class="gicon"><use href="#gicon-Keyboard_arrow_down"></use></svg>
+          </div>
+          <div class="answer">
+            <p></p><p>예스폼싸인은 사용하지 않은 계약 건수에 대해 부분 환불이 가능합니다.&nbsp;<br>환불 금액은 사용한 건수당 1,500원이 차감된 후 계산됩니다.&nbsp;<br>즉, 사용하신 계약 건수만큼 비용을 제외한 나머지 금액이 환불됩니다.</p><p>&nbsp;</p><p>정확한 환불 금액과 절차는<span style="color:hsl( 210, 97%, 45% );"> </span><a href="#"><span style="color:hsl( 210, 97%, 45% );"><strong>[고객센터] &gt; [문의하기]</strong></span></a> 로 문의 남겨주시면 빠르게 도와드리겠습니다.<br>환불 신청 시 계정 정보와 결제 내역을 함께 확인해주시면 보다 빠르게 처리됩니다.</p><p></p>
+          </div>
+        </li>      </ul>
+    </div>
+  </div>
+  
+</main><footer class="footer__container ty-info">
+        <div class="footer content w1280">
+        <div class="footer__wrap">
+            <div class="footer__sc c01">
+                <div class="title"><a href="#">고객센터</a></div>
+                <div class="num">1588-2390</div>
+                <ul>
+                    <li>상담시간 : 평일 10:00 -  17:00</li>
+                    <li>점심시간 : 평일 11:50 - 13:00</li>
+                    <li>토요일, 일요일 &amp; 공휴일 휴무</li>
+                </ul>
+            </div>
+            <div class="footer__sc c02">
+            <div class="title"><a href="#">공지사항</a></div>
+                <ul>
+                    <li><a href="#"><span>[공지] 12월 서식 업데이트 – 표준 근로계약서 외 41종</span><span>2026-12-01</span></a></li><li><a href="#"><span>[공지] 예스폼싸인 서비스 업데이트</span><span>2026-08-31</span></a></li><li><a href="#"><span>[안내] 서비스 안정화 점검 및 멤버십 신규 혜택 안내</span><span>2026-05-14</span></a></li><li><a href="#"><span> 빠르고 안전한 전자계약, 예스폼싸인 BETA OPEN</span><span>2026-04-20</span></a></li>                </ul>
+            </div>
+            <div class="footer__sc c03 text-right">
+                <ul>
+                    <li>㈜예스폼   대표 : 이재영, 이응열</li>
+                    <li>04790 서울특별시 성동구 아차산로 49, 901호,902호</li>
+                    <li>(성수동1가,서울숲코오롱디지털타워 3차)</li>
+                    <li>사업자등록번호 : 120-86-50680</li>
+                    <li>통신판매업신고번호 : 성동-1911호</li>
+                    <li>개인정보보호책임자 : 이응열</li>
+                </ul>
+
+                <div class="family">
+                    <div id="familysiteSelect" class="select btn-whiteLine">사이트맵<svg class="gicon"><use href="#gicon-Keyboard_arrow_down"></use></svg></div>
+                    <ul id="familysiteList" class="option btn-whiteLine none">
+                        <li><a href="#" title="프리미엄 전용관">프리미엄 전용관</a></li>
+                        <li><a href="#" title="문서서식">문서서식</a></li>
+                        <li><a href="#" title="엑셀">엑셀</a></li>
+                        <li><a href="#" title="파워포인트">파워포인트</a></li>
+                        <li><a href="#" title="사업계획서">사업계획서</a></li>
+                        <li><a href="#" title="계약서">계약서</a></li>
+                        <li><a href="#" title="이력서,자기소개서">이력서,자기소개서</a></li>
+                        <li><a href="#" title="영문서식">영문서식</a></li>
+                        <li><a href="#" title="인사말">인사말</a></li>
+                        <li class="contour"></li>
+                        <li><a href="#" title="무료서식">무료서식</a></li>
+                        <li><a href="#" title="무료이미지">무료이미지</a></li>
+                        <li><a href="#" title="서식이슈">서식이슈</a></li>
+                        <li><a href="#" title="온라인 도장">온라인 도장</a></li>
+                        <li><a href="#" title="손글씨">손글씨</a></li>
+                        <li><a href="#" title="자동계산">자동계산</a></li>
+                        <li><a href="#" title="서식사전">서식사전</a></li>
+                        <li><a href="#" title="예스폼 쇼핑몰">예스폼 쇼핑몰</a></li>
+                        <li><a href="#" title="서식상담실">서식상담실</a></li>
+                        <li><a href="#" title="고객센터">고객센터</a></li>
+                        <li class="contour"></li>
+                        <li><a href="#">씽크존</a></li>
+                        <li><a href="#">참잘했어요</a></li>
+                        <li><a href="#" title="페이존">페이존</a></li>
+                        <li><a href="#" title="예스폼 기프트">예스폼 기프트</a></li>
+                        <li><a href="#" title="슬라이드멤버스">슬라이드멤버스</a></li>
+                </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer__policy">
+            <ul>
+                <li><a href="#">회사소개</a></li>
+                <li><a href="#">서비스가이드</a></li>
+                <li><a href="#" rel="nofollow">이용약관</a></li>
+                <li><a href="#" rel="nofollow">개인정보처리방침</a></li>
+            </ul>
+        </div>
+        <div class="footer__mobile text-center">
+            <ul class="d-flex justify-content-center">
+                <li><a href="#" rel="nofollow">이용약관</a></li>
+                <li><a href="#" rel="nofollow">개인정보처리방침</a></li>
+                <li><a href="#">고객센터</a></li>
+            </ul>
+            <p>© YESFORMSIGN All rights reserved.</p>
+        </div>
+        </div>
+</footer>
+<svg width="0" height="0" style="display:none" aria-hidden="true"><symbol id="gicon-Home" viewBox="0 -960 960 960">
+    <path d="M240-200h133.85v-201.54q0-15.36 10.39-25.76 10.4-10.39 25.76-10.39h140q15.36 0 25.76 10.39 10.39 10.4 10.39 25.76V-200H720v-353.85q0-3.07-1.35-5.57-1.34-2.5-3.65-4.43L487.31-735q-3.08-2.69-7.31-2.69-4.23 0-7.31 2.69L245-563.85q-2.31 1.93-3.65 4.43-1.35 2.5-1.35 5.57V-200Zm-60 0v-353.85q0-17.17 7.68-32.53 7.69-15.37 21.24-25.31l227.7-171.54q18.95-14.46 43.32-14.46t43.44 14.46l227.7 171.54q13.55 9.94 21.24 25.31 7.68 15.36 7.68 32.53V-200q0 24.54-17.73 42.27Q744.54-140 720-140H562.31q-15.37 0-25.76-10.4-10.4-10.39-10.4-25.76v-201.53h-92.3v201.53q0 15.37-10.4 25.76-10.39 10.4-25.76 10.4H240q-24.54 0-42.27-17.73Q180-175.46 180-200Zm300-269.23Z" fill="currentColor" stroke="currentColor" stroke-width=""></path>
+  </symbol>
+<symbol id="gicon-Close" viewBox="0 -960 960 960">
+    <path d="M480-437.85 277.08-234.92q-8.31 8.3-20.89 8.5-12.57.19-21.27-8.5-8.69-8.7-8.69-21.08 0-12.38 8.69-21.08L437.85-480 234.92-682.92q-8.3-8.31-8.5-20.89-.19-12.57 8.5-21.27 8.7-8.69 21.08-8.69 12.38 0 21.08 8.69L480-522.15l202.92-202.93q8.31-8.3 20.89-8.5 12.57-.19 21.27 8.5 8.69 8.7 8.69 21.08 0 12.38-8.69 21.08L522.15-480l202.93 202.92q8.3 8.31 8.5 20.89.19 12.57-8.5 21.27-8.7 8.69-21.08 8.69-12.38 0-21.08-8.69L480-437.85Z" fill="currentColor" stroke="none"></path>
+  </symbol>
+<symbol id="gicon-Menu" viewBox="0 -960 960 960">
+    <path d="M170-254.62q-12.75 0-21.37-8.63-8.63-8.62-8.63-21.38 0-12.75 8.63-21.37 8.62-8.61 21.37-8.61h620q12.75 0 21.37 8.62 8.63 8.63 8.63 21.39 0 12.75-8.63 21.37-8.62 8.61-21.37 8.61H170ZM170-450q-12.75 0-21.37-8.63-8.63-8.63-8.63-21.38 0-12.76 8.63-21.37Q157.25-510 170-510h620q12.75 0 21.37 8.63 8.63 8.63 8.63 21.38 0 12.76-8.63 21.37Q802.75-450 790-450H170Zm0-195.39q-12.75 0-21.37-8.62-8.63-8.63-8.63-21.39 0-12.75 8.63-21.37 8.62-8.61 21.37-8.61h620q12.75 0 21.37 8.63 8.63 8.62 8.63 21.38 0 12.75-8.63 21.37-8.62 8.61-21.37 8.61H170Z" fill="currentColor" stroke="currentColor" stroke-width=""></path>
+  </symbol>
+<symbol id="gicon-Person_add" viewBox="0 -960 960 960">
+    <path d="M713-526h-58q-11.05 0-18.52-7.42-7.48-7.42-7.48-18.38 0-10.97 7.48-18.58Q643.95-578 655-578h58v-58q0-11.05 7.42-18.52 7.42-7.48 18.38-7.48 10.97 0 18.58 7.48Q765-647.05 765-636v58h58q11.05 0 18.52 7.42 7.48 7.42 7.48 18.38 0 10.97-7.48 18.58Q834.05-526 823-526h-58v58q0 11.05-7.42 18.52-7.42 7.48-18.38 7.48-10.97 0-18.58-7.48Q713-456.95 713-468v-58Zm-329 33.69q-51.75 0-87.87-36.12Q260-564.56 260-616.31q0-51.75 36.13-87.87 36.12-36.13 87.87-36.13 51.75 0 87.87 36.13Q508-668.06 508-616.31q0 51.75-36.13 87.88-36.12 36.12-87.87 36.12ZM116-272.46v-16.16q0-21.16 10.96-39.31 10.96-18.15 30.66-29.61 52.3-30.07 109.65-46.11 57.35-16.04 116.73-16.04t116.73 16.04q57.35 16.04 109.65 46.11 19.7 11.46 30.66 29.61T652-288.62v16.16q0 22-15.39 37.39-15.4 15.38-37.42 15.38h-430.7q-22.03 0-37.26-15.38Q116-250.46 116-272.46Zm52 .77h432v-16.93q0-7.62-4.56-14.26-4.57-6.64-12.59-11.12-44.7-25.46-95.42-39.58Q436.7-367.69 384-367.69q-52.7 0-103.43 14.11-50.72 14.12-95.42 39.58-8.02 4.48-12.59 11.12-4.56 6.64-4.56 14.26v16.93Zm216.21-272.62q29.79 0 50.79-21.21t21-51q0-29.79-21.21-50.79t-51-21q-29.79 0-50.79 21.22-21 21.21-21 51 0 29.78 21.21 50.78t51 21Zm-.21-73Zm0 345.62Z" fill="currentColor" stroke="currentColor" stroke-width=""></path>
+  </symbol>
+<symbol id="gicon-Login" viewBox="0 -960 960 960">
+    <path d="M505.61-164q-11.06 0-18.53-7.41-7.46-7.4-7.46-18.38 0-10.98 7.46-18.59 7.47-7.62 18.53-7.62h226.08q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-503.38q0-4.62-3.85-8.46-3.84-3.85-8.46-3.85H505.61q-11.06 0-18.53-7.4-7.46-7.41-7.46-18.39t7.46-18.59q7.47-7.62 18.53-7.62h226.08q27.01 0 45.66 18.65Q796-758.7 796-731.69v503.38q0 27.01-18.65 45.66Q758.7-164 731.69-164H505.61Zm-33.38-290H189.96q-11.05 0-18.5-7.41-7.46-7.4-7.46-18.38 0-10.98 7.46-18.59 7.45-7.62 18.5-7.62h282.27l-57.92-57.92q-8.31-8.31-8.5-18.84-.19-10.54 8.5-18.77 8.69-8.24 18.58-8.05 9.88.2 18.19 8.5l98.77 98.77q9.84 9.48 9.84 22.13 0 12.64-9.84 22.49l-98.77 98.77q-7.92 7.92-17.69 7.8-9.77-.11-18.56-8.42-8.21-8.31-8.4-18.38-.2-10.08 8.5-18.77l57.3-57.31Z" fill="currentColor" stroke="currentColor" stroke-width=""></path>
+  </symbol>
+<symbol id="gicon-Error" viewBox="0 -960 960 960">
+    <path d="M480-290.77q13.73 0 23.02-9.29t9.29-23.02q0-13.73-9.29-23.02-9.29-9.28-23.02-9.28t-23.02 9.28q-9.29 9.29-9.29 23.02t9.29 23.02q9.29 9.29 23.02 9.29Zm.01-146.15q12.76 0 21.37-8.63 8.62-8.62 8.62-21.37v-180q0-12.75-8.63-21.38-8.63-8.62-21.38-8.62-12.76 0-21.37 8.62-8.62 8.63-8.62 21.38v180q0 12.75 8.63 21.37 8.63 8.63 21.38 8.63Zm.06 336.92q-78.84 0-148.21-29.92t-120.68-81.21q-51.31-51.29-81.25-120.63Q100-401.1 100-479.93q0-78.84 29.92-148.21t81.21-120.68q51.29-51.31 120.63-81.25Q401.1-860 479.93-860q78.84 0 148.21 29.92t120.68 81.21q51.31 51.29 81.25 120.63Q860-558.9 860-480.07q0 78.84-29.92 148.21t-81.21 120.68q-51.29 51.31-120.63 81.25Q558.9-100 480.07-100Zm-.07-60q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z" fill="currentColor" stroke="none"></path>
+  </symbol>
+<symbol id="gicon-Check_small" viewBox="0 -960 960 960">
+    <path d="m400-401.77 242.92-243.31q8.28-8.3 21.06-8.3 12.79 0 21.1 8.28 8.3 8.28 8.3 21.07 0 12.8-8.3 21.11L425.31-343.54q-10.85 10.85-25.31 10.85-14.46 0-25.31-10.85l-99.77-99.38q-8.3-8.28-8.3-21.06 0-12.79 8.28-21.1 8.28-8.3 21.07-8.3 12.8 0 21.11 8.3L400-401.77Z" fill="currentColor" stroke="none"></path>
+  </symbol>
+<symbol id="gicon-Keyboard_arrow_down" viewBox="0 -960 960 960" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M480-372.92q-7.23 0-13.46-2.31t-11.85-7.92L274.92-562.92q-8.3-8.31-8.5-20.89-.19-12.57 8.5-21.27 8.7-8.69 21.08-8.69 12.38 0 21.08 8.69L480-442.15l162.92-162.93q8.31-8.3 20.89-8.5 12.57-.19 21.27 8.5 8.69 8.7 8.69 21.08 0 12.38-8.69 21.08L505.31-383.15q-5.62 5.61-11.85 7.92-6.23 2.31-13.46 2.31Z" fill="currentColor" stroke="none"></path>
+  </symbol></svg>
+<script src="js/jquery-3.7.1.min.js"></script>
+<script src="js/tab.js"></script>
+<script src="js/aos.2.3.1.js"></script>
+<script src="js/payment.js"></script>
+</body>
+</html>

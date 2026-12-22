@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+<meta name="robots" content="noindex">
+<title>간편 전자서명 제작 서비스 - 쉽고 빠른 전자계약 예스폼싸인</title>
+<!-- 운영 화면 재현 (https://www.yesformsign.com/signature/ · 2026-12-22 기준). 달라진 점: 상단 메뉴에 「문서/계약 자료실」 추가, 통계 스크립트 제거 -->
+<link rel="stylesheet" href="css/pretendard.css">
+<link rel="stylesheet" href="css/yesformsign-layout-header-footer.css">
+<link rel="stylesheet" href="css/yesformsign-modal.css">
+<link rel="stylesheet" href="css/aos.2.3.1.css">
+<link rel="stylesheet" href="css/swiper.6.4.8.min.css">
+<link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+<div id="modal--dg-bg" style="display: none;"></div><div class="header">
+  <nav class="gnbM ver_02 o">
+    <div class="gnbM-wrap">
+      
+      <div class="nav-top__button">
+                <button class="btnLogin btn-main--line_v3" data-go="login">로그인</button>
+                <button class="home">
+          <svg class="gicon">
+            <use href="#gicon-Home"></use>
+          </svg>
+        </button>
+        <button class="x">
+          <svg class="gicon">
+            <use href="#gicon-Close"></use>
+          </svg>
+        </button>
+      </div>
+      
+
+              <div class="user-info">
+          <b class="nonmember-title">환영합니다.</b>
+          <p class="nonmember-text">
+            제약 없이 간편하게, 예스폼싸인으로<br> 5분 만에 전자 계약 완료!
+          </p>
+          <div class="user-info__button-wrap">
+            <div class="user-info__button user-info__button--start flex-center-center">
+              <a class="btn-member--grd free btn-default" href="#">
+                <span class="btn-grd undefined"></span>
+                <span class="ft-color undefined">무료 체험 시작하기</span>
+              </a>
+            </div>
+          </div>
+
+
+        </div>
+      
+      
+      <ul>
+        
+        <li><a href="#" data-go="guide">서비스가이드</a></li>
+        <li><a href="#" data-go="signature">전자서명 만들기</a></li><li><a href="#" data-go="list">문서/계약 자료실</a></li>
+        <li><a href="#" data-go="payment">이용요금</a></li>
+        <li><a href="#" data-go="support">고객센터</a></li>
+      </ul>
+
+      
+      <div class="m_logMenu bt">
+              </div>
+    </div>
+  </nav>
+</div><header class="headerWrap sticky-top ver_02 ver_ys">
+  <div class="header content">
+    <div class="clearfix leftWrap">
+      <button class="btn btn-menu hamburger"><svg class="gicon">
+          <use href="#gicon-Menu"></use>
+        </svg></button>
+            <button class="btn-login btn-main--line_v3 max-TABL" data-go="login">로그인</button>
+            <div class="header__logoWrap">
+        <a href="#" class="float-left header__logo">
+          <img src="a/yesformSign-logo.png" alt="YESFORMSIGN">
+        </a>
+
+        <ul class="header__gnb v2">
+          
+          <li><a href="#" class="header__gnb" data-go="guide">서비스가이드</a></li>
+          <li><a href="#" class="header__gnb" data-go="signature">전자서명 만들기</a></li><li><a href="#" class="header__gnb" data-go="list">문서/계약 자료실</a></li>
+          <li><a href="#" class="header__gnb" data-go="payment">이용요금</a></li>
+          <li><a href="#" class="header__gnb" data-go="support">고객센터</a></li>
+        </ul>
+      </div>
+
+
+
+    </div>
+
+          <div class="header__right--menu rightWrap d-flex">
+        <a href="#" class="join icon" rel="nofollow"><svg class="gicon">
+            <use href="#gicon-Person_add"></use>
+          </svg>1개월 무료 체험
+          <div class="header__right-betaBubble"><img src="a/header__right-betaBubble.svg" alt="OPEN BETA 30일 전자계약 무료 체험"></div>
+        </a>
+
+        <a href="#" class="login icon" rel="nofollow" data-go="login"><svg class="gicon">
+            <use href="#gicon-Login"></use>
+          </svg>로그인</a>
+      </div>
+      </div>
+</header><div id="root"><main class="flex flex-col items-center mx-auto max-w-[1285px] my-[60px] md:my-[120px]"><div class="text-center mb-[50px] md:mb-[120px]"><h2 class="text-center text-title-t1 md:text-header-h2 mb-[20px] md:mb-[30px]">전자계약에 사용할 <br class="md:hidden">온라인 서명이 없으신가요?</h2><p class="text-body-b4 md:text-body-b2 text-gray-700">법적 효력이 있는 서명을 예스폼싸인에서 <br class="md:hidden">만들고 바로 사용하실 수 있습니다.</p></div><div class="swiper swiper-initialized swiper-horizontal swiper-free-mode w-full flex justify-center items-center mb-[30px] md:mb-[80px] bg-gray-500 h-[70px] md:h-[60px] rounded-sm px-[5px]"><div class="swiper-wrapper"><div class="swiper-slide swiper-slide-active w-[120px] md:w-[250px] flex justify-center items-center" style="margin-right: 6px;"><button class="inline-flex items-center justify-center whitespace-nowrap transition-colors focus-visible:outline-none disabled:pointer-events-none px-3 text-title-t3 hover:bg-primary/90 disabled:!bg-gray-900 disabled:!text-white disabled:opacity-100 w-[120px] md:w-[250px] h-[50px] rounded-sm max-h-[50px] text-primary bg-white shadow-[2px_2px_8px_0px_rgba(0,0,0,0.10)]"><span>싸인 그리기</span></button></div><div class="swiper-slide swiper-slide-next w-[120px] md:w-[250px] flex justify-center items-center" style="margin-right: 6px;"><button class="inline-flex items-center justify-center whitespace-nowrap transition-colors focus-visible:outline-none disabled:pointer-events-none px-3 text-title-t3 hover:bg-primary/90 disabled:!bg-gray-900 disabled:!text-white disabled:opacity-100 w-[120px] md:w-[250px] h-[50px] rounded-sm max-h-[50px] text-gray-700 bg-gray-500"><span>싸인 만들기</span></button></div><div class="swiper-slide w-[120px] md:w-[250px] flex justify-center items-center" style="margin-right: 6px;"><button class="inline-flex items-center justify-center whitespace-nowrap transition-colors focus-visible:outline-none disabled:pointer-events-none px-3 text-title-t3 hover:bg-primary/90 disabled:!bg-gray-900 disabled:!text-white disabled:opacity-100 w-[120px] md:w-[250px] h-[50px] rounded-sm max-h-[50px] text-gray-700 bg-gray-500"><span>일반 도장</span></button></div><div class="swiper-slide w-[120px] md:w-[250px] flex justify-center items-center" style="margin-right: 6px;"><button class="inline-flex items-center justify-center whitespace-nowrap transition-colors focus-visible:outline-none disabled:pointer-events-none px-3 text-title-t3 hover:bg-primary/90 disabled:!bg-gray-900 disabled:!text-white disabled:opacity-100 w-[120px] md:w-[250px] h-[50px] rounded-sm max-h-[50px] text-gray-700 bg-gray-500"><span>법인 도장</span></button></div><div class="swiper-slide w-[120px] md:w-[250px] flex justify-center items-center" style="margin-right: 6px;"><button class="inline-flex items-center justify-center whitespace-nowrap transition-colors focus-visible:outline-none disabled:pointer-events-none px-3 text-title-t3 hover:bg-primary/90 disabled:!bg-gray-900 disabled:!text-white disabled:opacity-100 w-[120px] md:w-[250px] h-[50px] rounded-sm max-h-[50px] text-gray-700 bg-gray-500"><span>업로드</span></button></div></div></div><div class="w-full max-w-[940px] flex flex-col items-center justify-start px-5 md:px-0"><div class="w-full mb-[30px]"><p class="text-title-t2 mb-5">만드는 방법</p><p class="text-body-b4 text-gray-700">1. 싸인을 그린 후, [만들기] 버튼을 선택하세요.</p><p class="text-body-b4 text-gray-700">2. 완성된 싸인을 원하시는 방식으로 저장하세요.</p></div><div class="w-full relative h-[400px] border border-gray-100 rounded-sm"><div class="absolute top-0 left-0 flex flex-col items-center justify-center w-full h-full pointer-events-none z-10"><div class="pointer-events-none flex flex-col items-center justify-center gap-[5px]" draggable="false" style="user-select: none;"><img src="data:image/svg+xml,%3csvg%20width='40'%20height='40'%20viewBox='0%200%2040%2040'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M20.3108%2028.2023L34.1571%2014.356C34.2318%2014.2813%2034.2692%2014.1905%2034.2692%2014.0835C34.2692%2013.9766%2034.2318%2013.8857%2034.1571%2013.811L32.5354%2012.1894C32.4604%2012.1146%2032.3696%2012.0773%2032.2629%2012.0773C32.156%2012.0773%2032.0651%2012.1146%2031.9904%2012.1894L18.1442%2026.0356L20.3108%2028.2023ZM4.90375%2025.4744C4.90375%2026.3763%205.21361%2027.0814%205.83333%2027.5898C6.45305%2028.0984%207.44458%2028.4382%208.80791%2028.6094C9.14541%2028.6541%209.41666%2028.8073%209.62166%2029.0689C9.82694%2029.3309%209.92097%2029.6306%209.90375%2029.9681C9.8868%2030.3228%209.76027%2030.6156%209.52416%2030.8464C9.28805%2031.077%209.00652%2031.1699%208.67958%2031.1252C6.60041%2030.8688%205.03472%2030.2684%203.9825%2029.3239C2.93%2028.3795%202.40375%2027.0963%202.40375%2025.4744C2.40375%2023.7866%203.11208%2022.4175%204.52875%2021.3673C5.94541%2020.317%207.91444%2019.6807%2010.4358%2019.4585C11.6475%2019.3538%2012.5562%2019.1348%2013.1621%2018.8014C13.7676%2018.4681%2014.0704%2018.0066%2014.0704%2017.4169C14.0704%2016.6882%2013.7547%2016.1156%2013.1233%2015.6989C12.4919%2015.2823%2011.4562%2014.966%2010.0162%2014.7502C9.67847%2014.7052%209.40166%2014.5503%209.18583%2014.2856C8.97%2014.0206%208.88458%2013.7192%208.92958%2013.3814C8.9743%2013.027%209.12861%2012.7387%209.3925%2012.5164C9.65639%2012.2942%209.9625%2012.2109%2010.3108%2012.2664C12.4347%2012.5889%2014.009%2013.1723%2015.0337%2014.0164C16.0582%2014.8603%2016.5704%2015.9938%2016.5704%2017.4169C16.5704%2018.7394%2016.0625%2019.788%2015.0467%2020.5627C14.0306%2021.3371%2012.5556%2021.8024%2010.6217%2021.9585C8.71583%2022.1188%207.28639%2022.4906%206.33333%2023.0739C5.38028%2023.6573%204.90375%2024.4574%204.90375%2025.4744ZM20.7017%2031.3494L14.9967%2025.6444L30.5608%2010.0964C31.0522%209.60505%2031.6265%209.36199%2032.2837%209.36727C32.9407%209.37255%2033.5149%209.6156%2034.0062%2010.0964L36.25%2012.3398C36.7414%2012.8314%2036.9871%2013.4084%2036.9871%2014.0706C36.9871%2014.7331%2036.7414%2015.31%2036.25%2015.8014L20.7017%2031.3494ZM15.1346%2032.5002C14.7585%2032.5899%2014.4274%2032.4916%2014.1412%2032.2052C13.8549%2031.9188%2013.7565%2031.5877%2013.8462%2031.2119L14.9967%2025.6444L20.7017%2031.3494L15.1346%2032.5002Z'%20fill='%23929292'/%3e%3c/svg%3e" alt="text hand signature" class="w-10 h-10"><p class="text-body-b4 text-gray-800">이 곳에 서명을 정확히 그려주세요.</p></div></div><canvas class="w-full h-full " width="1876" style="touch-action: none;" height="796"></canvas></div><div class="w-full flex justify-center items-center gap-[10px] max-w-[500px] mx-auto mt-[30px] md:px-0 min-h-[50px]"><button class="inline-flex items-center justify-center whitespace-nowrap transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 h-[50px] px-4 py-2 text-title-t3 rounded-sm bg-gray text-black w-full hover:bg-gray-hover"><span class="text-title-t3 text-gray-700">다시 그리기</span></button><button class="inline-flex items-center justify-center whitespace-nowrap transition-colors focus-visible:outline-none disabled:pointer-events-none h-[50px] px-4 py-2 text-title-t3 rounded-sm disabled:opacity-100 w-full disabled:!bg-gray-900 disabled:!text-white bg-gray-900 text-white opacity-100 hover:bg-gray-900" disabled=""><span class="text-title-t3">만들기</span></button></div></div><a href="#" rel="noopener noreferrer" class="relative mt-[80px] flex w-full max-w-[1600px] flex-row items-center justify-start overflow-hidden rounded-[20px] text-left h-[250px] pl-[100px] max-md:h-[180px] max-md:w-[calc(100%+0px)] max-md:flex-col max-md:items-center max-md:rounded-none max-md:pl-0 max-md:pt-[15px]"><img src="a/serviceGuide-sec-intro_ban_bg.png" alt="" class="absolute inset-0 h-full w-full object-cover hidden md:block"><img src="a/serviceGuide-sec-intro_ban_bg-mo.png" alt="" class="absolute inset-0 h-full w-full object-cover md:hidden"><div class="relative min-w-max max-md:text-center"><div class="text-[30px] font-semibold leading-[55px] text-white max-md:text-[20px] max-md:leading-[34px]">10년동안 신청 건수 30만건!<br><img src="a/logo-yesform--white.svg" alt="문서서식 예스폼" class="-mt-[22px] inline w-[108px] max-md:-mt-[17px] max-md:w-[66px]"> 의 특허받은 온라인 도장 서비스</div><p class="mt-5 text-[18px] font-normal leading-7 text-white max-md:hidden">음각 도장부터 다양한 컬러 실물 도장의 감성을 그대로 제작하세요!</p></div><div class="relative h-full min-w-[563px] w-[563px] max-md:mt-[-30px] max-md:min-w-0 max-md:w-full"><img src="a/serviceGuide-sec-intro_ban_ob.png" alt="" class="absolute -left-16 h-[250px] w-[563px] max-md:relative max-md:mx-auto max-md:h-auto max-md:w-[296px] max-md:left-0 hidden md:block"><img src="a/serviceGuide-sec-intro_ban_ob-mo.png" alt="" class="block mx-auto h-auto w-[296px] md:hidden"></div></a></main></div><footer class="footer__container ty-info">
+        <div class="footer content w1280">
+        <div class="footer__wrap">
+            <div class="footer__sc c01">
+                <div class="title"><a href="#">고객센터</a></div>
+                <div class="num">1588-2390</div>
+                <ul>
+                    <li>상담시간 : 평일 10:00 -  17:00</li>
+                    <li>점심시간 : 평일 11:50 - 13:00</li>
+                    <li>토요일, 일요일 &amp; 공휴일 휴무</li>
+                </ul>
+            </div>
+            <div class="footer__sc c02">
+            <div class="title"><a href="#">공지사항</a></div>
+                <ul>
+                    <li><a href="#"><span>[공지] 12월 서식 업데이트 – 표준 근로계약서 외 41종</span><span>2026-12-01</span></a></li><li><a href="#"><span>[공지] 예스폼싸인 서비스 업데이트</span><span>2026-08-31</span></a></li><li><a href="#"><span>[안내] 서비스 안정화 점검 및 멤버십 신규 혜택 안내</span><span>2026-05-14</span></a></li><li><a href="#"><span> 빠르고 안전한 전자계약, 예스폼싸인 BETA OPEN</span><span>2026-04-20</span></a></li>                </ul>
+            </div>
+            <div class="footer__sc c03 text-right">
+                <ul>
+                    <li>㈜예스폼   대표 : 이재영, 이응열</li>
+                    <li>04790 서울특별시 성동구 아차산로 49, 901호,902호</li>
+                    <li>(성수동1가,서울숲코오롱디지털타워 3차)</li>
+                    <li>사업자등록번호 : 120-86-50680</li>
+                    <li>통신판매업신고번호 : 성동-1911호</li>
+                    <li>개인정보보호책임자 : 이응열</li>
+                </ul>
+
+                <div class="family">
+                    <div id="familysiteSelect" class="select btn-whiteLine">사이트맵<svg class="gicon"><use href="#gicon-Keyboard_arrow_down"></use></svg></div>
+                    <ul id="familysiteList" class="option btn-whiteLine none">
+                        <li><a href="#" title="프리미엄 전용관">프리미엄 전용관</a></li>
+                        <li><a href="#" title="문서서식">문서서식</a></li>
+                        <li><a href="#" title="엑셀">엑셀</a></li>
+                        <li><a href="#" title="파워포인트">파워포인트</a></li>
+                        <li><a href="#" title="사업계획서">사업계획서</a></li>
+                        <li><a href="#" title="계약서">계약서</a></li>
+                        <li><a href="#" title="이력서,자기소개서">이력서,자기소개서</a></li>
+                        <li><a href="#" title="영문서식">영문서식</a></li>
+                        <li><a href="#" title="인사말">인사말</a></li>
+                        <li class="contour"></li>
+                        <li><a href="#" title="무료서식">무료서식</a></li>
+                        <li><a href="#" title="무료이미지">무료이미지</a></li>
+                        <li><a href="#" title="서식이슈">서식이슈</a></li>
+                        <li><a href="#" title="온라인 도장">온라인 도장</a></li>
+                        <li><a href="#" title="손글씨">손글씨</a></li>
+                        <li><a href="#" title="자동계산">자동계산</a></li>
+                        <li><a href="#" title="서식사전">서식사전</a></li>
+                        <li><a href="#" title="예스폼 쇼핑몰">예스폼 쇼핑몰</a></li>
+                        <li><a href="#" title="서식상담실">서식상담실</a></li>
+                        <li><a href="#" title="고객센터">고객센터</a></li>
+                        <li class="contour"></li>
+                        <li><a href="#">씽크존</a></li>
+                        <li><a href="#">참잘했어요</a></li>
+                        <li><a href="#" title="페이존">페이존</a></li>
+                        <li><a href="#" title="예스폼 기프트">예스폼 기프트</a></li>
+                        <li><a href="#" title="슬라이드멤버스">슬라이드멤버스</a></li>
+                </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer__policy">
+            <ul>
+                <li><a href="#">회사소개</a></li>
+                <li><a href="#">서비스가이드</a></li>
+                <li><a href="#" rel="nofollow">이용약관</a></li>
+                <li><a href="#" rel="nofollow">개인정보처리방침</a></li>
+            </ul>
+        </div>
+        <div class="footer__mobile text-center">
+            <ul class="d-flex justify-content-center">
+                <li><a href="#" rel="nofollow">이용약관</a></li>
+                <li><a href="#" rel="nofollow">개인정보처리방침</a></li>
+                <li><a href="#">고객센터</a></li>
+            </ul>
+            <p>© YESFORMSIGN All rights reserved.</p>
+        </div>
+        </div>
+</footer>
+<svg width="0" height="0" style="display:none" aria-hidden="true"><symbol id="gicon-Home" viewBox="0 -960 960 960">
+    <path d="M240-200h133.85v-201.54q0-15.36 10.39-25.76 10.4-10.39 25.76-10.39h140q15.36 0 25.76 10.39 10.39 10.4 10.39 25.76V-200H720v-353.85q0-3.07-1.35-5.57-1.34-2.5-3.65-4.43L487.31-735q-3.08-2.69-7.31-2.69-4.23 0-7.31 2.69L245-563.85q-2.31 1.93-3.65 4.43-1.35 2.5-1.35 5.57V-200Zm-60 0v-353.85q0-17.17 7.68-32.53 7.69-15.37 21.24-25.31l227.7-171.54q18.95-14.46 43.32-14.46t43.44 14.46l227.7 171.54q13.55 9.94 21.24 25.31 7.68 15.36 7.68 32.53V-200q0 24.54-17.73 42.27Q744.54-140 720-140H562.31q-15.37 0-25.76-10.4-10.4-10.39-10.4-25.76v-201.53h-92.3v201.53q0 15.37-10.4 25.76-10.39 10.4-25.76 10.4H240q-24.54 0-42.27-17.73Q180-175.46 180-200Zm300-269.23Z" fill="currentColor" stroke="currentColor" stroke-width=""></path>
+  </symbol>
+<symbol id="gicon-Close" viewBox="0 -960 960 960">
+    <path d="M480-437.85 277.08-234.92q-8.31 8.3-20.89 8.5-12.57.19-21.27-8.5-8.69-8.7-8.69-21.08 0-12.38 8.69-21.08L437.85-480 234.92-682.92q-8.3-8.31-8.5-20.89-.19-12.57 8.5-21.27 8.7-8.69 21.08-8.69 12.38 0 21.08 8.69L480-522.15l202.92-202.93q8.31-8.3 20.89-8.5 12.57-.19 21.27 8.5 8.69 8.7 8.69 21.08 0 12.38-8.69 21.08L522.15-480l202.93 202.92q8.3 8.31 8.5 20.89.19 12.57-8.5 21.27-8.7 8.69-21.08 8.69-12.38 0-21.08-8.69L480-437.85Z" fill="currentColor" stroke="none"></path>
+  </symbol>
+<symbol id="gicon-Menu" viewBox="0 -960 960 960">
+    <path d="M170-254.62q-12.75 0-21.37-8.63-8.63-8.62-8.63-21.38 0-12.75 8.63-21.37 8.62-8.61 21.37-8.61h620q12.75 0 21.37 8.62 8.63 8.63 8.63 21.39 0 12.75-8.63 21.37-8.62 8.61-21.37 8.61H170ZM170-450q-12.75 0-21.37-8.63-8.63-8.63-8.63-21.38 0-12.76 8.63-21.37Q157.25-510 170-510h620q12.75 0 21.37 8.63 8.63 8.63 8.63 21.38 0 12.76-8.63 21.37Q802.75-450 790-450H170Zm0-195.39q-12.75 0-21.37-8.62-8.63-8.63-8.63-21.39 0-12.75 8.63-21.37 8.62-8.61 21.37-8.61h620q12.75 0 21.37 8.63 8.63 8.62 8.63 21.38 0 12.75-8.63 21.37-8.62 8.61-21.37 8.61H170Z" fill="currentColor" stroke="currentColor" stroke-width=""></path>
+  </symbol>
+<symbol id="gicon-Person_add" viewBox="0 -960 960 960">
+    <path d="M713-526h-58q-11.05 0-18.52-7.42-7.48-7.42-7.48-18.38 0-10.97 7.48-18.58Q643.95-578 655-578h58v-58q0-11.05 7.42-18.52 7.42-7.48 18.38-7.48 10.97 0 18.58 7.48Q765-647.05 765-636v58h58q11.05 0 18.52 7.42 7.48 7.42 7.48 18.38 0 10.97-7.48 18.58Q834.05-526 823-526h-58v58q0 11.05-7.42 18.52-7.42 7.48-18.38 7.48-10.97 0-18.58-7.48Q713-456.95 713-468v-58Zm-329 33.69q-51.75 0-87.87-36.12Q260-564.56 260-616.31q0-51.75 36.13-87.87 36.12-36.13 87.87-36.13 51.75 0 87.87 36.13Q508-668.06 508-616.31q0 51.75-36.13 87.88-36.12 36.12-87.87 36.12ZM116-272.46v-16.16q0-21.16 10.96-39.31 10.96-18.15 30.66-29.61 52.3-30.07 109.65-46.11 57.35-16.04 116.73-16.04t116.73 16.04q57.35 16.04 109.65 46.11 19.7 11.46 30.66 29.61T652-288.62v16.16q0 22-15.39 37.39-15.4 15.38-37.42 15.38h-430.7q-22.03 0-37.26-15.38Q116-250.46 116-272.46Zm52 .77h432v-16.93q0-7.62-4.56-14.26-4.57-6.64-12.59-11.12-44.7-25.46-95.42-39.58Q436.7-367.69 384-367.69q-52.7 0-103.43 14.11-50.72 14.12-95.42 39.58-8.02 4.48-12.59 11.12-4.56 6.64-4.56 14.26v16.93Zm216.21-272.62q29.79 0 50.79-21.21t21-51q0-29.79-21.21-50.79t-51-21q-29.79 0-50.79 21.22-21 21.21-21 51 0 29.78 21.21 50.78t51 21Zm-.21-73Zm0 345.62Z" fill="currentColor" stroke="currentColor" stroke-width=""></path>
+  </symbol>
+<symbol id="gicon-Login" viewBox="0 -960 960 960">
+    <path d="M505.61-164q-11.06 0-18.53-7.41-7.46-7.4-7.46-18.38 0-10.98 7.46-18.59 7.47-7.62 18.53-7.62h226.08q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-503.38q0-4.62-3.85-8.46-3.84-3.85-8.46-3.85H505.61q-11.06 0-18.53-7.4-7.46-7.41-7.46-18.39t7.46-18.59q7.47-7.62 18.53-7.62h226.08q27.01 0 45.66 18.65Q796-758.7 796-731.69v503.38q0 27.01-18.65 45.66Q758.7-164 731.69-164H505.61Zm-33.38-290H189.96q-11.05 0-18.5-7.41-7.46-7.4-7.46-18.38 0-10.98 7.46-18.59 7.45-7.62 18.5-7.62h282.27l-57.92-57.92q-8.31-8.31-8.5-18.84-.19-10.54 8.5-18.77 8.69-8.24 18.58-8.05 9.88.2 18.19 8.5l98.77 98.77q9.84 9.48 9.84 22.13 0 12.64-9.84 22.49l-98.77 98.77q-7.92 7.92-17.69 7.8-9.77-.11-18.56-8.42-8.21-8.31-8.4-18.38-.2-10.08 8.5-18.77l57.3-57.31Z" fill="currentColor" stroke="currentColor" stroke-width=""></path>
+  </symbol>
+<symbol id="gicon-Keyboard_arrow_down" viewBox="0 -960 960 960" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M480-372.92q-7.23 0-13.46-2.31t-11.85-7.92L274.92-562.92q-8.3-8.31-8.5-20.89-.19-12.57 8.5-21.27 8.7-8.69 21.08-8.69 12.38 0 21.08 8.69L480-442.15l162.92-162.93q8.31-8.3 20.89-8.5 12.57-.19 21.27 8.5 8.69 8.7 8.69 21.08 0 12.38-8.69 21.08L505.31-383.15q-5.62 5.61-11.85 7.92-6.23 2.31-13.46 2.31Z" fill="currentColor" stroke="none"></path>
+  </symbol></svg>
+<script src="js/jquery-3.7.1.min.js"></script>
+<script src="js/tab.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+<meta name="robots" content="noindex">
+<title>예스폼싸인</title>
+<!-- 운영 화면 재현 (https://www.yesformsign.com/serviceGuide/ · 2026-12-22 기준). 달라진 점: 상단 메뉴에 「문서/계약 자료실」 추가, 통계 스크립트 제거 -->
+<link rel="stylesheet" href="css/yesformsign-reset.css">
+<link rel="stylesheet" href="css/yessign-2023.css">
+<link rel="stylesheet" href="css/pretendard.css">
+<link rel="stylesheet" href="css/yesformsign-layout-header-footer.css">
+<link rel="stylesheet" href="css/yesformsign-sidebar.css">
+<link rel="stylesheet" href="css/yesformsign-modal.css">
+</head>
+<body>
+<div id="modal--dg-bg" style="display: none;"></div><div class="header">
+  <nav class="gnbM ver_02 o">
+    <div class="gnbM-wrap">
+      
+      <div class="nav-top__button">
+                <button class="btnLogin btn-main--line_v3" data-go="login">로그인</button>
+                <button class="home">
+          <svg class="gicon">
+            <use href="#gicon-Home"></use>
+          </svg>
+        </button>
+        <button class="x">
+          <svg class="gicon">
+            <use href="#gicon-Close"></use>
+          </svg>
+        </button>
+      </div>
+      
+
+              <div class="user-info">
+          <b class="nonmember-title">환영합니다.</b>
+          <p class="nonmember-text">
+            제약 없이 간편하게, 예스폼싸인으로<br> 5분 만에 전자 계약 완료!
+          </p>
+          <div class="user-info__button-wrap">
+            <div class="user-info__button user-info__button--start flex-center-center">
+              <a class="btn-member--grd free btn-default" href="#">
+                <span class="btn-grd undefined"></span>
+                <span class="ft-color undefined">무료 체험 시작하기</span>
+              </a>
+            </div>
+          </div>
+
+
+        </div>
+      
+      
+      <ul>
+        
+        <li><a href="#" data-go="guide">서비스가이드</a></li>
+        <li><a href="#" data-go="signature">전자서명 만들기</a></li><li><a href="#" data-go="list">문서/계약 자료실</a></li>
+        <li><a href="#" data-go="payment">이용요금</a></li>
+        <li><a href="#" data-go="support">고객센터</a></li>
+      </ul>
+
+      
+      <div class="m_logMenu bt">
+              </div>
+    </div>
+  </nav>
+</div><header class="headerWrap sticky-top ver_02 ver_ys">
+  <div class="header content">
+    <div class="clearfix leftWrap">
+      <button class="btn btn-menu hamburger"><svg class="gicon">
+          <use href="#gicon-Menu"></use>
+        </svg></button>
+            <button class="btn-login btn-main--line_v3 max-TABL" data-go="login">로그인</button>
+            <div class="header__logoWrap">
+        <a href="#" class="float-left header__logo">
+          <img src="a/yesformSign-logo.png" alt="YESFORMSIGN">
+        </a>
+
+        <ul class="header__gnb v2">
+          
+          <li><a href="#" class="header__gnb" data-go="guide">서비스가이드</a></li>
+          <li><a href="#" class="header__gnb" data-go="signature">전자서명 만들기</a></li><li><a href="#" class="header__gnb" data-go="list">문서/계약 자료실</a></li>
+          <li><a href="#" class="header__gnb" data-go="payment">이용요금</a></li>
+          <li><a href="#" class="header__gnb" data-go="support">고객센터</a></li>
+        </ul>
+      </div>
+
+
+
+    </div>
+
+          <div class="header__right--menu rightWrap d-flex">
+        <a href="#" class="join icon" rel="nofollow"><svg class="gicon">
+            <use href="#gicon-Person_add"></use>
+          </svg>1개월 무료 체험
+          <div class="header__right-betaBubble"><img src="a/header__right-betaBubble.svg" alt="OPEN BETA 30일 전자계약 무료 체험"></div>
+        </a>
+
+        <a href="#" class="login icon" rel="nofollow" data-go="login"><svg class="gicon">
+            <use href="#gicon-Login"></use>
+          </svg>로그인</a>
+      </div>
+      </div>
+</header><div class="tutorial-wrap">
+  
+  <div class="tutorial-sec-layout_main">
+    <div class="cont-box">
+      <div class="title-wrap">
+        <div>
+          <div class="fs-Headline2">전자계약 실무를 위한<br>예스폼싸인 서비스 가이드</div>
+          <div class="fs-Body2">당신의 계약 업무를 가장 빠르고 <br class="max-Mo">안전한 방식으로 바꿔드리는<br>예스폼싸인의 주요 기능과 활용법을 <br class="max-Mo">쉽고 간단히 소개합니다.</div>
+        </div>
+        <div class="btn-wrap">
+          <a href="#" rel="nofollow noopener noreferrer">서비스 소개서 다운받기<svg class="gicon">
+              <use href="#gicon-Keyboard_arrow_right"></use>
+            </svg></a>
+        </div>
+      </div>
+      <div class="cont-right max-PcTabl">
+        <img src="a/tutorial-sec0-ob.png" width="1670" height="1536" alt="" loading="eager">
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="tab-wrap">
+    <div class="tab-box">
+      <div class="tab-item-logo">
+        <a href="#" class="header__logo float-left">
+          <img src="a/yesformSign-logo.png" width="647" height="214" alt="YESFORMSIGN" loading="lazy">
+        </a>
+      </div>
+      <ul class="tab-list">
+        <li class="tab-item" data-target="section1">내 서명 만들기</li>
+        <li class="tab-item" data-target="section2">계약 시작하기</li>
+        <li class="tab-item" data-target="section3">계약 서명하기</li>
+        <li class="tab-item" data-target="section4">계약 완료하기</li>
+      </ul>
+    </div>
+  </div>
+  <div id="tab-spacer"></div>
+
+  
+  <div class="tutorial-sec-layout ver1" id="section1">
+
+    
+    <div class="fs-Headline2">내 서명 만들기</div>
+
+    
+    <div class="cont-box">
+      <div class="cont-left">
+        <div class="title-wrap">
+          <div class="fs-Title1"><img src="a/icon-pencil.png" alt="" class="icon-tutorial"> 싸인 그리기</div>
+          <p class="fs-Body2">평소에 사용 중인 싸인이 있으신가요? <br class="max-1280">화면에 직접 그려 저장한 뒤 계약에 바로 사용하세요.</p>
+        </div>
+
+        <ul class="cont-wrap">
+          <li>
+            <div><img src="a/icon-signature.png" alt="" class="icon-tutorial"></div>
+            <p class="fs-Body4">싸인을 그린 후, [만들기] 버튼을 선택하세요.</p>
+          </li>
+          <li>
+            <div><img src="a/icon-save.png" alt="" class="icon-tutorial"></div>
+            <p class="fs-Body4">[저장하기] 버튼 클릭으로 서명을 저장하고 <br class="max-1280">마이페이지에서 관리하실 수 있습니다.</p>
+          </li>
+          <li>
+            <div><img src="a/icon-folder.png" alt="" class="icon-tutorial"></div>
+            <p class="fs-Body4">저장된 서명은 계약서 작성 시 <br class="max-1280">간편하게 불러서 이용하실 수 있습니다.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="cont-right">
+        <img src="https://static.yesformsign.com/_imgs/tutorial/tutorial-sec1-img_01.webp" onerror="this.onerror=null;this.src='a/tutorial-sec1-img_01-still.webp'" width="1280" height="871" alt="" class="max-PcTabl" loading="lazy">
+        <img src="a/tutorial-sec1-img_01--mo.png" width="1020" height="1434" alt="" class="max-MO" loading="lazy">
+      </div>
+    </div>
+
+    
+    <div class="cont-box">
+      <div class="cont-left">
+        <div class="title-wrap">
+          <div class="fs-Title1"><img src="a/icon-magic-wand.png" alt="" class="icon-tutorial"> 싸인 만들기</div>
+          <p class="fs-Body2">사용 중인 싸인이 아직 없으시다면 <br class="max-1280">간편한 텍스트 입력으로 싸인을 만들어 보세요.</p>
+        </div>
+
+        <ul class="cont-wrap">
+          <li>
+            <div><img src="a/icon-language-1.png" alt="" class="icon-tutorial"></div>
+            <p class="fs-Body4">한글 또는 영문을 12자 이내 이름을 입력 후 <br class="max-1280">[싸인 만들기] 버튼을 클릭하세요.</p>
+          </li>
+          <li>
+            <div><img src="a/icon-save.png" alt="" class="icon-tutorial"></div>
+            <p class="fs-Body4">원하는 싸인을 선택하고 <br class="max-1280">[저장하기] 버튼 클릭으로 서명을 저장하세요.</p>
+          </li>
+          <li>
+            <div><img src="a/icon-folder.png" alt="" class="icon-tutorial"></div>
+            <p class="fs-Body4">저장된 서명은 계약서 작성 시 <br class="max-1280">간편하게 불러서 이용하실 수 있습니다.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="cont-right">
+        <img src="https://static.yesformsign.com/_imgs/tutorial/tutorial-sec1-img_02.webp" onerror="this.onerror=null;this.src='a/tutorial-sec1-img_02-still.webp'" width="1280" height="871" alt="" class="max-PcTabl" loading="lazy">
+        <img src="a/tutorial-sec1-img_02--mo.png" width="1020" height="1434" alt="" class="max-MO" loading="lazy">
+      </div>
+    </div>
+
+    
+    <div class="cont-box">
+      <div class="cont-left">
+        <div class="title-wrap">
+          <div class="fs-Title1"><img src="a/icon-stamp.png" alt="" class="icon-tutorial"> 일반 도장</div>
+          <p class="fs-Body2">일상에서 사용하는 도장을 <br class="max-1280">한글·한자를 입력해 간편하게 제작할 수 있습니다.</p>
+        </div>
+
+        <ul class="cont-wrap">
+          <li>
+            <div><img src="a/icon-language-2.png" alt="" class="icon-tutorial"></div>
+            <p class="fs-Body4">한글 또는 한자를 12자 이내 이름을 입력 후 <br class="1280">[도장 만들기] 버튼을 클릭하세요.</p>
+          </li>
+          <li>
+            <div><img src="a/icon-save.png" alt="" class="icon-tutorial"></div>
+            <p class="fs-Body4">원하는 도장을 선택하고 <br class="max-1280">[저장하기] 버튼 클릭으로 서명을 저장하세요.</p>
+          </li>
+          <li>
+            <div><img src="a/icon-folder.png" alt="" class="icon-tutorial"></div>
+            <p class="fs-Body4">저장된 서명은 계약서 작성 시 <br class="max-1280">간편하게 불러서 이용하실 수 있습니다.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="cont-right">
+        <img src="https://static.yesformsign.com/_imgs/tutorial/tutorial-sec1-img_03.webp" onerror="this.onerror=null;this.src='a/tutorial-sec1-img_03-still.webp'" width="1280" height="871" alt="" class="max-PcTabl" loading="lazy">
+        <img src="a/tutorial-sec1-img_03--mo.png" width="1020" height="1434" alt="" class="max-MO" loading="lazy">
+      </div>
+    </div>
+
+    
+    <div class="cont-box">
+      <div class="cont-left">
+        <div class="title-wrap">
+          <div class="fs-Title1"><img src="a/icon-building.png" alt="" class="icon-tutorial"> 법인 도장</div>
+          <p class="fs-Body2">회사에서 필요한 법인 도장을 <br class="max-1280">한글, 한자 등을 입력해 간편하게 제작할 수 있습니다.</p>
+        </div>
+
+        <ul class="cont-wrap">
+          <li>
+            <div><img src="a/icon-global.png" alt="" class="icon-global"></div>
+            <p class="fs-Body4">한글, 한자, 숫자, ( )와 ‘ ’로 12자 이내 입력 후 <br class="max-1280">[도장 만들기] 버튼을 클릭하세요.</p>
+          </li>
+          <li>
+            <div><img src="a/icon-save.png" alt="" class="icon-tutorial"></div>
+            <p class="fs-Body4">원하는 도장을 선택하고 <br class="max-1280">[저장하기] 버튼 클릭으로 서명을 저장하세요.</p>
+          </li>
+          <li>
+            <div><img src="a/icon-folder.png" alt="" class="icon-tutorial"></div>
+            <p class="fs-Body4">저장된 서명은 계약서 작성 시 <br class="max-1280">간편하게 불러서 이용하실 수 있습니다.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="cont-right">
+        <img src="https://static.yesformsign.com/_imgs/tutorial/tutorial-sec1-img_04.webp" onerror="this.onerror=null;this.src='a/tutorial-sec1-img_04-still.webp'" width="1280" height="871" alt="" class="max-PcTabl" loading="lazy">
+        <img src="a/tutorial-sec1-img_04--mo.png" width="1020" height="1434" alt="" class="max-MO" loading="lazy">
+      </div>
+    </div>
+
+    
+    <div class="cont-box">
+      <div class="cont-left">
+        <div class="title-wrap">
+          <div class="fs-Title1"><img src="a/icon-photo-frame.png" alt="" class="icon-tutorial"> 이미지 업로드</div>
+          <p class="fs-Body2">이미 사용 중인 도장이나 서명 이미지가 있다면, <br class="max-1280">간편하게 업로드하고 필요한 부분만 잘라서 사용하세요.</p>
+        </div>
+
+        <ul class="cont-wrap">
+          <li>
+            <div><img src="a/icon-attach-photo.png" alt="" class="icon-tutorial"></div>
+            <p class="fs-Body4">서명에 사용할 사진을 업로드하세요.</p>
+          </li>
+          <li>
+            <div><img src="a/icon-slider.png" alt="" class="icon-tutorial"></div>
+            <p class="fs-Body4">영역을 드래그하여 크기를 정하고, 대비를 <br class="max-1280">조절한 후 저장하기 버튼을 누르세요.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="cont-right">
+        <img src="https://static.yesformsign.com/_imgs/tutorial/tutorial-sec1-img_05.webp" onerror="this.onerror=null;this.src='a/tutorial-sec1-img_05-still.webp'" width="1280" height="871" alt="" class="max-PcTabl" loading="lazy">
+        <img src="a/tutorial-sec1-img_05--mo.png" width="1020" height="1434" alt="" class="max-MO" loading="lazy">
+      </div>
+    </div>
+
+  </div>
+
+  
+  <div class="tutorial-sec-layout ver2" id="section2">
+
+    
+    <div class="fs-Headline2">계약 시작하기</div>
+
+    
+    <div class="cont-box">
+      <div class="cont-left">
+        <div class="title-wrap">
+          <div class="fs-Title1"><img src="a/icon-inbox.png" alt="" class="icon-tutorial"> 01 계약서 업로드</div>
+          <p class="fs-Body2">계약 진행에 필요한 파일을 업로드하세요. <br>계약서가 미리 준비되어 있지 않다면, [샘플 문서]에서 필요한 계약서를 찾아 활용할 수 있습니다.</p>
+        </div>
+      </div>
+
+      
+      <div class="cont-right">
+        <img src="https://static.yesformsign.com/_imgs/tutorial/tutorial-sec2-img_01.webp" onerror="this.onerror=null;this.src='a/tutorial-sec2-img_01-still.webp'" width="1280" height="708" alt="" class="max-PcTabl" loading="lazy">
+        <img src="a/tutorial-sec2-img_01--mo.png" width="954" height="1353" alt="" class="max-MO" loading="lazy">
+      </div>
+    </div>
+
+    
+    <div class="cont-box">
+      <div class="cont-left">
+        <div class="title-wrap">
+          <div class="fs-Title1"><img src="a/icon-add-member.png" alt="" class="icon-tutorial"> 02 서명 참여자 설정</div>
+          <p class="fs-Body2">계약서 서명 참여자를 최대 10명까지 이메일 또는 카카오톡으로 요청할 수 있습니다. <br>필요 시 인증 강화를 위한 접근 암호를 설정하세요. 전달 메시지를 작성하면 서명 요청과 함께 안내사항을 전달할 수 있습니다.</p>
+        </div>
+      </div>
+
+      
+      <div class="cont-right">
+        <img src="https://static.yesformsign.com/_imgs/tutorial/tutorial-sec2-img_02.webp" onerror="this.onerror=null;this.src='a/tutorial-sec2-img_02-still.webp'" width="1280" height="708" alt="" class="max-PcTabl" loading="lazy">
+        <img src="a/tutorial-sec2-img_02--mo.png" width="954" height="1350" alt="" class="max-MO" loading="lazy">
+      </div>
+    </div>
+
+    
+    <div class="cont-box">
+      <div class="cont-left">
+        <div class="title-wrap">
+          <div class="fs-Title1"><img src="a/icon-settings.png" alt="" class="icon-tutorial"> 03 계약 조건 설정</div>
+          <p class="fs-Body2">계약을 진행하는데 필요한 서명 조건을 직접 설정합니다. <br>서명 위치 지정부터 첨부파일 요청 등 다양한 옵션을 활용하여 복잡한 계약 조건을 완벽하게 설정할 수 있습니다.</p>
+        </div>
+      </div>
+
+      
+      <div class="cont-right">
+        <img src="https://static.yesformsign.com/_imgs/tutorial/tutorial-sec2-img_03.webp" onerror="this.onerror=null;this.src='a/tutorial-sec2-img_03-still.webp'" width="1280" height="708" alt="" class="max-PcTabl" loading="lazy">
+        <img src="a/tutorial-sec2-img_03--mo.png" width="954" height="1350" alt="" class="max-MO" loading="lazy">
+      </div>
+    </div>
+
+    
+    <div class="cont-box">
+      <div class="cont-left">
+        <div class="title-wrap">
+          <div class="fs-Title1"><img src="a/icon-security-shield.png" alt="" class="icon-tutorial"> 04 최종 검토</div>
+          <p class="fs-Body2">계약서와 서명 참여자 정보를 마지막으로 확인하세요. <br>입력한 내용과 설정된 조건이 올바른지 꼼꼼하게 검토한 후, 계약서 작성을 완료하세요.</p>
+        </div>
+      </div>
+
+      
+      <div class="cont-right">
+        <img src="https://static.yesformsign.com/_imgs/tutorial/tutorial-sec2-img_04.webp" onerror="this.onerror=null;this.src='a/tutorial-sec2-img_04-still.webp'" width="1280" height="708" alt="" class="max-PcTabl" loading="lazy">
+        <img src="a/tutorial-sec2-img_04--mo.png" width="954" height="1350" alt="" class="max-MO" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="tutorial-sec-layout ver2" id="section3">
+
+    
+    <div class="fs-Headline2">계약 서명하기</div>
+
+    
+    <div class="cont-box">
+      <div class="cont-left">
+        <div class="title-wrap">
+          <div class="fs-Title1"><img src="a/icon-notification.png" alt="" class="icon-tutorial"> 01 서명 요청 알림톡</div>
+          <p class="fs-Body2">서명 참여자는 가입도, 설치도 필요 없습니다. 카카오톡 알림톡(메시지)으로 계약 참여 링크를 전송받게 됩니다. <br>링크를 클릭하면 별도의 프로그램 설치 없이 바로 서명 절차를 시작할 수 있습니다.</p>
+        </div>
+      </div>
+
+      
+      <div class="cont-right">
+        <img src="https://static.yesformsign.com/_imgs/tutorial/tutorial-sec3-img_01.webp" onerror="this.onerror=null;this.src='a/tutorial-sec3-img_01-still.webp'" width="1280" height="708" alt="" class="max-PcTabl" loading="lazy">
+        <img src="a/tutorial-sec3-img_01--mo.png" width="954" height="1353" alt="" class="max-MO" loading="lazy">
+      </div>
+    </div>
+
+    
+    <div class="cont-box">
+      <div class="cont-left">
+        <div class="title-wrap">
+          <div class="fs-Title1"><img src="a/icon-file-lock.png" alt="" class="icon-tutorial"> 02 접근 암호 인증</div>
+          <p class="fs-Body2">서명 참여자는 휴대폰 본인 인증과 발신자가 설정한 비밀번호 인증을 통해 당사자 본인임을 확실히 증명합니다. <br>접근 암호는 서명 참여자가 직접 참여했음을 분명하게 확인하는 보호 절차로, 계약의 안전성을 높여줍니다.</p>
+        </div>
+      </div>
+
+      
+      <div class="cont-right">
+        <img src="https://static.yesformsign.com/_imgs/tutorial/tutorial-sec3-img_02.webp" onerror="this.onerror=null;this.src='a/tutorial-sec3-img_02-still.webp'" width="1280" height="708" alt="" class="max-PcTabl" loading="lazy">
+        <img src="a/tutorial-sec3-img_02--mo.png" width="954" height="1353" alt="" class="max-MO" loading="lazy">
+      </div>
+    </div>
+
+    
+    <div class="cont-box">
+      <div class="cont-left">
+        <div class="title-wrap">
+          <div class="fs-Title1"><img src="a/icon-document-approved.png" alt="" class="icon-tutorial"> 03 서명 진행 및 계약 완료</div>
+          <p class="fs-Body2">서명 요청자가 설정한 조건에 맞춰 서명을 진행합니다. <br>필수 조건이 아닌 항목은 선택적으로 작성할 수 있으며, 모든 내용 작성 후 [서명 제출] 버튼을 눌러 서명을 완료합니다.</p>
+        </div>
+      </div>
+
+      
+      <div class="cont-right">
+        <img src="https://static.yesformsign.com/_imgs/tutorial/tutorial-sec3-img_03.webp" onerror="this.onerror=null;this.src='a/tutorial-sec3-img_03-still.webp'" width="1280" height="708" alt="" class="max-PcTabl" loading="lazy">
+        <img src="a/tutorial-sec3-img_03--mo.png" width="954" height="1353" alt="" class="max-MO" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="tutorial-sec-layout ver3" id="section4">
+
+    
+    <div class="fs-Headline2">계약 완료하기</div>
+
+    
+    <div class="cont-box">
+      <div class="cont-left">
+        <div class="title-wrap">
+          <p class="fs-Body2">완료된 계약은 상세페이지에서 확인 가능하며, 참여한 모든 분께 이메일 또는 휴대폰으로 계약 완료본을 안전하게 전달해 드립니다.</p>
+        </div>
+      </div>
+
+      
+      <div class="cont-right">
+        <img src="a/tutorial-sec7-cont1.png" width="2316" height="1320" alt="" class="max-PcTabl" loading="lazy">
+        <img src="a/tutorial-sec7-cont2.png" width="1004" height="1098" alt="" class="max-PcTabl" loading="lazy">
+        <img src="a/tutorial-sec7-cont3.png" width="1088" height="922" alt="" class="max-PcTabl" loading="lazy">
+        <img src="a/tutorial-sec7-MO.png" width="1020" height="1434" alt="" class="max-MO" loading="lazy">
+      </div>
+    </div>
+    <div class="tutorial-ban">
+      <div class="ban-inner">
+        <div class="txt"><img src="a/tutorial-ban-icon.png">더 자세한 전자계약 사용법이 궁금하다면?</div>
+        <div class="btn-wrap">
+          <a href="#" class="btn-member--grd sign">
+            <span class="btn-grd"></span>
+            <span class="ft-color">
+              상세 서비스 가이드 보기
+              <svg class="gicon">
+                <use href="#gicon-Keyboard_arrow_right"></use>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+    <div class="tutorial-faq">
+    <div class="fs-Headline2">자주 묻는 질문</div>
+
+    <ul class="faq-accordion__wrap">
+      <li class="faq-accordion__list" data-post-id="258"><div class="question"><p><span>Q</span>전자계약은 법적 효력이 있나요?</p><svg class="gicon"><use href="#gicon-Keyboard_arrow_down"></use></svg></div><div class="answer"><p><span>A.</span> 예스폼싸인에서 체결된 모든 전자계약은 「전자문서 및 전자거래 기본법」 제4조 제1항 및 「전자서명법」 제3조 제1항에 근거하여, 종이 계약서와 동일한 법적 효력을 인정받습니다.<br>전자문서는 전자적 형태라는 이유만으로 법적 효력이 부인되지 않으며, 전자서명 역시 서명 및 날인과 동일한 효력으로 인정됩니다.</p><p><br></p><p>따라서 예스폼싸인에서 작성·체결한 계약서와 전자서명은 대한민국 법령에 따라 안전하게 법적 효력을 발휘하므로, 안심하고 서비스를 이용하실 수 있습니다.</p></div></li><li class="faq-accordion__list" data-post-id="259"><div class="question"><p><span>Q</span>전자계약에서 본인확인은 어떻게 이루어지며, 증거력은 충분한가요?</p><svg class="gicon"><use href="#gicon-Keyboard_arrow_down"></use></svg></div><div class="answer"><p><span>A.</span> 예스폼싸인은 전자계약 과정에서 본인 명의의 휴대폰 번호 인증, 이메일 인증 등 다양한 본인확인 절차를 통해 계약 당사자의 신원을 정확하게 확인합니다.<br>계약 체결 시 입력되는 서명 정보뿐만 아니라 본인 명의로 인증된 연락처 정보, 계약서 열람 및 서명 시간, IP 주소 등의 인증 로그와 계약서 데이터가 안전하게 기록 및 보관됩니다.</p><p><br></p><p>이러한 데이터와 인증 기록은 만약 분쟁이 발생할 경우 법적 증거 자료로 활용되며, 전자계약의 진정성을 입증하는 핵심 자료가 됩니다.<br>즉, 예스폼싸인에서 이뤄진 전자계약은 본인확인 절차와 전자적 데이터 관리 체계를 통해 법원 등에서도 충분한 증거력과 신뢰성을 인정받을 수 있습니다.</p></div></li><li class="faq-accordion__list" data-post-id="260"><div class="question"><p><span>Q</span>종이계약서와 전자계약서의 법적 효력에 차이가 있나요?</p><svg class="gicon"><use href="#gicon-Keyboard_arrow_down"></use></svg></div><div class="answer"><p><span>A.</span> 법적으로 계약 당사자의 의사 합치가 확인될 수 있다면 종이계약서와 전자계약서 모두 동일한 법적 효력을 갖습니다.</p><p><br></p><p>* 민법상 계약 원칙 : 민법의 낙성불요식(契約成立에 형식 필요 없음) 원칙에 따라 계약은 당사자 간 합의만으로 성립하며, 계약서의 형태에 제한이 없습니다.<br>* 전자계약서 효력 : 전자계약서는 서명, 인증, 기록 보관 등을 통해 계약 당사자의 합의와 책임이 명확히 확인되므로 종이계약서와 동일하게 법적 효력을 인정받습니다.<br>* 증거 효력 : 법적 분쟁 시에도 전자계약서는 원본 증거로서 효력을 가지며 위·변조 방지와 기록 보관 기능을 통해 안전하게 계약 내용을 증명할 수 있습니다.</p><p><br></p><p>즉, 전자계약서도 종이계약서와 동일하게 법적 효력을 보장받으므로 시간과 장소에 구애받지 않고 안전하게 계약을 체결할 수 있습니다.</p></div></li><li class="faq-accordion__list" data-post-id="263"><div class="question"><p><span>Q</span>예스폼싸인에서 서명을 요청한 후 실제로 싸인을 한 것도 감사추적 인증서 발급이 가능한가요?</p><svg class="gicon"><use href="#gicon-Keyboard_arrow_down"></use></svg></div><div class="answer"><p><span>A.</span> 예스폼싸인에서 계약을 요청 한 후 대면으로 수기 서명이 진행된 경우는 감사추적인증서 발행이 불가합니다.</p><p><br></p><p>감사 추적인증서란 계약의 진행과정과 참여자 정보를 시간순으로 기록한 인증서로 사이트 내를 통한 계약을 요청 후 요청한 계약서를 예스폼싸인을 통해서 서명이 완료된 경우에만 감사 추적인증서를 발행할 수 있습나다.</p></div></li><li class="faq-accordion__list" data-post-id="265"><div class="question"><p><span>Q</span>예스폼싸인에서 만든 서명과 도장은 법적으로 효력이 있나요?</p><svg class="gicon"><use href="#gicon-Keyboard_arrow_down"></use></svg></div><div class="answer"><p><span>A.</span> 예스폼싸인에서 만든 서명과 도장은 「전자문서 및 전자거래 기본법」과 「전자서명법」에 따라 종이 계약서에 직접 서명하거나 도장(날인)한 것과 동일한 법적 효력을 가집니다.<br>전자적 형태라는 이유만으로 효력이 부인되지 않으니, 안심하고 전자계약 서비스를 이용하실 수 있습니다.</p></div></li>    </ul>
+  </div>
+
+</div><footer class="footer__container ty-info">
+        <div class="footer content w1280">
+        <div class="footer__wrap">
+            <div class="footer__sc c01">
+                <div class="title"><a href="#">고객센터</a></div>
+                <div class="num">1588-2390</div>
+                <ul>
+                    <li>상담시간 : 평일 10:00 -  17:00</li>
+                    <li>점심시간 : 평일 11:50 - 13:00</li>
+                    <li>토요일, 일요일 &amp; 공휴일 휴무</li>
+                </ul>
+            </div>
+            <div class="footer__sc c02">
+            <div class="title"><a href="#">공지사항</a></div>
+                <ul>
+                    <li><a href="#"><span>[공지] 12월 서식 업데이트 – 표준 근로계약서 외 41종</span><span>2026-12-01</span></a></li><li><a href="#"><span>[공지] 예스폼싸인 서비스 업데이트</span><span>2026-08-31</span></a></li><li><a href="#"><span>[안내] 서비스 안정화 점검 및 멤버십 신규 혜택 안내</span><span>2026-05-14</span></a></li><li><a href="#"><span> 빠르고 안전한 전자계약, 예스폼싸인 BETA OPEN</span><span>2026-04-20</span></a></li>                </ul>
+            </div>
+            <div class="footer__sc c03 text-right">
+                <ul>
+                    <li>㈜예스폼   대표 : 이재영, 이응열</li>
+                    <li>04790 서울특별시 성동구 아차산로 49, 901호,902호</li>
+                    <li>(성수동1가,서울숲코오롱디지털타워 3차)</li>
+                    <li>사업자등록번호 : 120-86-50680</li>
+                    <li>통신판매업신고번호 : 성동-1911호</li>
+                    <li>개인정보보호책임자 : 이응열</li>
+                </ul>
+
+                <div class="family">
+                    <div id="familysiteSelect" class="select btn-whiteLine">사이트맵<svg class="gicon"><use href="#gicon-Keyboard_arrow_down"></use></svg></div>
+                    <ul id="familysiteList" class="option btn-whiteLine none">
+                        <li><a href="#" title="프리미엄 전용관">프리미엄 전용관</a></li>
+                        <li><a href="#" title="문서서식">문서서식</a></li>
+                        <li><a href="#" title="엑셀">엑셀</a></li>
+                        <li><a href="#" title="파워포인트">파워포인트</a></li>
+                        <li><a href="#" title="사업계획서">사업계획서</a></li>
+                        <li><a href="#" title="계약서">계약서</a></li>
+                        <li><a href="#" title="이력서,자기소개서">이력서,자기소개서</a></li>
+                        <li><a href="#" title="영문서식">영문서식</a></li>
+                        <li><a href="#" title="인사말">인사말</a></li>
+                        <li class="contour"></li>
+                        <li><a href="#" title="무료서식">무료서식</a></li>
+                        <li><a href="#" title="무료이미지">무료이미지</a></li>
+                        <li><a href="#" title="서식이슈">서식이슈</a></li>
+                        <li><a href="#" title="온라인 도장">온라인 도장</a></li>
+                        <li><a href="#" title="손글씨">손글씨</a></li>
+                        <li><a href="#" title="자동계산">자동계산</a></li>
+                        <li><a href="#" title="서식사전">서식사전</a></li>
+                        <li><a href="#" title="예스폼 쇼핑몰">예스폼 쇼핑몰</a></li>
+                        <li><a href="#" title="서식상담실">서식상담실</a></li>
+                        <li><a href="#" title="고객센터">고객센터</a></li>
+                        <li class="contour"></li>
+                        <li><a href="#">씽크존</a></li>
+                        <li><a href="#">참잘했어요</a></li>
+                        <li><a href="#" title="페이존">페이존</a></li>
+                        <li><a href="#" title="예스폼 기프트">예스폼 기프트</a></li>
+                        <li><a href="#" title="슬라이드멤버스">슬라이드멤버스</a></li>
+                </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer__policy">
+            <ul>
+                <li><a href="#">회사소개</a></li>
+                <li><a href="#">서비스가이드</a></li>
+                <li><a href="#" rel="nofollow">이용약관</a></li>
+                <li><a href="#" rel="nofollow">개인정보처리방침</a></li>
+            </ul>
+        </div>
+        <div class="footer__mobile text-center">
+            <ul class="d-flex justify-content-center">
+                <li><a href="#" rel="nofollow">이용약관</a></li>
+                <li><a href="#" rel="nofollow">개인정보처리방침</a></li>
+                <li><a href="#">고객센터</a></li>
+            </ul>
+            <p>© YESFORMSIGN All rights reserved.</p>
+        </div>
+        </div>
+</footer>
+<svg width="0" height="0" style="display:none" aria-hidden="true"><symbol id="gicon-Home" viewBox="0 -960 960 960">
+    <path d="M240-200h133.85v-201.54q0-15.36 10.39-25.76 10.4-10.39 25.76-10.39h140q15.36 0 25.76 10.39 10.39 10.4 10.39 25.76V-200H720v-353.85q0-3.07-1.35-5.57-1.34-2.5-3.65-4.43L487.31-735q-3.08-2.69-7.31-2.69-4.23 0-7.31 2.69L245-563.85q-2.31 1.93-3.65 4.43-1.35 2.5-1.35 5.57V-200Zm-60 0v-353.85q0-17.17 7.68-32.53 7.69-15.37 21.24-25.31l227.7-171.54q18.95-14.46 43.32-14.46t43.44 14.46l227.7 171.54q13.55 9.94 21.24 25.31 7.68 15.36 7.68 32.53V-200q0 24.54-17.73 42.27Q744.54-140 720-140H562.31q-15.37 0-25.76-10.4-10.4-10.39-10.4-25.76v-201.53h-92.3v201.53q0 15.37-10.4 25.76-10.39 10.4-25.76 10.4H240q-24.54 0-42.27-17.73Q180-175.46 180-200Zm300-269.23Z" fill="currentColor" stroke="currentColor" stroke-width=""></path>
+  </symbol>
+<symbol id="gicon-Close" viewBox="0 -960 960 960">
+    <path d="M480-437.85 277.08-234.92q-8.31 8.3-20.89 8.5-12.57.19-21.27-8.5-8.69-8.7-8.69-21.08 0-12.38 8.69-21.08L437.85-480 234.92-682.92q-8.3-8.31-8.5-20.89-.19-12.57 8.5-21.27 8.7-8.69 21.08-8.69 12.38 0 21.08 8.69L480-522.15l202.92-202.93q8.31-8.3 20.89-8.5 12.57-.19 21.27 8.5 8.69 8.7 8.69 21.08 0 12.38-8.69 21.08L522.15-480l202.93 202.92q8.3 8.31 8.5 20.89.19 12.57-8.5 21.27-8.7 8.69-21.08 8.69-12.38 0-21.08-8.69L480-437.85Z" fill="currentColor" stroke="none"></path>
+  </symbol>
+<symbol id="gicon-Menu" viewBox="0 -960 960 960">
+    <path d="M170-254.62q-12.75 0-21.37-8.63-8.63-8.62-8.63-21.38 0-12.75 8.63-21.37 8.62-8.61 21.37-8.61h620q12.75 0 21.37 8.62 8.63 8.63 8.63 21.39 0 12.75-8.63 21.37-8.62 8.61-21.37 8.61H170ZM170-450q-12.75 0-21.37-8.63-8.63-8.63-8.63-21.38 0-12.76 8.63-21.37Q157.25-510 170-510h620q12.75 0 21.37 8.63 8.63 8.63 8.63 21.38 0 12.76-8.63 21.37Q802.75-450 790-450H170Zm0-195.39q-12.75 0-21.37-8.62-8.63-8.63-8.63-21.39 0-12.75 8.63-21.37 8.62-8.61 21.37-8.61h620q12.75 0 21.37 8.63 8.63 8.62 8.63 21.38 0 12.75-8.63 21.37-8.62 8.61-21.37 8.61H170Z" fill="currentColor" stroke="currentColor" stroke-width=""></path>
+  </symbol>
+<symbol id="gicon-Person_add" viewBox="0 -960 960 960">
+    <path d="M713-526h-58q-11.05 0-18.52-7.42-7.48-7.42-7.48-18.38 0-10.97 7.48-18.58Q643.95-578 655-578h58v-58q0-11.05 7.42-18.52 7.42-7.48 18.38-7.48 10.97 0 18.58 7.48Q765-647.05 765-636v58h58q11.05 0 18.52 7.42 7.48 7.42 7.48 18.38 0 10.97-7.48 18.58Q834.05-526 823-526h-58v58q0 11.05-7.42 18.52-7.42 7.48-18.38 7.48-10.97 0-18.58-7.48Q713-456.95 713-468v-58Zm-329 33.69q-51.75 0-87.87-36.12Q260-564.56 260-616.31q0-51.75 36.13-87.87 36.12-36.13 87.87-36.13 51.75 0 87.87 36.13Q508-668.06 508-616.31q0 51.75-36.13 87.88-36.12 36.12-87.87 36.12ZM116-272.46v-16.16q0-21.16 10.96-39.31 10.96-18.15 30.66-29.61 52.3-30.07 109.65-46.11 57.35-16.04 116.73-16.04t116.73 16.04q57.35 16.04 109.65 46.11 19.7 11.46 30.66 29.61T652-288.62v16.16q0 22-15.39 37.39-15.4 15.38-37.42 15.38h-430.7q-22.03 0-37.26-15.38Q116-250.46 116-272.46Zm52 .77h432v-16.93q0-7.62-4.56-14.26-4.57-6.64-12.59-11.12-44.7-25.46-95.42-39.58Q436.7-367.69 384-367.69q-52.7 0-103.43 14.11-50.72 14.12-95.42 39.58-8.02 4.48-12.59 11.12-4.56 6.64-4.56 14.26v16.93Zm216.21-272.62q29.79 0 50.79-21.21t21-51q0-29.79-21.21-50.79t-51-21q-29.79 0-50.79 21.22-21 21.21-21 51 0 29.78 21.21 50.78t51 21Zm-.21-73Zm0 345.62Z" fill="currentColor" stroke="currentColor" stroke-width=""></path>
+  </symbol>
+<symbol id="gicon-Login" viewBox="0 -960 960 960">
+    <path d="M505.61-164q-11.06 0-18.53-7.41-7.46-7.4-7.46-18.38 0-10.98 7.46-18.59 7.47-7.62 18.53-7.62h226.08q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46v-503.38q0-4.62-3.85-8.46-3.84-3.85-8.46-3.85H505.61q-11.06 0-18.53-7.4-7.46-7.41-7.46-18.39t7.46-18.59q7.47-7.62 18.53-7.62h226.08q27.01 0 45.66 18.65Q796-758.7 796-731.69v503.38q0 27.01-18.65 45.66Q758.7-164 731.69-164H505.61Zm-33.38-290H189.96q-11.05 0-18.5-7.41-7.46-7.4-7.46-18.38 0-10.98 7.46-18.59 7.45-7.62 18.5-7.62h282.27l-57.92-57.92q-8.31-8.31-8.5-18.84-.19-10.54 8.5-18.77 8.69-8.24 18.58-8.05 9.88.2 18.19 8.5l98.77 98.77q9.84 9.48 9.84 22.13 0 12.64-9.84 22.49l-98.77 98.77q-7.92 7.92-17.69 7.8-9.77-.11-18.56-8.42-8.21-8.31-8.4-18.38-.2-10.08 8.5-18.77l57.3-57.31Z" fill="currentColor" stroke="currentColor" stroke-width=""></path>
+  </symbol>
+<symbol id="gicon-Keyboard_arrow_right" viewBox="0 -960 960 960">
+    <path d="M517.85-480 354.92-642.92q-8.3-8.31-8.5-20.89-.19-12.57 8.5-21.27 8.7-8.69 21.08-8.69 12.38 0 21.08 8.69l179.77 179.77q5.61 5.62 7.92 11.85 2.31 6.23 2.31 13.46t-2.31 13.46q-2.31 6.23-7.92 11.85L397.08-274.92q-8.31 8.3-20.89 8.5-12.57.19-21.27-8.5-8.69-8.7-8.69-21.08 0-12.38 8.69-21.08L517.85-480Z" fill="currentColor" stroke="none"></path>
+  </symbol>
+<symbol id="gicon-Keyboard_arrow_down" viewBox="0 -960 960 960" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M480-372.92q-7.23 0-13.46-2.31t-11.85-7.92L274.92-562.92q-8.3-8.31-8.5-20.89-.19-12.57 8.5-21.27 8.7-8.69 21.08-8.69 12.38 0 21.08 8.69L480-442.15l162.92-162.93q8.31-8.3 20.89-8.5 12.57-.19 21.27 8.5 8.69 8.7 8.69 21.08 0 12.38-8.69 21.08L505.31-383.15q-5.62 5.61-11.85 7.92-6.23 2.31-13.46 2.31Z" fill="currentColor" stroke="none"></path>
+  </symbol></svg>
+<script src="js/jquery-3.7.1.min.js"></script>
+<script src="js/tab.js"></script>
+<script src="js/guide.js"></script>
+</body>
+</html>

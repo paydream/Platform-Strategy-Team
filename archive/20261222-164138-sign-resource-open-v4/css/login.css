@@ -1,0 +1,265 @@
+/* 예스폼싸인 운영 사이트의 로그인 팝업(#loginPopup) CSS를 그대로 옮김 (2026-12-22 확인)
+   원본: yesformsign-reset · yessign-2023 · yesformsign-layout-header-footer · yesformsign-modal
+   @scope 로 팝업 안에만 적용 */
+@scope (.live-login){
+:scope{--size-medium:16px;--weight-medium:400;--font-main:Pretendard,"Pretendard Variable";--weight-bold:600;--btn-free-grdColor:linear-gradient(to right,#3893F1,#0472e3,#3893F1,#0472e3);--color-main:#0472e3;--color-Cont:#666;--size-small:14px;--color-Black:#000;--gap-wide:1.6}
+/* yesformsign-reset.css */
+ div, span, p, a, img, i, form, label, button, input{margin: 0px; padding: 0px; font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: var(--size-medium); font-weight: var(--weight-medium); color: rgb(102, 102, 102); vertical-align: baseline; box-sizing: border-box; text-decoration: none; line-height: 1.6;}
+
+/* yessign-2023.css */
+label{cursor: pointer;}
+button{padding: 0px; border: 0px; background-color: transparent; outline: 0px; cursor: pointer;}
+input{outline: none; font-family: inherit; font-size: 15px; border: 0px;}
+.btn-member--grd *{font-family: var(--font-main) !important;}
+.add-b50{padding-bottom: 50px !important;}
+*{letter-spacing: -0.1px;}
+@media (max-width: 768px){
+input{font-size: 16px !important;}
+}
+.btn-member--grd{display: flex; justify-content: center; align-items: center; background-size: 300% 100%; transition: 0.4s ease-in-out; border-radius: 5px; position: relative; box-sizing: border-box; text-decoration: none !important;}
+.btn-member--grd:hover .btn-grd{background-position: 100% 0px; transition: 0.4s ease-in-out;}
+.btn-member--grd .btn-grd{border: 0px; border-radius: 5px; position: absolute; width: 100%; height: 100%; background-size: 300% 100%; transition: 0.4s ease-in-out;}
+.btn-member--grd span{font-weight: var(--weight-bold); line-height: normal; color: inherit;}
+.btn-member--grd .ft-color{color: rgb(255, 255, 255); z-index: 1; font-weight: var(--weight-bold); display: flex; justify-content: center; align-items: center; gap: 5px; line-height: normal;}
+.btn-member--grd.free{color: rgb(255, 255, 255);}
+.btn-member--grd.free .btn-grd{background-image: var(--btn-free-grdColor);}
+input::-webkit-search-decoration, input::-webkit-search-cancel-button, input::-webkit-search-results-button, input::-webkit-search-results-decoration{display: none;}
+.input-wrap--dg2{display: flex; align-items: flex-start; gap: 20px; width: max-content; margin: 0px;}
+.input-wrap--dg2 input{position: absolute; visibility: hidden;}
+.input-wrap--dg2 label{user-select: none; padding: 1px 0px; border-radius: 4px; overflow: hidden; transition: 0.3s; display: flex; justify-content: flex-start; align-items: center; gap: 6px; font-size: 15px;}
+.input-wrap--dg2 label i{box-sizing: border-box; position: relative; flex: 0 0 20px; width: 20px; height: 20px; border-radius: 4px; transform: scale(1); border: 1px solid rgb(194, 194, 194); transition: 0.3s; background-color: rgb(255, 255, 255); background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.5 17L4.5 12' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19.5 7L9.5 17' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A"); background-position: 1px 2px; display: flex; align-items: center; justify-content: center;}
+.input-wrap--dg2 label i .gicon{color: rgb(255, 255, 255);}
+.input-wrap--dg2 label p{line-height: normal;}
+.input-wrap--dg2 label:hover i{border-color: var(--color-main);}
+.input-wrap--dg2 label input:checked + i{background: var(--color-main); border-color: var(--color-main); animation: 0.3s ease 0s 1 normal none running zoom-in-out;}
+.input-wrap--dg2 label input:checked + i{background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.5 17L4.5 12' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19.5 7L9.5 17' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A"); background-position: center center;}
+.modal--dg{position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1042; line-height: 1.4;}
+.modal--dg .modal-content{min-width: max-content; max-width: 605px; min-height: unset; max-height: 100vh; height: fit-content; position: relative; border: 0px; border-radius: 10px; display: flex; flex-direction: column; width: fit-content; pointer-events: auto; background-color: rgb(255, 255, 255); background-clip: padding-box; outline: 0px; box-shadow: rgba(0, 0, 0, 0.2) 5px 5px 20px; margin: 0px auto; padding: 0px;}
+.modal--dg .modal-content .modal-txtbox{padding: 50px 50px 0px; border-radius: 0px 0px 10px 10px; overflow: hidden scroll; min-width: 350px; max-width: 500px; max-height: 620px; text-align: center;}
+.modal--dg .modal-content .modal-tit{font-size: 24px; color: rgb(0, 0, 0); font-weight: var(--weight-bold); line-height: 34px;}
+.modal--dg .modal-content .btn-close{position: absolute; top: 0px; right: -55px; width: 42px; background-image: none; display: none;}
+.modal--dg .modal-content .btn-close:focus{border: 0px;}
+.text-center{text-align: center !important;}
+.modal--dg .modal-content .modal-txtbox{scrollbar-width: none;}
+.modal--dg .modal-content .modal-txtbox::-webkit-scrollbar{display: none;}
+.modal--dg .modal-content{padding-bottom: 0px; width: max-content;}
+@media (max-width: 768px){
+.modal--dg .modal-content{min-width: auto; padding-bottom: 0px; width: 90% !important;}
+.modal--dg .modal-content .modal-txtbox{padding: 40px 25px 0px;}
+.modal--dg .modal-content .btn-close{top: -55px; right: 0px; display: none;}
+}
+.form--dg{display: flex; flex-direction: column;}
+.form--dg label{color: var(--color-Cont); vertical-align: sub; width: auto;}
+.form--dg .form-control{display: block; width: 100%; min-height: 40px; height: 45px; font-weight: var(--weight-medium); background-color: rgb(255, 255, 255); background-clip: padding-box; border: 1px solid rgb(194, 194, 194); border-radius: 5px; appearance: none; transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out; box-sizing: border-box; padding: 3px 10px; font-size: 16px !important;}
+.form--dg .form-control:focus{border-color: var(--color-main); color: rgb(0, 0, 0);}
+.form--dg .form-control:disabled{background-color: rgb(243, 243, 243); color: rgb(153, 153, 153); cursor: not-allowed; border-color: rgb(234, 234, 234);}
+.modal--dg.login *{font-weight: var(--weight-medium); font-family: var(--font-main);}
+.modal--dg.login .modal-content{width: 387px; box-sizing: border-box; padding: 0px;}
+.modal--dg.login .modal-content .modal-tit{font-size: 30px;}
+.modal--dg.login .modal-content .btn-close{display: block;}
+.modal--dg.login .modal-content .modal-txtbox{max-height: 100%; box-sizing: border-box;}
+.modal--dg.login .modal-content .modal-txtbox, .modal--dg.login .modal-content .modal-txtbox *{margin: unset;}
+.modal--dg.login .input-wrap{display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 20px;}
+.modal--dg.login .input-wrap p.tit{margin: 0px; font-size: var(--size-small); color: rgb(0, 0, 0);}
+.modal--dg.login .input-wrap div{width: 100%;}
+.modal--dg.login .input-wrap .form-control{height: 50px; font-size: var(--size-small);}
+.modal--dg.login .input-wrap input.form-control:-webkit-autofill, .modal--dg.login .input-wrap input.form-control:-webkit-autofill:hover, .modal--dg.login .input-wrap input.form-control:-webkit-autofill:focus{box-shadow: rgb(238, 243, 251) 0px 0px 0px 40rem inset;}
+.modal--dg.login .input-wrap .speechbubble-Login-wrap{position: relative; display: none;}
+.modal--dg.login .input-wrap .speechbubble-Login-wrap.on{display: block;}
+.modal--dg.login .input-wrap .speechbubble-Login-wrap .speechbubble-Login{position: absolute; top: -33px; right: 0px; width: 80px; height: 28px;}
+.modal--dg.login .join-sns-box button{position: relative;}
+.modal--dg.login .join-sns-box button .speechbubble-Login{display: none;}
+.modal--dg.login .login_btn{background: none; border-radius: 5px; color: rgb(255, 255, 255); width: 100%; height: 50px; border: 0px; font-size: var(--size-medium); cursor: pointer; line-height: 50px;}
+.modal--dg.login .btn-member--grd{width: 100%; height: 50px;}
+.modal--dg.login .link-wrap{display: flex; justify-content: center; align-items: center; gap: 30px; margin-top: 20px !important;}
+.modal--dg.login .link-wrap a{font-size: var(--size-small); color: var(--color-Cont); text-decoration: none;}
+.modal--dg.login .link-wrap a:nth-last-child(2){position: relative;}
+.modal--dg.login .link-wrap a:nth-last-child(2)::before{content: "|"; position: absolute; left: -16px; color: rgb(234, 234, 234);}
+.modal--dg.login .link-wrap a:nth-last-child(2)::after{content: "|"; position: absolute; right: -16px; color: rgb(234, 234, 234);}
+@media (max-width: 768px){
+.modal--dg.login{width: 100%; padding: 0px; top: 0px; left: 0px; transform: unset;}
+.modal--dg.login .modal-content{width: 100%; max-width: 100%; height: 100vh; border-radius: 0px;}
+.modal--dg.login .modal-content .btn-close{top: 40px; right: 10px;}
+}
+.join-sns-box{margin-top: 30px !important;}
+.join-sns-box .sns-title{font-size: 15px; color: rgb(0, 0, 0); text-align: center; position: relative; margin-bottom: 20px !important;}
+.join-sns-box .sns-title span{background-color: rgb(255, 255, 255); padding: 0px 13px; z-index: 1; position: relative; font-weight: 400;}
+.join-sns-box .sns-title::before{width: 100%; height: 1px; content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: rgb(234, 234, 234);}
+.join-sns-box .sns-wrap{display: flex; align-items: center; justify-content: center; flex-flow: wrap; margin-bottom: 20px; border: 0px; gap: 20px; padding-top: 0px;}
+.join-sns-box .sns-wrap button{display: flex; align-items: center; justify-content: center; gap: 10px; background-color: rgb(242, 242, 242); color: rgb(0, 0, 0); transition: 0.3s; width: 100% !important; height: 50px !important; font-size: var(--size-medium) !important; border-radius: 5px !important; font-weight: var(--weight-medium) !important;}
+.join-sns-box .sns-wrap button:hover{background-color: rgb(217, 217, 217);}
+.join-sns-box .sns-wrap button.naver{background-color: rgb(3, 199, 90);}
+.join-sns-box .sns-wrap button.naver img{width: auto; height: 15.2px;}
+.join-sns-box .sns-wrap button.naver span{color: rgb(255, 255, 255);}
+.join-sns-box .sns-wrap button.naver:hover{background-color: rgb(3, 179, 81);}
+.join-sns-box .sns-wrap button.kakao{background-color: rgb(254, 229, 0);}
+.join-sns-box .sns-wrap button.kakao img{width: auto; height: 18px;}
+.join-sns-box .sns-wrap button.kakao:hover{background-color: rgb(228, 206, 0);}
+.join-sns-box .sns-wrap button.google{background-color: rgb(255, 255, 255); border: 1px solid rgb(194, 194, 194); border-radius: 50%;}
+.join-sns-box .sns-wrap button.google img{width: auto; height: 26px;}
+.join-sns-box .sns-wrap button.google:hover{background-color: rgba(0, 0, 0, 0.1);}
+.join-sns-box .sns-wrap button{border-radius: 50% !important; width: 50px !important; height: 50px !important;}
+.join-sns-box .sns-wrap button span{display: none;}
+.join-sns-box .easy{color: rgb(102, 102, 102); font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 5px; height: unset; margin: 20px auto 0px !important;}
+.join-sns-box .easy span{text-decoration: underline;}
+.join-sns-box .easy .ad{width: 30px; height: 20px; background-color: rgb(243, 243, 243); border-radius: 3px; font-size: 13px; color: rgb(102, 102, 102); text-decoration: none; display: flex; align-items: center; justify-content: center;}
+.gicon{width: 24px; height: 24px; stroke-width: 0; color: var(--color-Black);}
+*{transition: 0.1s;}
+span{font-size: inherit; font-weight: inherit; color: inherit;}
+a{cursor: pointer;}
+::placeholder{color: rgb(102, 102, 102) !important; font-size: 16px !important;}
+img{max-width: 100%; height: auto; display: inline-block; vertical-align: middle;}
+button, .btn-member--grd{font-size: var(--size-medium); line-height: var(--gap-wide);}
+ .btn-member--grd.free .btn-grd{box-shadow: none;}
+svg{stroke-linejoin: round; stroke-linecap: round;}
+.form-control{color: var(--color-Black); display: block; width: 100%; min-height: 50px; font-weight: var(--weight-medium); background-color: rgb(255, 255, 255); background-clip: padding-box; border: 1px solid rgb(194, 194, 194); border-radius: 5px; appearance: none; transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out; box-sizing: border-box; line-height: inherit; font-size: inherit; padding: 3px 10px;}
+.form-control:focus{border-color: var(--color-main); color: var(--color-Black);}
+.form-control:disabled{background-color: rgb(243, 243, 243); color: rgb(153, 153, 153); cursor: not-allowed; border-color: rgb(234, 234, 234);}
+
+/* yesformsign-layout-header-footer.css */
+.gicon{width: 24px; height: 24px; stroke-width: 0; color: rgb(0, 0, 0);}
+svg{stroke-linejoin: round; stroke-linecap: round;}
+.text-center{text-align: center !important;}
+.btn-member--grd{display: flex; justify-content: center; align-items: center; background-size: 300% 100%; transition: 0.4s ease-in-out; border-radius: 5px; position: relative; box-sizing: border-box; text-decoration: none !important;}
+.btn-member--grd:hover .btn-grd{background-position: 100% 0px; transition: 0.4s ease-in-out;}
+.btn-member--grd.free .btn-grd{background-image: linear-gradient(to right, rgb(56, 147, 241), rgb(4, 114, 227), rgb(56, 147, 241), rgb(4, 114, 227));}
+.btn-member--grd.free{color: rgb(255, 255, 255);}
+.btn-member--grd .btn-grd{border: 0px; border-radius: 5px; position: absolute; width: 100%; height: 100%; background-size: 300% 100%; transition: 0.4s ease-in-out;}
+.btn-member--grd .ft-color{color: rgb(255, 255, 255); z-index: 1; font-weight: 600; display: flex; justify-content: center; align-items: center; gap: 5px; line-height: normal;}
+
+/* yesformsign-modal.css */
+.modal--dg label{cursor: pointer;}
+.modal--dg{position: fixed; width: 100%; height: 100%; top: 0px; left: 0px; background: rgba(0, 0, 0, 0.3); z-index: 999; overflow-y: scroll; display: flex; align-items: center; justify-content: center; transform: none; padding: 20px;}
+.modal--dg .modal-content{padding-bottom: 0px;}
+.modal--dg .modal-content .modal-txtbox{max-width: none;}
+.modal--dg .modal-content .modal-tit{font-size: 24px;}
+.input-wrap--dg2{display: flex; align-items: flex-start; gap: 20px; width: max-content; margin: 0px;}
+.input-wrap--dg2 input{position: absolute; visibility: hidden;}
+.input-wrap--dg2 label{user-select: none; padding: 1px 0px; border-radius: 4px; overflow: hidden; transition: 0.3s; display: flex; justify-content: flex-start; align-items: center; gap: 6px; font-size: 15px;}
+.input-wrap--dg2 label i{box-sizing: border-box; position: relative; flex: 0 0 20px; width: 20px; height: 20px; border-radius: 4px; transform: scale(1); border: 1px solid rgb(194, 194, 194); transition: 0.3s; background-color: rgb(255, 255, 255); background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.5 17L4.5 12' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19.5 7L9.5 17' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A"); background-position: 1px 2px; display: flex; align-items: center; justify-content: center;}
+.input-wrap--dg2 label p{line-height: normal;}
+.input-wrap--dg2 label:hover i{border-color: rgb(4, 114, 227);}
+.input-wrap--dg2 label input:checked + i{background: rgb(4, 114, 227); border-color: rgb(4, 114, 227); animation: 0.3s ease 0s 1 normal none running zoom-in-out;}
+.input-wrap--dg2 label input:checked + i{background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9.5 17L4.5 12' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19.5 7L9.5 17' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A"); background-position: center center;}
+.form--dg .form-control{display: block; width: 100%; min-height: 40px; height: 50px; font-weight: 400; background-color: rgb(255, 255, 255); background-clip: padding-box; border: 1px solid rgb(194, 194, 194); border-radius: 5px; appearance: none; transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out; box-sizing: border-box; padding: 3px 10px; font-size: 15px !important;}
+.form--dg .form-control::placeholder{color: rgb(102, 102, 102);}
+.modal--dg.login .modal-content .btn-close{width: 42px; height: 42px; border-radius: 50%; background-color: rgb(0, 0, 0); display: flex; align-items: center; justify-content: center;}
+.modal--dg.login .modal-content .btn-close .gicon{width: 30px; height: 30px; color: rgb(255, 255, 255); vertical-align: middle;}
+.modal--dg.login .input-wrap--dg2 label input + i .gicon{width: 20px; height: 20px; color: rgb(255, 255, 255);}
+.modal--dg.login .input-wrap--dg2 label input:checked + i{background-image: none;}
+@media (max-width: 768px){
+.modal--dg .modal-content{width: 100%;}
+.modal--dg .modal-content .modal-tit{font-size: 20px;}
+.modal--dg.login .modal-content .btn-close{background-color: transparent; top: 28px;}
+.modal--dg.login .modal-content .btn-close .gicon{color: rgb(0, 0, 0); width: 35px; height: 35px;}
+}
+.modal--dg{position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1042; line-height: 1.4;}
+.modal--dg .modal-content{min-width: max-content; max-width: 605px; min-height: unset; max-height: 100vh; height: fit-content; position: relative; border: 0px; border-radius: 10px; display: flex; flex-direction: column; width: fit-content; pointer-events: auto; background-color: rgb(255, 255, 255); background-clip: padding-box; outline: 0px; box-shadow: rgba(0, 0, 0, 0.2) 5px 5px 20px; margin: 0px auto; padding: 0px;}
+.modal--dg .modal-content .modal-txtbox{padding: 50px 50px 0px; border-radius: 0px 0px 10px 10px; overflow: hidden scroll; min-width: 350px; max-width: 500px; max-height: 620px; text-align: center;}
+.modal--dg .modal-content .modal-tit{font-size: 24px; color: rgb(0, 0, 0); font-weight: 600; line-height: 34px;}
+.modal--dg .modal-content .btn-close{position: absolute; top: 0px; right: -55px; width: 42px; background-image: none; display: none;}
+.modal--dg .modal-content .btn-close:focus{border: 0px;}
+.text-center{text-align: center !important;}
+.modal--dg .modal-content .modal-txtbox{scrollbar-width: none;}
+.modal--dg .modal-content .modal-txtbox::-webkit-scrollbar{display: none;}
+.modal--dg .modal-content{padding-bottom: 0px; width: max-content;}
+@media (max-width: 768px){
+.modal--dg{width: 90%;}
+.modal--dg .modal-content{min-width: auto; padding-bottom: 0px; width: 100% !important;}
+.modal--dg .modal-content .modal-txtbox{padding: 40px 25px 0px;}
+.modal--dg .modal-content .btn-close{top: -55px; right: 0px; display: none;}
+}
+.modal--dg .modal-content{min-width: unset;}
+.modal--dg .modal-content .modal-txtbox{min-width: 100% !important; max-width: 100% !important;}
+.modal--dg.modal--xs .modal-content{width: 380px; max-width: 380px; max-height: 590px;}
+@media (max-width: 840px){
+.modal--dg .modal-content{max-width: 90% !important;}
+.modal--dg .modal-content .modal-txtbox{padding: 50px 30px 0px;}
+.modal--dg.modal--xs .modal-content{width: 100%; max-height: 100%;}
+}
+.modal--dg.login *{font-weight: 400; font-family: Pretendard, "Pretendard Variable";}
+.modal--dg.login .modal-content{width: 387px; box-sizing: border-box; padding: 0px;}
+.modal--dg.login .modal-content .modal-tit{font-size: 30px;}
+.modal--dg.login .modal-content .btn-close{display: flex; align-items: center; justify-content: center;}
+.modal--dg.login .modal-content .modal-txtbox{max-height: 100%; box-sizing: border-box;}
+.modal--dg.login .modal-content .modal-txtbox, .modal--dg.login .modal-content .modal-txtbox *{margin: unset;}
+.modal--dg.login .input-wrap{display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 20px;}
+.modal--dg.login .input-wrap p.tit{margin: 0px; font-size: 14px; color: rgb(0, 0, 0);}
+.modal--dg.login .input-wrap div{width: 100%;}
+.modal--dg.login .input-wrap .form-control{height: 50px; font-size: 14px;}
+.modal--dg.login .input-wrap input.form-control:-webkit-autofill, .modal--dg.login .input-wrap input.form-control:-webkit-autofill:hover, .modal--dg.login .input-wrap input.form-control:-webkit-autofill:focus{box-shadow: rgb(238, 243, 251) 0px 0px 0px 40rem inset;}
+.modal--dg.login .input-wrap .speechbubble-Login-wrap{position: relative; display: none;}
+.modal--dg.login .input-wrap .speechbubble-Login-wrap.on{display: block;}
+.modal--dg.login .input-wrap .speechbubble-Login-wrap .speechbubble-Login{position: absolute; top: -33px; right: 0px; width: 80px; height: 28px;}
+.modal--dg.login .join-sns-box button{position: relative;}
+.modal--dg.login .join-sns-box button .speechbubble-Login{display: none;}
+.modal--dg.login .login_btn{background: none; border-radius: 5px; color: rgb(255, 255, 255); width: 100%; height: 50px; border: 0px; font-size: 16px; cursor: pointer; line-height: 50px;}
+.modal--dg.login .btn-member--grd{width: 100%; height: 50px;}
+.modal--dg.login .link-wrap{display: flex; justify-content: center; align-items: center; gap: 30px; margin-top: 20px !important;}
+.modal--dg.login .link-wrap a{font-size: 14px; color: rgb(102, 102, 102); text-decoration: none;}
+.modal--dg.login .link-wrap a:nth-last-child(2){position: relative;}
+.modal--dg.login .link-wrap a:nth-last-child(2)::before{content: "|"; position: absolute; left: -16px; color: rgb(234, 234, 234);}
+.modal--dg.login .link-wrap a:nth-last-child(2)::after{content: "|"; position: absolute; right: -16px; color: rgb(234, 234, 234);}
+.modal--dg.login *{font-weight: 400; font-family: Pretendard, "Pretendard Variable";}
+.modal--dg.login .modal-content{width: 387px; box-sizing: border-box; padding: 0px;}
+.modal--dg.login .modal-content .modal-tit{font-size: 30px;}
+.modal--dg.login .modal-content .modal-txtbox{max-height: 100%; box-sizing: border-box;}
+.modal--dg.login .modal-content .modal-txtbox, .modal--dg.login .modal-content .modal-txtbox *{margin: unset;}
+.modal--dg.login .input-wrap{display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 20px;}
+.modal--dg.login .input-wrap p.tit{margin: 0px; font-size: 14px; color: rgb(0, 0, 0);}
+.modal--dg.login .input-wrap div{width: 100%;}
+.modal--dg.login .input-wrap .form-control{height: 50px; font-size: 14px;}
+.modal--dg.login .input-wrap input.form-control:-webkit-autofill, .modal--dg.login .input-wrap input.form-control:-webkit-autofill:hover, .modal--dg.login .input-wrap input.form-control:-webkit-autofill:focus{box-shadow: rgb(238, 243, 251) 0px 0px 0px 40rem inset;}
+.modal--dg.login .input-wrap .speechbubble-Login-wrap{position: relative; display: none;}
+.modal--dg.login .input-wrap .speechbubble-Login-wrap.on{display: block;}
+.modal--dg.login .input-wrap .speechbubble-Login-wrap .speechbubble-Login{position: absolute; top: -33px; right: 0px; width: 80px; height: 28px;}
+.modal--dg.login .join-sns-box button{position: relative;}
+.modal--dg.login .join-sns-box button .speechbubble-Login{display: none;}
+.modal--dg.login .login_btn{background: none; border-radius: 5px; color: rgb(255, 255, 255); width: 100%; height: 50px; border: 0px; font-size: 16px; cursor: pointer; line-height: 50px;}
+.modal--dg.login .btn-member--grd{width: 100%; height: 50px;}
+.modal--dg.login .link-wrap{display: flex; justify-content: center; align-items: center; gap: 30px; margin-top: 20px !important;}
+.modal--dg.login .link-wrap a{font-size: 14px; color: rgb(102, 102, 102); text-decoration: none;}
+.modal--dg.login .link-wrap a:nth-last-child(2){position: relative;}
+.modal--dg.login .link-wrap a:nth-last-child(2)::before{content: "|"; position: absolute; left: -16px; color: rgb(234, 234, 234);}
+.modal--dg.login .link-wrap a:nth-last-child(2)::after{content: "|"; position: absolute; right: -16px; color: rgb(234, 234, 234);}
+@media (max-width: 840px){
+.modal--dg.login .modal-content{max-width: 100% !important;}
+}
+@media (max-width: 768px){
+.modal--dg.login{width: 100%; padding: 0px; top: 0px; left: 0px; transform: unset;}
+.modal--dg.login .modal-content{width: 100%; max-width: 100%; height: 100vh; border-radius: 0px;}
+.modal--dg.login .modal-content .btn-close{top: 40px; right: 10px;}
+}
+.join-sns-box{margin-top: 30px !important;}
+.join-sns-box .sns-title{font-size: 15px; color: rgb(0, 0, 0); text-align: center; position: relative; margin-bottom: 20px !important;}
+.join-sns-box .sns-title span{background-color: rgb(255, 255, 255); padding: 0px 13px; z-index: 1; position: relative; font-weight: 400;}
+.join-sns-box .sns-title::before{width: 100%; height: 1px; content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: rgb(234, 234, 234);}
+.join-sns-box .sns-wrap{display: flex; align-items: center; justify-content: center; flex-flow: wrap; margin-bottom: 20px; border: 0px; gap: 20px; padding-top: 0px;}
+.join-sns-box .sns-wrap button{display: flex; align-items: center; justify-content: center; gap: 10px; background-color: rgb(242, 242, 242); color: rgb(0, 0, 0); transition: 0.3s; width: 100% !important; height: 50px !important; font-size: 16px !important; border-radius: 5px !important; font-weight: 500 !important;}
+.join-sns-box .sns-wrap button:hover{background-color: rgb(217, 217, 217);}
+.join-sns-box .sns-wrap button.naver{background-color: rgb(3, 199, 90);}
+.join-sns-box .sns-wrap button.naver img{width: auto; height: 15.2px;}
+.join-sns-box .sns-wrap button.naver span{color: rgb(255, 255, 255);}
+.join-sns-box .sns-wrap button.naver:hover{background-color: rgb(3, 179, 81);}
+.join-sns-box .sns-wrap button.kakao{background-color: rgb(254, 229, 0);}
+.join-sns-box .sns-wrap button.kakao img{width: auto; height: 18px;}
+.join-sns-box .sns-wrap button.kakao:hover{background-color: rgb(228, 206, 0);}
+.join-sns-box .sns-wrap button.google{background-color: rgb(255, 255, 255); border: 1px solid rgb(194, 194, 194); border-radius: 50%;}
+.join-sns-box .sns-wrap button.google img{width: auto; height: 26px;}
+.join-sns-box .sns-wrap button.google:hover{background-color: rgba(0, 0, 0, 0.1);}
+.join-sns-box .sns-wrap button{border-radius: 50% !important; width: 50px !important; height: 50px !important;}
+.join-sns-box .sns-wrap button span{display: none;}
+.join-sns-box .easy{color: rgb(102, 102, 102); font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 5px; height: unset; margin: 20px auto 0px !important;}
+.join-sns-box .easy span{text-decoration: underline;}
+.join-sns-box .easy .ad{width: 30px; height: 20px; background-color: rgb(243, 243, 243); border-radius: 3px; font-size: 13px; color: rgb(102, 102, 102); text-decoration: none; display: flex; align-items: center; justify-content: center;}
+.add-b50{padding-bottom: 50px !important;}
+@media (max-width: 768px){
+.modal--dg{width: 100%; padding: 0px;}
+.modal--dg.login .modal-content{border-radius: 0px; height: 100vh;}
+}
+.modal--dg .modal-content{min-width: 0px;}
+.modal--dg .modal-content .modal-txtbox{max-height: unset;}
+.modal--dg .modal-content .input-wrap--dg2 input:disabled + i{background: rgb(243, 243, 243); border-color: rgb(194, 194, 194); cursor: not-allowed;}
+.modal--dg .modal-content .input-wrap--dg2 label:has(input:disabled){cursor: not-allowed;}
+.modal--dg .modal-content .input-wrap--dg2 label:has(input:disabled):hover i{border-color: rgb(194, 194, 194);}
+}
