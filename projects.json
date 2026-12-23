@@ -129,6 +129,23 @@
             }
           ],
           "figma": "https://www.figma.com/design/l5PNh3r4GvvjqzDYD46nCh/"
+        },
+        {
+          "id": "20261223-165041-sign-compet-response-v9",
+          "label": "v9",
+          "title": "[예스폼싸인] 경쟁사 대응 시스템",
+          "desc": "체크리스트에서 「적용」을 누르면 네이버 광고에 바로 반영, 반영 뒤 되돌리기 추가 (작업: 유영경)",
+          "created": "2026.12.23",
+          "folder": "archive/20261223-165041-sign-compet-response-v9",
+          "preview": "archive/20261223-165041-sign-compet-response-v9/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261223-165041-sign-compet-response-v9/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/l5PNh3r4GvvjqzDYD46nCh/"
         }
       ]
     },
