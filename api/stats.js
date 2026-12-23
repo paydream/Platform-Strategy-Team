@@ -107,6 +107,8 @@ module.exports = async (req, res) => {
   if (req.query && req.query.alert === 'clarity') return require('./_clarityalert')(req, res);
   // 예스폼싸인 월보고서 「월간 인사이트」·「액션 플랜」 직접 수정 저장 — api/_signnotes.js (2026-11-26)
   if (req.query && req.query.notes === 'sign') return require('./_signnotes')(req, res);
+  // 경쟁사 대응 체크리스트 「적용」 → 네이버 검색광고 즉시 반영 — api/_compet.js (2026-12-23)
+  if (req.query && req.query.notes === 'compet') return require('./_compet')(req, res);
   // B 스쿼드 1분기 지표 「개발·과제 KPI」 담당자 카드 세부 목표·메모 저장 — api/_kpinotes.js (2026-12-16)
   if (req.query && req.query.notes === 'q1kpi') return require('./_kpinotes')(req, res);
   // 성과 측정 상세 「주간 인사이트」·「추천 액션플랜」 직접 수정 저장 — api/_perfnotes.js (2026-11-27)
