@@ -61,6 +61,23 @@
             }
           ],
           "figma": "https://www.figma.com/design/l5PNh3r4GvvjqzDYD46nCh/"
+        },
+        {
+          "id": "20261223-153855-sign-compet-response-v4",
+          "label": "v4",
+          "title": "[예스폼싸인] 경쟁사 대응 시스템",
+          "desc": "한 페이지로 축약, 결정할 일은 네이버 광고에 반영할 수 있는 키워드만 구성 (작업: 유영경)",
+          "created": "2026.12.23",
+          "folder": "archive/20261223-153855-sign-compet-response-v4",
+          "preview": "archive/20261223-153855-sign-compet-response-v4/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "경쟁사 대응 시스템",
+              "href": "archive/20261223-153855-sign-compet-response-v4/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/l5PNh3r4GvvjqzDYD46nCh/"
         }
       ]
     },
