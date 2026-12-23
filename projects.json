@@ -2,6 +2,35 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261223-150416-sign-compet-response",
+      "title": "[예스폼싸인] 경쟁사 대응 시스템",
+      "team": "planning",
+      "category": "데이터",
+      "desc": "글로싸인·모두싸인·이폼사인의 광고, 프로모션, 기능, 블로그·카페 현황과 주간 대응 체크리스트 (2026년 12월 4주, 12.23 수집)",
+      "created": "2026.12.23",
+      "updated": "2026.12.23",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261223-150416-sign-compet-response",
+          "label": "v1",
+          "title": "[예스폼싸인] 경쟁사 대응 시스템",
+          "desc": "첫 등록. 자사 입찰가와 광고 성과는 제외 (작업: 유영경)",
+          "created": "2026.12.23",
+          "folder": "archive/20261223-150416-sign-compet-response",
+          "preview": "archive/20261223-150416-sign-compet-response/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "경쟁사 대응 시스템",
+              "href": "archive/20261223-150416-sign-compet-response/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261222-125000-sign-resource-open",
       "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
       "team": "design",
