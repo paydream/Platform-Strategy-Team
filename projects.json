@@ -78,6 +78,23 @@
             }
           ],
           "figma": "https://www.figma.com/design/l5PNh3r4GvvjqzDYD46nCh/"
+        },
+        {
+          "id": "20261223-160250-sign-compet-response-v6",
+          "label": "v6",
+          "title": "[예스폼싸인] 경쟁사 대응 시스템",
+          "desc": "상단 메뉴 5개(체크리스트, 네이버, 구글, 바이럴, 인스타), 매체별 제안과 경쟁사 비교, 회사·매체별 색상, 네이버 광고 즉시 반영",
+          "created": "2026.12.23",
+          "folder": "archive/20261223-160250-sign-compet-response-v6",
+          "preview": "archive/20261223-160250-sign-compet-response-v6/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261223-160250-sign-compet-response-v6/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/l5PNh3r4GvvjqzDYD46nCh/"
         }
       ]
     },
