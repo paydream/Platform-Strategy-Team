@@ -27,6 +27,23 @@
               "href": "archive/20261223-150416-sign-compet-response/index.html"
             }
           ]
+        },
+        {
+          "id": "20261223-151743-sign-compet-response-v2",
+          "label": "v2",
+          "title": "[예스폼싸인] 경쟁사 대응 시스템",
+          "desc": "원티드 디자인 시스템으로 화면 디자인 변경 (작업: 유영경)",
+          "created": "2026.12.23",
+          "folder": "archive/20261223-151743-sign-compet-response-v2",
+          "preview": "archive/20261223-151743-sign-compet-response-v2/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "경쟁사 대응 시스템",
+              "href": "archive/20261223-151743-sign-compet-response-v2/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/l5PNh3r4GvvjqzDYD46nCh/"
         }
       ]
     },
