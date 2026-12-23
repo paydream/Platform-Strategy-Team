@@ -47,13 +47,19 @@
   .qlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   /* 2026-11-26 마케팅 분리: 지표는 결과만, 실무 점검은 자동관리 「예스폼싸인 마케팅」(stats.html?mode=mkt) */
   .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-  .mktbtn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:10px;background:#0b6b35;color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;margin-top:4px}
-  .mktbtn:hover{filter:brightness(1.08)}
-  .mkts{display:flex;gap:8px;flex-wrap:wrap}.mktbtn.q1{background:#1f3864} /* 1분기 성과 버튼 (2026-12-02) */
-  .mktbtn.compet{background:#fff;border:1px solid #b7c8e3;color:#234579}
-  .mktbtn.compet:hover{background:#edf3fd;border-color:#819bc5;filter:none}
-  .mktbtn.compet:focus-visible{outline:2px solid #2f6bff;outline-offset:2px}
-  .mktbtn.compet svg{width:15px;height:15px;flex:none}
+  /* 싸인 바로가기 (2026-12-23 정리: 제각각이던 버튼 3개 → 같은 모양 링크 4개 한 묶음) */
+  .qnav{display:flex;align-items:center;flex-wrap:wrap;gap:2px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .qn{position:relative;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 10px 0 6px;border-radius:9px;color:var(--text);font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .15s}
+  .qn+.qn::before{content:'';position:absolute;left:-2px;top:10px;bottom:10px;width:1px;background:var(--line)}
+  .qn:hover{background:#f2f4f6}.qn:hover::before,.qn:hover+.qn::before{opacity:0}
+  .qn:focus-visible{outline:2px solid var(--c);outline-offset:1px}
+  .qn .qi{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--c-bg);color:var(--c);flex:none}
+  .qn .qi svg{width:16px;height:16px}
+  .qn .qx{font-size:12px;color:var(--faint);font-weight:500}
+  .qn:hover .qx{color:var(--sub)}
+  .qn.soon{color:var(--faint);cursor:default}.qn.soon:hover{background:none}.qn.soon .qi{background:#f0f2f5;color:var(--faint)}
+  .qn .qs{white-space:nowrap;font-size:11px;font-weight:600;color:var(--sub);background:#f0f2f5;border-radius:5px;padding:1px 5px}
+  @media (max-width:640px){.qnav{display:grid;grid-template-columns:1fr 1fr;width:100%}.qn{white-space:normal;height:auto;min-height:40px;padding:6px 8px 6px 6px;line-height:1.3}.qn::before{display:none}}
   /* 상단 정리 (2026-11-27): 제목 한 줄 + 에디터·싸인 큰 탭 + 선택한 제품 목표만 */
   .thead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:24px}
   .thead .btabs{margin-top:0}
@@ -667,6 +673,16 @@ function stale() {
   return lag > 2 ? `<div class="stale" role="status">데이터가 ${D0(D.range.end)}에 멈춰 있어요. 자동 갱신이 ${lag - 1}일째 안 됐어요 (GA4·싸인 관리자 로그인 만료 가능성).</div>` : '';
 }
 
+// 싸인 바로가기 4개 (2026-12-23). 경쟁사 대응 시스템 = 아카이브 프로젝트, 새 버전을 올려도 주소는 그대로
+const RESP_HREF = 'project.html?id=20261223-150416-sign-compet-response';
+function qnav() {
+  const I = { mkt: '<path d="M3.5 8.2v3.6c0 .5.4.9.9.9h1.9l5.2 3.3V4L6.3 7.3H4.4c-.5 0-.9.4-.9.9z"/><path d="M14.3 7.4a3.4 3.4 0 0 1 0 5.2"/>', q1: '<circle cx="10" cy="10" r="6.8"/><circle cx="10" cy="10" r="3.6"/><circle cx="10" cy="10" r=".6" fill="currentColor"/>', cmp: '<path d="M3 16.5h14M5.5 13.5V9.5m4.5 4V5.5m4.5 8V8"/>', resp: '<path d="M10 2.8l5.8 2.3v4.4c0 3.6-2.5 6.3-5.8 7.6-3.3-1.3-5.8-4-5.8-7.6V5.1z"/><path d="M7.4 10.1l1.8 1.8 3.5-3.6"/>' };
+  const ic = k => `<i class="qi" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg></i>`;
+  const ext = '<span class="qx" aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span>';
+  const resp = RESP_HREF ? `<a class="qn" href="${esc(RESP_HREF)}" target="_blank" rel="noopener">${ic('resp')}경쟁사 대응 시스템${ext}</a>`
+    : `<span class="qn soon" aria-disabled="true">${ic('resp')}경쟁사 대응 시스템<span class="qs">준비 중</span></span>`;
+  return `<nav class="qnav" aria-label="싸인 바로가기"><a class="qn" href="auto.html?id=sign-marketing">${ic('mkt')}싸인 마케팅</a><a class="qn" href="sign-q1.html">${ic('q1')}1분기 성과</a><a class="qn" href="${CP_HREF}" target="_blank" rel="noopener">${ic('cmp')}경쟁사 프로모션 비교${ext}</a>${resp}</nav>`;
+}
 const MKT = new URLSearchParams(location.search).get('mode') === 'mkt'; // 자동관리 「예스폼싸인 마케팅」 화면
 if (MKT && window.parent !== window) document.body.classList.add('embed');
 function start() {
@@ -722,7 +738,7 @@ function render() {
   </section>` : `<h1 class="sr-only">에디터/싸인 지표</h1>
   ${stale()}
   <section class="thead"><div class="btabs" role="tablist" aria-label="제품">${[['sign', '예스폼싸인', '싸'], ['editor', '예스폼 에디터', '에']].map(([p, n, ic]) => `<button class="btab" role="tab" data-p="${p}" aria-selected="${ptab === p}"><i class="bi" aria-hidden="true">${ic}</i><span class="bt2"><b>${n}</b><span>${tabSum(p)}</span></span><em class="chk">보는 중</em></button>`).join('')}</div>
-    ${prod === 'sign' ? '<span class="mkts"><a class="mktbtn" href="auto.html?id=sign-marketing">📣 싸인 마케팅 →</a><a class="mktbtn q1" href="sign-q1.html">🎯 1분기 성과 →</a><a class="mktbtn compet" href="project.html?id=20261216-102636-glosign-promotion" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5h14M5 13V9m5 4V5m5 8V7"/></svg>경쟁사 프로모션 비교 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a></span>' : ''}</section>
+    ${prod === 'sign' ? qnav() : ''}</section>
   ${archiveKey ? '' : goalPanel(prod)}`}
   ${archiveControls()}
   ${MKT ? `<div class="mctrl">${hasP() ? `<div class="seg vseg" role="tablist" aria-label="보기">${VIEWS.filter(([v])=>v!=='week'||wSelectable().length).map(([v, l]) => `<button role="tab" data-v="${v}" aria-selected="${v === view}">${l.replace(' (직전 7일)', '')}</button>`).join('')}</div>` : ''}<div class="seg sub ${view}" role="tablist" aria-label="기간">${sub}</div></div>` : `<div class="ctrl">
