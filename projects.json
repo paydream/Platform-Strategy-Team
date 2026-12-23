@@ -146,9 +146,12 @@
       "category": "웹 메인",
       "desc": "",
       "created": "2026.12.15",
-      "updated": "2026.12.22",
+      "updated": "2026.12.23",
       "hidden": false,
-      "final": null,
+      "final": {
+        "version": "20261222-163127-pay-done-plan-v16",
+        "href": "archive/20261222-163127-pay-done-plan-v16/index.html"
+      },
       "versions": [
         {
           "id": "20261215-095006-261215",
