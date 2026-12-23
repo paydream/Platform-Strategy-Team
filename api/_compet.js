@@ -3,7 +3,7 @@
 // GET  /api/stats?notes=compet            → { week, items: { 키: { st:'hold'|'busy'|'done'|'fail', t, at } } }
 // POST /api/stats?notes=compet { key, v } → v: 'apply'(광고 저장) | 'undo'(직전 값으로 되돌림) | 'hold'(유지) | 'clear'(선택 해제)
 // 바꿀 내용은 화면이 보내지 않는다. 아카이브에 올라간 최신 버전의 제안에서 서버가 직접 읽는다.
-// 환경변수: NAVER_SA_KEY, NAVER_SA_SECRET, NAVER_SA_CUSTOMER. 기록: data/stats/compet-apply.enc.json(암호화)
+// 네이버 키: 환경변수 NAVER_SA_KEY, NAVER_SA_SECRET, NAVER_SA_CUSTOMER. 없으면 data/stats/naver-key.enc.json(암호화, STATS_UPDATE_KEY로 풂). 화면에는 내려주지 않는다. 기록: data/stats/compet-apply.enc.json(암호화)
 const crypto = require('crypto');
 const L = require('./_lib');
 const F = require('./_statsfile');
@@ -13,9 +13,17 @@ const nsp = s => String(s || '').replace(/\s/g, '');
 const no = (t) => Object.assign(new Error(t), { say: t });
 const now = () => new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
 
+let creds = null;
+async function auth() {
+  const e = process.env;
+  if (e.NAVER_SA_KEY && e.NAVER_SA_SECRET && e.NAVER_SA_CUSTOMER) return { key: e.NAVER_SA_KEY, secret: e.NAVER_SA_SECRET, customer: e.NAVER_SA_CUSTOMER };
+  if (!creds) { let d = null; try { d = await F.readData('naver-key'); } catch {} if (!d || !d.key || !d.secret || !d.customer) throw no('네이버 광고가 아직 연결되지 않았습니다.'); creds = d; }
+  return creds;
+}
 async function call(path, method = 'GET', body) {
-  const ts = String(Date.now()), sig = crypto.createHmac('sha256', process.env.NAVER_SA_SECRET).update(`${ts}.${method}.${path.split('?')[0]}`).digest('base64');
-  const r = await fetch('https://api.searchad.naver.com' + path, { method, signal: AbortSignal.timeout(15000), headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Timestamp': ts, 'X-API-KEY': process.env.NAVER_SA_KEY, 'X-Customer': process.env.NAVER_SA_CUSTOMER, 'X-Signature': sig }, body: body ? JSON.stringify(body) : undefined });
+  const A = await auth();
+  const ts = String(Date.now()), sig = crypto.createHmac('sha256', A.secret).update(`${ts}.${method}.${path.split('?')[0]}`).digest('base64');
+  const r = await fetch('https://api.searchad.naver.com' + path, { method, signal: AbortSignal.timeout(15000), headers: { 'Content-Type': 'application/json; charset=UTF-8', 'X-Timestamp': ts, 'X-API-KEY': A.key, 'X-Customer': A.customer, 'X-Signature': sig }, body: body ? JSON.stringify(body) : undefined });
   if (!r.ok) throw no(`네이버 응답 오류(${r.status})`);
   return r.json();
 }
@@ -102,7 +110,7 @@ module.exports = async (req, res) => {
       const d = await state(s => { const w = s.weeks[W] = s.weeks[W] || {}, c = w[key]; if (c && (c.st === 'done' || (c.st === 'busy' && Date.now() - c.ms < 60000))) throw no('이미 반영했거나 반영 중인 항목입니다.'); if (v === 'hold') w[key] = { st: 'hold', at: now() }; else delete w[key]; return s; });
       return res.status(200).json(view(d, W));
     }
-    if (!process.env.NAVER_SA_KEY || !process.env.NAVER_SA_SECRET || !process.env.NAVER_SA_CUSTOMER) return res.status(503).json({ error: '네이버 광고가 아직 연결되지 않았습니다.' });
+    await auth();
     // 1) 같은 항목이 두 번 저장되지 않게 먼저 표시한다
     let prev = null, last = null;
     await state(s => { const w = s.weeks[W] = s.weeks[W] || {}, c = w[key]; prev = c || null; if (c && c.st === 'busy' && Date.now() - c.ms < 60000) throw no('반영 중인 항목입니다.'); if (v === 'apply' && c && c.st === 'done') throw no('이미 반영한 항목입니다.'); if (v === 'undo' && !(c && c.st === 'done')) throw no('되돌릴 내용이 없습니다.'); last = s.log.filter(x => x.week === W && x.key === key).pop() || null; w[key] = { st: 'busy', id, ms: Date.now(), at: now() }; });
