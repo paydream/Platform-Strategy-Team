@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>문서/계약 자료실 · 예스폼싸인</title>
+<!--
+  예스폼싸인 문서/계약 자료실 개방형 전환 시안 (2026-12-22 · 유영경)
+  · 새 화면은 비로그인 목록 1개. 서식을 누르면 그 자리에서 상세가 펼쳐지고(글로싸인 참고) 주소가 ?id=등록번호 로 바뀜. 크게 보기는 &view=full
+  · 로그인 팝업 · 검색 결과 없음 · 로그인 후 자료실은 운영 중인 것을 재사용
+  · 비로그인: PDF 바로 다운로드 / HWP · DOCX는 회원가입 안내 모달
+  · 색 · 글자 · 컴포넌트 값은 싸인_디자인시스템 적용 시안(전자서명 만들기 · 템플릿 관리 · 이용요금) CSS 기준
+  · 서식 이름 · 미리보기는 실제 자료실 데이터 (js/data.js)
+  · 분류 개편 시안 2개: sian1 = 경쟁사 분류 참고(대분류+소분류, 이폼사인처럼 트리 메뉴), sian2 = 실제 계약 수요 순(1단계). 코드와 데이터는 함께 씀
+  · 상단 메뉴는 문서/계약 자료실만 동작
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/login.css">
+<link rel="stylesheet" href="../css/preview.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v7.5M4.8 7 8 10.2 11.2 7M2.8 13.2h10.4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="1.2"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><rect x="3" y="11" width="6" height="6" rx="1.2"/><rect x="11" y="11" width="6" height="6" rx="1.2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3 8.5 3.2 3.2L13 4.8"/></symbol>
+  <symbol id="i-link" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5l-5 5M2.5 13.5l5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 16 16"><path d="M3 8h10"/></symbol>
+</svg>
+
+<!-- 시안 확인용 바 (실제 화면 아님) -->
+<div class="proto" aria-label="시안 바로가기">
+  <nav class="plan" aria-label="시안 선택"><a href="../sian1/index.html" class="is-on" aria-current="page">시안 1 · 경쟁사 분류 참고</a><a href="../sian2/index.html">시안 2 · 실제 계약 수요</a></nav>
+  <span class="proto__label">시안 바로가기</span>
+  <button class="proto__btn" type="button" data-go="list">목록</button>
+  <button class="proto__btn" type="button" data-go="detail">서식 상세</button>
+  <button class="proto__btn" type="button" data-go="full">크게 보기</button>
+  <button class="proto__btn" type="button" data-go="join">가입 안내 모달</button>
+  <button class="proto__btn" type="button" data-go="login">로그인 팝업</button>
+  <button class="proto__btn" type="button" data-go="empty">검색 결과 없음</button>
+  <button class="proto__btn" type="button" data-go="member">로그인 후</button>
+  <span class="proto__note" data-note></span>
+</div>
+
+<header class="hd">
+  <div class="hd__inner inner">
+    <a class="hd__logo" href="#/" data-home><img src="../images/logo-sign@2x.png" width="91" height="30" alt="예스폼싸인"></a>
+    <nav class="hd__lnb" aria-label="주 메뉴">
+      <span>서비스가이드</span>
+      <span>전자서명 만들기</span>
+      <a href="#/" class="is-on" aria-current="page" data-home>문서/계약 자료실</a>
+      <span>이용요금</span>
+      <span>고객센터</span>
+    </nav>
+    <div class="hd__info"><a class="btn btn--blue-line hide-m" href="#/" data-noop>1개월 무료 체험</a><button class="btn btn--line btn--m-blue" type="button" data-login-open>로그인</button><button class="hd__menu" type="button" aria-label="메뉴"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="ft">
+  <div class="ft__inner">
+    <div class="ft__top">
+      <div class="ft__col--left">
+        <p class="ft__title">고객센터</p>
+        <p class="ft__tel">1588-2390</p>
+        <ul class="ft__info"><li>상담시간 : 평일 10:00 - 17:00</li><li>점심시간 : 평일 11:50 - 13:00</li><li>토요일, 일요일 &amp; 공휴일 휴무</li></ul>
+      </div>
+      <i class="ft__div" aria-hidden="true"></i>
+      <div class="ft__col--center">
+        <p class="ft__title">공지사항</p>
+        <ul class="ft__news">
+          <li><a href="#/" data-noop>[공지] 12월 서식 업데이트 – 표준 근로계약서 외 41종</a><span>2026-12-01</span></li>
+          <li><a href="#/" data-noop>[공지] 예스폼싸인 서비스 업데이트</a><span>2026-08-31</span></li>
+          <li><a href="#/" data-noop>[안내] 서비스 안정화 점검 및 멤버십 신규 혜택 안내</a><span>2026-05-14</span></li>
+          <li><a href="#/" data-noop>빠르고 안전한 전자계약, 예스폼싸인 BETA OPEN</a><span>2026-04-20</span></li>
+        </ul>
+      </div>
+      <i class="ft__div" aria-hidden="true"></i>
+      <address class="ft__corp">
+        <p>㈜예스폼 대표 : 이재영, 이응열</p>
+        <p>04790 서울특별시 성동구 아차산로 49, 901호,902호<br>(성수동1가,서울숲코오롱디지털타워 3차)</p>
+        <p>사업자등록번호 : 120-86-50680</p>
+        <p>통신판매업신고번호 : 성동-1911호</p>
+        <p>개인정보보호책임자 : 이응열</p>
+        <button class="ft__map" type="button" data-noop>사이트맵<img src="../images/ic-down-20.svg" width="20" height="20" alt=""></button>
+      </address>
+    </div>
+    <div class="ft__bottom">
+      <nav class="ft__links" aria-label="회사 정보"><a href="#/" data-noop>회사소개</a><a href="#/" data-noop>서비스가이드</a><a href="#/" data-noop>이용약관</a><a href="#/" data-noop>개인정보처리방침</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- 로그인 팝업 — 운영 중인 싸인 로그인 팝업 마크업 · CSS 그대로 (css/login.css) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gicon-Close" viewBox="0 -960 960 960"><path d="M480-437.85 277.08-234.92q-8.31 8.3-20.89 8.5-12.57.19-21.27-8.5-8.69-8.7-8.69-21.08 0-12.38 8.69-21.08L437.85-480 234.92-682.92q-8.3-8.31-8.5-20.89-.19-12.57 8.5-21.27 8.7-8.69 21.08-8.69 12.38 0 21.08 8.69L480-522.15l202.92-202.93q8.31-8.3 20.89-8.5 12.57-.19 21.27 8.5 8.69 8.7 8.69 21.08 0 12.38-8.69 21.08L522.15-480l202.93 202.92q8.3 8.31 8.5 20.89.19 12.57-8.5 21.27-8.7 8.69-21.08 8.69-12.38 0-21.08-8.69L480-437.85Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="gicon-Check_small" viewBox="0 -960 960 960"><path d="m400-401.77 242.92-243.31q8.28-8.3 21.06-8.3 12.79 0 21.1 8.28 8.3 8.28 8.3 21.07 0 12.8-8.3 21.11L425.31-343.54q-10.85 10.85-25.31 10.85-14.46 0-25.31-10.85l-99.77-99.38q-8.3-8.28-8.3-21.06 0-12.79 8.28-21.1 8.28-8.3 21.07-8.3 12.8 0 21.11 8.3L400-401.77Z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<div class="live-login">
+<div id="loginPopup" class="modal--dg login modal--xs" style="z-index:9999" role="dialog" aria-modal="true" aria-label="로그인" data-login hidden>
+  <div class="modal-content text-center">
+    <button type="button" class="btn-close" aria-label="Close" data-login-close><svg class="gicon"><use href="#gicon-Close"/></svg></button>
+    <div class="modal-txtbox add-b50 form--dg">
+      <form name="loginFrm" id="layerLoginForm" data-login-form>
+        <div class="modal-tit">로그인</div>
+        <div class="input-wrap">
+          <div class="input-wrap--dg2"><label for="chkUserInfoSave"><input name="chkUserInfoSave" id="chkUserInfoSave" type="checkbox"><i><svg class="gicon"><use href="#gicon-Check_small"/></svg></i><p class="tit">ID 저장</p></label></div>
+          <div><input class="form-control" tabindex="1" name="pId" id="pId" placeholder="아이디" type="text" autocomplete="off"></div>
+          <div><input class="form-control" tabindex="2" name="pPw" id="pPw" placeholder="비밀번호" type="password" autocomplete="off"></div>
+          <div class="btn-member--grd free"><input tabindex="3" type="submit" class="login_btn ft-color" value="로그인"><span class="btn-grd"></span></div>
+        </div>
+      </form>
+      <div class="link-wrap"><a href="#/" data-noop>아이디 찾기</a> <a href="#/" data-noop>비밀번호 찾기</a> <a href="#/" data-noop>회원가입</a></div>
+      <div class="join-sns-box">
+        <div class="sns-title"><span>SNS(간편) 로그인</span></div>
+        <div class="sns-wrap">
+          <button type="button" class="naver" data-sns><img alt="네이버 로그인" src="../images/login/btn_login_ico_naver.png"><span>네이버로 로그인</span></button>
+          <button type="button" class="kakao" data-sns><img alt="카카오 로그인" src="../images/login/btn_login_ico_kakao.png"><span>카카오톡 로그인</span></button>
+          <button type="button" class="google" data-sns><img alt="구글 로그인" src="../images/login/logo-google.svg"><span>Contine with Google</span></button>
+        </div>
+        <button type="button" class="easy" data-noop><span>휴대폰 간편 로그인</span><span class="ad">AD</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 회원가입 안내 — 비로그인으로 HWP · DOCX를 누를 때. 기존 모달 틀(.modal--dg)과 하단 버튼 재사용 -->
+<div class="live-preview">
+<div class="modal--dg modal--join hidden" role="dialog" aria-modal="true" aria-labelledby="joinMsg" data-join>
+  <div class="modal-content">
+    <div class="modal-txtbox"><p class="join__msg" id="joinMsg">무료 회원가입 후<br>다운로드 가능한 콘텐츠입니다.</p></div>
+    <div class="modal-btn-box">
+      <button type="button" class="btn--dg bg-gray" data-join-close><span>닫기</span></button>
+      <button type="button" class="btn--dg bg-blue" data-login-open><span>로그인</span></button>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+
+<div data-full-root></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/info.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

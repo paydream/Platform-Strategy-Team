@@ -203,6 +203,26 @@
               "href": "archive/20261224-205247-sign-resource-open-v11/sian2/index.html"
             }
           ]
+        },
+        {
+          "id": "20261224-210735-sign-resource-open-v12",
+          "label": "v12",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "분류 메뉴를 안쪽 스크롤 없이 항상 전부 표시. 펼친 만큼 화면이 길어지고 아래 배너 크기는 그대로 유지. 작업: 유영경",
+          "created": "2026.12.24",
+          "folder": "archive/20261224-210735-sign-resource-open-v12",
+          "preview": "archive/20261224-210735-sign-resource-open-v12/sian1/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 1 · 경쟁사 분류 참고",
+              "href": "archive/20261224-210735-sign-resource-open-v12/sian1/index.html"
+            },
+            {
+              "label": "시안 2 · 실제 계약 수요",
+              "href": "archive/20261224-210735-sign-resource-open-v12/sian2/index.html"
+            }
+          ]
         }
       ]
     },
