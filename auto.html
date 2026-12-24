@@ -85,6 +85,7 @@ async function load() {
     : '<p class="nod">아직 등록된 항목이 없어요.</p>';
 }
 function detail(it) {
+  if (it && it.moved) { location.replace(it.moved); return; } // 다른 화면으로 통합된 항목
   $('#crumb').hidden = false; $('#list').hidden = true;
   if (!it) { $('#pdesc').textContent = '없는 항목이에요. 목록에서 다시 골라 주세요.'; return; }
   document.title = `${it.title} | 자동관리 | 플랫폼전략팀 업무 아카이브`;

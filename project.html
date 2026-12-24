@@ -130,6 +130,9 @@ try { if (!sessionStorage.getItem('pst_stats_pw')) sessionStorage.setItem('pst_s
 const store = { get(k){ try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} }, del(k){ try { localStorage.removeItem(k); } catch {} } };
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+// 다른 프로젝트로 통합된 프로젝트는 새 주소로 보낸다 (2026-12-23)
+const MOVED = { '20261216-102636-glosign-promotion': '20261223-150416-sign-compet-response' };
+if (MOVED[params.get('id')]) location.replace('project.html?id=' + MOVED[params.get('id')]);
 let P = null, V = null, defV = null, href = null, comments = [], commentsOn = true;
 
 const fmt = iso => { const d = new Date(iso); const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}.${z(d.getMonth()+1)}.${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; };
