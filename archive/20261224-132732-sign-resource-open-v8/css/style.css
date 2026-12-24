@@ -27,8 +27,6 @@ img{display:block}
 /* 시안 확인용 바 */
 .proto{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;align-items:center;gap:4px;height:40px;padding:0 24px;background:#1D1F20;overflow-x:auto;scrollbar-width:none}
 .plan{flex:none;display:flex;gap:2px;margin-right:16px;padding:3px;border-radius:8px;background:rgba(255,255,255,.12)}
-/* 아카이브 안에서는 아카이브의 시안 버튼으로 전환 */
-.in-archive .plan{display:none}
 .plan a{display:flex;align-items:center;height:26px;padding:0 12px;border-radius:6px;font-size:13px;line-height:13px;font-weight:600;color:#D0D4D7;white-space:nowrap}
 .plan a:hover{color:#fff}.plan a.is-on{background:var(--blue);color:#fff}
 .proto__label{flex:none;margin-right:12px;font-size:12px;line-height:16px;font-weight:600;color:#A0A6AC}
