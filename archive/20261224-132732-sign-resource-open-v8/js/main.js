@@ -7,7 +7,7 @@
   var PER=20, KEYS=['근로계약서','임대차계약서','용역계약서','프리랜서','비밀유지','동업계약서'];
   var MANY=['견적서','이력서','탄원서','재직','내용증명'];
   var FMT={pdf:'PDF',hwp:'HWP',doc:'DOCX'};
-  var st={c:'인기',s:'',q:'',view:'grid',from:1,to:1,member:false,id:0}, timer=0, lastFocus;
+  var st={c:'전체',s:'',q:'',view:'grid',from:1,to:1,member:false,id:0}, timer=0, lastFocus;
 
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})};
   var norm=function(s){return s.replace(/\s/g,'').toLowerCase()};
@@ -22,7 +22,7 @@
       var L=FMT[f];
       return '<button class="btn '+(f==='pdf'?'btn--soft':'btn--line')+'" type="button" data-dl="'+f+'" aria-label="'+esc(d.t)+' '+L+' 다운로드">'+L+ic('down')+'</button>'}).join('');
   }
-  /* 분류 안에서는 세부 분류, 그 밖(전체 · 인기)에서는 분류 이름을 표시 */
+  /* 분류 안에서는 세부 분류, 그 밖(전체)에서는 분류 이름을 표시 */
   function cateOf(d){ return d.c===st.c&&d.s?d.s:d.c }
   function card(d){
     return '<li class="card'+(d.id===st.id?' is-open':'')+'" data-item="'+d.id+'"><a class="card__thumb" href="?id='+d.id+'" data-pv="'+d.id+'" aria-label="'+esc(d.t)+' 상세 보기"><img src="../images/docs/'+d.id+'.webp" width="400" height="566" loading="lazy" alt="">'+(isNew(d)?'<span class="new">NEW</span>':'')+'</a>'+
@@ -42,8 +42,8 @@
 
   /* 나열 순서는 기존 자료실과 같음 */
   function found(){
-    var q=norm(st.q), a=DOCS.filter(function(d){return (!q||norm(d.t).indexOf(q)>-1)&&(st.c==='전체'||(st.c==='인기'?POPULAR.indexOf(d.id)>-1:d.c===st.c&&(!st.s||d.s===st.s)))});
-    return a.sort(st.c==='인기'?function(x,y){return POPULAR.indexOf(x.id)-POPULAR.indexOf(y.id)}:function(x,y){return x.t<y.t?-1:x.t>y.t?1:0});
+    var q=norm(st.q), a=DOCS.filter(function(d){return (!q||norm(d.t).indexOf(q)>-1)&&(st.c==='전체'||(d.c===st.c&&(!st.s||d.s===st.s)))});
+    return a.sort(function(x,y){return x.t<y.t?-1:x.t>y.t?1:0});
   }
 
   /* 분류 아래 배너 — 30일 무료 체험 (PC 폭에서만) */
@@ -57,7 +57,7 @@
     var rows=found(), pages=Math.max(1,Math.ceil(rows.length/PER)); st.to=Math.min(st.to,pages); st.from=Math.min(st.from,st.to);
     var cut=rows.slice((st.from-1)*PER,st.to*PER), body, pg='';
     var cates=CATES.map(function(c){return '<button class="cate__item'+(c===st.c?' is-on':'')+'" type="button" data-c="'+c+'"'+(c===st.c?' aria-current="true"':'')+'>'+c+'</button>'}).join('');
-    var title=st.q?'‘'+esc(st.q)+'’ 검색 결과':st.c+(st.c==='전체'||st.c==='인기'?' 계약서':'');
+    var title=st.q?'‘'+esc(st.q)+'’ 검색 결과':st.c+(st.c==='전체'?' 계약서':'');
     var subs=SUBS[st.c]&&!st.q?'<div class="subs" role="group" aria-label="세부 분류">'+[''].concat(SUBS[st.c]).map(function(s){return '<button class="chip'+(s===st.s?' is-on':'')+'" type="button" data-s="'+s+'" aria-pressed="'+(s===st.s)+'">'+(s||'전체')+'</button>'}).join('')+'</div>':'';
     if(!rows.length){
       body='<div class="empty"><img src="../images/ic-empty-alert.svg" width="48" height="48" alt=""><p class="empty__title"><em>'+esc(st.q)+'</em> (으)로 검색된 항목이 없습니다.</p>'+
@@ -136,13 +136,13 @@
     if(D.go){
       closeJoin(); closeLogin(); $('[data-toast]').hidden=true;
       if(D.go==='member'){ st.id=0; setUrl(); st.member=true; render(); return scrollTo(0,0) }
-      D.go==='empty'?reset('전체','내용증명서'):reset('인기'); render(); scrollTo(0,0);
-      if(D.go==='detail') openDetail(POPULAR[0]);
+      D.go==='empty'?reset('전체','내용증명서'):reset('전체'); render(); scrollTo(0,0);
+      if(D.go==='detail') openDetail(576);
       if(D.go==='join') openJoin();
       if(D.go==='login') openLogin();
       return;
     }
-    if('home' in D){ e.preventDefault(); reset('인기'); render(); return scrollTo(0,0) }
+    if('home' in D){ e.preventDefault(); reset('전체'); render(); return scrollTo(0,0) }
     if('s' in D){ st.s=D.s; st.from=st.to=1; st.id=0; setUrl(); render(); return toLib() }
     if(D.c){ st.c=D.c; st.s=''; st.from=st.to=1; st.id=0; setUrl(); render(); return toLib() }
     if(D.k){ reset('전체',D.k); return render() }
@@ -176,6 +176,6 @@
   /* 상세 주소로 바로 들어온 경우: 그 서식이 있는 분류 · 페이지를 함께 펼침 */
   history.scrollRestoration='manual'; window.addEventListener('popstate',fromUrl);
   var first=byId(new URLSearchParams(location.search).get('id'));
-  if(first){ st.id=first.id; st.c=POPULAR.indexOf(first.id)>-1?'인기':first.c; st.from=st.to=Math.floor(found().indexOf(first)/PER)+1 }
+  if(first){ st.id=first.id; st.c=first.c; st.from=st.to=Math.floor(found().indexOf(first)/PER)+1 }
   setUrl(); render(); if(first) showDetail(false);
 })();
