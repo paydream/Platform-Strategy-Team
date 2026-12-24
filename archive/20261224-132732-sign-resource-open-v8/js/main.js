@@ -168,6 +168,11 @@
     if(e.key==='Escape'){ if(joinOpen()) return closeJoin(); return closeLogin() }
     if(e.key==='Tab'){ var f=[].filter.call(m.querySelectorAll('a,button,input'),function(x){return x.offsetParent}), a=document.activeElement; if(e.shiftKey&&a===f[0]){e.preventDefault();f[f.length-1].focus()} else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus()} }
   });
+  /* A안 · B안 전환 — 아카이브 안에서는 바깥 주소도 함께 바꿔 코멘트가 보고 있는 시안에 달리게 함 */
+  $('.plan').addEventListener('click',function(e){
+    var a=e.target.closest('a'); if(!a||self===top) return;
+    try{ var u=new URL(parent.location.href); if(!/\/project(\.html)?$/.test(u.pathname)) return; u.searchParams.set('h',new URL(a.href).pathname.slice(1)); e.preventDefault(); parent.location.href=u.href }catch(err){}
+  });
   /* 상세 주소로 바로 들어온 경우: 그 서식이 있는 분류 · 페이지를 함께 펼침 */
   history.scrollRestoration='manual'; window.addEventListener('popstate',fromUrl);
   var first=byId(new URLSearchParams(location.search).get('id'));
