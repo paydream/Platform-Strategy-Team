@@ -2,138 +2,13 @@
   "version": 2,
   "projects": [
     {
-      "id": "20261222-125000-sign-resource-open",
-      "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-      "team": "design",
-      "category": "웹 메인",
-      "desc": "문서/계약 자료실을 로그인 없이 볼 수 있는 개방형으로 전환. PDF는 비로그인 다운로드, 한글·독스는 로그인 후 다운로드",
-      "created": "2026.12.22",
-      "updated": "2026.12.23",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261222-125000-sign-resource-open",
-          "label": "v1",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "목록·상세·로그인 팝업·검색 결과 없음 화면, PC·모바일. 예스폼싸인 디자인 시스템 적용, 실제 서식 282종 반영. 작업: 유영경",
-          "created": "2026.12.22",
-          "folder": "archive/20261222-125000-sign-resource-open",
-          "preview": "archive/20261222-125000-sign-resource-open/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261222-125000-sign-resource-open/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261222-133142-sign-resource-open-v2",
-          "label": "v2",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "기존 싸인 로그인 팝업 적용, PDF·HWP·DOCX 표기, 기존 자료실 분류로 변경, 분류 아래 30일 무료 체험 배너 추가, 하단 배너 삭제",
-          "created": "2026.12.22",
-          "folder": "archive/20261222-133142-sign-resource-open-v2",
-          "preview": "archive/20261222-133142-sign-resource-open-v2/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261222-133142-sign-resource-open-v2/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261222-134842-sign-resource-open-v3",
-          "label": "v3",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "새 화면을 비로그인 목록 1개로 축소. 상세 페이지 삭제 후 기존 미리보기 모달 사용, 로그인 후는 기존 자료실 그대로, 정렬·분류별 개수 삭제",
-          "created": "2026.12.22",
-          "folder": "archive/20261222-134842-sign-resource-open-v3",
-          "preview": "archive/20261222-134842-sign-resource-open-v3/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261222-134842-sign-resource-open-v3/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261222-164138-sign-resource-open-v4",
-          "label": "v4",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "제목을 「문서/계약 자료실」로, 설명을 「전자계약에 필요한 콘텐츠를 무료로 제공합니다.」로 변경. 상단 메뉴에서 서비스가이드·전자서명 만들기·이용요금·고객센터 현재 운영 화면을 비교할 수 있도록 추가.",
-          "created": "2026.12.22",
-          "folder": "archive/20261222-164138-sign-resource-open-v4",
-          "preview": "archive/20261222-164138-sign-resource-open-v4/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261222-164138-sign-resource-open-v4/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261222-165633-sign-resource-open-v5",
-          "label": "v5",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "서비스가이드·전자서명 만들기·이용요금·고객센터 화면을 스크린샷 이미지로 교체. 문서/계약 자료실 화면은 v4와 동일.",
-          "created": "2026.12.22",
-          "folder": "archive/20261222-165633-sign-resource-open-v5",
-          "preview": "archive/20261222-165633-sign-resource-open-v5/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261222-165633-sign-resource-open-v5/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261222-172520-sign-resource-open-v6",
-          "label": "v6",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "문서/계약 자료실 화면만 남기고 다른 메뉴 화면은 제거. 왼쪽 30일 무료 체험 배너의 도장 이미지를 빨간 바탕에 흰 글씨 도장으로 교체.",
-          "created": "2026.12.22",
-          "folder": "archive/20261222-172520-sign-resource-open-v6",
-          "preview": "archive/20261222-172520-sign-resource-open-v6/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261222-172520-sign-resource-open-v6/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261223-193635-sign-resource-open-v7",
-          "label": "v7",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "서식을 누르면 미리보기 모달 대신 목록 위에 상세 카드가 펼쳐지고 주소가 서식별로 변경. HWP·DOCX 버튼의 자물쇠를 빼고, 비로그인으로 누르면 회원가입 안내 모달(닫기/로그인) 노출.",
-          "created": "2026.12.23",
-          "folder": "archive/20261223-193635-sign-resource-open-v7",
-          "preview": "archive/20261223-193635-sign-resource-open-v7/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261223-193635-sign-resource-open-v7/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "20261223-150416-sign-compet-response",
       "title": "[예스폼싸인] 경쟁사 대응 시스템",
       "team": "planning",
       "category": "데이터",
       "desc": "글로싸인·모두싸인·이폼사인의 광고, 프로모션, 기능, 블로그·카페 현황과 주간 대응 체크리스트 (2026년 12월 4주, 12.23 수집)",
       "created": "2026.12.23",
-      "updated": "2026.12.23",
+      "updated": "2026.12.24",
       "hidden": false,
       "final": null,
       "versions": [
@@ -271,6 +146,148 @@
             }
           ],
           "figma": "https://www.figma.com/design/l5PNh3r4GvvjqzDYD46nCh/"
+        },
+        {
+          "id": "20261224-090848-sign-compet-response-v10",
+          "label": "v10",
+          "title": "[예스폼싸인] 경쟁사 대응 시스템",
+          "desc": "싸인 마케팅(광고 성과·액션 플랜)과 경쟁사 가격 비교 대시보드를 통합, 광고 성과 탭과 가격 비교 추가 (작업: 유영경)",
+          "created": "2026.12.24",
+          "folder": "archive/20261224-090848-sign-compet-response-v10",
+          "preview": "archive/20261224-090848-sign-compet-response-v10/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261224-090848-sign-compet-response-v10/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/l5PNh3r4GvvjqzDYD46nCh/"
+        }
+      ]
+    },
+    {
+      "id": "20261222-125000-sign-resource-open",
+      "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "문서/계약 자료실을 로그인 없이 볼 수 있는 개방형으로 전환. PDF는 비로그인 다운로드, 한글·독스는 로그인 후 다운로드",
+      "created": "2026.12.22",
+      "updated": "2026.12.23",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261222-125000-sign-resource-open",
+          "label": "v1",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "목록·상세·로그인 팝업·검색 결과 없음 화면, PC·모바일. 예스폼싸인 디자인 시스템 적용, 실제 서식 282종 반영. 작업: 유영경",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-125000-sign-resource-open",
+          "preview": "archive/20261222-125000-sign-resource-open/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261222-125000-sign-resource-open/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261222-133142-sign-resource-open-v2",
+          "label": "v2",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "기존 싸인 로그인 팝업 적용, PDF·HWP·DOCX 표기, 기존 자료실 분류로 변경, 분류 아래 30일 무료 체험 배너 추가, 하단 배너 삭제",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-133142-sign-resource-open-v2",
+          "preview": "archive/20261222-133142-sign-resource-open-v2/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261222-133142-sign-resource-open-v2/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261222-134842-sign-resource-open-v3",
+          "label": "v3",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "새 화면을 비로그인 목록 1개로 축소. 상세 페이지 삭제 후 기존 미리보기 모달 사용, 로그인 후는 기존 자료실 그대로, 정렬·분류별 개수 삭제",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-134842-sign-resource-open-v3",
+          "preview": "archive/20261222-134842-sign-resource-open-v3/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261222-134842-sign-resource-open-v3/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261222-164138-sign-resource-open-v4",
+          "label": "v4",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "제목을 「문서/계약 자료실」로, 설명을 「전자계약에 필요한 콘텐츠를 무료로 제공합니다.」로 변경. 상단 메뉴에서 서비스가이드·전자서명 만들기·이용요금·고객센터 현재 운영 화면을 비교할 수 있도록 추가.",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-164138-sign-resource-open-v4",
+          "preview": "archive/20261222-164138-sign-resource-open-v4/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261222-164138-sign-resource-open-v4/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261222-165633-sign-resource-open-v5",
+          "label": "v5",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "서비스가이드·전자서명 만들기·이용요금·고객센터 화면을 스크린샷 이미지로 교체. 문서/계약 자료실 화면은 v4와 동일.",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-165633-sign-resource-open-v5",
+          "preview": "archive/20261222-165633-sign-resource-open-v5/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261222-165633-sign-resource-open-v5/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261222-172520-sign-resource-open-v6",
+          "label": "v6",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "문서/계약 자료실 화면만 남기고 다른 메뉴 화면은 제거. 왼쪽 30일 무료 체험 배너의 도장 이미지를 빨간 바탕에 흰 글씨 도장으로 교체.",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-172520-sign-resource-open-v6",
+          "preview": "archive/20261222-172520-sign-resource-open-v6/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261222-172520-sign-resource-open-v6/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261223-193635-sign-resource-open-v7",
+          "label": "v7",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "서식을 누르면 미리보기 모달 대신 목록 위에 상세 카드가 펼쳐지고 주소가 서식별로 변경. HWP·DOCX 버튼의 자물쇠를 빼고, 비로그인으로 누르면 회원가입 안내 모달(닫기/로그인) 노출.",
+          "created": "2026.12.23",
+          "folder": "archive/20261223-193635-sign-resource-open-v7",
+          "preview": "archive/20261223-193635-sign-resource-open-v7/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261223-193635-sign-resource-open-v7/index.html"
+            }
+          ]
         }
       ]
     },
