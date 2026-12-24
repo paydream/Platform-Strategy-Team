@@ -34,6 +34,8 @@
   .th img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
   .th em{position:absolute;left:10px;top:10px;font-style:normal;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:#fff;color:var(--c);box-shadow:0 1px 3px rgba(0,0,0,.12)}
   .th em.ready{color:var(--sub)}
+  .card.alert,.card.alert:hover{border-color:#e03131}
+  .th em.warn{left:auto;right:10px;background:#e03131;color:#fff}
   .cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
   .cb .pd{font-size:12px;color:var(--c);font-weight:700}
   .cb b{font-size:15px;line-height:1.4}
@@ -77,13 +79,23 @@ async function load() {
   if (QID) return detail(ITEMS.find(x => x.id === QID));
   const LIST = ITEMS.filter(x => !x.hidden); // hidden: true 항목은 목록에서만 뺀다(주소로는 열림)
   $('#cnt').textContent = LIST.length ? `${LIST.length}건` : '';
-  $('#album').innerHTML = LIST.length ? LIST.map(it => `<a class="card" href="auto.html?id=${encodeURIComponent(it.id)}">
+  $('#album').innerHTML = LIST.length ? LIST.map(it => `<a class="card" data-id="${esc(it.id)}" href="auto.html?id=${encodeURIComponent(it.id)}">
       <div class="th">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy">` : ''}<em class="${it.status === '운영 중' ? '' : 'ready'}">${esc(it.status || '')}</em></div>
       <div class="cb"><span class="pd">${esc([it.product, it.kind].filter(Boolean).join(' · '))}</span><b>${esc(it.title)}</b><p>${esc(it.desc || '')}</p>
         ${it.schedule ? `<div class="hl2">${esc(it.schedule)}</div>` : ''}
         <div class="mt">${it.updated ? `<span>업데이트 ${esc(D0(it.updated))}</span>` : ''}${(it.meta || []).map(m => `<span>${esc(m)}</span>`).join('')}</div></div></a>`).join('')
     : '<p class="nod">아직 등록된 항목이 없어요.</p>';
+  markAlert();
 }
+// 확인하지 않은 치명 장애가 있으면 오류 모니터링 카드에 「확인필요 N건」 표시 (건수는 gnb.js가 알려 준다)
+function markAlert() {
+  const c = $('.card[data-id="clarity"]'); if (!c) return;
+  const n = window.pstClarityCount || 0;
+  c.classList.toggle('alert', n > 0);
+  c.querySelector('.warn')?.remove();
+  if (n > 0) c.querySelector('.th').insertAdjacentHTML('beforeend', `<em class="warn">확인필요 ${n}건</em>`);
+}
+document.addEventListener('pst-clarity-alert', markAlert);
 function detail(it) {
   if (it && it.moved) { location.replace(it.moved); return; } // 다른 화면으로 통합된 항목
   $('#crumb').hidden = false; $('#list').hidden = true;
