@@ -2,35 +2,6 @@
   "version": 2,
   "projects": [
     {
-      "id": "20261224-173232-v4-01-02",
-      "title": "[예스폼] 제휴사 페이지",
-      "team": "design",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.24",
-      "updated": "2026.12.24",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261224-173232-v4-01-02",
-          "label": "v1",
-          "title": "[예스폼] 제휴사 페이지",
-          "desc": "",
-          "created": "2026.12.24",
-          "folder": "archive/20261224-173232-v4-01-02",
-          "preview": "archive/20261224-173232-v4-01-02/프리미엄혜택_v4_혜택섹션_시안01-02.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "프리미엄혜택_v4_혜택섹션_시안01-02",
-              "href": "archive/20261224-173232-v4-01-02/프리미엄혜택_v4_혜택섹션_시안01-02.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "20261222-125000-sign-resource-open",
       "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
       "team": "design",
@@ -190,6 +161,55 @@
             {
               "label": "시안 2 · 실제 계약 수요",
               "href": "archive/20261224-165204-sign-resource-open-v9/sian2/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261224-173158-sign-resource-open-v10",
+          "label": "v10",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "시안 1 분류를 트리 메뉴로 변경(이폼사인 참고). 시안 1·2 모두 서식을 누르면 그 자리에서 상세가 펼쳐지고, 크게 보기 화면 추가(글로싸인 참고). 작업: 유영경",
+          "created": "2026.12.24",
+          "folder": "archive/20261224-173158-sign-resource-open-v10",
+          "preview": "archive/20261224-173158-sign-resource-open-v10/sian1/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 1 · 경쟁사 분류 참고",
+              "href": "archive/20261224-173158-sign-resource-open-v10/sian1/index.html"
+            },
+            {
+              "label": "시안 2 · 실제 계약 수요",
+              "href": "archive/20261224-173158-sign-resource-open-v10/sian2/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20261224-173232-v4-01-02",
+      "title": "[예스폼] 제휴사 페이지",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.24",
+      "updated": "2026.12.24",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261224-173232-v4-01-02",
+          "label": "v1",
+          "title": "[예스폼] 제휴사 페이지",
+          "desc": "",
+          "created": "2026.12.24",
+          "folder": "archive/20261224-173232-v4-01-02",
+          "preview": "archive/20261224-173232-v4-01-02/프리미엄혜택_v4_혜택섹션_시안01-02.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "프리미엄혜택_v4_혜택섹션_시안01-02",
+              "href": "archive/20261224-173232-v4-01-02/프리미엄혜택_v4_혜택섹션_시안01-02.html"
             }
           ]
         }
