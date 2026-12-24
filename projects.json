@@ -143,6 +143,26 @@
               "href": "archive/20261224-132732-sign-resource-open-v8/b/index.html"
             }
           ]
+        },
+        {
+          "id": "20261224-165204-sign-resource-open-v9",
+          "label": "v9",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "분류 개편 시안 2개. 시안 1은 경쟁사(글로싸인·모두싸인·이폼사인) 분류 이름과 순서를 참고한 대분류 8개와 소분류, 시안 2는 싸인 완료 계약의 회원 수 순으로 정한 1단계 분류 11개. 작업: 유영경",
+          "created": "2026.12.24",
+          "folder": "archive/20261224-165204-sign-resource-open-v9",
+          "preview": "archive/20261224-165204-sign-resource-open-v9/sian1/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 1 · 경쟁사 분류 참고",
+              "href": "archive/20261224-165204-sign-resource-open-v9/sian1/index.html"
+            },
+            {
+              "label": "시안 2 · 실제 계약 수요",
+              "href": "archive/20261224-165204-sign-resource-open-v9/sian2/index.html"
+            }
+          ]
         }
       ]
     },
