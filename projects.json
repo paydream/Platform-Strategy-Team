@@ -2,6 +2,70 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261214-170829-261214",
+      "title": "[예스폼] 마이페이지 - 정기결제",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.14",
+      "updated": "2026.12.28",
+      "hidden": false,
+      "final": {
+        "version": "20261215-135621-261215",
+        "href": "archive/20261215-135621-261215/index.html"
+      },
+      "versions": [
+        {
+          "id": "20261214-170829-261214",
+          "label": "v1",
+          "title": "[예스폼] 마이페이지 - 정기결제",
+          "desc": "",
+          "created": "2026.12.14",
+          "folder": "archive/20261214-170829-261214",
+          "preview": "archive/20261214-170829-261214/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261214-170829-261214/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261215-135621-261215",
+          "label": "v2",
+          "title": "[예스폼] 마이페이지 - 정기결제",
+          "desc": "",
+          "created": "2026.12.15",
+          "folder": "archive/20261215-135621-261215",
+          "preview": "archive/20261215-135621-261215/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261215-135621-261215/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261228-145234-261228",
+          "label": "v3",
+          "title": "[예스폼] 마이페이지 - 정기결제",
+          "desc": "",
+          "created": "2026.12.28",
+          "folder": "archive/20261228-145234-261228",
+          "preview": "archive/20261228-145234-261228/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261228-145234-261228/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261228-143122-yesform-farm",
       "title": "[예스폼] 메타버스 오피스 예스팜 (가칭)",
       "team": "planning",
@@ -1418,54 +1482,6 @@
             {
               "label": "경쟁사 비교 (6개사)",
               "href": "archive/20261216-135440-compet-promotion-v3/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261214-170829-261214",
-      "title": "[예스폼] 마이페이지 - 정기결제",
-      "team": "design",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.14",
-      "updated": "2026.12.15",
-      "hidden": false,
-      "final": {
-        "version": "20261215-135621-261215",
-        "href": "archive/20261215-135621-261215/index.html"
-      },
-      "versions": [
-        {
-          "id": "20261214-170829-261214",
-          "label": "v1",
-          "title": "[예스폼] 마이페이지 - 정기결제",
-          "desc": "",
-          "created": "2026.12.14",
-          "folder": "archive/20261214-170829-261214",
-          "preview": "archive/20261214-170829-261214/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261214-170829-261214/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261215-135621-261215",
-          "label": "v2",
-          "title": "[예스폼] 마이페이지 - 정기결제",
-          "desc": "",
-          "created": "2026.12.15",
-          "folder": "archive/20261215-135621-261215",
-          "preview": "archive/20261215-135621-261215/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261215-135621-261215/index.html"
             }
           ]
         }
