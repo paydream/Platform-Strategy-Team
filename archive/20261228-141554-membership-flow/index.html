@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>예스폼 이용요금 변경 후 화면 흐름</title>
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+:root{--fg:#16181d;--sub:#5b616e;--line:#dfe3ea;--bg:#f4f6f9;--blue:#2a62d8;--blue-bg:#eaf1fe;--red:#c8372d;--red-bg:#fdeeec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.page{max-width:1480px;margin:0 auto;padding:28px 28px 40px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:26px;line-height:1.3;margin:0;letter-spacing:-.02em}
+header p{margin:4px 0 0;color:var(--sub)}
+.legend{display:flex;gap:6px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12px;line-height:20px;padding:0 7px;border-radius:4px;background:#e9ecf1;color:#454b57;white-space:nowrap;font-weight:500}
+.tag.ok{background:var(--blue-bg);color:#1c4fb8}
+.tag.now{background:#e6f4ec;color:#1b6b41}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px 20px;margin-bottom:14px}
+.sec-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h2{font-size:18px;margin:0;letter-spacing:-.01em}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;padding:2px;background:var(--bg)}
+.seg button{border:0;background:none;border-radius:5px;padding:4px 12px;font-size:13px;color:var(--sub)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--fg);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.flow{display:grid;gap:30px;align-items:start}
+.flow>*{position:relative;min-width:0}
+.flow>*+*::before{content:"";position:absolute;left:-20px;top:120px;width:9px;height:9px;border-top:2px solid #8b93a2;border-right:2px solid #8b93a2;transform:rotate(45deg)}
+.f5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.f4{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.f4>*::before{display:none}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px;min-height:22px}
+.cap b{font-size:15px;white-space:nowrap}
+.shot{display:block;width:100%;height:212px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;transition:border-color .15s}
+.shot:hover{border-color:var(--blue)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.shot.modal{background:#e8ebf0;padding:10px}
+.shot.modal img{object-fit:contain;object-position:center}
+.note{margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:var(--sub)}
+.note li+li{margin-top:2px}
+.note b{color:var(--fg);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 0;text-align:left;border-bottom:1px solid #edf0f4;vertical-align:top}
+th{font-weight:500;color:var(--sub)}
+.traf{height:212px;border:1px solid var(--line);border-radius:8px;padding:6px 12px;display:flex;align-items:center}
+.traf td,.traf th{padding:7px 0}
+.traf td+td,.traf th+th{text-align:right;white-space:nowrap}
+.traf tr:last-child td{border:0}
+.spec{margin-top:8px}
+.spec th{width:74px;padding-right:8px}
+.spec .big{font-size:18px;font-weight:700;line-height:1.35}
+.spec tr:last-child>*{border:0}
+.branch{margin-bottom:18px}
+.branch th{color:var(--sub);border-bottom:1px solid var(--line)}
+.branch td{padding:7px 14px 7px 0}
+.branch td:first-child{font-weight:600}
+.go{color:var(--blue);font-weight:600}
+.cs{color:var(--red);font-weight:600}
+.chk td,.chk th{padding:8px 14px 8px 0}
+.chk td:first-child{font-weight:600;white-space:nowrap}
+.chk .cs{white-space:nowrap}
+.chk tr:last-child td{border:0}
+footer{color:var(--sub);font-size:12.5px}
+footer p{margin:0 0 3px}
+dialog{border:0;padding:0;border-radius:10px;width:min(1180px,94vw);max-height:92vh;overflow:hidden;background:#fff}
+dialog[open]{display:flex;flex-direction:column}
+dialog.narrow{width:min(520px,94vw)}
+dialog::backdrop{background:rgba(18,22,30,.62)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.dh div{display:flex;gap:6px;align-items:center}
+.dh button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 12px}
+.db{overflow:auto}
+.db img{display:block;width:100%}
+@media(max-width:1080px){.f5{grid-template-columns:repeat(3,minmax(0,1fr))}.f4{grid-template-columns:repeat(2,minmax(0,1fr))}.f5>*:nth-child(4)::before{display:none}}
+@media(max-width:680px){.page{padding:18px 14px 28px}section{padding:16px 14px}.f5,.f4{grid-template-columns:minmax(0,1fr)}.flow{gap:22px}.flow>*::before{display:none}.scroll{overflow-x:auto}.scroll table{min-width:680px}}
+@media print{body{background:#fff}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div>
+    <h1>예스폼 이용요금 변경 후 화면 흐름</h1>
+    <p>2026년 12월 31일(목) 시행 · 12월 28일 기준 · 화면을 누르면 크게 볼 수 있습니다.</p>
+  </div>
+  <div class="legend"><span class="tag ok">확정 · 채택안</span><span class="tag">시안 (확정 전)</span><span class="tag now">현재 운영 화면</span></div>
+</header>
+
+<section aria-labelledby="h-join">
+  <div class="sec-h"><h2 id="h-join">1. 가입 유입 프로세스</h2></div>
+  <div class="flow f5">
+    <div>
+      <div class="cap"><b>① 유입</b><span class="tag">1~11월 실적</span></div>
+      <div class="traf"><table>
+        <tr><th>채널</th><th>유입자</th><th>결제</th></tr>
+        <tr><td>자연검색</td><td>74.5%</td><td>52.9%</td></tr>
+        <tr><td>광고</td><td>5.4%</td><td>28.6%</td></tr>
+        <tr><td>블로그</td><td>7.4%</td><td>5.9%</td></tr>
+        <tr><td>그 외</td><td>12.7%</td><td>12.6%</td></tr>
+      </table></div>
+      <ul class="note"><li>유입자 <b>5,695,633명</b></li><li>멤버십 결제 <b>29,936건</b></li></ul>
+    </div>
+    <div data-shot="price" data-t="② 이용요금" data-k="ok" data-kt="채택안 v22">
+      <ul class="note"><li>무료 · 베이직 · 프리미엄 · 비즈니스</li><li>프리미엄 <b>연 결제</b>가 기본 선택</li></ul>
+    </div>
+    <div data-shot="join" data-t="③ 회원가입" data-k="now" data-kt="현재 운영">
+      <ul class="note"><li>비로그인 상태에서 [가입하기]를 누르면 이동</li><li>1~11월 가입 <b>193,693명</b> · 네이버 31.0%, 카카오 30.7%, 이메일 12.4%, 구글 7.3%</li></ul>
+    </div>
+    <div data-shot="pay-2-premium" data-th="flow-pay" data-t="④ 결제" data-k="" data-kt="시안 v1">
+      <ul class="note"><li>요금제 · 결제 주기 · 결제수단 선택</li><li>필수 약관 3개 동의 후 결제</li></ul>
+    </div>
+    <div data-shot="done-1" data-t="⑤ 결제 완료" data-k="ok" data-kt="확정안 v16">
+      <ul class="note"><li>멤버십 등급 · 금액 · 다음 결제일</li><li>프리미엄 콘텐츠와 업종별 도구 추천</li><li>v16 안에 시안 3종, 그림은 시안 1</li></ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pay">
+  <div class="sec-h"><h2 id="h-pay">2. 결제 화면</h2>
+    <div class="seg" role="group" aria-label="결제 시안" id="segPay"><button type="button" data-v="1" aria-pressed="false">시안 01</button><button type="button" data-v="2" aria-pressed="true">시안 02</button></div></div>
+  <div class="flow f4">
+    <div data-shot="pay-2-basic" data-pay="basic" data-t="베이직" data-k="" data-kt="구 유료"><table class="spec">
+      <tr><th>결제 금액</th><td><span class="big">9,900원</span> / 7일</td></tr><tr><th>요금</th><td>9,000원 + 부가세 900원</td></tr><tr><th>결제 방식</th><td>1회 결제, 자동결제 없음</td></tr><tr><th>결제수단</th><td>신용카드, 해외 신용카드, 네이버페이, 카카오페이, 휴대폰, 가상계좌</td></tr></table></div>
+    <div data-shot="pay-2-premium" data-pay="premium" data-t="프리미엄 연 결제" data-k="ok" data-kt="추천"><table class="spec">
+      <tr><th>결제 금액</th><td><span class="big">110,000원</span> / 년</td></tr><tr><th>요금</th><td>144,000원에서 31% 할인한 100,000원 + 부가세 10,000원</td></tr><tr><th>결제 방식</th><td>매년 자동결제</td></tr><tr><th>결제수단</th><td>신용카드, 네이버페이, 카카오페이</td></tr></table></div>
+    <div data-shot="pay-2-premium-m" data-pay="premium-m" data-t="프리미엄 월 결제" data-k="" data-kt="월 9,000원에서 인상"><table class="spec">
+      <tr><th>결제 금액</th><td><span class="big">13,200원</span> / 월</td></tr><tr><th>요금</th><td>12,000원 + 부가세 1,200원</td></tr><tr><th>결제 방식</th><td>매월 자동결제, 12개월 약정</td></tr><tr><th>결제수단</th><td>신용카드, 네이버페이, 카카오페이</td></tr></table></div>
+    <div data-shot="pay-2-business" data-pay="business" data-t="비즈니스" data-k="" data-kt="구 기업"><table class="spec">
+      <tr><th>결제 금액</th><td><span class="big">13,200원</span> / 월 (3인)</td></tr><tr><th>요금</th><td>12,000원 + 부가세 1,200원, 1인 추가 시 월 4,000원</td></tr><tr><th>결제 방식</th><td>매월 자동결제, 12개월 약정</td></tr><tr><th>결제수단</th><td>신용카드, 네이버페이, 카카오페이</td></tr></table></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-cx">
+  <div class="sec-h"><h2 id="h-cx">3. 해지 과정</h2>
+    <div class="seg" role="group" aria-label="회원 유형" id="segCx"><button type="button" data-v="used" aria-pressed="true">이용자</button><button type="button" data-v="legacy" aria-pressed="false">이전 요금 이용자</button><button type="button" data-v="unused" aria-pressed="false">미이용자</button></div></div>
+  <div class="scroll"><table class="branch">
+    <tr><th>회원 상태</th><th>해지 경로</th><th>해지 후 이용</th><th>정산</th></tr>
+    <tr><td>월 결제 · 약정 종료</td><td><span class="go">마이페이지에서 바로 해지</span></td><td>결제한 기간까지 이용</td><td>없음</td></tr>
+    <tr><td>연 결제 · 다음 갱신 중지</td><td><span class="go">마이페이지에서 바로 해지</span></td><td>결제한 기간까지 이용</td><td>없음</td></tr>
+    <tr><td>월 결제 · 약정 중</td><td><span class="cs">고객센터 문의</span></td><td>정산 완료 시 무료 전환</td><td>이용 서식 판매가 합계 − 낸 금액 (추가 납부, 낸 금액 포함 최대 월 요금 12개월분)</td></tr>
+    <tr><td>연 결제 · 중도 해지</td><td><span class="cs">고객센터 문의</span></td><td>정산 완료 시 무료 전환</td><td>낸 금액 − 이용 서식 판매가 합계 (환불, 최소 0원)</td></tr>
+    <tr><td>베이직</td><td><span class="cs">고객센터 문의</span></td><td>정산 후 이용 종료</td><td>고객센터 정책 기준</td></tr>
+  </table></div>
+  <div class="flow f5">
+    <div data-shot="mp-expired" data-t="① 멤버십 관리" data-k="ok" data-kt="확정안 v2">
+      <ul class="note"><li>약정이 끝난 회원에게 [정기결제 해지] 표시</li></ul>
+    </div>
+    <div data-shot="cx-used-1" data-cx="1" data-modal data-t="② 이용 안내" data-k="" data-kt="시안 v6"><ul class="note"><li data-n="1"></li></ul></div>
+    <div data-shot="cx-used-2" data-cx="2" data-modal data-t="③ 해지 사유" data-k="" data-kt="시안 v6"><ul class="note"><li data-n="2"></li></ul></div>
+    <div data-shot="cx-used-3" data-cx="3" data-modal data-t="④ 최종 확인" data-k="" data-kt="시안 v6"><ul class="note"><li data-n="3"></li></ul></div>
+    <div data-shot="cx-used-done" data-cx="done" data-modal data-t="⑤ 신청 완료" data-k="" data-kt="시안 v6"><ul class="note"><li>다음 결제일부터 자동결제 중지</li><li>②~④ 단계마다 유지 버튼 제공</li></ul></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-chk">
+  <div class="sec-h"><h2 id="h-chk">시행 전 확인 필요</h2></div>
+  <div class="scroll"><table class="chk">
+    <tr><th>화면</th><th>현재 상태</th><th>맞춰야 할 기준</th></tr>
+    <tr><td>결제 · 베이직</td><td>이용 기간이 2026.11.10 ~ 2027.11.10으로 1년 표시</td><td>7일 이용권</td></tr>
+    <tr><td>해지 · 최종 확인</td><td>이용자 · 미이용자 화면은 해지 후 온라인 도장 0건, 이전 요금 이용자 화면은 3개</td><td>이용요금 채택안의 무료 회원 도장 3개</td></tr>
+    <tr><td>해지 · 약정 중</td><td>멤버십 관리에 해지 버튼과 고객센터 안내가 모두 없고, 해지 모달에도 문의 안내 단계 없음</td><td>정책 시트의 「1:1 문의 자동 등록 안내」 단계</td></tr>
+    <tr><td>결제 · 월 약정 안내</td><td>시안 02 비즈니스에 12개월 약정 · 정산 안내 문단 없음</td><td>프리미엄 월 결제 화면과 같은 안내</td></tr>
+    <tr><td>결제 · 할인율</td><td>「연 결제로 변경하고 30% 할인받기」, 시안 01은 연 결제가 없는 비즈니스에도 표시</td><td>이용요금 · 결제 금액의 31%</td></tr>
+    <tr><td>가입 → 결제 연결</td><td>비로그인으로 결제 주소에 바로 들어오면 안내 없이 메인으로 이동 (12월 28일 확인)</td><td>로그인 · 가입 후 선택한 요금제 결제로 복귀</td></tr>
+  </table></div>
+</section>
+
+<footer>
+  <p>화면 출처: 플랫폼전략팀 아카이브 <a href="https://platform-strategy-team.vercel.app/project.html?id=20261123-173640-design" target="_blank" rel="noopener">이용요금 v22</a> · <a href="https://platform-strategy-team.vercel.app/project.html?id=20261207-171311-membership-pay" target="_blank" rel="noopener">멤버십 결제 v1</a> · <a href="https://platform-strategy-team.vercel.app/project.html?id=20261215-095006-261215" target="_blank" rel="noopener">결제완료 v16</a> · <a href="https://platform-strategy-team.vercel.app/project.html?id=20261214-170829-261214" target="_blank" rel="noopener">정기결제 v2</a> · <a href="https://platform-strategy-team.vercel.app/project.html?id=20261214-111150-261214" target="_blank" rel="noopener">해지모달 v6</a>. 화면 속 이름 · 날짜 · 건수는 예시 값입니다.</p>
+  <p>해지 경로와 정산: 「요금제 개편안 정책」 시트, 최대 청구액은 결제 화면 안내 문구. 유입 실적: <a href="https://platform-strategy-team.vercel.app/project.html?id=20261211-102203-channel-2027-kr" target="_blank" rel="noopener">2027 채널 운영 기준</a> (유입 · 결제는 GA4 대한민국, 가입은 예스폼 관리자, 2026년 1~11월). 작성 유영경</p>
+</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><b id="dt"></b><div><button type="button" id="pv">이전</button><button type="button" id="nx">다음</button><button type="button" id="cl">닫기</button></div></div><div class="db"><img id="di" alt=""></div></dialog>
+
+<script>
+const IMG={"price":"images/price.jpg","join":"images/join.jpg","done-1":"images/done-1.jpg","mp-expired":"images/mp-expired.jpg","pay-1-basic":"images/pay-1-basic.jpg","pay-1-premium":"images/pay-1-premium.jpg","pay-1-premium-m":"images/pay-1-premium-m.jpg","pay-1-business":"images/pay-1-business.jpg","pay-2-basic":"images/pay-2-basic.jpg","pay-2-premium":"images/pay-2-premium.jpg","pay-2-premium-m":"images/pay-2-premium-m.jpg","pay-2-business":"images/pay-2-business.jpg","cx-used-1":"images/cx-used-1.jpg","cx-used-2":"images/cx-used-2.jpg","cx-used-3":"images/cx-used-3.jpg","cx-used-done":"images/cx-used-done.jpg","cx-legacy-1":"images/cx-legacy-1.jpg","cx-legacy-2":"images/cx-legacy-2.jpg","cx-legacy-3":"images/cx-legacy-3.jpg","cx-legacy-done":"images/cx-legacy-done.jpg","cx-unused-1":"images/cx-unused-1.jpg","cx-unused-2":"images/cx-unused-2.jpg","cx-unused-3":"images/cx-unused-3.jpg","cx-unused-done":"images/cx-unused-done.jpg"},TH={"done-1":"images/th-done-1.jpg","flow-pay":"images/th-flow-pay.jpg","join":"images/th-join.jpg","mp-expired":"images/th-mp-expired.jpg","pay-1-basic":"images/th-pay-1-basic.jpg","pay-1-business":"images/th-pay-1-business.jpg","pay-1-premium-m":"images/th-pay-1-premium-m.jpg","pay-1-premium":"images/th-pay-1-premium.jpg","pay-2-basic":"images/th-pay-2-basic.jpg","pay-2-business":"images/th-pay-2-business.jpg","pay-2-premium-m":"images/th-pay-2-premium-m.jpg","pay-2-premium":"images/th-pay-2-premium.jpg","price":"images/th-price.jpg"};
+const NOTE={used:{1:'이용 내역 · 아낀 금액 · 남은 혜택',2:'사유 6개 중 선택, 콘텐츠 부족은 맞춤 제작 안내',3:'프리미엄과 무료 혜택 비교'},legacy:{1:'이용 내역과 이전 요금 이용 중 표시',2:'월 9,900원 유지 가능, 재가입 시 미적용 안내',3:'재가입 시 월 13,200원 적용 안내와 혜택 비교'},unused:{1:'남은 혜택과 맞춤 제작 · AI 초안 안내',2:'사유 6개 중 선택, 콘텐츠 부족은 맞춤 제작 안내',3:'프리미엄과 무료 혜택 비교'}};
+const cards=[...document.querySelectorAll('[data-shot]')];
+cards.forEach((c,i)=>{const d=c.dataset;
+  c.insertAdjacentHTML('afterbegin','<div class="cap"><b>'+d.t+'</b><span class="tag '+d.k+'">'+d.kt+'</span></div><button type="button" class="shot'+('modal' in d?' modal':'')+'" aria-label="'+d.t+' 크게 보기"><img alt=""></button>');
+  c.querySelector('.shot').onclick=()=>open(i);});
+function paint(){cards.forEach(c=>{c.querySelector('.shot img').src=TH[c.dataset.th||c.dataset.shot]||IMG[c.dataset.shot]})}
+function pick(seg,fn){const s=document.getElementById(seg);s.onclick=e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);paint()}}
+function cx(v){cards.forEach(c=>{if(c.dataset.cx)c.dataset.shot='cx-'+v+'-'+c.dataset.cx});document.querySelectorAll('[data-n]').forEach(n=>n.textContent=NOTE[v][n.dataset.n])}
+pick('segPay',v=>cards.forEach(c=>{if(c.dataset.pay)c.dataset.shot='pay-'+v+'-'+c.dataset.pay}));
+pick('segCx',cx);cx('used');paint();
+const dlg=document.getElementById('dlg');let cur=0;
+function open(i){cur=(i+cards.length)%cards.length;const c=cards[cur];dlg.classList.toggle('narrow','modal' in c.dataset);document.getElementById('dt').textContent=c.closest('section').querySelector('h2').textContent.replace(/^\d\. /,'')+' · '+c.dataset.t;const im=document.getElementById('di');im.src=IMG[c.dataset.shot];im.alt=c.dataset.t+' 화면';if(!dlg.open)dlg.showModal();dlg.querySelector('.db').scrollTop=0}
+document.getElementById('pv').onclick=()=>open(cur-1);document.getElementById('nx').onclick=()=>open(cur+1);document.getElementById('cl').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+dlg.onkeydown=e=>{if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)};
+</script>
+</body>
+</html>
