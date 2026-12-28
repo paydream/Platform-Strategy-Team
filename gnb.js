@@ -24,6 +24,15 @@
     { id: 'admin', href: 'admin/', label: '관리자', fg: '#4e5968', bg: '#eef0f3', side: true,
       svg: '<path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.4"' + F + '/><circle cx="9.5" cy="17" r="2.4"' + F + '/>' }
   ];
+  // 왼쪽 햄버거 메뉴(사이드바)의 트리. 상위 메뉴 추가 = TREE에 한 줄, 하위 메뉴 추가 = items에 한 줄. GNB 검색에도 함께 나온다. (2026-12-28)
+  var TREE = [
+    { id: 'tools', label: '업무 도구',
+      svg: '<rect x="3" y="7.5" width="18" height="12.5" rx="2.5"' + F + '/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 12.5h18M10.5 12.5v2h3v-2"/>',
+      items: [
+        { id: 'copy-guide', href: 'copy-guide.html', label: '화면별 문구 가이드', title: '예스폼 화면별 문구 가이드', kw: '업무 도구 예스폼 문구 컨트롤 타워 카피 슬로건 룰북 표기', fg: '#0054d1', bg: '#eaf2fe',
+          svg: '<rect x="3" y="4" width="18" height="16" rx="2.5"' + F + '/><path d="M3 9h18M7 13h6M7 16h10"/>' }
+      ] }
+  ];
   // GNB 검색: 메뉴 + 업무 아카이브 프로젝트(projects.json). Enter는 선택 항목으로, 선택이 없으면 업무 아카이브 검색 결과로 간다.
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function initSearch(top) {
@@ -45,7 +54,7 @@
     function run() {
       var q = input.value.trim(), words = q.toLowerCase().split(/\s+/).filter(Boolean);
       if (!words.length) { close(); return; }
-      var menus = MENU.filter(function (m) { return !m.hidden && hit(m.label + ' ' + (m.kw || ''), words); }).map(function (m) {
+      var menus = MENU.concat.apply(MENU, TREE.map(function (g) { return g.items; })).filter(function (m) { return !m.hidden && hit(m.label + ' ' + (m.kw || ''), words); }).map(function (m) {
         var s = (m.sub || []).filter(function (t) { return t.kw && hit(t.label + ' ' + t.kw, words); })[0];
         if (s) return { href: s.href, title: m.label + ' · ' + s.label, sub: '', fg: m.fg, bg: m.bg, svg: m.svg };
         return { href: m.href, title: m.label, sub: m.title && m.title !== m.label ? m.title : '', fg: m.fg, bg: m.bg, svg: m.svg };
@@ -96,6 +105,35 @@
     });
   }
   var LOCK = '<svg viewBox="0 0 24 24"' + S.replace('1.8', '2.6') + '><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  // 햄버거 버튼(로고 앞) + 왼쪽 사이드바. 하위 메뉴는 처음부터 펼쳐 둔다.
+  function initDrawer(top, cur) {
+    if (document.querySelector('.gnb-drawer')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'gnb-burger'; btn.setAttribute('aria-label', '전체 메뉴 열기');
+    btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'gnb-drawer');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"' + S.replace('1.8', '2') + '><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    top.insertBefore(btn, top.firstChild);
+    if (parseFloat(getComputedStyle(top).paddingLeft) < 8) btn.style.marginLeft = '0'; // 좌우 여백이 없는 화면에서는 잘리지 않게
+    var d = document.createElement('dialog');
+    d.className = 'gnb-drawer'; d.id = 'gnb-drawer'; d.setAttribute('aria-label', '전체 메뉴');
+    d.innerHTML = '<div class="gnb-dbox"><div class="gnb-dhead"><strong>플랫폼전략팀</strong><button type="button" class="gnb-dclose" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"' + S.replace('1.8', '2') + '><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+      '<nav class="gnb-tree" aria-label="업무 도구 메뉴">' + TREE.map(function (g) {
+        return '<div class="gnb-tg"><button type="button" class="gnb-tp" aria-expanded="true" aria-controls="gnbt-' + g.id + '"><svg viewBox="0 0 24 24" aria-hidden="true"' + S + '>' + g.svg + '</svg><span>' + g.label + '</span>' +
+          '<svg class="gnb-tc" viewBox="0 0 24 24" aria-hidden="true"' + S.replace('1.8', '2') + '><path d="M6 9.5l6 6 6-6"/></svg></button><ul id="gnbt-' + g.id + '">' +
+          g.items.map(function (m) { return '<li><a href="' + m.href + '"' + (m.id === cur ? ' aria-current="page"' : '') + '>' + m.label + '</a></li>'; }).join('') + '</ul></div>';
+      }).join('') + '</nav></div>';
+    document.body.appendChild(d);
+    btn.addEventListener('click', function () { d.showModal(); btn.setAttribute('aria-expanded', 'true'); });
+    d.addEventListener('close', function () { btn.setAttribute('aria-expanded', 'false'); btn.focus({ preventScroll: true }); });
+    d.addEventListener('click', function (e) {
+      if (e.target === d) return d.close(); // 바깥(어두운 영역)
+      if (e.target.closest('.gnb-dclose')) return d.close();
+      var p = e.target.closest('.gnb-tp');
+      if (p) { var o = p.getAttribute('aria-expanded') !== 'true'; p.setAttribute('aria-expanded', String(o)); document.getElementById(p.getAttribute('aria-controls')).hidden = !o; return; }
+      var a = e.target.closest('a[aria-current="page"]');
+      if (a) { e.preventDefault(); d.close(); } // 지금 보고 있는 화면이면 닫기만 한다
+    });
+  }
   var navs = document.querySelectorAll('nav.gnb-nav');
   for (var n = 0; n < navs.length; n++) {
     var nav = navs[n], cur = nav.getAttribute('data-current') || '';
@@ -119,6 +157,7 @@
       side.innerHTML = MENU.filter(function (m) { return m.side && !m.hidden; }).map(item).join('');
       top.appendChild(side);
       initSearch(top);
+      initDrawer(top, cur);
     }
     // 묶음 메뉴(팀 일정 = 팀 WBS + 캘린더): 본문 맨 위에 하위 탭을 붙인다
     var grp = MENU.filter(function (m) { return m.sub && m.group && m.group.indexOf(cur) >= 0; })[0];

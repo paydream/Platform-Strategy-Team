@@ -80,7 +80,15 @@
 - 메뉴 순서: 업무 아카이브 · 주요 업무 · 에디터/싸인 지표 · 팀 WBS · 캘린더 · GA(측정 관리, tracking.html) · 데이터 · [검색창] | 관리자. 메뉴 추가·순서·아이콘 변경은 `gnb.js`의 `MENU`만 고치면 모든 화면에 반영된다(`side: true`면 맨 오른쪽 따로). 스타일은 `gnb.css`.
 - 화면 마크업: `<header class="gnb"><div class="wrap gnb-top"><a class="gnb-logo" href="./"><strong>플랫폼전략팀</strong></a><div class="gnb-util">화면별 버튼(잠그기 등)</div></div><nav class="wrap gnb-nav" data-current="메뉴id"></nav><script src="gnb.js"></script></header>`, `<head>`에 `<link rel="stylesheet" href="gnb.css">`. `gnb.js`가 nav를 로고와 `.gnb-util` 사이로 옮기고 관리자를 끝에 붙인다.
 - 검색: `gnb.js`의 `initSearch`가 메뉴 오른쪽에 검색창을 붙인다. 메뉴(label + `kw` 추가 검색어)와 업무 아카이브 프로젝트(`projects.json`의 제목·설명·카테고리·버전명)를 띄어쓰기 단어 모두 포함으로 찾는다. 결과를 누르면 그 화면/`project.html?id=`로, 선택 없이 Enter면 `./?q=검색어`(메인 목록 검색창에 채워짐)로 간다. 단축키 `/`. 640px 이하에서는 숨긴다.
+- 왼쪽 햄버거 메뉴(2026-12-28~): 로고 앞 버튼을 누르면 왼쪽 사이드바가 열린다. 상위 메뉴 > 하위 메뉴 트리이고 하위는 처음부터 펼쳐 둔다. 메뉴 추가는 `gnb.js`의 `TREE`(상위 = 한 줄, 하위 = `items` 한 줄)만 고친다. GNB 검색에도 함께 나온다.
 - 메뉴 id: `archive`, `work`(work.html), `metrics`(stats.html), `wbs`, `calendar`(calendar.html), `tracking`, `stats`(데이터 = stats-age*.html), `admin`. 새 화면을 만들면 같은 마크업을 쓴다.
+
+## 화면별 문구 가이드 (`/copy-guide.html`, 2026-12-28~)
+- 햄버거 메뉴 > 업무 도구 > 화면별 문구 가이드. 예스폼 화면의 문구를 캡처 위에서 확인하고 수정안을 적는 화면. 화면 전체 폭을 쓴다.
+- 문구·위치: `data/copy-guide/guide.json`, 캡처: `data/copy-guide/shots/`(전체), `data/copy-guide/thumbs/`(목록용). 다시 만들면 이 폴더를 덮어쓴다.
+- GA4 조회수·오류 목록: `data/stats/copy-guide.enc.json`(암호화). `POST /api/stats {id:'copy-guide'}`로 읽고, `POST /api/stats-update { key, id:'copy-guide', data:{ updated, range, usage, issues } }`로 저장한다. 이 파일이 없으면 조회수만 「측정 불가」로 나온다.
+- 온라인 도장 화면(stamp, stamp-list, stamp-review)은 이용자 이름이 새겨진 도장·서명을 가린 캡처만 올린다.
+- 수정안·상태·기준 표기는 보는 사람의 브라우저(localStorage)에만 저장되고 팀에 공유되지 않는다.
 
 ## 캘린더 (`/calendar.html`)
 - GNB "캘린더". 우리 팀 3명(유영경·심현지·박채은) 일정만 보여준다. 월 달력(월~일) + 그 달 목록 + 항목 상세. 사람 칩으로 거른다. 화면에 데이터 출처(플로우 등)는 표시하지 않는다. 현황판 WBS는 쓰지 않는다(2026-11-13 사용자 요청).

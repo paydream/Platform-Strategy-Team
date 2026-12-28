@@ -20,6 +20,7 @@ function perfOk(req) {
 // 메인 오른쪽 사이드바 "통계 데이터" 목록. 새 통계를 올리면 맨 앞에 추가하고, 데이터는 env에 넣는다.
 const LIST = [
   { id: 'membership-notice', file: true, sidebar: false },
+  { id: 'copy-guide', file: true, sidebar: false }, // 화면별 문구 가이드(copy-guide.html)의 조회수·오류 목록
   {
     id: 'clarity',
     title: '예스폼 오류 모니터링 (Clarity)',

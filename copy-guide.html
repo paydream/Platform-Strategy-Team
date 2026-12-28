@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>화면별 문구 가이드 | 플랫폼전략팀 업무 아카이브</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="gnb.css">
+<style>
+/* Wanted Design System: Primary/Normal #0066FF, Label/Normal #171719, Background/Alternative #F7F7F8, Accent/Violet #6541F2 */
+:root{color-scheme:light;--ink:#171719;--sub:#46474c;--muted:#6b6e76;--line:#e1e2e4;--line-soft:#eeeff0;--canvas:#f7f7f8;--white:#fff;--fill:#f4f4f5;--blue:#0066ff;--blue-strong:#0054d1;--blue-bg:#eaf2fe;--violet:#5b37ed;--violet-bg:#f0ecfe;--green:#007a36;--green-bg:#e6f7ec;--amber:#8f5200;--amber-bg:#fff3e0;--red:#c32121;--red-bg:#fff0f0;--shadow:0 4px 6px -1px rgba(23,23,23,.06),0 2px 4px -2px rgba(23,23,23,.06);--shadow-l:0 16px 24px -6px rgba(23,23,23,.1),0 6px 10px -4px rgba(23,23,23,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:400 15px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul{margin:0;padding:0}button,input,select,textarea{font:inherit;color:inherit}button,summary,select{cursor:pointer}button{border:0;background:none}a{color:var(--blue-strong);text-decoration:none}ul{list-style:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.shot-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.skip{position:fixed;left:12px;top:-80px;z-index:9;background:var(--white);padding:8px}.skip:focus{top:8px}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;display:flex;flex-direction:column;height:100vh;overflow:auto;background:var(--white);border-right:1px solid var(--line-soft);padding:24px 12px 16px}
+.brand{display:flex;align-items:center;gap:10px;margin:0 6px 24px}.brand-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--blue);color:var(--white);flex:none}.brand small{display:block;font-size:12px;color:var(--muted);font-weight:600}.brand h1{font-size:17px;line-height:1.35;letter-spacing:-.02em}
+.menu-label{font-size:12px;color:var(--muted);font-weight:600;margin:18px 10px 4px}.menu-label:first-child{margin-top:0}
+.nav-btn{display:flex;align-items:center;gap:10px;border-radius:10px;padding:9px 10px;color:var(--sub);font-weight:500}.nav-btn span:nth-child(2){flex:1}.nav-btn b{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}.nav-btn:hover{background:var(--fill)}.nav-btn[aria-current=page]{background:var(--blue-bg);color:var(--blue-strong);font-weight:700}.nav-btn[aria-current=page] b{color:var(--blue-strong)}.ico{display:inline-flex;flex:none}
+.rail-note{margin-top:auto;padding:16px 10px 0;font-size:12px;color:var(--muted);line-height:1.6}.rail-note strong{display:block;color:var(--sub)}
+main{width:100%;min-width:0;max-width:1520px;margin:0 auto;padding:32px clamp(16px,3vw,44px) 72px}main:focus{outline:none}
+.heading{margin-bottom:24px}.heading h2,.screen-head h2{font-size:26px;line-height:1.35;letter-spacing:-.03em}.lead{color:var(--sub);max-width:78ch;margin-top:6px}
+h3{font-size:17px;line-height:1.45;letter-spacing:-.015em}.quiet,.meta,small{font-size:13px;color:var(--muted)}.meta{margin:4px 0}.eyebrow{font-size:13px;color:var(--muted);font-weight:600}
+.count{color:var(--muted);font-weight:500;font-size:.88em;font-variant-numeric:tabular-nums;margin-left:2px}
+.badge{display:inline-flex;align-items:center;min-height:22px;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:600;line-height:1.4;background:var(--fill);color:var(--sub);white-space:nowrap}.badge.blue{background:var(--blue-bg);color:var(--blue-strong)}.badge.violet{background:var(--violet-bg);color:var(--violet)}.badge.green{background:var(--green-bg);color:var(--green)}.badge.amber{background:var(--amber-bg);color:var(--amber)}.badge.red{background:var(--red-bg);color:var(--red)}.badge.gray{background:var(--fill);color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);margin-right:8px;vertical-align:1px}.dot.blue{background:var(--blue)}.dot.violet{background:var(--violet)}.dot.gray{background:#aeb0b6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 16px;border:1px solid var(--line);border-radius:10px;background:var(--white);font-size:14px;font-weight:600;white-space:nowrap;color:var(--ink)}.btn:hover{background:var(--fill)}.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--white)}.btn.primary:hover{background:var(--blue-strong)}.btn.sm{min-height:32px;padding:3px 11px;border-radius:8px;font-size:13px}.more{display:flex;margin:14px auto 0}
+.link,.back{color:var(--blue-strong);font-weight:600;padding:0;text-align:left}.link:hover,.back:hover{text-decoration:underline}.back{display:inline-block;font-size:14px;margin-bottom:10px}
+.input,select,textarea{border:1px solid var(--line);border-radius:10px;background:var(--white);padding:8px 12px;min-height:40px;min-width:0;max-width:100%}.input{flex:1 1 200px}input[type=checkbox]{accent-color:var(--blue)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.tools .input{max-width:320px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--fill);padding:3px;border-radius:10px}.seg button{min-height:32px;padding:4px 12px;border-radius:8px;font-size:14px;color:var(--muted);font-weight:500}.seg button[aria-pressed=true]{background:var(--white);box-shadow:var(--shadow);color:var(--ink);font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.pill{min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--white);font-size:14px;color:var(--sub)}.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:16px;min-width:0}.panel.flat{padding:0;overflow:hidden}.panel>summary+*{margin-top:12px}.panel h3+.quiet{margin:2px 0 12px}
+.empty{text-align:center;color:var(--muted);padding:28px 12px}.empty strong{display:block;color:var(--ink);margin-bottom:4px}.spread{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}
+
+/* 썸네일과 카드 */
+.thumb{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--white)}.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.thumb.none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--fill);color:#989ba2}.thumb.none em{font-style:normal;font-size:12px;font-weight:600}
+.mark{position:absolute;border:2px solid var(--blue);border-radius:4px;background:rgba(0,102,255,.14);box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(204px,1fr));gap:16px}.grid.small{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink);transition:box-shadow .12s,border-color .12s,transform .12s}.card:hover{border-color:var(--blue);box-shadow:var(--shadow-l);transform:translateY(-2px)}.card .thumb{border-bottom:1px solid var(--line-soft)}
+.card-body{display:flex;flex-direction:column;gap:2px;padding:12px 14px 14px}.card-body strong{font-size:15px;line-height:1.4}.card .views{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}.card .why{font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}.tags{display:flex;gap:4px;flex-wrap:wrap}.tags:not(:empty){margin-top:6px}
+.card.small .card-body{padding:8px 10px 10px}.card.small strong{font-size:14px}.card.small .views{font-size:12px}
+.band{margin-bottom:36px}.band-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:12px}.band-head p{font-size:14px;color:var(--muted);margin-top:2px}.band-head h3{font-size:19px}
+.group-title{margin:24px 0 12px}
+.common-link{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-radius:16px;background:var(--white);border:1px dashed #c2c4c8;color:var(--sub)}.common-link strong{color:var(--ink);margin-right:8px}.common-link:hover{border-color:var(--blue);color:var(--ink)}
+
+/* 화면 상세 */
+.screen-head{display:flex;gap:16px 28px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}.screen-head>div:first-child{margin-right:auto}.type-box{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(330px,.8fr);gap:16px;align-items:start}
+.viewer,.side{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:sticky;top:16px;height:calc(100vh - 32px);display:flex;flex-direction:column;min-width:0}
+.split.noshot{grid-template-columns:minmax(240px,.6fr) minmax(0,1.4fr)}.split.noshot .viewer{position:static;height:auto;padding:24px 0}
+.viewer-tools{display:flex;gap:16px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line-soft);font-size:13px;color:var(--sub)}.viewer-tools label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.shot-scroll{flex:1;overflow:auto;background:var(--fill)}.shot{position:relative;margin:0 auto;max-width:900px;background:var(--white)}.shot>img{display:block;width:100%;height:auto}
+.spot{position:absolute;padding:0;border-radius:3px;outline:2px dashed var(--blue);outline-offset:1px;background:rgba(0,102,255,.05);box-shadow:0 0 0 4px rgba(255,255,255,.75);min-width:8px;min-height:8px}.spot.done{outline-color:rgba(0,122,54,.8);background:rgba(0,150,50,.08)}.spot:hover,.spot.hover{outline:2px solid var(--blue);background:rgba(0,102,255,.18);z-index:2}.spot.on{outline:3px solid var(--blue);background:rgba(0,102,255,.2);box-shadow:0 0 0 7px rgba(0,102,255,.18);z-index:3}.shot.nomarks .spot:not(.on):not(.hover):not(:hover){outline-color:transparent;background:transparent;box-shadow:none}
+.no-shot{margin:auto;max-width:320px;text-align:center;color:var(--muted);padding:24px}.no-shot .thumb{width:200px;max-width:100%;border-radius:12px;margin:0 auto 12px}
+.side-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line-soft)}.side-body{flex:1;overflow:auto;padding:4px 18px 24px}
+.side .row{padding:11px 6px}
+.row{display:block;width:100%;text-align:left;padding:13px 18px;border-top:1px solid var(--line-soft);border-radius:0}.row:first-child{border-top:0}.row:hover,.row.on{background:#f2f7ff}.row strong{display:block;font-weight:500;white-space:pre-line}.row strong.big{font-weight:700;font-size:16px}
+.draft{display:block;font-size:14px;color:var(--green);margin-top:2px;white-space:pre-line}.row-foot{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:3px}.row-foot .meta{margin:0}
+.fold{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.fold>summary{font-size:14px;font-weight:600;color:var(--sub);margin-bottom:6px}
+.side-body h3,.dbody h3{font-size:13px;color:var(--muted);margin:16px 0 6px}.whole{font-size:17px;line-height:1.55;font-weight:600;white-space:pre-line}mark{background:#ffe2df;color:inherit;border-radius:3px}
+.note-box{margin-top:10px;padding:10px 12px;background:var(--canvas);border-radius:10px;font-size:14px}.note-box p+p{margin-top:6px}
+.tarea{display:block;width:100%;min-height:92px;resize:vertical;line-height:1.6;padding:10px 12px}.meta-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 10px}
+.subtle{border:1px solid var(--line-soft);border-radius:10px;background:var(--canvas);padding:12px 14px}.stack>*+*{margin-top:10px}
+.dbody details{margin-top:18px}.side-body details:not(.fold){margin-top:18px}details>summary{font-weight:600}.data-note summary{font-size:13px;color:var(--muted)}.data-note p{font-size:13px;color:var(--sub);margin-top:6px}
+.where{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:10px}.where a{display:block;color:var(--sub);font-size:12px;line-height:1.4}.where .thumb{border:1px solid var(--line);border-radius:8px;margin-bottom:4px}.where a:hover .thumb,.where a[aria-current] .thumb{border-color:var(--blue);box-shadow:0 0 0 2px rgba(0,102,255,.25)}.where .thumb.none em{font-size:10px}
+
+/* 공통 영역 */
+.crop{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;width:100%;max-width:960px}.crop img{display:block;width:100%;height:auto}
+.chips-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 16px}.chips-list .row{padding:10px 6px;border-top:1px solid var(--line-soft)}
+
+/* 슬로건 적용 */
+.input-title{display:block;font-weight:700;margin-bottom:8px}.inline-form{display:flex;gap:8px;flex-wrap:wrap}.inline-form .input{flex:1 1 280px}
+.apply-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;margin-bottom:28px}.apply{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden}.apply-shot{display:block;border-bottom:1px solid var(--line-soft)}.apply-body{padding:14px 16px}.apply-body h4{font-size:15px;margin-bottom:6px}
+.cand{padding:10px 0;border-top:1px solid var(--line-soft)}.cand:first-child{border-top:0}.cand-text{display:block;width:100%;text-align:left;padding:0;font-weight:500;white-space:pre-line}.cand-text:hover{color:var(--blue-strong)}.cand-actions{display:flex;gap:6px;margin-top:6px}
+.mini{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}.mini .thumb{border:1px solid var(--line);border-radius:5px}.mini .thumb.none em{display:none}
+.variant{border-top:1px solid var(--line-soft);padding:10px 0}.rule{padding:12px 0;border-bottom:1px solid var(--line-soft)}.rule:last-child{border:0}
+
+#drawer:not([open]){display:none}#drawer{position:fixed;inset:0 0 0 auto;margin:0;padding:0;border:0;border-left:1px solid var(--line);width:min(500px,100%);max-width:100%;height:100vh;height:100dvh;max-height:100dvh;color:var(--ink);box-shadow:var(--shadow-l)}#drawer::backdrop{background:rgba(23,23,25,.4)}#drawer-content{display:flex;flex-direction:column;height:100%}.dhead{padding:14px 20px;border-bottom:1px solid var(--line-soft)}.dhead h2{font-size:18px}.dbody{flex:1;min-height:0;overflow:auto;padding:0 20px 28px}
+#toast{position:fixed;pointer-events:none;z-index:10;bottom:20px;left:50%;transform:translateX(-50%);background:#1b1c1e;color:#f7f7f8;padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:var(--shadow-l);max-width:90vw}#toast:empty{display:none}
+
+@media(max-width:1180px){.split{grid-template-columns:minmax(0,1fr) minmax(300px,1fr)}.apply-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+@media(max-width:900px){.app{display:block}.rail{position:static;height:auto;display:block;padding:12px 14px 6px;border:0;border-bottom:1px solid var(--line)}.brand{margin:0 0 8px}.rail nav{display:flex;gap:4px;overflow-x:auto;padding:3px 0 7px}.menu-label,.rail-note,.nav-btn .ico{display:none}.nav-btn{white-space:nowrap;font-size:14px;padding:7px 11px}main{padding:20px 14px 48px}.split,.split.noshot{grid-template-columns:minmax(0,1fr)}.viewer,.side{position:static;height:auto}.spot{outline-width:1px;box-shadow:none}.shot-scroll{max-height:60vh}.side-body{max-height:none}.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.grid.small{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}.card .why{display:none}.apply-grid{grid-template-columns:minmax(0,1fr)}.mini{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}.card:hover{transform:none}}
+
+/* 아카이브: 공통 헤더(60px) 아래에서 화면 전체 폭을 쓴다 */
+.gnb .wrap{max-width:none;margin:0;padding:0 24px}
+.skip:focus{z-index:30}
+main{max-width:none;padding:28px 28px 64px}
+.shot{max-width:1280px}
+.lead{max-width:none}
+.load{padding:80px 20px;text-align:center;color:var(--muted)}.load strong{display:block;color:var(--ink);margin-bottom:4px}
+@media(min-width:901px){
+  .gnb{position:sticky;top:0}
+  .app{min-height:calc(100vh - 60px)}
+  .rail{top:60px;height:calc(100vh - 60px)}
+  .split{grid-template-columns:minmax(0,1fr) clamp(380px,30vw,640px)}
+  .split:not(.noshot) .viewer,.side{top:72px;height:calc(100vh - 84px)}
+  .crop{max-width:none}
+  main:has(.split:not(.noshot)){padding-bottom:12px}
+  .band .grid{grid-template-columns:repeat(auto-fit,minmax(204px,1fr))}.band .grid.small{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
+}
+@media(min-width:1600px){.band .grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.grid.small{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.apply-grid{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}}
+@media(max-width:900px){main{padding:20px 14px 48px}.gnb .wrap{padding:0 14px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" onclick="document.getElementById('main').focus();return false">본문으로 이동</a>
+<header class="gnb"><div class="wrap gnb-top"><a class="gnb-logo" href="./" title="메인 홈으로"><strong>플랫폼전략팀</strong></a><div class="gnb-util"></div></div><nav class="wrap gnb-nav" data-current="copy-guide" aria-label="주요 메뉴"></nav><script src="gnb.js"></script></header>
+<div class="app"><aside class="rail"><div class="brand"><div class="brand-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 13h6M7 16h10"/></svg></div><div><small>예스폼</small><h1>화면별 문구 가이드</h1></div></div><nav id="menu" aria-label="주 메뉴"></nav><div class="rail-note" id="foot"></div></aside>
+<main id="main" tabindex="-1"><p class="load" role="status">불러오는 중</p></main></div>
+<dialog id="drawer" aria-labelledby="drawer-title"><div id="drawer-content"></div></dialog>
+<p id="toast" role="status" aria-live="polite"></p>
+<noscript>화면과 문구를 보려면 브라우저에서 자바스크립트를 허용해 주세요.</noscript>
+<script>
+'use strict';
+// 문구·캡처 위치: data/copy-guide/guide.json / 조회수·오류 목록: 암호화 파일(data/stats/copy-guide.enc.json)을 /api/stats로 읽는다
+const load = (url, opt) => fetch(url, {credentials: 'same-origin', cache: 'no-cache', ...opt}).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)));
+Promise.all([
+  load('data/copy-guide/guide.json'),
+  load('api/stats', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({id: 'copy-guide'})}).catch(() => null)
+]).then(([pack, extra]) => {
+const DB = pack.db, SHOTS = pack.shots, TYPES = pack.types, HEADS = pack.heads, USAGE = extra?.usage || null;
+DB.issues = extra?.issues || [];
+// 문구 ID가 관리 단위다. 같은 문구가 여러 화면에 나와도 한 번만 고친다.
+const JP = new Intl.Collator('ko');
+const fmt = n => Number(n).toLocaleString('ko-KR');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const squash = s => String(s ?? '').replace(/\s+/g, '');
+const normal = v => String(v || '').normalize('NFC').trim().toLocaleLowerCase('ko-KR');
+const validUrl = v => { try { const u = new URL(v); return u.protocol === 'https:' && /(^|\.)yesform(?:dic)?\.com$/i.test(u.hostname) ? u.href : null } catch { return null } };
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+function readLocal(k) { try { const v = JSON.parse(localStorage.getItem(k) || '{}'); return isObj(v) ? v : {} } catch { return {} } }
+function writeLocal(k, obj) { try { localStorage.setItem(k, JSON.stringify(obj)); return true } catch { return false } }
+
+const rules = DB.rules.map(r => ({...r, rx: new RegExp(r.re, 'gu'), except: r.not ? new RegExp(r.not, 'u') : null}));
+function lint(text) {
+  let masked = text;
+  for (const b of DB.hold.brands) masked = masked.replaceAll(b, ' '.repeat(b.length));
+  return rules.flatMap(r => {
+    if (['position', 'download'].includes(r.id) && DB.hold.names.includes(text)) return [];
+    const hits = [...masked.matchAll(r.rx)].filter(m => !r.except || !r.except.test(masked.slice(Math.max(0, m.index - 1), m.index + m[0].length + 1)));
+    return hits.length ? [{rule: r, ranges: hits.map(m => [m.index, m.index + m[0].length])}] : [];
+  });
+}
+function marked(text, found) {
+  const ranges = found.flatMap(x => x.ranges).sort((a, b) => a[0] - b[0]);
+  let cursor = 0, html = '';
+  for (const [a, b] of ranges) { if (b <= cursor) continue; html += esc(text.slice(cursor, Math.max(a, cursor))) + '<mark>' + esc(text.slice(Math.max(a, cursor), b)) + '</mark>'; cursor = b }
+  return html + esc(text.slice(cursor));
+}
+
+// 화면 캡처: {w, h, boxes:{문구ID:[x,y,w,h,글자크기]}} 또는 {blocked}. 글자 크기 0은 그림(대체 문구)이다.
+const shots = SHOTS || {};
+// 캡처에서 확인한 대표 제목 가운데 수집 자료에 없는 것(스크립트로 띄우는 제목)을 문구로 더한다.
+for (const h of HEADS || []) {
+  if (DB.copies.some(c => squash(c.x) === squash(h.x))) continue;
+  DB.copies.push({id: h.id, x: h.x, t: h.t, a: h.a, n: h.s.length, s: [...h.s], f: [], g: h.g, v: lint(h.x).map(m => m.rule.id), pr: 0, banner: !!h.banner,
+    w: [[h.s[0], h.note + ' · 화면 캡처에서 확인해 추가']]});
+}
+
+const screenById = new Map(DB.screens.map(s => [s.id, s]));
+const copyById = new Map(DB.copies.map(c => [c.id, c]));
+const ruleById = new Map(DB.rules.map(r => [r.id, r]));
+const seenOn = new Map(DB.screens.map(s => [s.id, []]));
+for (const c of DB.copies) for (const id of new Set(c.s)) seenOn.get(id)?.push(c);
+
+// GA4: 같은 주소를 쓰는 화면은 첫 화면에만 조회수를 붙이고 나머지는 '측정 불가'로 둔다.
+const viewsById = new Map(), sharedWith = new Map(), limitedViews = new Set();
+if (USAGE?.source === 'GA4' && Array.isArray(USAGE.groups)) for (const g of USAGE.groups) {
+  const [first, ...rest] = g.ids || [];
+  if (Number.isSafeInteger(g.views) && g.views >= 0) viewsById.set(first, g.views);
+  if (g.limited) limitedViews.add(first);
+  for (const r of rest) sharedWith.set(r, first);
+}
+const period = USAGE?.start && USAGE.end ? `${USAGE.start.replace(/-/g, '.')} ~ ${USAGE.end.replace(/-/g, '.')}` : '집계 자료 없음';
+const viewsOf = id => viewsById.has(id) ? viewsById.get(id) : null;
+const viewText = id => viewsOf(id) === null ? '측정 불가' : fmt(viewsOf(id)) + '회';
+const byViews = (a, b) => (viewsOf(a) === null) - (viewsOf(b) === null) || (viewsOf(b) ?? 0) - (viewsOf(a) ?? 0) || JP.compare(screenById.get(a).n, screenById.get(b).n);
+
+// 화면 종류. 기본값은 data/screen-types.json, 사용자가 바꾸면 이 브라우저에 저장한다.
+const TYPE_INFO = {
+  slogan: {name: '슬로건 노출', full: '슬로건 노출 화면', tone: 'blue', desc: '예스폼이 어떤 서비스인지 말하는 문구가 화면에 크게 보입니다. 슬로건이 바뀌면 가장 먼저 맞출 화면입니다.'},
+  promo: {name: '광고·소개', full: '광고·프로모션·서비스 소개 화면', tone: 'violet', desc: '가격·혜택 광고, 신규 기능 알림, 서비스 소개가 나가는 화면입니다. 행사와 가격이 바뀔 때 확인합니다.'},
+  guide: {name: '안내', full: '안내 화면 · 관리 제외', tone: 'gray', desc: '목록, 입력, 내 정보처럼 이용을 돕는 화면입니다. 평소에는 관리하지 않아도 됩니다.'},
+};
+const TYPE_KEYS = Object.keys(TYPE_INFO);
+const TYPE_KEY = 'yf-screen-copy-guide:types';
+let typeOverride = readLocal(TYPE_KEY);
+const defaultType = id => TYPE_INFO[TYPES?.[id]?.t] ? TYPES[id].t : 'guide';
+const typeOf = id => TYPE_INFO[typeOverride[id]] ? typeOverride[id] : defaultType(id);
+const screensOfType = t => DB.screens.map(s => s.id).filter(id => typeOf(id) === t).sort(byViews);
+function setType(id, t) {
+  if (!TYPE_INFO[t] || !screenById.has(id)) return false;
+  const next = {...typeOverride};
+  if (t === defaultType(id)) delete next[id]; else next[id] = t;
+  if (!writeLocal(TYPE_KEY, next)) return false;
+  typeOverride = next; return true;
+}
+const whyOf = id => typeOverride[id] ? '직접 분류를 바꾼 화면' : (TYPES?.[id]?.why || '');
+
+const WORK_KEY = 'yf-copy-tower', SLOGAN_KEY = 'yf-copy-tower-slogan', STANDARD_KEY = 'yf-screen-copy-guide:standards';
+const knownStates = ['검토 전', '수정 요청', '유지'];
+const work = Object.assign(Object.create(null), readLocal(WORK_KEY));
+const standards = Object.assign(Object.create(null), readLocal(STANDARD_KEY));
+const rawCampaign = readLocal(SLOGAN_KEY);
+let campaign = {...rawCampaign, s: typeof rawCampaign.s === 'string' ? rawCampaign.s : '', ex: Array.isArray(rawCampaign.ex) ? rawCampaign.ex.filter(i => copyById.has(i)) : []};
+const statusOf = c => knownStates.includes(work[c.id]?.st) ? work[c.id].st : '검토 전';
+const proposalOf = c => typeof work[c.id]?.tx === 'string' ? work[c.id].tx : (c.sg || '');
+function saveCopy(c, text, state) {
+  const updated = {...work, [c.id]: {...work[c.id], x: c.x, st: state, tx: text}};
+  if (!writeLocal(WORK_KEY, updated)) return false;
+  work[c.id] = updated[c.id]; return true;
+}
+const audience = c => !c.g ? '공용 스크립트' : c.g.includes('g') ? '전체' : c.g === 'fpm' ? '로그인 회원' : [...c.g].map(g => ({f: '무료', p: '유료', m: '프리미엄'})[g] || g).join('·') + ' 회원';
+
+// 10곳 이상에 반복되면 머리글·바닥글·공용 팝업 같은 공통 영역 문구로 본다.
+const isCommon = c => c.s.length >= 10;
+const boxOf = (sid, cid) => shots[sid]?.boxes?.[cid] || null;
+const seeing = (sid, cid) => { const b = boxOf(sid, cid); return !b ? 'hidden' : b[4] > 0 ? 'text' : 'image' };
+const inOrder = sid => (a, b) => { const x = boxOf(sid, a.id), y = boxOf(sid, b.id); return x && y ? x[1] - y[1] || x[0] - y[0] : x ? -1 : y ? 1 : JP.compare(a.id, b.id) };
+const changedOn = id => seenOn.get(id).filter(c => !isCommon(c) && statusOf(c) !== '검토 전').length;
+
+const termsByCopy = new Map(), duplicatesByCopy = new Map();
+for (const [ti, t] of DB.terms.entries()) if (t.vals.length > 1) for (const v of t.vals) for (const id of v.ids) { if (!termsByCopy.has(id)) termsByCopy.set(id, new Set()); termsByCopy.get(id).add(ti) }
+for (const ds of DB.dup) for (const id of ds) { if (!duplicatesByCopy.has(id)) duplicatesByCopy.set(id, new Set()); for (const o of ds) if (o !== id && copyById.has(o)) duplicatesByCopy.get(id).add(o) }
+const hasVariation = c => termsByCopy.has(c.id) || duplicatesByCopy.has(c.id);
+
+// 슬로건 반영 후보. 안내 화면은 관리 대상이 아니므로 뺀다.
+const BRAND = /국내\s?1위|1위!|최대\s?규모|서식\s?플랫폼|문서\s?플랫폼|No\.?\s?1|실무의 기준|일의 기준|업무의 기준|문서 파트너|성공파트너/;
+function keywords(s) { return [...new Set(normal(s).split(/[^\p{L}\p{N}]+/u).map(w => w.replace(/(에서도|에게도|으로도|에서|에게|까지|부터|으로|에도|입니다|은|는|이|가|을|를|의|에|도|로|와|과)$/u, '')).filter(w => w && w !== '예스폼' && (w.length > 1 || /[가-힣]/.test(w))))] }
+const isHeadline = (b, min) => !!b && b[4] >= min && b[1] < 1000;
+const titleLike = c => c.x.length >= 8 && c.x.length <= 90 && !/^[\d,\s]+원|^\[|^\p{Extended_Pictographic}|없습니다/u.test(c.x);
+// 반환: {screens:[{id,items:[c]}], banners:[{c,ids}], unseen:[c]}
+function findCampaign(excluded) {
+  const skip = new Set(excluded), screens = [], banners = new Map(), used = new Set();
+  for (const id of screensOfType('slogan')) {
+    const items = seenOn.get(id).filter(c => !skip.has(c.id) && !isCommon(c) && c.t !== '검색 노출' && titleLike(c) && (BRAND.test(c.x) || isHeadline(boxOf(id, c.id), 24) || (c.id.startsWith('YF-H'))) && !/원$/.test(c.x)).sort(inOrder(id));
+    items.forEach(c => used.add(c.id));
+    screens.push({id, items});
+  }
+  for (const id of screensOfType('promo')) for (const c of seenOn.get(id)) {
+    if (skip.has(c.id) || used.has(c.id) || isCommon(c) || c.t === '검색 노출' || (['링크', '버튼', '라벨'].includes(c.t) && !BRAND.test(c.x)) || !titleLike(c)) continue;
+    if (!(c.banner || isHeadline(boxOf(id, c.id), 22) || (BRAND.test(c.x) && seeing(id, c.id) === 'text'))) continue;
+    if (!banners.has(c.id)) banners.set(c.id, {c, ids: []});
+    banners.get(c.id).ids.push(id);
+  }
+  banners.forEach(b => { b.ids.sort(byViews); used.add(b.c.id) });
+  const managed = new Set([...screensOfType('slogan'), ...screensOfType('promo')]);
+  const unseen = DB.copies.filter(c => !skip.has(c.id) && !used.has(c.id) && !c.banner && BRAND.test(c.x) && c.x.length <= 200 &&
+    (isCommon(c) || (c.s.some(i => managed.has(i)) && !c.s.some(i => seeing(i, c.id) === 'text')))).sort((a, b) => b.s.length - a.s.length || JP.compare(a.id, b.id));
+  return {screens, banners: [...banners.values()].sort((a, b) => byViews(a.ids[0], b.ids[0])), unseen};
+}
+const safeCell = v => { let t = String(v ?? ''); if (/^[\s]*[=+@-]|^[\r\n\t]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"' };
+
+const $ = s => document.querySelector(s);
+const ui = {page: 'home', key: '', q: '', group: false, pick: '', marks: true, showCommon: false,
+  libQ: '', status: '', type: '', area: '', aud: '', rule: '', libOptions: false, libIds: null, libLabel: '', cap: 40,
+  campInput: campaign.s, ref: 'lint', lintInput: '', standTab: 'terms', dupCap: 15};
+
+const badge = (s, tone = '') => `<span class="badge ${tone}">${esc(s)}</span>`;
+const typeBadge = id => badge(TYPE_INFO[typeOf(id)].name, TYPE_INFO[typeOf(id)].tone);
+const empty = (title, msg = '') => `<div class="empty"><strong>${esc(title)}</strong>${esc(msg)}</div>`;
+const header = (title, desc) => `<header class="heading"><h2>${esc(title)}</h2><p class="lead">${esc(desc)}</p></header>`;
+const link = (path, text, cl = 'link') => `<a class="${cl}" href="#${esc(path)}">${esc(text)}</a>`;
+const ext = (u, t = '실제 화면 열기') => validUrl(u) ? `<a class="btn sm" href="${esc(validUrl(u))}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>` : '';
+const pressed = (k, val, label, active, cl = '') => `<button type="button" class="${cl}" data-${k}="${esc(val)}" aria-pressed="${active === val}">${esc(label)}</button>`;
+const searchBox = (id, v, ph) => `<input class="input" type="search" id="${id}" aria-label="${esc(ph)}" placeholder="${esc(ph)}" value="${esc(v)}" autocomplete="off">`;
+const selectBox = (key, all, options, val) => `<select data-select="${key}" aria-label="${esc(all)}"><option value="">${esc(all)}</option>${options.map(([k, n]) => `<option value="${esc(k)}"${k === val ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+const levelTone = n => n === 3 ? 'red' : n === 2 ? 'amber' : '';
+const phase = c => statusOf(c) === '검토 전' ? '' : badge(statusOf(c), statusOf(c) === '수정 요청' ? 'blue' : 'green');
+const moreButton = (remaining, kind = 'copies') => remaining > 0 ? `<button class="btn more" data-more="${kind}">더 보기 · ${fmt(remaining)}개 남음</button>` : '';
+const hasShot = id => !!shots[id]?.h;
+
+/* 썸네일: 캡처 위쪽 4:3 영역. marks는 강조할 문구 ID. */
+function thumb(id, marks = []) {
+  if (!hasShot(id)) return `<span class="thumb none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><em>${shots[id]?.blocked === 'login' ? '로그인 화면' : '캡처 없음'}</em></span>`;
+  const spots = marks.map(c => boxOf(id, c)).filter(b => b && b[1] < 960).map(([x, y, w, h]) => `<i class="mark" style="left:${x / 12.8}%;top:${y / 9.6}%;width:${w / 12.8}%;height:${Math.min(h, 960 - y) / 9.6}%"></i>`).join('');
+  return `<span class="thumb"><img loading="lazy" src="data/copy-guide/thumbs/${esc(id)}.jpg" alt="${esc(screenById.get(id).n)} 화면 캡처">${spots}</span>`;
+}
+function card(id, {showType = false, small = false} = {}) {
+  const s = screenById.get(id), changed = changedOn(id), views = viewsOf(id);
+  return `<a class="card${small ? ' small' : ''}" href="#screen/${esc(id)}">${thumb(id)}<span class="card-body"><strong>${esc(s.n)}</strong><span class="views">${views === null ? (sharedWith.has(id) ? esc(screenById.get(sharedWith.get(id)).n) + '와 같은 주소' : '조회수 측정 불가') : '조회 ' + fmt(views) + '회'}</span>${small ? '' : `<span class="why">${esc(whyOf(id))}</span>`}<span class="tags">${showType ? typeBadge(id) : ''}${TYPES?.[id]?.side && !small ? badge('옆 배너 있음', 'amber') : ''}${changed ? badge('수정 ' + fmt(changed), 'blue') : ''}</span></span></a>`;
+}
+const grid = (ids, opt = {}) => `<div class="grid${opt.small ? ' small' : ''}">${ids.map(id => card(id, opt)).join('')}</div>`;
+
+const paths = {home: '<path d="M4 4h6v6H4zm8 0h6v6h-6zM4 12h6v6H4zm8 0h6v6h-6z"/>', slogan: '<path d="M11 3l2.3 4.9 5.2.6-3.9 3.6 1.1 5.2L11 14.8 6.3 17.3l1.1-5.2-3.9-3.6 5.2-.6z"/>', promo: '<path d="m3 9 12-5v13L3 13zM6 14l2 5h3l-2-4"/>', guide: '<circle cx="11" cy="11" r="8"/><path d="M11 10v5M11 7v.5"/>', common: '<path d="M4 4h14v14H4zM4 8h14M4 15h14"/>', apply: '<path d="M4 17l1-4 9-9 3 3-9 9zM12 6l3 3"/>', standards: '<path d="M3 4h6c1 0 2 1 2 2v13c0-2-1-2-2-2H3zm16 0h-6c-1 0-2 1-2 2v13c0-2 1-2 2-2h6z"/>', library: '<rect x="5" y="3" width="12" height="16" rx="2"/><path d="M8 7h6m-6 4h6m-6 4h4"/>', reference: '<path d="M4 5h14v13H4zM7 9h8m-8 4h5"/>'};
+const ic = k => `<span class="ico" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${paths[k]}</svg></span>`;
+function renderNav() {
+  const active = ui.page === 'screen' ? 'type/' + typeOf(ui.key) : ui.page === 'type' ? 'type/' + ui.key : ui.page;
+  const menus = [['화면', [['home', 'home', '한눈에 보기'], ...TYPE_KEYS.map(t => ['type/' + t, t, t === 'guide' ? '안내 · 관리 제외' : t === 'promo' ? '광고·프로모션·소개' : '슬로건 노출', screensOfType(t).length]), ['common', 'common', '공통 영역']]],
+    ['메시지', [['slogan', 'apply', '슬로건 적용'], ['standards', 'standards', '표기 기준']]], ['자료', [['library', 'library', '전체 문구'], ['reference', 'reference', '검수·참고 자료']]]];
+  $('#menu').innerHTML = menus.map(([label, items]) => `<p class="menu-label">${label}</p>${items.map(([path, icon, name, n]) => `<a class="nav-btn" href="#${path}"${path === active ? ' aria-current="page"' : ''}>${ic(icon)}<span>${esc(name)}</span>${n != null ? `<b>${fmt(n)}</b>` : ''}</a>`).join('')}`).join('');
+  $('#foot').innerHTML = `<strong>문구 수집 ${esc(DB.meta.date)}</strong>조회수 GA4 ${esc(period)}<br>수정안은 이 브라우저에 저장됩니다.`;
+}
+
+/* 한눈에 보기 */
+function homePage() {
+  const section = (t, limit, small) => { const ids = screensOfType(t); return `<section class="band"><div class="band-head"><div><h3><span class="dot ${TYPE_INFO[t].tone}"></span>${esc(TYPE_INFO[t].full)} <span class="count">${fmt(ids.length)}</span></h3><p>${esc(TYPE_INFO[t].desc)}</p></div>${ids.length > limit ? link('type/' + t, `${fmt(ids.length)}개 모두 보기 →`) : ''}</div>${grid(ids.slice(0, limit), {small})}</section>` };
+  return header('화면 한눈에 보기', '화면을 세 종류로 나눴습니다. 조회수가 많은 화면이 앞에 옵니다. 화면을 누르면 실제 모습 위에서 문구를 확인하고 고칠 수 있습니다.') +
+    section('slogan', 8, false) + section('promo', 8, false) + section('guide', 6, true) +
+    `<a class="common-link" href="#common"><span><strong>공통 영역</strong> 상단 홍보 배너, 메뉴, 바닥글처럼 여러 화면에 함께 보이는 문구는 한곳에서 고칩니다.</span><span aria-hidden="true">→</span></a>`;
+}
+
+/* 종류별 화면 */
+function typePage() {
+  const t = TYPE_INFO[ui.key] ? ui.key : 'slogan', q = normal(ui.q);
+  const all = screensOfType(t), ids = all.filter(id => !q || normal(screenById.get(id).n + ' ' + screenById.get(id).g).includes(q));
+  const groups = ui.group ? [...new Set(ids.map(id => screenById.get(id).g))].map(g => [g, ids.filter(id => screenById.get(id).g === g)]) : [['', ids]];
+  return header(TYPE_INFO[t].full, TYPE_INFO[t].desc) +
+    `<div class="tools">${searchBox('screen-q', ui.q, '화면 이름 검색')}<div class="seg" aria-label="정렬">${pressed('group', '0', '조회수 많은 순', ui.group ? '1' : '0')}${pressed('group', '1', '서비스별로 묶기', ui.group ? '1' : '0')}</div><span class="quiet">${fmt(ids.length)}개 화면</span></div>` +
+    (ids.length ? groups.map(([g, list]) => `${g ? `<h3 class="group-title">${esc(g)} <span class="count">${fmt(list.length)}</span></h3>` : ''}${grid(list, {small: t === 'guide'})}`).join('') : empty(all.length ? '찾는 화면이 없습니다.' : '이 종류에 속한 화면이 없습니다.', all.length ? '검색어를 바꿔 보세요.' : '화면 상세에서 종류를 바꾸면 여기에 모입니다.'));
+}
+
+/* 문구 편집 (화면 옆 패널과 팝업에서 같이 씀) */
+function screenNames(ids, limit = 4) { const used = [...new Set(ids.flatMap(i => copyById.get(i)?.s || []))], names = used.map(i => screenById.get(i)?.n || i); return names.slice(0, limit).join(', ') + (names.length > limit ? ` 외 ${fmt(names.length - limit)}곳` : '') }
+const standardFor = t => t.vals.some(v => v.v === standards[t.name]) ? standards[t.name] : '';
+function compareHtml(c) {
+  const termIds = [...(termsByCopy.get(c.id) || [])], dups = [...(duplicatesByCopy.get(c.id) || [])];
+  if (!termIds.length && !dups.length) return '';
+  return `<h3>다른 표현과 비교</h3><div class="subtle stack">${termIds.map(i => { const t = DB.terms[i], base = standardFor(t); return `<div><b>${esc(t.name)}</b> ${badge(base ? '기준: ' + base : '기준 미지정', base ? 'blue' : '')}<p class="small">${t.vals.map(v => `${esc(v.v)} (${fmt(v.ids.length)})`).join(' · ')}</p>${link('standards', '표기 기준에서 정하기 →')}</div>` }).join('')}${dups.map(i => copyById.get(i)).filter(Boolean).map(o => `<p><button type="button" class="link" data-copy="${esc(o.id)}">${esc(o.x)}</button><br><small>${esc(screenNames([o.id]) || '공용 스크립트')}</small></p>`).join('')}</div>`;
+}
+function editFeedback(text) { if (!text.trim()) return '<span class="quiet">수정안을 쓰면 글쓰기 원칙을 바로 점검합니다.</span>'; const l = lint(text); return l.length ? l.map(a => badge(a.rule.name, levelTone(a.rule.level))).join(' ') : badge('룰북 통과', 'green') }
+function whereHtml(c, current) {
+  const ids = [...new Set(c.s)].filter(i => screenById.has(i)).sort(byViews);
+  if (!ids.length) return `<p class="quiet">화면에 연결되지 않은 스크립트 문구입니다.${(c.f || []).length ? ' (' + esc(c.f.join(', ')) + ')' : ''}</p>`;
+  return `<ul class="where">${ids.map(i => `<li><a href="#screen/${esc(i)}"${i === current ? ' aria-current="true"' : ''}>${thumb(i)}<span>${esc(screenById.get(i).n)}</span></a></li>`).join('')}</ul>`;
+}
+function editorBody(c, current = '') {
+  const found = lint(c.x), tx = proposalOf(c), place = current ? seeing(current, c.id) : '';
+  return `<h3>지금 서비스에 쓰는 문구</h3><p class="whole">${marked(c.x, found)}</p>
+  <p class="meta">${esc(audience(c))}에게 보임 · ${c.s.length > 1 ? `화면 ${fmt(c.s.length)}곳에서 함께 씀` : '이 화면에서만 씀'}${place === 'image' ? ' · 그림의 대체 문구(화면에는 그림만 보임)' : place === 'hidden' ? ' · 화면에 바로 보이지 않음(돌아가는 배너·검색 결과·알림창 등)' : ''}</p>
+  ${found.length || c.h ? `<div class="note-box">${found.map(a => `<p>${badge(a.rule.name, levelTone(a.rule.level))} ${esc(a.rule.guide)}</p>`).join('')}${c.h ? `<p>${badge('보류')} ${esc(c.h)}</p>` : ''}</div>` : ''}
+  <h3><label for="draft-text">수정안</label></h3>${campaign.s ? `<p class="small">슬로건: ${esc(campaign.s)} <button type="button" class="link" id="append-slogan">수정안에 넣기</button></p>` : ''}
+  <textarea class="tarea" id="draft-text" data-id="${esc(c.id)}" placeholder="바꿀 문구를 적어 주세요">${esc(tx)}</textarea><div class="meta-set" id="draft-result">${editFeedback(tx)}</div>
+  <div class="actions"><button type="button" class="btn primary" data-decision="수정 요청">수정 요청으로 저장</button><button type="button" class="btn" data-decision="유지">원문 유지</button></div>
+  <p class="meta" role="status" id="draft-note">${statusOf(c) === '검토 전' ? '수정안은 이 브라우저에 자동 저장되고, 서비스에는 게시되지 않습니다.' : `현재 상태: ${esc(statusOf(c))} <button type="button" class="link small" data-decision="검토 전">되돌리기</button>`}</p>
+  ${compareHtml(c)}
+  <details${c.s.length > 1 ? ' open' : ''}><summary>이 문구가 나오는 화면 ${fmt(c.s.length)}곳</summary>${whereHtml(c, current)}</details>
+  ${c.w?.[0]?.[1] ? `<details class="data-note"><summary>수집 위치 (개발 전달용)</summary><p>${esc(c.w[0][1])}</p></details>` : ''}`;
+}
+
+/* 화면 상세: 왼쪽 실제 화면, 오른쪽 문구 */
+const screenCopies = id => seenOn.get(id);
+function hotspots(id) {
+  const shot = shots[id];
+  return screenCopies(id).filter(c => (ui.showCommon || !isCommon(c)) && boxOf(id, c.id)).map(c => {
+    const [x, y, w, h] = boxOf(id, c.id);
+    return `<button type="button" class="spot${statusOf(c) === '검토 전' ? '' : ' done'}${ui.pick === c.id ? ' on' : ''}" data-pick="${esc(c.id)}" aria-label="${esc(c.x)}" title="${esc(c.x)}" style="left:${x / 12.8}%;top:${y / shot.h * 100}%;width:${w / 12.8}%;height:${h / shot.h * 100}%"></button>`;
+  }).join('');
+}
+function viewerHtml(id) {
+  if (!hasShot(id)) return `<div class="no-shot">${thumb(id)}<p>${shots[id]?.blocked === 'login' ? '로그인해야 열리는 화면이라 캡처하지 않았습니다. 문구는 목록에서 확인하고 고칠 수 있습니다.' : '캡처가 아직 없습니다.'}</p></div>`;
+  return `<div class="viewer-tools"><label><input type="checkbox" id="toggle-marks"${ui.marks ? ' checked' : ''}> 문구 위치 표시</label><label><input type="checkbox" id="toggle-common"${ui.showCommon ? ' checked' : ''}> 공통 문구도 표시</label></div>
+  <div class="shot-scroll" id="shot-scroll" tabindex="0" aria-label="화면 캡처"><div class="shot${ui.marks ? '' : ' nomarks'}" id="shot"><img src="data/copy-guide/shots/${esc(id)}.jpg" alt="${esc(screenById.get(id).n)} 화면 전체 캡처">${hotspots(id)}</div></div>`;
+}
+function copyRow(c, id) {
+  const b = boxOf(id, c.id), tx = proposalOf(c);
+  return `<button type="button" class="row${ui.pick === c.id ? ' on' : ''}" data-pick="${esc(c.id)}"><strong${b && b[4] >= 24 ? ' class="big"' : ''}>${esc(c.x)}</strong>${tx && tx !== c.x ? `<span class="draft">→ ${esc(tx)}</span>` : ''}<span class="row-foot">${b && b[4] >= 24 ? badge('큰 제목', 'blue') : ''}${c.s.length > 1 ? badge(fmt(c.s.length) + '곳 공통') : ''}${lint(c.x).length ? badge('고칠 점', 'amber') : ''}${phase(c)}<span class="meta">${esc(c.t)}</span></span></button>`;
+}
+function sideHtml(id) {
+  const c = ui.pick && copyById.get(ui.pick);
+  if (c) return `<div class="side-head"><button type="button" class="link" id="back-list">← 문구 목록</button><small>${esc(c.id)} · ${esc(c.t)}</small></div><div class="side-body">${editorBody(c, id)}</div>`;
+  const mine = screenCopies(id).filter(x => !isCommon(x)), seen = mine.filter(x => boxOf(id, x.id)).sort(inOrder(id)),
+    slides = mine.filter(x => !boxOf(id, x.id) && x.banner), rest = mine.filter(x => !boxOf(id, x.id) && !x.banner).sort(inOrder(id)), common = screenCopies(id).filter(isCommon).sort(inOrder(id));
+  const rows = list => list.map(x => copyRow(x, id)).join('');
+  const fold = (title, list, open) => list.length ? `<details class="fold"${open ? ' open' : ''}><summary>${esc(title)} <span class="count">${fmt(list.length)}</span></summary>${rows(list)}</details>` : '';
+  return `<div class="side-head"><h3>이 화면의 문구 <span class="count">${fmt(mine.length)}</span></h3><small>${hasShot(id) ? '화면 위에서 아래 순서' : ''}</small></div><div class="side-body">
+    ${seen.length ? rows(seen) : hasShot(id) ? empty('화면에서 위치를 찾은 문구가 없습니다.') : ''}
+    ${fold(hasShot(id) ? '상단 돌아가는 배너 문구 (캡처에는 첫 장만 보임)' : '상단 돌아가는 배너 문구', slides, true)}
+    ${hasShot(id) ? fold('화면에 바로 안 보이는 문구 (알림창·팝업·검색 결과용)', rest, false) : rest.length ? rows(rest) : slides.length ? '' : empty('이 화면에만 쓰는 문구가 없습니다.')}
+    ${fold('다른 화면과 함께 쓰는 공통 문구', common, false)}</div>`;
+}
+function screenPage() {
+  const s = screenById.get(ui.key);
+  if (!s) return link('home', '← 한눈에 보기') + empty('등록되지 않은 화면입니다.');
+  const id = s.id, t = typeOf(id), views = viewsOf(id);
+  return `${link('type/' + t, '← ' + TYPE_INFO[t].full, 'back')}<header class="screen-head"><div><p class="eyebrow">${esc(s.g)}</p><h2>${esc(s.n)}</h2><p class="meta">GA4 조회 ${views === null ? '측정 불가' + (sharedWith.has(id) ? ` (${esc(screenById.get(sharedWith.get(id)).n)}와 같은 주소)` : '') : fmt(views) + '회'}${limitedViews.has(id) ? ' · GA4 집계 제한 표시가 있는 값' : ''}</p></div>
+    <div class="type-box"><span class="quiet">화면 종류</span><div class="seg">${TYPE_KEYS.map(k => pressed('settype', k, TYPE_INFO[k].name, t)).join('')}</div><span class="quiet">${esc(whyOf(id))}</span></div>${ext(s.u)}</header>
+    <div class="split${hasShot(id) ? '' : ' noshot'}"><section class="viewer">${viewerHtml(id)}</section><section class="side" id="side">${sideHtml(id)}</section></div>`;
+}
+
+/* 공통 영역 */
+function commonPage() {
+  const main = shots.main, e404 = shots.e404;
+  const areaIds = (sid, from, to) => new Set(Object.entries(shots[sid]?.boxes || {}).filter(([, b]) => b[1] >= from && b[1] < to).map(([c]) => c));
+  const used = new Set();
+  const crop = (sid, y, h) => shots[sid]?.h ? `<div class="crop" style="aspect-ratio:1280/${h}"><img loading="lazy" src="data/copy-guide/shots/${sid}.jpg" alt="" style="transform:translateY(-${y / shots[sid].h * 100}%)"></div>` : '';
+  const block = (title, desc, sid, y, h, ids) => {
+    const list = [...ids].map(i => copyById.get(i)).filter(c => c && isCommon(c) && !used.has(c.id)).sort(inOrder(sid));
+    list.forEach(c => used.add(c.id));
+    return `<section class="panel"><h3>${esc(title)} <span class="count">${fmt(list.length)}</span></h3><p class="quiet">${esc(desc)}</p>${crop(sid, y, h)}<div class="chips-list">${list.map(plainRow).join('')}</div></section>`;
+  };
+  let html = header('공통 영역', '여러 화면에 똑같이 보이는 문구입니다. 여기서 한 번 고치면 같은 문구를 쓰는 모든 화면의 수정안에 반영됩니다.');
+  if (main?.h) html += block('상단 홍보 배너', '대부분의 화면 맨 위에 있는 예스폼싸인 광고입니다.', 'main', 0, 80, areaIds('main', 0, 80)) +
+    block('상단 로고·메뉴', '로고의 대체 문구와 회원가입·이용요금 같은 메뉴입니다.', 'main', 86, 102, areaIds('main', 80, 190));
+  if (e404?.h) html += block('바닥글', '고객센터 번호, 공지, 회사 정보입니다.', 'e404', 650, e404.h - 650, areaIds('e404', 640, e404.h));
+  const rest = DB.copies.filter(c => isCommon(c) && !used.has(c.id)).sort((a, b) => b.s.length - a.s.length);
+  html += `<details class="panel"><summary><strong>그 밖의 반복 문구</strong> ${badge(fmt(rest.length) + '개')} <span class="quiet">팝업·알림창·마이페이지 메뉴 등</span></summary><div class="chips-list">${rest.slice(0, ui.cap).map(plainRow).join('')}</div>${moreButton(rest.length - ui.cap)}</details>`;
+  return html;
+}
+function plainRow(c) {
+  const tx = proposalOf(c);
+  return `<button type="button" class="row" data-copy="${esc(c.id)}"><strong>${esc(c.x)}</strong>${tx && tx !== c.x ? `<span class="draft">→ ${esc(tx)}</span>` : ''}<span class="row-foot">${c.s.length > 1 ? badge(fmt(c.s.length) + '곳') : ''}${phase(c)}<span class="meta">${esc(c.t)}</span></span></button>`;
+}
+
+/* 슬로건 적용 */
+function sloganPage() {
+  const s = campaign.s.trim();
+  let html = header('슬로건 적용', '슬로건을 입력하면 바꿔야 할 화면을 그림으로 보여줍니다. 안내 화면은 관리 대상이 아니어서 빠집니다.') +
+    `<form class="panel" id="campaign-form"><label for="campaign-input" class="input-title">검토할 슬로건</label><div class="inline-form"><input id="campaign-input" class="input" type="text" value="${esc(ui.campInput)}" maxlength="200" placeholder="예: AI 시대에도 업무의 기준은 예스폼"><button type="submit" class="btn primary">적용할 화면 보기</button></div>${s ? `<p class="meta">${lint(s).length ? '슬로건 점검: ' + esc(lint(s).map(x => x.rule.name).join(', ')) : '슬로건 점검: 룰북 통과'}</p>` : ''}</form>`;
+  if (!s) return html + `<div class="panel">${empty('슬로건을 입력하면 적용할 화면이 나타납니다.')}</div>`;
+  const found = findCampaign(campaign.ex), words = keywords(s), shown = w => s.match(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'))?.[0] || w;
+  const item = c => { const tx = proposalOf(c), hit = words.filter(w => normal(c.x).includes(w)); return `<li class="cand"><button type="button" class="cand-text" data-copy="${esc(c.id)}">${esc(c.x)}${tx && tx !== c.x ? `<span class="draft">→ ${esc(tx)}</span>` : ''}</button><span class="row-foot">${phase(c)}${hit.length ? `<span class="meta">겹치는 단어: ${esc(hit.map(shown).join(', '))}</span>` : ''}</span><span class="cand-actions"><button type="button" class="btn sm primary" data-apply="${esc(c.id)}">슬로건 넣기</button><button type="button" class="btn sm" data-exclude="${esc(c.id)}">빼기</button></span></li>` };
+  html += `<h3 class="group-title"><span class="dot blue"></span>슬로건 노출 화면 <span class="count">${fmt(found.screens.length)}</span></h3><div class="apply-grid">${found.screens.map(({id, items}) => `<article class="apply"><a href="#screen/${esc(id)}" class="apply-shot">${thumb(id, items.map(c => c.id))}</a><div class="apply-body"><h4>${esc(screenById.get(id).n)} <span class="quiet">${esc(viewText(id))}</span></h4>${items.length ? `<ul>${items.map(item).join('')}</ul>` : '<p class="quiet">바꿀 후보가 없습니다.</p>'}</div></article>`).join('')}</div>`;
+  if (found.banners.length) html += `<h3 class="group-title"><span class="dot violet"></span>광고·소개 화면의 큰 제목·배너 <span class="count">${fmt(found.banners.length)}</span></h3><div class="apply-grid">${found.banners.map(({c, ids}) => `<article class="apply"><a href="#screen/${esc(ids[0])}" class="apply-shot">${thumb(ids[0], [c.id])}</a><div class="apply-body"><h4>${esc(screenById.get(ids[0]).n)}${ids.length > 1 ? ` <span class="quiet">외 ${fmt(ids.length - 1)}곳</span>` : ''}</h4><ul>${item(c)}</ul>${ids.length > 1 ? `<div class="mini">${ids.slice(1, 8).map(i => `<a href="#screen/${esc(i)}" title="${esc(screenById.get(i).n)}">${thumb(i)}</a>`).join('')}</div>` : ''}</div></article>`).join('')}</div>`;
+  if (found.unseen.length) html += `<details class="panel"><summary><strong>화면에는 안 보이는 브랜드 소개</strong> ${badge(fmt(found.unseen.length) + '개')} <span class="quiet">검색 결과에 뜨는 설명, 로고 대체 문구</span></summary><ul class="cands">${found.unseen.slice(0, ui.cap).map(item).join('')}</ul>${moreButton(found.unseen.length - ui.cap)}</details>`;
+  if (campaign.ex.length) html += `<p><button type="button" class="link" id="restore-campaign">뺀 문구 ${fmt(campaign.ex.length)}개 다시 보기</button></p>`;
+  return html;
+}
+
+/* 자료 */
+const ordered = cs => [...cs].sort((a, b) => (Number(hasVariation(b)) - Number(hasVariation(a))) || (b.pr || 0) - (a.pr || 0) || (b.s.length - a.s.length) || JP.compare(a.id, b.id));
+function libraryRows() { const q = normal(ui.libQ), ids = ui.libIds ? new Set(ui.libIds) : null; return ordered(DB.copies.filter(c => (!ids || ids.has(c.id)) && (!ui.status || statusOf(c) === ui.status) && (!ui.type || c.t === ui.type) && (!ui.area || c.a === ui.area) && (!ui.aud || audience(c) === ui.aud) && (!ui.rule || (ui.rule === 'hold' ? !!c.h : ui.rule === 'pass' ? !c.v.length : c.v.includes(ui.rule))) && (!q || normal([c.x, proposalOf(c), c.id].join(' ')).includes(q)))) }
+function libraryPage() {
+  const cs = libraryRows(), distinct = k => [...new Set(DB.copies.map(k))].sort((a, b) => JP.compare(a, b)).map(x => [x, x]);
+  return header('전체 문구', '문구나 ID로 찾습니다. 수정안은 같은 문구를 쓰는 모든 화면에 함께 표시됩니다.') +
+    `<div class="tools">${searchBox('lib-q', ui.libQ, '현재 문구, 수정안 또는 ID 검색')}${selectBox('status', '모든 상태', knownStates.map(s => [s, s]), ui.status)}<button type="button" class="btn" id="lib-options" aria-expanded="${ui.libOptions}">상세 필터${[ui.type, ui.aud, ui.area, ui.rule].filter(Boolean).length ? ' · 적용 중' : ''}</button><button type="button" class="btn" id="export">목록 CSV 저장</button></div>
+  ${ui.libOptions ? `<div class="tools">${selectBox('type', '모든 유형', distinct(c => c.t), ui.type)}${selectBox('area', '모든 영역', distinct(c => c.a), ui.area)}${selectBox('aud', '모든 노출 대상', distinct(audience), ui.aud)}${selectBox('rule', '모든 점검 결과', [['hold', '보류'], ['pass', '통과'], ...DB.rules.map(r => [r.id, r.name])], ui.rule)}</div>` : ''}
+  <div class="tools"><span class="quiet">${ui.libLabel ? badge(ui.libLabel, 'blue') + ' ' : ''}${fmt(cs.length)}개</span>${ui.libIds || ui.libQ || ui.status || ui.type || ui.area || ui.aud || ui.rule ? '<button type="button" class="link" id="clear-library">검색·필터 해제</button>' : ''}</div>
+  <div class="panel flat">${cs.length ? cs.slice(0, ui.cap).map(plainRow).join('') : empty('조건에 맞는 문구가 없습니다.')}</div>${moreButton(cs.length - ui.cap)}`;
+}
+function standardPage() {
+  const tab = ui.standTab;
+  const body = tab === 'terms' ? DB.terms.map((t, ti) => `<article class="panel"><div class="spread"><h3>${esc(t.name)}</h3><label class="small">기준 표기 <select data-standard="${ti}" aria-label="${esc(t.name)} 기준 표기"><option value="">아직 정하지 않음</option>${t.vals.map((v, j) => `<option value="${j}"${v.v === standardFor(t) ? ' selected' : ''}>${esc(v.v)}</option>`).join('')}</select></label></div>${t.vals.map((v, j) => `<div class="variant spread"><div><strong>${esc(v.v)}</strong> ${v.v === standardFor(t) ? badge('기준 표기', 'blue') : ''}<p class="meta">${esc(screenNames(v.ids) || '화면 미연결')}</p></div><button type="button" class="btn sm" data-term="${ti}:${j}">문구 ${fmt(v.ids.length)}개 보기</button></div>`).join('')}</article>`).join('') :
+    tab === 'near' ? DB.dup.slice(0, ui.dupCap).map(ids => `<details class="panel"><summary><strong>${esc(copyById.get(ids[0])?.x || '표기 비교')}</strong> ${badge(ids.length + '가지')}</summary>${ids.map(i => copyById.get(i)).filter(Boolean).map(plainRow).join('')}</details>`).join('') + moreButton(DB.dup.length - ui.dupCap, 'dup') :
+    `<section class="panel"><h3>${esc(DB.meta.src)}</h3>${DB.rules.map(r => `<div class="rule"><h4>${badge(r.name, levelTone(r.level))}</h4><p>${esc(r.guide)}</p><small>${esc(r.ref)}</small></div>`).join('')}</section>`;
+  return header('표기 기준', '같은 뜻을 다르게 쓴 화면을 비교합니다. 기준 표기를 정해 두면 관련 문구를 고칠 때 함께 보입니다.') +
+    `<div class="chips">${[['terms', '같은 뜻, 다른 표기'], ['near', '띄어쓰기·문장부호'], ['rules', '글쓰기 원칙']].map(([k, n]) => pressed('standardtab', k, n, tab, 'pill')).join('')}</div>${body}`;
+}
+function lintHtml(s) { if (!s.trim()) return '<p class="quiet">입력하면 점검 결과가 여기에 표시됩니다.</p>'; const exact = DB.copies.find(c => c.x === s.trim()); return s.split('\n').filter(x => x.trim()).map(x => { const a = lint(x); return `<div class="rule"><p>${marked(x, a)}</p>${a.length ? a.map(z => `<p>${badge(z.rule.name, levelTone(z.rule.level))} ${esc(z.rule.guide)}</p>`).join('') : badge('룰북 통과', 'green')}</div>` }).join('') + (exact ? `<button type="button" class="link" data-copy="${esc(exact.id)}">이미 사용 중인 문구 ${esc(exact.id)} 보기</button>` : '') }
+function referencePage() {
+  const tab = ui.ref; let content = '';
+  if (tab === 'lint') content = `<div class="panel"><label for="lint-input" class="input-title">새 문구 검수</label><textarea id="lint-input" class="tarea" placeholder="확인할 문구를 입력하세요">${esc(ui.lintInput)}</textarea><div id="lint-result">${lintHtml(ui.lintInput)}</div></div>`;
+  if (tab === 'facts') content = DB.events.map(e => { const items = DB.copies.filter(c => c.ev?.includes(e.id)); return `<details class="panel"><summary><strong>${esc(e.name)}</strong> ${badge(e.date)} · ${fmt(items.length)}개</summary><p>${esc(e.note)}</p>${items.map(plainRow).join('')}</details>` }).join('') + DB.facts.map((f, fi) => `<article class="panel"><h3>${esc(f.name)}</h3>${f.vals.map((v, j) => `<div class="variant spread"><b>${esc(v.v)}</b><button type="button" class="btn sm" data-fact="${fi}:${j}">사용 문구 ${fmt(v.ids.length)}개 보기</button></div>`).join('')}</article>`).join('');
+  if (tab === 'issue') content = DB.issues.map(i => `<article class="panel"><h3>${esc(i.t)}</h3><p>수집 당시: ${esc(i.now)}</p><p>교체 기준: ${esc(i.fix)}</p><p>${[].concat(i.s).filter(id => screenById.has(id)).map(id => link('screen/' + id, screenById.get(id).n)).join(' · ')}</p></article>`).join('');
+  if (tab === 'log') { const gone = Object.entries(work).filter(([id, w]) => w?.st === '수정 요청' && !copyById.has(id)); content = gone.length ? `<details class="panel"><summary><strong>수정 요청 후 이번 수집에서 보이지 않는 문구</strong> ${gone.length}개</summary>${gone.map(([k, w]) => `<div class="rule">${esc(k)} · ${esc(w.x)}<div class="draft">${esc(w.tx || '')}</div></div>`).join('')}</details>` : ''; content += DB.hist.length ? DB.hist.slice(0, 300).map(h => `<article class="panel"><small>${esc(h.d)} · ${esc(h.s.map(i => screenById.get(i)?.n || i).join(', '))}</small><p>${h.b ? '<del>' + esc(h.b) + '</del>' : '추가'}</p><p>${h.n ? esc(h.n) : '삭제'}</p></article>`).join('') : `<div class="panel">${empty('아직 수집된 변경 이력이 없습니다.', `${DB.meta.first} 첫 수집 이후의 실제 문구 변경이 표시됩니다.`)}</div>` }
+  return header('검수·참고 자료', '새 문구를 점검하거나 기한·수치 표기, 화면 오류, 변경 이력을 확인합니다.') + `<div class="chips">${[['lint', '새 문구 검수'], ['facts', '기한·수치'], ['issue', '화면 오류'], ['log', '변경 이력']].map(([k, n]) => pressed('reference', k, n, tab, 'pill')).join('')}</div>${content}`;
+}
+
+const pages = {home: homePage, type: typePage, screen: screenPage, common: commonPage, slogan: sloganPage, standards: standardPage, library: libraryPage, reference: referencePage};
+let openId = null, lastFocus = null, toastTimer, searchTimer;
+function toast(s) { $('#toast').textContent = s; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('#toast').textContent = '' }, 2600) }
+function paint(focusId) {
+  const old = focusId ? document.getElementById(focusId) : null, caret = old ? [old.selectionStart, old.selectionEnd] : null;
+  renderNav(); $('#main').innerHTML = pages[ui.page]();
+  if (old) { const next = document.getElementById(focusId); if (next) { next.focus({preventScroll: true}); if (caret[0] != null) next.setSelectionRange(...caret) } }
+}
+function route() {
+  clearTimeout(searchTimer);
+  const [dest, key] = location.hash.slice(1).split('/');
+  const page = Object.hasOwn(pages, dest) ? dest : 'home';
+  if (page !== ui.page || (key || '') !== ui.key) { ui.q = ''; ui.pick = ''; ui.cap = 40 }
+  ui.page = page; ui.key = key || '';
+  if ($('#drawer').open) $('#drawer').close();
+  paint(); window.scrollTo(0, 0); $('#main').focus({preventScroll: true});
+}
+function go(path) { if (location.hash === '#' + path) route(); else location.hash = path }
+function resetLibrary() { Object.assign(ui, {libQ: '', status: '', type: '', area: '', aud: '', rule: '', libIds: null, libLabel: '', libOptions: false, cap: 40}) }
+
+// 화면 상세에서 문구를 고르면 캡처는 그대로 두고 옆 패널만 바꾼 뒤 위치로 이동한다.
+function pick(id) {
+  ui.pick = id;
+  $('#side').innerHTML = sideHtml(ui.key);
+  for (const el of document.querySelectorAll('.spot')) el.classList.toggle('on', el.dataset.pick === id);
+  const box = id && boxOf(ui.key, id), scroller = $('#shot-scroll'), shot = $('#shot');
+  if (box && scroller && shot) scroller.scrollTo({top: Math.max(0, box[1] / shots[ui.key].h * shot.offsetHeight - scroller.clientHeight / 3), behavior: 'smooth'});
+}
+const panelFor = () => ui.page === 'screen' && ui.pick && !openId;
+function openCopy(id) {
+  const c = copyById.get(id); if (!c) return;
+  if (ui.page === 'screen' && seenOn.get(ui.key)?.includes(c)) return pick(id);
+  const d = $('#drawer'), already = d.open; if (!already) lastFocus = document.activeElement;
+  openId = id;
+  $('#drawer-content').innerHTML = `<header class="dhead spread"><div><small>${esc(c.id)} · ${esc(c.a)} · ${esc(c.t)}</small><h2 id="drawer-title">문구 고치기</h2></div><button type="button" class="btn sm" id="close-drawer">닫기 ✕</button></header><div class="dbody">${editorBody(c)}</div>`;
+  if (!already) d.showModal();
+  d.querySelector('.dbody').scrollTop = 0;
+}
+const editing = () => copyById.get($('#draft-text')?.dataset.id);
+const note = s => { const el = $('#draft-note'); if (el) el.textContent = s };
+function storeDraft() {
+  const c = editing(); if (!c) return;
+  const text = $('#draft-text').value; $('#draft-result').innerHTML = editFeedback(text);
+  note(saveCopy(c, text, statusOf(c)) ? '이 브라우저에 저장했습니다. 실제 서비스는 바뀌지 않습니다.' : '브라우저가 저장을 허용하지 않았습니다. 수정안을 복사해 두세요.');
+}
+function decision(s) {
+  const c = editing(); if (!c || !knownStates.includes(s)) return;
+  const text = $('#draft-text').value;
+  if (s === '수정 요청' && !text.trim()) { note('수정 요청으로 저장하려면 수정안을 입력하세요.'); $('#draft-text').focus(); return }
+  if (!saveCopy(c, text, s)) { note('브라우저에 저장하지 못했습니다. 수정안을 복사해 두세요.'); return }
+  if (panelFor()) { $('#side').innerHTML = sideHtml(ui.key); for (const el of document.querySelectorAll('.spot')) if (el.dataset.pick === c.id) el.classList.toggle('done', s !== '검토 전') }
+  else openCopy(c.id);
+  toast(`‘${s}’ 상태로 저장했습니다.`);
+}
+function saveCampaign(obj) { if (!writeLocal(SLOGAN_KEY, obj)) { toast('슬로건을 브라우저에 저장하지 못했습니다.'); return false } campaign = obj; return true }
+function exportLibrary() {
+  const rows = [['문구 ID', '현재 문구', '수정안', '상태', '유형', '영역', '노출 대상', '점검 결과', '사용 화면'], ...libraryRows().map(c => [c.id, c.x, proposalOf(c), statusOf(c), c.t, c.a, audience(c), c.v.map(k => ruleById.get(k)?.name || k).join(', '), c.s.map(i => screenById.get(i)?.n || i).concat(c.f || []).join(', ')])];
+  const blob = new Blob(['\uFEFF', rows.map(r => r.map(safeCell).join(',')).join('\r\n')], {type: 'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = '예스폼_화면별_문구_' + DB.meta.date + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'campaign-form') return; e.preventDefault();
+  const input = $('#campaign-input'), s = input.value.trim();
+  if (!s) { input.setCustomValidity('슬로건을 입력하세요.'); input.reportValidity(); return }
+  if (!saveCampaign({...campaign, s, ex: s === campaign.s ? campaign.ex : []})) return;
+  ui.campInput = s; ui.cap = 40; paint();
+});
+document.addEventListener('click', e => {
+  const btn = e.target.closest('button'); if (!btn) return; const d = btn.dataset;
+  if (d.pick) return pick(d.pick);
+  if (d.copy) return openCopy(d.copy);
+  if (d.decision) return decision(d.decision);
+  if (d.settype) { if (setType(ui.key, d.settype)) { paint(); toast(`‘${TYPE_INFO[d.settype].full}’(으)로 옮겼습니다.`) } else toast('분류를 저장하지 못했습니다.'); return }
+  if (d.group !== undefined) { ui.group = d.group === '1'; return paint() }
+  if (d.standardtab) { ui.standTab = d.standardtab; return paint() }
+  if (d.reference) { ui.ref = d.reference; return paint() }
+  if (d.term || d.fact) { const [t, v] = (d.term || d.fact).split(':').map(Number); const item = (d.term ? DB.terms : DB.facts)[t]?.vals[v]; if (item) { resetLibrary(); ui.libIds = item.ids; ui.libLabel = item.v; go('library') } return }
+  if (d.more) { if (d.more === 'dup') ui.dupCap += 25; else ui.cap += 80; return paint() }
+  if (d.apply) {
+    const c = copyById.get(d.apply); if (!c) return;
+    if (!saveCopy(c, campaign.s, '수정 요청')) return toast('저장하지 못했습니다.');
+    paint(); openCopy(c.id); toast('슬로건을 수정안에 넣고 수정 요청으로 저장했습니다. 화면에 맞게 다듬어 주세요.'); return;
+  }
+  if (d.exclude) { if (saveCampaign({...campaign, ex: [...new Set([...campaign.ex, d.exclude])]})) { paint(); toast('후보에서 뺐습니다. 아래에서 다시 볼 수 있습니다.') } return }
+  if (btn.id === 'restore-campaign') { if (saveCampaign({...campaign, ex: []})) paint(); return }
+  if (btn.id === 'back-list') return pick('');
+  if (btn.id === 'export') return exportLibrary();
+  if (btn.id === 'lib-options') { ui.libOptions = !ui.libOptions; return paint() }
+  if (btn.id === 'clear-library') { resetLibrary(); return paint() }
+  if (btn.id === 'close-drawer') return $('#drawer').close();
+  if (btn.id === 'append-slogan') { const f = $('#draft-text'); if (!f.value.includes(campaign.s)) { f.value = f.value.trim() ? f.value.trimEnd() + '\n' + campaign.s : campaign.s; storeDraft() } f.focus() }
+});
+function searchInput(t) {
+  const key = {'screen-q': 'q', 'lib-q': 'libQ'}[t.id]; if (!key) return;
+  ui[key] = t.value; ui.cap = 40; clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { if (document.getElementById(t.id) === t) paint(t.id) }, 180);
+}
+document.addEventListener('compositionstart', e => { if (e.target instanceof HTMLInputElement) clearTimeout(searchTimer) });
+document.addEventListener('compositionend', e => searchInput(e.target));
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'draft-text') return storeDraft();
+  if (t.id === 'campaign-input') { ui.campInput = t.value; t.setCustomValidity(''); return }
+  if (t.id === 'lint-input') { ui.lintInput = t.value; $('#lint-result').innerHTML = lintHtml(t.value); return }
+  if (!e.isComposing) searchInput(t);
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'toggle-marks') { ui.marks = t.checked; $('#shot').classList.toggle('nomarks', !ui.marks); return }
+  if (t.id === 'toggle-common') { ui.showCommon = t.checked; const top = $('#shot-scroll').scrollTop; $('.viewer').innerHTML = viewerHtml(ui.key); $('#shot-scroll').scrollTop = top; return }
+  if (t.dataset.standard !== undefined) {
+    const term = DB.terms[Number(t.dataset.standard)]; if (!term) return;
+    const v = t.value === '' ? '' : term.vals[Number(t.value)]?.v; if (v === undefined) return;
+    if (writeLocal(STANDARD_KEY, {...standards, [term.name]: v})) { standards[term.name] = v; toast('기준 표기를 저장했습니다.') } else toast('기준 표기를 저장하지 못했습니다.');
+    return paint();
+  }
+  const key = t.dataset.select; if (['status', 'type', 'area', 'aud', 'rule'].includes(key)) { ui[key] = t.value; ui.cap = 40; paint() }
+});
+// 옆 목록에 마우스를 올리면 캡처에서 같은 문구를 알려 준다.
+for (const [type, on] of [['pointerover', true], ['pointerout', false]]) document.addEventListener(type, e => {
+  const row = e.target.closest?.('.row[data-pick]'); if (!row) return;
+  for (const el of document.querySelectorAll('.spot')) if (el.dataset.pick === row.dataset.pick) el.classList.toggle('hover', on);
+});
+$('#drawer').addEventListener('close', () => { const id = openId; openId = null; if (ui.page !== 'screen') paint(); const back = id ? [...document.querySelectorAll('[data-copy]')].find(n => n.dataset.copy === id) : null; (back || (lastFocus && lastFocus.isConnected ? lastFocus : $('#main'))).focus({preventScroll: true}); lastFocus = null });
+window.addEventListener('hashchange', route);
+route();
+
+}).catch(e => { console.error(e); document.getElementById('main').innerHTML = '<div class="load" role="alert"><strong>문구 자료를 불러오지 못했습니다.</strong>새로고침해 주세요.</div>' });
+</script>
+</body>
+</html>
