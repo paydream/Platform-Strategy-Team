@@ -1,0 +1,606 @@
+/* 워크툴 맞춤 제작 이벤트 · 시안01 스타일
+   2026-12-24 워크툴이벤트_2안_261222 에서 시안01만 분리. 시안02 규칙과 어디에도 안 쓰는 규칙은 지움 (화면 값은 그대로).
+   시안01 전용이던 html:not([data-sian="2"]) 앞머리는 떼어 냄.
+
+   자주 쓰는 값 (지금 코드에 있는 그대로 · 토큰 정리 전)
+   - 메인 파랑    #2557D6   진한 파랑 #1A43AA   밝은 파랑 #4F7BFF   연한 파랑 바탕 #EAF0FF
+   - 남색 바탕    #0F1330 (응모 · 체험 영역)   띠 #2E3375
+   - 글자        #111827 (제목)  #374151  #4B5563 (본문)  #6B7280 (보조)
+   - 선 · 바탕   #E5E7EB  #D1D5DB (입력칸 선)  #F6F7F9 (페이지 바탕)  #F3F4F6
+   - 글꼴        Pretendard (본문) · OneStoreMobileGothicTitleFont (히어로 · 응모 제목)
+   - 모서리      10px (카드 · 버튼 · 입력칸)  5px (일부 카드)
+   ※ 상단 헤더 · 바로가기 탭 · 자주 묻는 질문 · 유의사항 · 응모 모달은 값이 index.html 안 style="" 에 들어 있음 */
+/* ---- style 1 ---- */
+body{margin:0;background:#F6F7F9}
+a{color:#2557D6}a:hover{color:#1A43AA}
+textarea,input{font-family:inherit}
+
+/* ---- style 2 ---- */
+
+.ttag{font-size:14px;font-weight:700;color:#1A43AA;background:#EAF0FF;padding:6px 12px;border-radius:10px}
+
+/* overlay */
+#dm{position:fixed;inset:0;z-index:70;background:#EEF2F8;display:flex;flex-direction:column}
+#dm[hidden]{display:none!important}
+.dmbar{flex:none;display:flex;align-items:center;gap:16px;padding:12px 24px;background:#0B1A45;color:#fff;flex-wrap:wrap}
+.dmbadge{font-size:13px;font-weight:800;color:#fff;background:linear-gradient(90deg,#4F7BFF 0%,#2557D6 100%);padding:5px 10px;border-radius:10px}
+.dmtitle{font-size:16px;font-weight:700;min-width:0;flex:1 1 280px}
+.dmnote{font-size:13px;color:#BFD0F5}
+.dmcta{height:44px;padding:0 18px;border:0;border-radius:10px;background:linear-gradient(90deg,#4F7BFF 0%,#2557D6 100%);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.dmx{width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dmx:focus-visible,.dmcta:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dmstage{flex:1;min-height:0;overflow:auto;padding:28px 24px 48px}
+
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{height:40px;padding:0 14px;border-radius:10px;border:1px solid #D1D5DB;background:#fff;font:inherit;font-size:14px;font-weight:700;color:#374151;cursor:pointer}
+
+.btn:focus-visible{outline:3px solid #93B4FF;outline-offset:2px}
+
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#374151;cursor:pointer}
+.toggle input{width:18px;height:18px}
+@media(max-width:760px){.dmnote{display:none}.dmstage{padding:16px 12px 32px}}
+
+.tx{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;align-items:stretch}
+.txlist{display:flex;flex-direction:column;gap:8px;margin:0;padding:0}
+.txitem{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:14px 18px;border:1px solid #E5E7EB;border-radius:10px;background:#fff;font:inherit;text-align:left;cursor:pointer;color:#111827;transition:border-color .2s,background .2s,box-shadow .2s}
+.txitem:hover{border-color:#9DB5F0}
+.txitem[aria-selected=true]{border-color:#2557D6;background:#EAF0FF;box-shadow:0 6px 18px rgba(37,87,214,.12)}
+.txitem:focus-visible{outline:3px solid #2557D6;outline-offset:2px}
+.txitem .ttag{flex:none;min-width:80px;padding:6px 10px;text-align:center}
+.txitem[aria-selected=true] .ttag{background:#2557D6;color:#fff}
+.txname{font-size:17px;font-weight:700;line-height:1.4;min-width:0}
+
+.txpanel{position:relative;border-radius:10px;overflow:hidden;background:#EEF2F8;border:1px solid #E5E7EB;min-height:360px;aspect-ratio:16/9}
+.txprev{position:absolute;top:0;left:0;width:1200px;transform-origin:0 0;padding:24px;filter:blur(2.5px);pointer-events:none;user-select:none}
+
+.txshade{position:absolute;inset:0;background:rgba(238,242,248,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+.txcap{font-size:15px;font-weight:700;color:#1F2937;background:rgba(255,255,255,.85);padding:6px 14px;border-radius:10px}
+.txgo{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 28px;border:0;border-radius:10px;background:#2557D6;color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 12px 28px rgba(37,87,214,.35);transition:transform .2s,background .2s}
+.txgo:hover{background:#1A43AA;transform:translateY(-2px)}
+.txgo:focus-visible{outline:3px solid #0B1A45;outline-offset:3px}
+@media(max-width:900px){.tx{grid-template-columns:1fr}.txlist{flex-direction:row;overflow-x:auto;padding-bottom:4px}.txitem{flex:none;width:auto;min-height:56px}.txpanel{aspect-ratio:4/3}}
+@media (prefers-reduced-motion:reduce){.txitem,.txgo{transition:none}}
+.tx>*{min-width:0}
+
+.tx{align-items:stretch}
+.txlist{height:100%}
+.txitem{flex:1 1 0;align-items:center;padding:16px 20px;gap:12px}
+.txtext{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.txitem .ttag{min-width:0;font-size:14px;padding:4px 10px;border-radius:10px}
+.txname{font-size:19px;font-weight:800;line-height:1.35}
+.txdesc{font-size:14px;line-height:1.5;color:#4B5563}
+.txpanel{aspect-ratio:auto;height:100%;min-height:420px}
+@media(max-width:900px){.txlist{height:auto}.txpanel{height:auto;aspect-ratio:4/3;min-height:0}.txitem{flex:none}}
+.txpanel{box-sizing:border-box;min-height:0;height:auto}.txitem{box-sizing:border-box}@media(max-width:900px){.txpanel{aspect-ratio:4/3}}
+.txitem{min-height:104px}
+.txitem{padding:18px 22px}.txtext{gap:5px}.txitem .ttag{font-size:12px;padding:3px 8px}.txname{font-size:17px;font-weight:700}.txdesc{font-size:12px;color:#6B7280}
+.txband{background:#EAF0FC;border-top:1px solid #DCE5F7;border-bottom:1px solid #DCE5F7}.txpanel{background:#DDE6F6;border-color:#D0DBF0}.txitem{border-color:#D9E2F3}
+.txitem{background:rgba(255,255,255,.55)}.txitem:hover{background:#fff}.txitem[aria-selected=true]{background:#fff;border:1.5px solid #2557D6;box-shadow:0 8px 22px rgba(37,87,214,.16)}
+.txprev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;filter:blur(3px);transform:scale(1.04);transform-origin:left top;padding:0}
+.dmstage{padding:0!important;overflow:hidden;position:relative;background:#fff}
+.dmframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.dmload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#6B7280}
+.dmnote b{color:#fff;font-weight:700}
+
+#dm{position:fixed}
+.dmfab{position:absolute;right:24px;bottom:24px;z-index:5;width:248px;display:flex;flex-direction:column;background:#fff;border-radius:10px;overflow:hidden;text-decoration:none;color:#111827;box-shadow:0 14px 36px rgba(15,23,42,.28),0 0 0 1px rgba(15,23,42,.06);transition:transform .2s,box-shadow .2s}
+.dmfab:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,23,42,.32),0 0 0 1px rgba(37,87,214,.4)}
+.dmfab:focus-visible{outline:3px solid #2557D6;outline-offset:3px}
+.dmfab-th{display:block;height:104px;overflow:hidden;background:#EEF2F8}
+.dmfab-th img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.dmfab-tx{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:12px 14px;font-size:14px;line-height:1.45;font-weight:500;color:#374151}
+.dmfab-tx b{color:#111827;font-weight:800}
+.dmfab-tx svg{color:#2557D6;margin-left:auto}
+@media(max-width:760px){.dmfab{width:200px;right:12px;bottom:12px}.dmfab-th{height:76px}.dmfab-tx{font-size:13px;padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){.dmfab{transition:none}}
+.dmfab{width:150px;transition:width .3s cubic-bezier(.2,.7,.2,1),transform .2s,box-shadow .2s}
+.dmfab-th{height:86px;transition:height .3s cubic-bezier(.2,.7,.2,1)}
+.dmfab-tx{max-height:0;padding-top:0;padding-bottom:0;opacity:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease,opacity .2s ease}
+.dmfab:hover,.dmfab:focus-visible{width:248px}
+.dmfab:hover .dmfab-th,.dmfab:focus-visible .dmfab-th{height:104px}
+.dmfab:hover .dmfab-tx,.dmfab:focus-visible .dmfab-tx{max-height:64px;padding-top:12px;padding-bottom:12px;opacity:1;transition:max-height .3s ease,padding .3s ease,opacity .25s ease .1s}
+@media (hover:none){.dmfab{width:200px}.dmfab-tx{max-height:64px;padding-top:10px;padding-bottom:10px;opacity:1}}
+@media (prefers-reduced-motion:reduce){.dmfab,.dmfab-th,.dmfab-tx{transition:none}}
+
+.dmbox{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;overflow:hidden}
+.dmfoot,.dmx2{display:none}
+/* 2안: 모달 */
+#dm.m2{background:rgba(15,23,42,.62);align-items:center;justify-content:center;padding:0}
+#dm.m2 .dmbox{position:relative;inset:auto;width:min(1600px,88vw);height:86vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#dm.m2 .dmbar{padding:12px 20px}
+#dm.m2 .dmbar .dmx,#dm.m2 .dmbar .dmcta,#dm.m2 .dmfab{display:none}
+#dm.m2 .dmfoot{display:flex;align-items:center;gap:12px;flex:none;padding:14px 20px;border-top:1px solid #E5E7EB;background:#fff}
+.dmfoot-note{font-size:14px;color:#6B7280;margin-right:auto}
+.dmgo{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;border:1.5px solid #2557D6;color:#2557D6;background:#fff;font-size:15px;font-weight:800;text-decoration:none}
+.dmgo:hover{background:#EAF0FF}
+.dmapply2{height:48px;padding:0 22px;border:0;border-radius:10px;background:#2557D6;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.dmapply2:hover{background:#1A43AA}
+.dmgo:focus-visible,.dmapply2:focus-visible{outline:3px solid #93B4FF;outline-offset:2px}
+#dm.m2 .dmx2{display:flex;position:absolute;top:calc(7vh - 26px);right:calc(6vw - 26px);width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#111827;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:3}
+#dm.m2 .dmx2:hover{background:#111827;color:#fff}
+#dm.m2 .dmx2:focus-visible{outline:3px solid #93B4FF;outline-offset:3px}
+@media(max-width:760px){#dm.m2 .dmbox{width:94vw;height:88vh}#dm.m2 .dmx2{top:calc(6vh - 26px);right:calc(3vw - 10px);width:44px;height:44px}.dmfoot-note{display:none}#dm.m2 .dmfoot{flex-wrap:wrap}.dmgo,.dmapply2{flex:1 1 auto;justify-content:center}}
+
+/* 상단 탭의 시안 선택 */
+
+/* 2안: X는 모달 바깥 위쪽 */
+#dm.m2{padding-top:64px;padding-bottom:16px}
+#dm.m2 .dmbox{overflow:visible;height:min(86vh,calc(100vh - 96px));background:transparent;box-shadow:none}
+#dm.m2 .dmbar{border-radius:10px 10px 0 0}
+#dm.m2 .dmstage{background:#fff}
+#dm.m2 .dmfoot{border-radius:0 0 10px 10px}
+#dm.m2 .dmbox::before{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.35);pointer-events:none}
+#dm.m2 .dmx2{position:absolute;top:-60px;right:0}
+@media(max-width:760px){#dm.m2{padding-top:58px}#dm.m2 .dmx2{top:-52px;right:0}}
+
+section[id]{scroll-margin-top:calc(var(--bar-h, 0px) + 73px)!important}   /* 시안 바(40) + 바로가기 줄(57) + 16 */
+
+@keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* ---- style 3 ---- */
+html{scroll-behavior:smooth}body{word-break:keep-all;overflow-wrap:break-word}[hidden]{display:none!important}[data-rv]{opacity:0;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}[data-rv=down]{transform:translateY(-40px)}[data-rv=ltr]{transform:translateX(-64px)}[data-rv=rtl]{transform:translateX(64px)}[data-rv].rv-in{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){[data-rv]{opacity:1!important;transform:none!important}}
+
+/* ---- 12-18 아티팩트용 추가 ---- */
+/* 시연 영상(media/f01~04)이 저장본에 없어 정지 이미지를 그대로 보여 줌 */
+
+/* 체험판 캡처 (tools/*.html 대신) */
+.dmshot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+
+/* ---- 12-18 아래 떠 있는 바 (참고: 대성마이맥 D-day 바 값 그대로 + 색은 이 페이지 남색 · 하늘) ----
+   화면 아래 40 · 가로 1120 (페이지 폭) · 둥글기 15 · 위아래 안쪽 10 · 숫자 36 Bold 한 자리씩 · 바탕이 30초 동안 0 → 100% 차오름 (반복) */
+.wtf-space{height:132px}   /* 맨 아래 내용이 떠 있는 바에 가리지 않게 */
+.wtf{position:fixed;left:50%;bottom:40px;z-index:20;width:min(1120px,calc(100% - 32px));padding:10px 0;border:1px solid #2E3375;border-radius:10px;background:#0B0D2A;transform:translateX(-50%);overflow:hidden;box-sizing:border-box;box-shadow:0 12px 32px rgba(11,13,42,.35)}
+.wtf::before{content:"";position:absolute;top:0;left:0;width:0;height:100%;background:#2E3375;animation:wtf-progress 30s linear infinite}
+@keyframes wtf-progress{100%{width:100%}}
+.wtf__in{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;font-size:18px;color:#E6E8F7}
+.wtf__copy{margin:0 24px 0 0;font-size:18px;color:#E6E8F7;white-space:nowrap}
+.wtf__goal{margin:0 20px 0 0;font-size:18px;font-weight:700;color:#4F7BFF;white-space:nowrap}
+.wtf__count{display:flex;align-items:center;margin-left:4px;color:#E6E8F7}
+.wtf__count b{font-size:36px;line-height:36px;font-weight:700;color:#4F7BFF;font-variant-numeric:tabular-nums}
+.wtf__count i{margin:0 16px 0 2px;font-size:18px;font-style:normal;color:#E6E8F7}
+.wtf__count i:last-child{margin-right:0}
+.wtf__btn{margin-left:16px;padding:0 24px;border:0;border-radius:10px;background:linear-gradient(90deg,#4F7BFF 0%,#2557D6 100%);font:inherit;font-size:20px;line-height:2;font-weight:700;color:#fff;white-space:nowrap;cursor:pointer}   /* 12-21 요청: 버튼 HUG — 양옆 여백 2em(40) → 24 · 글자 길이만큼만 */
+.wtf__btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:1100px){.wtf__copy{display:none}}
+@media (max-width:760px){
+  .wtf{bottom:12px;padding:8px 10px}
+  .wtf__goal{display:none}
+  .wtf__in{justify-content:space-between}
+  .wtf__count b{font-size:24px;line-height:28px}
+  .wtf__count i{margin:0 8px 0 1px;font-size:13px}
+  .wtf__btn{margin-left:8px;padding:0 16px;font-size:15px;line-height:40px}
+  .wtf__btn-l{display:none}   /* 휴대폰: 버튼 글자 "응모하기" 만 */
+  .wtf-space{height:84px}
+}
+@media (prefers-reduced-motion:reduce){.wtf::before{animation:none;width:100%}}
+/* 12-21 시안02 바닥 바 화면 전체 폭 (클래스101 참고) — 색 · 문구 · 카운트다운 그대로, 양옆 여백 · 둥근 모서리만 없앰 */
+
+/* 12-21 시안02 바닥 바 — 차오르는 효과 없이 색으로 강조 · 히어로 톤(라벤더 → 분홍 바탕 + 남색 글자 · 남색 버튼) */
+
+/* 12-18 요청: 중간 띠배너 (참고: 대성마이맥 "결국 구매할 대성패스라면…") — 히어로와 같은 남색 그라데이션 · 연두 노랑 굵은 글자 · 양옆 빨간 경고 아이콘 */
+.wtb{margin-top:0;background:linear-gradient(90deg,#4F7BFF 0%,#2557D6 100%)}   /* 12-18 포인트 색 통일: 남색 → 히어로 버튼 그라데이션 */
+.wtb__in{display:flex;align-items:center;justify-content:center;gap:12px;max-width:1120px;margin:0 auto;padding:14px 24px;font-size:26px;line-height:36px;font-weight:800;letter-spacing:-.03em;color:#fff;text-align:center;word-break:keep-all}
+.wtb__in img{flex:none;width:36px;height:36px}   /* 12-18 요청: 더 얇게 — 높이 104 → 72 → 64 (글자 32 → 26 · 아이콘 48 → 36 · 위아래 28 → 18 → 14) */
+@media (max-width:760px){
+  .wtb__in{gap:8px;padding:14px 16px;font-size:18px;line-height:26px;text-wrap:balance}
+  .wtb__in img{width:24px;height:24px}
+}
+/* 12-21 시안02 띠배너 (클래스101 마감 띠 참고) — 자리 · 문구 · 높이 64 그대로, 경고 아이콘 대신 남은 시간 + 응모 버튼 · 시안01은 그대로 */
+
+/* 12-18 요청: 이 페이지 포인트 색 = 히어로 응모 버튼 색 하나로 통일 — 그라데이션 #4F7BFF → #2557D6
+   · 채운 버튼 · 배지 = 그라데이션 + 흰 글자 · 어두운 바탕 위 글자 · 숫자 = #4F7BFF · 밝은 바탕 위 = #2557D6
+   · 하늘색 #22D3EE · 연두 #E4F98A · 빨간 경고 아이콘 없앰 (체험판 안 상태 표시 초록 · 노랑 · 빨강은 기능 색이라 그대로) */
+
+/* 12-21 요청: 섹션 위아래 여백 80 공통 · 코드 정리 — 섹션마다 따로 적던 인라인 여백(52 · 96 · 112 · 64 · 120)을 클래스 하나로
+   여백을 바꿀 때는 --sec-y 한 곳만 고치면 됨 (히어로 · 띠배너는 따로 정한 높이라 제외) */
+:root{--sec-y:80px}
+.sec{max-width:1120px;margin:0 auto;padding:var(--sec-y) 24px}   /* 안쪽 폭 1120 + 양옆 24 (전과 같음) */
+.sec--stack{padding-bottom:0}   /* 같은 바탕 섹션이 이어질 때(응모 → 질문 → 유의사항): 아래 여백 없이 다음 섹션 위 80 으로만 띄움 → 섹션 사이 80 */
+.sec--full{max-width:none;padding-left:0;padding-right:0;background:#fff}   /* 바탕이 화면 끝까지 차는 섹션 (핵심 기능) */
+.sec__in{max-width:1120px;margin:0 auto;padding:0 24px}
+.sec__gap{margin-top:var(--sec-y)}   /* 한 섹션 안의 큰 덩어리 사이 (핵심 기능 → 즐겨찾기) 도 80 */
+
+/* ==== 12-21 히어로 시안01 · 02 (맨 위 시안 바로 바꿔 봄 · 바가 없으면 시안01) ==== */
+
+.hg{position:relative;overflow:hidden;color:#fff}
+.hg__in{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:var(--sec-y) 24px;text-align:center}
+.hg :where(p,h1,figure,ul){margin:0}   /* 기본 여백만 지움 (아래 클래스 값이 이김) */
+
+.hg-btn{position:relative;z-index:3;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:#fff;font:inherit;font-weight:800;color:#1D4ED8;cursor:pointer}
+.hg-btn:focus-visible{outline:3px solid #93B4FF;outline-offset:3px}
+
+/* 시안01 — 남색 → 파랑 세로 그라데이션 · 제목 두 줄 78 Black 기울임 (둘째 줄 파랑 그라데이션) · 실제 화면 비스듬히 + 양옆 "?" 종이 카드 · 흰 버튼 64 */
+.hg1{background:linear-gradient(180deg,#060A22 0%,#0B1B57 48%,#1F4FE0 100%)}
+.hg1-eb{font-size:16px;line-height:24px;font-weight:600;letter-spacing:.02em;color:#A9C3FF}
+.hg1-k{margin-top:24px;font-size:24px;line-height:34px;font-weight:600;letter-spacing:-.02em;color:#DCE4FF}
+.hg1-h{display:flex;flex-direction:column;align-items:center;margin-top:8px;font-family:'OneStoreMobileGothicTitleFont','Pretendard',sans-serif;font-size:60px;line-height:72px;font-weight:normal;letter-spacing:-.03em}   /* 12-21 요청: 기울임(Pretendard Black · 9도) → 원스토어 모바일 제목체 정자 (글꼴 자체가 굵어 굵기는 normal) */
+.hg1-h2{background:linear-gradient(90deg,#A9C8FF 0%,#5B8CFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hg1-lead{margin-top:24px;font-size:18px;line-height:28px;color:#C7D2FE}
+/* 12-21 요청: 시안01 히어로 그래픽 B안 — 업종마다 다른 맞춤 (학원 · 도소매 · 세무 화면 3장 + "다음은 우리 회사 업무") */
+.hg1-vis{position:relative;z-index:1;width:980px;max-width:100%;height:320px;margin:40px auto 0;perspective:1400px;text-align:left}
+.hg1-vis *{box-sizing:border-box}
+.hg1-vis::before{content:"";position:absolute;left:12%;right:12%;bottom:-48px;height:140px;background:radial-gradient(50% 50% at 50% 50%,rgba(91,140,255,.55) 0%,rgba(91,140,255,0) 70%);pointer-events:none}
+.hg1-win{position:absolute;top:34px;width:430px;height:262px;overflow:hidden;border-radius:5px;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.10),0 2px 4px rgba(2,6,23,.2),0 36px 72px -16px rgba(2,6,23,.75)}
+.hg1-win__bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#F4F6FA;border-bottom:1px solid #E4E8F0}
+.hg1-win__bar > i{flex:none;width:9px;height:9px;border-radius:50%}
+.hg1-win__bar > i:nth-child(1){background:#FF6159}.hg1-win__bar > i:nth-child(2){background:#FFBD2E}.hg1-win__bar > i:nth-child(3){background:#28C840}
+.hg1-win__url{display:flex;align-items:center;gap:5px;height:20px;margin:0 auto;padding:0 12px;border-radius:5px;background:#fff;border:1px solid #E4E8F0;font-size:11px;line-height:1;font-weight:600;color:#6B7280;white-space:nowrap}
+.hg1-win__url svg{width:10px;height:10px;color:#8A93A6}
+.hg1-win__shot{position:relative;height:calc(100% - 30px)}
+.hg1-win__shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.hg1-win--l{left:24px;transform:rotateY(24deg);transform-origin:left center}
+.hg1-win--r{right:24px;transform:rotateY(-24deg);transform-origin:right center}
+.hg1-win--l::after,.hg1-win--r::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,27,87,.10),rgba(6,10,34,.42))}
+.hg1-win--l .hg1-win__shot img{object-position:center top}
+.hg1-win--c{left:245px;top:4px;z-index:2;width:490px;height:316px}
+.hg1-tag{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:5px;background:#fff;font-size:13px;font-weight:800;color:#0F1330;box-shadow:0 12px 24px -8px rgba(2,6,23,.55);white-space:nowrap}
+.hg1-tag i{font-style:normal;font-weight:600;color:#6B7280}
+.hg1-tag--c{left:233px;top:-10px;background:linear-gradient(135deg,#4F7BFF,#2557D6);color:#fff}
+.hg1-tag--c i{color:#DCE4FF}
+.hg1-tag--l{left:40px;top:14px}
+.hg1-tag--r{right:40px;top:14px}
+.hg1-next{position:absolute;z-index:4;right:188px;top:136px;display:flex;align-items:center;gap:12px;width:248px;padding:14px 16px;border-radius:5px;border:1.5px dashed rgba(169,195,255,.95);background:linear-gradient(160deg,rgba(20,38,112,.97),rgba(8,15,56,.97));box-shadow:0 0 0 1px rgba(79,123,255,.12) inset,0 24px 48px -12px rgba(2,6,23,.75)}   /* 12-21 요청: 아래 흰 버튼과 붙어 보여서 → 오른쪽 가운데 높이로 · 왼쪽으로 40 + 60 + 40 (오른쪽 48 → 188) */
+.hg1-next svg{flex:none;width:34px;height:34px;padding:9px;border-radius:50%;background:linear-gradient(135deg,#4F7BFF,#2557D6);box-shadow:0 0 0 5px rgba(79,123,255,.2)}
+.hg1-next b{display:block;font-size:15px;line-height:22px;font-weight:800;color:#fff}
+.hg1-next span{display:block;font-size:12px;line-height:18px;color:#A9C3FF}
+.hg1-btn{border-radius:5px;height:50px;margin-top:40px;padding:0 44px;font-size:17px;box-shadow:0 12px 28px rgba(2,6,23,.4)}   /* 12-21 요청: 높이 68 → 50 · 글꼴 원스토어 → Pretendard (ExtraBold 800) · 화면 아래 40 */
+.hg1-date{margin-top:16px;font-size:15px;line-height:22px;font-weight:700}   /* 12-21 요청: 18 → 15 (버튼 글자 17 보다 작게) */
+
+@media (max-width:760px){
+  .hg__in{padding:var(--sec-y) 16px}
+  .hg1-k{margin-top:20px;font-size:20px;line-height:28px}
+  .hg1-h{font-size:40px;line-height:48px}
+  .hg1-lead{word-break:keep-all;text-wrap:balance}
+  .hg1-lead{font-size:16px;line-height:24px}
+  .hg1-vis{height:224px;margin-top:32px}
+  .hg1-win{top:30px;width:200px;height:150px}
+  .hg1-win__bar{height:22px;padding:0 8px;gap:4px}.hg1-win__bar > i{width:6px;height:6px}
+  .hg1-win__url{height:14px;padding:0 6px;font-size:8px}.hg1-win__url svg{width:7px;height:7px}
+  .hg1-win__shot{height:calc(100% - 22px)}
+  .hg1-win--l{left:-10px}.hg1-win--r{right:-10px}
+  .hg1-win--c{left:50%;top:10px;width:250px;height:184px;margin-left:-125px}
+  .hg1-tag{height:22px;padding:0 8px;font-size:10px;gap:4px}
+  .hg1-tag--c{left:50%;top:-2px;margin-left:-125px}
+  .hg1-tag--l,.hg1-tag--r{display:none}
+  .hg1-next{right:-4px;top:122px;width:204px;padding:8px 12px;gap:10px}
+  .hg1-next svg{width:26px;height:26px;padding:7px;box-shadow:0 0 0 4px rgba(79,123,255,.2)}
+  .hg1-next b{font-size:12px;line-height:16px}.hg1-next span{font-size:10px;line-height:14px}
+  .hg1-btn{width:100%;padding:0 16px}
+  .hg1-btn{height:50px;margin-top:28px;font-size:16px}
+  .hg1-date{font-size:15px}
+}
+
+/* 12-21 요청: 시안01 만 섹션 위아래 여백 64 (공통 --sec-y 80 보다 좁게 · PC · 휴대폰 같음) */
+.hg1 .hg__in{padding-top:64px;padding-bottom:64px}
+
+/* ==== 12-21 시안02 (참고: Clara 랜딩) — 밝은 파스텔 바탕 · 왼쪽 글 + 오른쪽 실제 워크툴 화면 · 남색 버튼 · 문구는 기획안 그대로 ==== */
+
+/* ==== 12-21 요청: 워크툴이란? — 시안01 = 화면 비교형 (엑셀 표 · 워크툴 대시보드 그림 · 둥글기 5) · 시안02 = 비교표형 (파란 머리 + 파란 선 + 위아래로 크게) ==== */
+
+.wt1 *{box-sizing:border-box}
+.wt1 h3{margin:0;font-size:20px;line-height:28px;font-weight:800;letter-spacing:-.02em;color:#0F1330}
+.wt-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.wt-ul li{display:flex;align-items:center;gap:12px;font-size:16px;line-height:24px;color:#1F2937}
+.wt-ck{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#EAF0FF;color:#2557D6}
+.wt-ck svg{width:13px;height:13px}
+.wt-tg{display:inline-flex;align-items:center;align-self:flex-start;height:30px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:700;background:#EAF0FF;color:#1A43AA}
+.wt-tg--w{background:#2557D6;color:#fff}
+/* 시안01 · 화면 비교형 */
+.wt1{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.wt1-c{overflow:hidden;border-radius:5px;background:#fff;border:1px solid #E5E7EB}
+.wt1-c--w{border:2px solid #2557D6}
+.wt1-v{height:256px;padding:28px 36px 0;overflow:hidden;background:linear-gradient(180deg,#EEF1F6,#E6EAF2)}
+.wt1-c--w .wt1-v{background:linear-gradient(180deg,#EAF0FF,#DCE6FF)}
+.wt1-b{display:flex;flex-direction:column;gap:14px;padding:24px 28px 28px}
+.wt1-b h3{margin-top:-4px}
+.wt1 .wt-tg{border-radius:5px}
+.wt1 .wt-ul li{gap:14px}
+.wt1 .wt-ck{width:28px;height:28px;background:linear-gradient(135deg,#4F7BFF,#2557D6);color:#fff;box-shadow:0 4px 10px -2px rgba(37,87,214,.45)}   /* 12-21 요청: 체크를 더 강렬하게 — 연한 파랑 24 → 진한 파랑 28 + 흰 체크 */
+.wt1 .wt-ck svg{width:15px;height:15px}
+.wt1 .wt1-c--w .wt-ck{box-shadow:0 0 0 4px rgba(79,123,255,.2),0 4px 10px -2px rgba(37,87,214,.45)}   /* 40번 되돌림 (잘못 이해해서 뺐던 둘레 빛) */
+.wt1 .wt1-c:not(.wt1-c--w) .wt-ck{background:#BFC5D0;box-shadow:none}   /* 12-21 요청: 엑셀 서식 체크는 회색 */
+/* 12-21 요청: 워크툴 카드 체크에 파동(wave) — 점잖게 다시 (2겹 · 줄마다 차례로 → 1겹 · 세 줄 같이 · 4초마다 한 번 천천히 · 1.6배까지만 · 옅게) · 움직임 줄이기 설정이면 멈춤 */
+.wt1 .wt1-c--w .wt-ck{position:relative}
+.wt1 .wt1-c--w .wt-ck::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(79,123,255,.5);opacity:0;animation:wtWave 4s ease-out infinite;pointer-events:none}
+@keyframes wtWave{0%{transform:scale(1);opacity:.6}55%{transform:scale(1.6);opacity:0}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wt1 .wt1-c--w .wt-ck::before{animation:none}}
+.wt-xs{height:260px;overflow:hidden;border-radius:5px;background:#fff;box-shadow:0 0 0 1px #DADDE3,0 16px 32px -16px rgba(15,19,48,.3)}
+.wt-xs__fx{display:flex;align-items:center;gap:8px;height:28px;padding:0 10px;background:#F2F3F5;border-bottom:1px solid #DADDE3;font-size:11px;color:#4B5563;font-family:Consolas,'Courier New',monospace;white-space:nowrap}
+.wt-xs__fx em{font-style:italic;font-weight:700;color:#9CA3AF;font-family:Georgia,serif}
+.wt-xs__g{display:grid;grid-template-columns:22px 56px 56px 72px 1fr;font-size:11px;line-height:26px;color:#374151;font-variant-numeric:tabular-nums}
+.wt-xs__g span{padding:0 6px;border-right:1px solid #E5E7EB;border-bottom:1px solid #E5E7EB;white-space:nowrap;overflow:hidden}
+.wt-xs__g .h{background:#F2F3F5;color:#9CA3AF;text-align:center;font-weight:600}
+.wt-xs__g .r{text-align:right}.wt-xs__g .s{background:#EAF0FF;font-weight:800;text-align:right;color:#1A43AA}
+.wt-wk{height:262px;overflow:hidden;border-radius:5px;background:#fff;box-shadow:0 0 0 1px #E4E8F0,0 16px 32px -16px rgba(15,19,48,.3)}
+.wt-wk__bar{display:flex;align-items:center;gap:5px;height:28px;padding:0 10px;background:#F4F6FA;border-bottom:1px solid #E4E8F0}
+.wt-wk__bar i{width:8px;height:8px;border-radius:50%}.wt-wk__bar i:nth-child(1){background:#FF6159}.wt-wk__bar i:nth-child(2){background:#FFBD2E}.wt-wk__bar i:nth-child(3){background:#28C840}
+.wt-wk__bar span{margin:0 auto;height:18px;line-height:18px;padding:0 10px;border-radius:5px;background:#fff;border:1px solid #E4E8F0;font-size:10px;font-weight:600;color:#6B7280}
+.wt-db{display:flex;flex-direction:column;gap:10px;height:calc(100% - 28px);padding:12px 14px;background:#F7F9FC}
+.wt-db :where(p){margin:0}
+.wt-db__hd{display:flex;align-items:center;justify-content:space-between}
+.wt-db__hd b{font-size:13px;font-weight:800;color:#0F1330}
+.wt-db__hd span{height:22px;line-height:22px;padding:0 10px;border-radius:5px;background:#fff;border:1px solid #E4E8F0;font-size:11px;font-weight:700;color:#4B5563}
+.wt-db__kpi{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+.wt-db__kpi > div{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:5px;background:#fff;box-shadow:0 1px 2px rgba(15,19,48,.06)}
+.wt-db__kpi small{font-size:10px;font-weight:600;color:#8A93A6}
+.wt-db__kpi strong{font-size:16px;line-height:20px;font-weight:800;letter-spacing:-.02em;color:#0F1330;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wt-db__kpi strong em{margin-left:1px;font-style:normal;font-size:11px;font-weight:700;color:#4B5563}
+.wt-db__kpi .wt-db__main{background:linear-gradient(135deg,#4F7BFF,#2557D6)}
+.wt-db__main small{color:#DCE4FF}.wt-db__main strong,.wt-db__main strong em{color:#fff}
+.wt-db__row{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;flex:1;min-height:0}
+.wt-db__chart{display:flex;flex-direction:column;gap:6px;padding:8px 12px;border-radius:5px;background:#fff;box-shadow:0 1px 2px rgba(15,19,48,.06)}
+.wt-db__chart small{font-size:10px;font-weight:600;color:#8A93A6}
+.wt-db__bars{display:flex;align-items:flex-end;gap:7px;flex:1;padding-top:4px;border-bottom:1px solid #EEF0F4}
+.wt-db__bars i{flex:1;border-radius:5px 5px 0 0;background:#DCE6FF}
+.wt-db__bars i:last-child{background:#2557D6}
+.wt-db__mo{display:flex;gap:7px}.wt-db__mo span{flex:1;text-align:center;font-size:8px;color:#9CA3AF}
+.wt-db__list{display:flex;flex-direction:column;padding:4px 12px;border-radius:5px;background:#fff;box-shadow:0 1px 2px rgba(15,19,48,.06)}
+.wt-db__list p{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #F1F3F7;font-size:11px;color:#1F2937;white-space:nowrap}
+.wt-db__list p:last-child{border-bottom:0}
+.wt-db__list b{font-weight:700;min-width:40px}
+.wt-db__list span{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.wt-db__list em{flex:none;height:18px;line-height:18px;padding:0 6px;border-radius:5px;font-style:normal;font-size:9px;font-weight:700;background:#EAF0FF;color:#2557D6}
+.wt-db__list em.no{background:#FDECEC;color:#D93A3F}
+/* 시안02 · 비교표형 */
+
+@media (max-width:760px){
+  .wt1{grid-template-columns:minmax(0,1fr);gap:16px}
+  .wt1-v{height:200px;padding:20px 16px 0}
+  .wt1-b{padding:20px}
+  .wt1 h3{font-size:17px;line-height:24px}
+  .wt-ul li{font-size:15px;line-height:22px;align-items:flex-start}
+  .wt1 .wt-ck{width:24px;height:24px}.wt1 .wt-ck svg{width:13px;height:13px}
+  .wt-db__row{grid-template-columns:minmax(0,1fr)}.wt-db__chart{display:none}
+  .wt-db__kpi strong{font-size:13px;line-height:18px}.wt-db__kpi > div{padding:6px 8px}
+
+}
+
+/* ==== 12-21 요청: 워크툴 체험 — 시안01 = E-2 (남색 무대 · 위 탭 4칸 + 번호 · 큰 화면 · 떠 있는 남색 설명 상자 · 버튼 위 커서 그림 · 둥글기 5) · 시안02 는 그대로 ==== */
+.txbar,.txcdesc,.txcur{display:none}
+
+.txband{background:radial-gradient(70% 60% at 50% 60%,#1F3FA8 0%,rgba(31,63,168,0) 70%),linear-gradient(180deg,#0B1440,#0E1B55);border:0}
+#tools h2{color:#fff}
+#tools > div:first-child p{color:#C7D2FE!important}
+#tools > div:first-child p:first-child{color:#7FA2FF!important}
+#tools > div:first-child a{color:#A9C3FF!important}
+.tx{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:28px}
+.tx::after{content:"";position:absolute;z-index:-1;left:10%;right:10%;bottom:-56px;height:120px;background:radial-gradient(50% 50% at 50% 50%,rgba(79,123,255,.45),rgba(79,123,255,0) 70%);pointer-events:none}
+.txlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;height:auto;overflow:visible;padding:0;counter-reset:tx}
+.txitem{counter-increment:tx;flex-direction:row;align-items:center;gap:14px;width:auto;min-height:0;padding:16px 18px;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid rgba(169,195,255,.18);box-shadow:none;color:#C9D5F5}
+.txitem::before{content:"0" counter(tx);flex:none;font-size:22px;line-height:28px;font-weight:800;color:#3B4F8F;font-variant-numeric:tabular-nums}
+.txdesc{display:none}
+.txtext{gap:4px}
+.txitem .ttag{font-size:11px;padding:2px 8px;border-radius:5px;background:rgba(169,195,255,.14);color:#A9C3FF}
+.txname{font-size:15px;line-height:22px;font-weight:700;color:#C9D5F5;white-space:nowrap}
+.txitem:hover{background:rgba(255,255,255,.08);border-color:rgba(169,195,255,.35)}
+.txitem[aria-selected=true]{background:linear-gradient(135deg,#4F7BFF,#2557D6);border:1px solid transparent;box-shadow:0 16px 32px -12px rgba(37,87,214,.75)}
+.txitem[aria-selected=true]::before,.txitem[aria-selected=true] .txname{color:#fff}
+.txitem[aria-selected=true] .ttag{background:rgba(255,255,255,.22);color:#fff}
+.txitem:focus-visible{outline:3px solid #A9C3FF;outline-offset:2px}
+.txpanel{height:auto;min-height:494px;aspect-ratio:auto;border:0;border-radius:5px;background:#DDE6F6;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 90px rgba(79,123,255,.35),0 40px 80px -20px rgba(0,0,0,.65)}
+.txbar{position:relative;z-index:2;display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:#F4F6FA;border-bottom:1px solid #E4E8F0}
+.txbar i{width:10px;height:10px;border-radius:50%}.txbar i:nth-child(1){background:#FF6159}.txbar i:nth-child(2){background:#FFBD2E}.txbar i:nth-child(3){background:#28C840}
+.txbar span{margin:0 auto;height:22px;line-height:22px;padding:0 14px;border-radius:5px;background:#fff;border:1px solid #E4E8F0;font-size:12px;font-weight:600;color:#6B7280}
+.txprev{position:relative;inset:auto;display:block;width:100%;height:460px;object-fit:cover;object-position:left top;filter:none;transform:none}
+.txprev[hidden]{display:none}
+.txshade{inset:auto 24px 24px 24px;flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;border-radius:5px;background:rgba(11,20,64,.88);text-align:left;box-shadow:0 20px 40px -12px rgba(2,6,23,.6)}
+.txinfo{display:flex;flex-direction:column;gap:4px;min-width:0}
+.txcap{padding:0;border-radius:0;background:none;font-size:18px;line-height:26px;font-weight:800;color:#fff}
+.txcdesc{display:block;font-size:15px;line-height:22px;color:#C7D2FE}
+.txgo{position:relative;flex:none;height:50px;padding:0 28px;border-radius:5px;background:#fff;color:#1D4ED8;font-size:17px;box-shadow:0 12px 24px -8px rgba(2,6,23,.55)}
+.txgo:hover{background:#EEF3FF}
+.txcur{display:block;position:absolute;right:14px;bottom:-16px;width:28px;height:28px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+@media (max-width:760px){
+  .txlist{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .txitem{gap:10px;padding:12px}
+  .txitem::before{font-size:16px;line-height:20px}
+  .txname{font-size:13px;line-height:18px;white-space:normal}
+  .txpanel{min-height:274px}
+  .txprev{height:240px}
+  .txshade{position:relative;inset:auto;flex-direction:column;align-items:stretch;gap:12px;padding:16px;border-radius:0;box-shadow:none;background:#0B1440}
+  .txcap{font-size:16px;line-height:22px}.txcdesc{font-size:13px;line-height:20px}
+  .txgo{width:100%;justify-content:center;height:48px;font-size:16px}
+  .txcur{display:none}
+}
+
+/* ==== 12-21 요청: 핵심 기능 — 시안01 = 돋보기 카드 2 × 2 + 즐겨찾기 줄 (둥글기 5) · 넘기는 카드 · 기존 즐겨찾기 덩어리는 시안01 에서 숨김 · 시안02 는 그대로 ==== */
+
+.ft1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left}
+.ft1 *{box-sizing:border-box}
+.ft1 :where(h3,p){margin:0}
+.ft1-c{display:flex;flex-direction:column;overflow:hidden;border-radius:5px;background:#fff;border:1px solid #E4E8F0}
+.ft1-v{position:relative;height:260px;overflow:hidden;background:#EEF2F8}
+.ft1-v > img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top;filter:saturate(.8) brightness(.97)}
+.ft1-v::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,20,64,0) 40%,rgba(11,20,64,.18));pointer-events:none}
+.ft1-lens{--r:84px;--z:.85;position:absolute;z-index:2;width:calc(var(--r) * 2);height:calc(var(--r) * 2);border-radius:50%;border:5px solid #fff;background-repeat:no-repeat;background-size:calc(1360px * var(--z)) auto;background-position:calc(var(--r) - var(--cx) * var(--z)) calc(var(--r) - var(--cy) * var(--z));box-shadow:0 0 0 2px #2557D6,0 18px 36px -10px rgba(11,20,64,.55)}   /* 돋보기: 캡처 원본(1360) 의 --cx · --cy 지점을 0.85배로 크게 */
+.ft1-lens::after{content:"";position:absolute;right:-30px;bottom:-30px;width:46px;height:12px;border-radius:6px;background:linear-gradient(90deg,#2557D6,#1A43AA);transform:rotate(45deg);transform-origin:left center}
+.ft1-n{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#4F7BFF,#2557D6);font-size:15px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.ft1-t{display:flex;gap:14px;padding:22px 24px 24px}
+.ft1-t h3{font-size:20px;line-height:28px;font-weight:800;letter-spacing:-.02em;color:#0F1330}
+.ft1-t p{margin-top:4px;font-size:16px;line-height:26px;color:#4B5563}
+@media (max-width:760px){
+  .ft1{grid-template-columns:minmax(0,1fr);gap:12px}
+  .ft1-v{height:200px}
+  .ft1-lens{--r:60px;border-width:4px}
+  .ft1-lens::after{right:-22px;bottom:-22px;width:34px;height:10px}
+  .ft1-t{gap:12px;padding:18px 18px 20px}
+  .ft1-t h3{font-size:18px;line-height:26px}.ft1-t p{font-size:15px;line-height:24px}
+    }
+
+/* 12-21 요청: 시안01 바로가기 탭(sticky) 가운데 정렬 — 넘칠 때(휴대폰)는 왼쪽부터 밀어서 볼 수 있게 양끝 margin auto 방식 */
+nav[aria-label="이벤트 페이지 바로가기"] > div > a:first-child{margin-left:auto}
+nav[aria-label="이벤트 페이지 바로가기"] > div > a:last-child{margin-right:auto}
+
+/* ==== 12-21 시안02 히어로 아래 색을 히어로 톤으로 (파랑 → 남색 #0F1330 · 라벤더 남보라 #5257B8 · 연보라 바탕) — 시안01 · 모달은 그대로 ==== */
+/* 바로가기 탭: 고른 탭 */
+
+/* 섹션 작은 제목 (워크툴이란? · 워크툴 체험 · 워크툴 핵심 기능) */
+
+/* 워크툴이란? 비교표 */
+
+/* 워크툴 체험 */
+
+/* 워크툴 핵심 기능 */
+
+/* 응모하기 상자: 남색 → 히어로처럼 연보라 바탕 + 남색 글자 · 남색 버튼 */
+
+/* ==== 12-22 요청: 시안02 핵심 기능 = 4-1안 — 제목 가운데 + 2 × 2 가로 카드 (글 왼쪽 · 화면은 작은 창 모양으로 오른쪽 아래) · 특별한 기능은 아래 그대로
+   (12-21 B안 왼쪽 제목 + 줄 목록 대체 · 제목 · 설명은 다른 섹션처럼 가운데 · 설명 아래 48) ==== */
+
+/* 화면 캡처 = 작은 창 (위 흰 막대 20 + 빨강 · 노랑 · 초록 점) · 카드 오른쪽 아래에 붙음 */
+
+/* ==== 12-21 요청: 시안02 히어로 = 1안 가운데 정렬 + 아이콘 아치 (57번 화면 둘레 아이콘 · 화면 캡처 대체) ====
+   타일 자리는 1120 폭 기준 타원(가로 반지름 500 · 세로 210) 위 9곳 · 가운데 위 = 파랑 → 보라 타일 + 흰 별 · 양끝 2개씩은 흐리게 */
+
+/* 12-21 요청: 시안02 바로가기 탭 — 히어로가 보일 땐 숨기고, 히어로를 지나면 화면 위에 고정해서 보임 (자리 차지 없음 · 움직임 효과 없음) */
+
+/* 12-21 요청: 시안02 워크툴이란? 섹션 바탕 연회색 #F6F7F9 → 흰색 (화면 끝까지) */
+
+/* 12-21 요청: 시안02 자주 묻는 질문 — 바탕 흰색(화면 끝까지) · 상자 대신 핵심 기능처럼 왼쪽 제목 / 오른쪽 선 목록 */
+
+/* 12-21 요청: 시안02 즐겨찾기 — 핵심 기능(흰색)과 바탕을 나눠 따로 띠 (연파랑 #F2F5FF · 위아래 80 · 화면 끝까지) · 제목 위계는 핵심 기능과 같게 */
+
+/* ==== 12-21 요청: 시안01 응모하기 = C안 (가운데 + 빛 · 격자) · 화면 끝까지 띠 (FULL) · 둥글기 5 ==== */
+div[style*="background: #F6F7F9"]{overflow-x:clip}   /* 화면 끝까지 채우는 띠(100vw)가 윈도우 스크롤바 폭만큼 넘쳐 가로 스크롤이 생기지 않게 (clip 이라 바로가기 탭 고정은 그대로) */
+#apply{position:relative;isolation:isolate;padding-top:var(--sec-y);padding-bottom:var(--sec-y)}
+#apply::before,#apply::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%)}
+#apply::before{background:radial-gradient(700px 320px at 50% 0%,rgba(79,123,255,.45),transparent 70%),linear-gradient(180deg,#0B1B57 0%,#060A22 100%)}
+#apply::after{background-image:linear-gradient(rgba(169,195,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(169,195,255,.10) 1px,transparent 1px);background-size:40px 40px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 30%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse 60% 70% at 50% 30%,#000 0%,transparent 70%)}
+#apply > div{flex-direction:column;align-items:center!important;justify-content:center!important;gap:0!important;padding:0!important;border-radius:0!important;background:none!important;text-align:center}
+#apply > div > div:first-child{flex:none!important;width:100%}
+#apply p[style*="#4F7BFF"]{color:#A9C3FF!important}
+#apply h2{font-family:'OneStoreMobileGothicTitleFont','Pretendard',sans-serif!important;font-weight:normal!important;font-size:40px!important;line-height:52px!important;margin-bottom:12px!important}
+#apply p[style*="#C9D3F2"]{margin-bottom:0!important}
+#apply > div > div:first-child > div{justify-content:center;gap:12px!important;margin-top:28px}
+#apply span[style*="#3A4C8C"]{min-width:200px;padding:16px 24px!important;border-color:rgba(169,195,255,.25)!important;border-radius:5px!important;background:rgba(255,255,255,.06);font-size:20px;font-weight:700}
+#apply span[style*="#3A4C8C"] b{display:block;margin-bottom:4px;font-size:13px;font-weight:600;color:#A9C3FF}
+#apply > div > button{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:32px;height:50px!important;padding:0 56px!important;border-radius:5px!important;font-size:19px!important;box-shadow:0 12px 28px rgba(37,87,214,.45)}
+#apply > div > button::after{content:"";flex:none;width:7px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 12' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='1 1 6 6 1 11'/%3E%3C/svg%3E") center/7px 12px no-repeat}   /* 12-21 요청: 꺾쇠 · 빈 칸 없이 꺾쇠 크기만큼만 그려 좌우 여백이 눈으로도 같게 (크기 · 굵기는 전과 같음) */
+@media (max-width:760px){
+  #apply h2{font-size:28px!important;line-height:38px!important}
+  #apply > div > div:first-child > div{flex-direction:column;align-items:stretch}
+  #apply span[style*="#3A4C8C"]{min-width:0}
+  #apply > div > button{width:100%;padding:0 16px!important}
+}
+
+/* 12-21 요청: 즐겨찾기 자리 → 워크툴에만 있는 특별한 기능 (프로토타입 탭 6번 · 문구 그대로)
+   공통 뼈대 = 왼쪽 제목(따라 내려옴) · 오른쪽 5줄 목록 / 색 · 둥글기는 시안마다 */
+.sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;align-items:start;text-align:left}
+.sp *{box-sizing:border-box}
+.sp :where(h3,h4,p,ul){margin:0;padding:0}
+.sp-l{position:sticky;top:128px}
+.sp-l h3{font-size:30px;line-height:40px;font-weight:800;letter-spacing:-.02em;color:#0F1330;text-wrap:balance}
+.sp-l p{margin-top:16px;font-size:16px;line-height:28px;color:#4B5563}
+.sp-r{list-style:none;border-top:2px solid #0F1330}
+.sp-r > li{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:start;padding:24px 0;border-bottom:1px solid #E5E7EB}
+
+.sp-t{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:2px}
+.sp-t h4{font-size:20px;line-height:28px;font-weight:800;letter-spacing:-.02em;color:#0F1330}
+.sp-w{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:5px;font-size:12px;font-weight:700;color:#6B7280;background:#F3F4F6}
+.sp-r p{margin-top:4px;font-size:15px;line-height:24px;color:#4B5563}
+/* 시안02 — 연한 띠(#F2F5FF) 그대로 · 제목은 핵심 기능과 같은 위계 · 목록 칸을 위 핵심 기능 목록과 같은 줄에 */
+
+@media (max-width:760px){
+  .sp{grid-template-columns:minmax(0,1fr);gap:24px}
+  .sp-l{position:static}
+  .sp-l h3{font-size:24px!important;line-height:34px!important}
+  .sp-l p{font-size:15px;line-height:24px!important}
+  .sp-r > li{grid-template-columns:56px minmax(0,1fr);padding:20px 0}
+
+  .sp-t{gap:6px 8px;padding-top:0}.sp-t h4{font-size:18px;line-height:26px}
+  .sp-r p{font-size:14px;line-height:22px}
+}
+
+/* 12-21 요청: 시안01 특별한 기능 = L안 — 제목 가운데 · 흰 카드 3 + 2 (묶음 가운데) · 카드 안 왼쪽 정렬 · 아이콘 없음 */
+.sp{display:block}
+.sp-l{position:static;margin-bottom:40px;text-align:center}
+.sp-r{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;border-top:0}
+.sp-r > li{display:block;width:calc((100% - 32px) / 3);padding:28px;border:1px solid #E4E8F0;border-radius:5px;background:#fff;text-align:left}
+
+.sp-t{flex-direction:column-reverse;align-items:flex-start;gap:12px;padding:0}
+.sp-w{background:#EAF0FF;color:#2557D6}
+.sp-t h4{font-size:20px;line-height:28px}
+.sp-r p{margin-top:8px;font-size:15px;line-height:24px;text-wrap:pretty}
+@media (max-width:760px){
+  .sp-l{margin-bottom:24px}
+  .sp-r{gap:12px}
+  .sp-r > li{width:100%;padding:20px}
+  .sp-t{gap:8px}
+  .sp-t h4{font-size:18px;line-height:26px}
+  .sp-r p{font-size:14px;line-height:22px}
+}
+
+/* 12-21 요청: 시안01 강약 — 핵심 기능 폭 1120 → 900 · 특별한 기능은 연파랑 띠(#EEF3FF)로 분리 (B안) */
+#howto .sec__in{max-width:900px}
+#howto .sp{margin-top:var(--sec-y);margin-bottom:calc(var(--sec-y) * -1);padding:var(--sec-y) 0;background:#EEF3FF;box-shadow:0 0 0 100vmax #EEF3FF;clip-path:inset(0 -100vmax)}
+.ft1-t p{text-wrap:pretty}   /* 폭이 좁아져 설명 끝에 한 단어만 떨어지는 줄 방지 */
+
+/* 12-21 요청: 시안01 워크툴이란? 폭 1120 → 900 (핵심 기능과 같게) */
+#what{max-width:900px}
+
+/* 12-21 요청: 시안01 떠 있는 바 둥글기 10 → 5 (바 · 버튼 · 시안01 히어로 규칙과 같게) */
+.wtf,.wtf__btn{border-radius:5px}
+
+/* ===== 12-21 요청: 시안02 평가 개선 1~3 모두 적용 ===== */
+/* 1. 응모 영역 대비 — 크기는 그대로 · 진한 파랑→보라 면 · 위 띠배너는 빼고 마감 시간을 상자 안으로 */
+
+/* 2. 폭 · 제목 — 읽는 섹션(워크툴이란 · 질문) 900 · 보여 주는 섹션 1120 · 제목 32 통일 */
+
+/* 3. 특별한 기능 — 12-22 그림 카드 5칸으로 바뀜 (아래 "시안02 특별한 기능 = 4안" 묶음) */
+
+   /* 휴대폰 제목도 26 으로 통일 */
+   /* 휴대폰: 상자 안 여백 48 → 32 / 24 (내용 폭 246 → 294) */
+
+/* 12-22 신규 기획안: 응모 모달 2번 질문 드롭다운 — 입력칸과 같은 높이 48 · 선 #D1D5DB · 둥글기 10 */
+.msel{position:relative}
+.msel-b{display:flex;align-items:center;gap:10px;width:100%;height:48px;padding:0 14px;border:1px solid #D1D5DB;border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:400;color:#111827;text-align:left;cursor:pointer}
+.msel-b:focus-visible{outline:3px solid #93B4FF;outline-offset:1px}
+.msel-b[aria-expanded=true]{border-color:#2557D6;box-shadow:0 0 0 1px #2557D6}
+.msel-v{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msel-v.ph{color:#9CA3AF}
+.msel-b svg{flex:none;color:#6B7280}
+.msel-b[aria-expanded=true] svg{transform:rotate(180deg)}
+.msel-p{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:5;padding:8px;border:1px solid #E5E7EB;border-radius:10px;background:#fff;box-shadow:0 12px 28px rgba(17,24,39,.14)}
+.msel-o{position:relative;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;font-size:15px;font-weight:400;color:#374151;cursor:pointer}
+.msel-o:hover,.msel-o:focus-within{background:#F3F6FD}
+.msel-o input{position:absolute;width:1px;height:1px;margin:0;opacity:0}
+.msel-o:has(input:checked){font-weight:700;color:#1A43AA}
+.msel-o:has(input:checked)::after{content:"";width:12px;height:7px;margin-left:auto;border-left:2px solid #2557D6;border-bottom:2px solid #2557D6;transform:rotate(-45deg) translate(1px,-2px)}
+.ovl fieldset{min-width:0}.ovl form input:not([type=checkbox]):not([type=radio]),.ovl form textarea{width:100%;min-width:0;box-sizing:border-box}   /* 휴대폰: 응모 모달 1 · 3단계 내용이 옆으로 밀리던 것 */
+#howto .sec__in > p:nth-of-type(2){text-wrap:balance}   /* 12-22 설명 끝 한 단어만 떨어지는 줄 방지 */
+#tools p{text-wrap:pretty}   /* 12-22 설명 끝 한 단어만 떨어지는 줄 방지 */
+
+/* 12-22 요청: 응모하기 서브 제목 + 한 줄 타이틀 (시안01 1안 · 시안02 3안) — 휴대폰은 화면 폭에 맞춰 한 줄이 되는 크기 */
+#apply .ap-sub{margin-bottom:4px!important;font-weight:600!important;letter-spacing:-.02em}
+#apply .ap-sub{font-size:24px!important;line-height:32px}
+
+@media (max-width:760px){
+  #apply .ap-sub{font-size:18px!important;line-height:26px}
+
+  #apply h2{font-size:min(28px,calc((100vw - 48px) / 14.4))!important;line-height:36px!important}
+
+}
+/* 시안02 폭 761~920: 오른쪽 칸(남은 시간 · 버튼) 때문에 타이틀이 두 줄이 되지 않게 아래로 내림 */
+
+/* ==== 12-22 요청: 시안02 특별한 기능 = 4안 디벨롭 — 5칸 한 줄 그림 카드
+   카드: 흰 바탕 + 선 1 #E3E9FB · 둥글기 10 · 위 그림 140 (기능마다 옅은 색) → 제목 17/25 → 대상 칩 → 설명 14/22
+   그림은 214 × 140 틀 안에 그리고 카드 가운데에 놓음 (폭이 달라도 모양 그대로) · 시안01 은 그림 없이 그대로 ==== */
+
+/* 1 · 이미지로 복사 — 창 → 메신저 말풍선 + 복사됨 알림 */
+
+/* 2 · 서식 편집 — 문서 한 줄을 내 문구로 고치는 중 */
+
+/* 3 · 도장 · 서명 — 문서 아래 (인) 위에 빨간 도장 */
+
+/* 4 · 영수증 인식 — 영수증을 읽어 입력칸으로 */
+
+/* 5 · 구글 지도 — 지도 위 핀 + 장소 이름 */
+
+/* 12-22 요청: 시안02 특별한 기능 '도장 서명 만들기' 그림 — 직접 그린 '홍길동' 도장 → 받은 예스폼 도장 이미지 (46 · 살짝 기울임 그대로) */
+
+/* ===== 12-22 요청: 시안02 특별한 기능 — 레퍼런스형 큰 카드 + 실제 화면처럼 그린 미니 화면
+   · 카드는 흰색 + 선 #E3E9FB 로 차분하게 · 라벨 13 파랑 · 기능 이름 20 / 28 (섹션 제목 32 보다 작게) · 설명 14 / 22
+   · 위 3장 · 아래 2장(넓게) · 미니 화면은 카드 아래 · 오른쪽으로 걸쳐 나감 ===== */
+
+/* 12-22 요청: 시안02 응모하기 — 상자 대신 화면 끝까지 꽉 찬 띠 (같은 파랑 → 보라 그라데이션 · 위아래 80 · 안 내용 폭 1120 그대로) */
+

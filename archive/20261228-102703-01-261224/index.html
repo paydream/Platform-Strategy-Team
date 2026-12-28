@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>워크툴 이벤트 · 시안01</title>
+<!-- 워크툴 맞춤 제작 이벤트 · 시안01 단독본 (2026-12-24, 워크툴이벤트_2안_261222 에서 시안01만 분리 · 시안02 코드 삭제)
+     섹션마다 [섹션명] 주석이 있습니다. 문구는 이 파일, 디자인 값은 css/event.css (맨 위에 색 · 글꼴 요약). -->
+<link href="css/font.css" rel="stylesheet">
+<link href="css/event.css" rel="stylesheet">
+</head>
+<body>
+<div style="font-family: 'Pretendard', 'Noto Sans KR', system-ui, sans-serif; color: #111827; background: #F6F7F9; min-height: 100vh">
+
+<!-- [상단 GNB] 시안용 가짜 헤더 -->
+<header style="background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<div style="font-weight: 800; font-size: 20px; color: #111827">예스폼</div>
+<nav style="display: flex; gap: 24px; font-size: 14px; color: #4B5563; flex-wrap: wrap"><span>서식</span><span>워크툴</span><span>이용요금</span><span style="color: #2557D6; font-weight: 700">이벤트</span></nav>
+</div>
+</header>
+
+<!-- [히어로] 볼드 이탤릭 제목 두 줄 · 워크툴 화면 3장 + 업종 태그 + "다음은 우리 회사 업무" 카드 (참고: 사람인 × 클래스101) -->
+<section class="hg hg1" aria-label="이벤트 소개">
+<div class="hg__in">
+<p class="hg1-eb">워크툴 오픈 기념, 딱 10명에게만</p>
+<p class="hg1-k">매일 반복하던 복잡한 엑셀</p>
+<h1 class="hg1-h"><span>예스폼이 워크툴로</span> <span class="hg1-h2">만들어 드립니다!</span></h1>
+<p class="hg1-lead">입력만 하세요! 계산 · 정리 · 문서까지 워크툴이 알아서 끝냅니다.</p>
+<div class="hg1-vis" aria-hidden="true"><figure class="hg1-win hg1-win--l"><div class="hg1-win__bar"><i></i><i></i><i></i><span class="hg1-win__url"><svg viewBox="0 0 12 12" fill="none"><rect x="2" y="5.5" width="8" height="5.5" rx="1.2" fill="currentColor"></rect><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" stroke="currentColor" stroke-width="1.3"></path></svg>worktool.yesform.com</span></div><div class="hg1-win__shot"><img src="images/s04.jpg" alt=""></div></figure><figure class="hg1-win hg1-win--r"><div class="hg1-win__bar"><i></i><i></i><i></i><span class="hg1-win__url"><svg viewBox="0 0 12 12" fill="none"><rect x="2" y="5.5" width="8" height="5.5" rx="1.2" fill="currentColor"></rect><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" stroke="currentColor" stroke-width="1.3"></path></svg>worktool.yesform.com</span></div><div class="hg1-win__shot"><img src="images/s02.jpg" alt=""></div></figure><figure class="hg1-win hg1-win--c"><div class="hg1-win__bar"><i></i><i></i><i></i><span class="hg1-win__url"><svg viewBox="0 0 12 12" fill="none"><rect x="2" y="5.5" width="8" height="5.5" rx="1.2" fill="currentColor"></rect><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" stroke="currentColor" stroke-width="1.3"></path></svg>worktool.yesform.com</span></div><div class="hg1-win__shot"><img src="images/p_academy.jpg" alt=""></div></figure><span class="hg1-tag hg1-tag--c">학원<i>수강료 관리</i></span><span class="hg1-tag hg1-tag--l">도소매<i>세금계산서 발행</i></span><span class="hg1-tag hg1-tag--r">세무 · 회계<i>거래처별 매출</i></span><div class="hg1-next"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path></svg><p><b>다음은 우리 회사 업무</b><span>재고 · 근태 · 견적 · 정산, 무엇이든</span></p></div></div>
+<button type="button" data-act="openModal" class="hg-btn hg1-btn">워크툴 맞춤제작 이벤트 응모하기</button>
+<p class="hg1-date">2027.01.11(월) ~ 02.05(금) · 선정 10명</p>
+</div>
+</section>
+
+<!-- [바로가기 탭] 화면 위에 붙음 -->
+<nav aria-label="이벤트 페이지 바로가기" style="position: sticky; top: var(--bar-h, 0px); z-index: 10; background: #FFFFFF; border-top: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 4px; overflow-x: auto">
+<a href="#what" style="flex: none; display: inline-flex; align-items: center; height: 56px; padding: 0 16px; font-size: 15px; font-weight: 700; color: #2557D6; text-decoration: none; border-bottom: 3px solid #2557D6; box-sizing: border-box" aria-current="true">워크툴이란?</a><a href="#tools" style="flex: none; display: inline-flex; align-items: center; height: 56px; padding: 0 16px; font-size: 15px; font-weight: 500; color: #374151; text-decoration: none; border-bottom: 3px solid transparent; box-sizing: border-box">워크툴 체험</a><a href="#howto" style="flex: none; display: inline-flex; align-items: center; height: 56px; padding: 0 16px; font-size: 15px; font-weight: 500; color: #374151; text-decoration: none; border-bottom: 3px solid transparent; box-sizing: border-box">핵심 기능</a><a href="#faq" style="flex: none; display: inline-flex; align-items: center; height: 56px; padding: 0 16px; font-size: 15px; font-weight: 500; color: #374151; text-decoration: none; border-bottom: 3px solid transparent; box-sizing: border-box">자주 묻는 질문</a><a href="#notice" style="flex: none; display: inline-flex; align-items: center; height: 56px; padding: 0 16px; font-size: 15px; font-weight: 500; color: #374151; text-decoration: none; border-bottom: 3px solid transparent; box-sizing: border-box">유의사항</a>
+
+</div>
+</nav>
+
+<!-- [워크툴이란?] -->
+<section id="what" class="sec">
+<p style="margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #2557D6; text-align: center">워크툴이란?</p>
+<h2 style="margin: 0; font-size: 30px; line-height: 1.4; font-weight: 800; letter-spacing: -0.02em; text-align: center">오피스가 없어도, 함수를 몰라도 OK!<br><span style="box-shadow: inset 0 -16px 0 #CFDBFF; padding: 0 4px">브라우저만 있으면 바로 쓰는 업무 도구</span></h2>
+<div style="height: 28px"></div>
+
+<!-- 엑셀 서식 / 워크툴 화면 비교 카드 2장 -->
+<div class="wt1"><article class="wt1-c"><div class="wt1-v" aria-hidden="true"><div class="wt-xs"><div class="wt-xs__fx"><em>fx</em>=SUM(E2:E8)</div><div class="wt-xs__g"><span class="h">&nbsp;</span><span class="h">A</span><span class="h">B</span><span class="h">C</span><span class="h">D</span><span class="h">1</span><span class="h">날짜</span><span class="h">이름</span><span class="h">강좌</span><span class="h">수강료</span><span class="h">2</span><span>12/09</span><span>황지우</span><span>고등 영어</span><span class="r">300,000</span><span class="h">3</span><span>12/08</span><span>정우진</span><span>중등 영어</span><span class="r">220,000</span><span class="h">4</span><span>12/08</span><span>황지우</span><span>고등 국어</span><span class="r">280,000</span><span class="h">5</span><span>12/07</span><span>신혜린</span><span>고등 국어</span><span class="r">280,000</span><span class="h">6</span><span>12/07</span><span>정우진</span><span>고등 수학</span><span class="r">260,000</span><span class="h">7</span><span>12/06</span><span>서민재</span><span>고등 영어</span><span class="r">300,000</span><span class="h">8</span><span>12/06</span><span>신혜린</span><span>고등 수학</span><span class="r">340,000</span><span class="h">9</span><span>&nbsp;</span><span>&nbsp;</span><span>합계</span><span class="s">1,980,000</span></div></div></div><div class="wt1-b"><span class="wt-tg">엑셀 서식</span><h3>내 방식대로 자유롭게 다듬고 싶을 때</h3><ul class="wt-ul"><li><span class="wt-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"></polyline></svg></span>익숙한 엑셀에서 바로 열기</li><li><span class="wt-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"></polyline></svg></span>수식과 서식을 내 업무에 맞게 직접 고치기</li><li><span class="wt-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"></polyline></svg></span>한글 · 워드 등 다양한 형식으로 받기</li></ul></div></article><article class="wt1-c wt1-c--w"><div class="wt1-v" aria-hidden="true"><div class="wt-wk"><div class="wt-wk__bar"><i></i><i></i><i></i><span>worktool.yesform.com</span></div><div class="wt-db"><div class="wt-db__hd"><b>학원 수강생 · 수강료 관리</b><span>2027년 12월</span></div><div class="wt-db__kpi"><div class="wt-db__main"><small>이번 달 수강료</small><strong>1,980,000<em>원</em></strong></div><div><small>결제 완료</small><strong>7<em>명</em></strong></div><div><small>미납</small><strong>1<em>명</em></strong></div></div><div class="wt-db__row"><div class="wt-db__chart"><small>월별 수강료</small><div class="wt-db__bars"><i style="height:52%"></i><i style="height:60%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:76%"></i><i style="height:92%"></i></div><div class="wt-db__mo"><span>7월</span><span>8월</span><span>9월</span><span>10월</span><span>11월</span><span>12월</span></div></div><div class="wt-db__list"><p><b>황지우</b>고등 영어<span>300,000</span><em>완료</em></p><p><b>정우진</b>중등 영어<span>220,000</span><em>완료</em></p><p><b>신혜린</b>고등 국어<span>280,000</span><em class="no">미납</em></p></div></div></div></div></div><div class="wt1-b"><span class="wt-tg wt-tg--w">워크툴</span><h3>설치 없이 바로 쓰고 싶을 때</h3><ul class="wt-ul"><li><span class="wt-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"></polyline></svg></span>브라우저에서 바로 열기, 오피스가 없어도 OK</li><li><span class="wt-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"></polyline></svg></span>사이트처럼 보기 편한 화면에서 입력하고 한눈에 확인</li><li><span class="wt-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"></polyline></svg></span>계산과 정리는 입력하는 대로 자동으로</li></ul></div></article></div>
+</section>
+<!-- [워크툴 체험] 4종 선택 + 미리보기 + 체험판 모달 열기 -->
+<div class="txband"><section id="tools" class="sec">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 16px; margin-bottom: 40px; text-align: center;">
+<div style="min-width: 0"><p style="margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #2557D6">워크툴 체험</p><h2 style="margin: 0 0 10px; font-size: 30px; line-height: 1.35; font-weight: 800; letter-spacing: -0.02em">대표 워크툴 미리 체험하기</h2><p style="margin: 0; font-size: 17px; color: #4B5563">이름, 날짜, 금액만 쏙 입력해 보세요. 영수증, 견적서, 근무 달력까지 정리된 결과가 바로 나와요.</p></div>
+<a href="#" style="flex: none; font-size: 15px; font-weight: 700; text-decoration: none">워크툴 전체 보기 →</a>
+</div>
+<div class="tx"><div class="txlist" role="tablist" aria-label="체험할 워크툴 선택" aria-orientation="vertical"><button type="button" role="tab" class="txitem" id="tx-habit" data-pick="habit" aria-controls="txpanel" aria-selected="true" tabindex="0"><span class="txtext"><span class="ttag">자기계발</span><span class="txname">목표관리 · 습관 트래커</span><span class="txdesc">할 일 달력과 습관 체크로 목표 달성까지 한눈에</span></span></button><button type="button" role="tab" class="txitem" id="tx-estimate" data-pick="estimate" aria-controls="txpanel" aria-selected="false" tabindex="-1"><span class="txtext"><span class="ttag">영업</span><span class="txname">견적서 · 거래명세서 관리</span><span class="txdesc">품목만 넣으면 금액 계산부터 문서 작성까지 완성</span></span></button><button type="button" role="tab" class="txitem" id="tx-payroll" data-pick="payroll" aria-controls="txpanel" aria-selected="false" tabindex="-1"><span class="txtext"><span class="ttag">인사 · 노무</span><span class="txname">급여 관리</span><span class="txdesc">근무 기록부터 급여명세서까지 자동 계산</span></span></button><button type="button" role="tab" class="txitem" id="tx-travel" data-pick="travel" aria-controls="txpanel" aria-selected="false" tabindex="-1"><span class="txtext"><span class="ttag">생활</span><span class="txname">여행 계획 · 경비 관리</span><span class="txdesc">일정과 경비를 한 번에, 환율 계산까지 자동</span></span></button></div><div class="txpanel" id="txpanel" role="tabpanel"><div class="txbar" aria-hidden="true"><i></i><i></i><i></i><span>worktool.yesform.com</span></div><img class="txprev" id="txprev" alt="" src="images/p_habit.jpg"><div class="txshade"><span class="txinfo"><span class="txcap" id="txcap">목표관리 · 습관 트래커</span><span class="txcdesc" id="txcdesc">할 일 달력과 습관 체크로 목표 달성까지 한눈에</span></span><button type="button" class="txgo" id="txgo" data-demo="habit" aria-haspopup="dialog">워크툴 체험하기 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg><svg class="txcur" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#fff" stroke="#0F1330" stroke-width="1.4" stroke-linejoin="round"></path></svg></button></div></div></div>
+</section></div>
+
+<!-- [핵심 기능] -->
+<section id="howto" class="sec sec--full">
+<div class="sec__in">
+<p style="margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #2557D6; text-align: center">워크툴 핵심 기능</p>
+<h2 style="margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.02em; text-align: center">복잡한 계산부터 현황 · 공유까지, 파일 하나로</h2>
+<p style="margin: 16px 0 48px; font-size: 18px; color: #4B5563; text-align: center">내려받은 파일을 크롬 · 엣지로 열기만 하면 됩니다. 계산 · 정리 · 공유까지 워크툴 안에서 끝납니다.</p>
+<!-- 돋보기 카드 2 × 2 -->
+<div class="ft1"><article class="ft1-c"><div class="ft1-v" aria-hidden="true"><img src="images/s01.jpg" alt=""><span class="ft1-lens" style="right:28px;bottom:24px;--cx:900px;--cy:164px;background-image:url(images/s01.jpg)"></span></div><div class="ft1-t"><span class="ft1-n" aria-hidden="true">1</span><div><h3>어려운 계산도 법 기준으로 자동 계산</h3><p>연차 · 급여 · 주휴수당처럼 까다로운 계산도 관련 법령에 맞춰 자동으로 계산합니다.</p></div></div></article><article class="ft1-c"><div class="ft1-v" aria-hidden="true"><img src="images/s02.jpg" alt=""><span class="ft1-lens" style="right:28px;top:28px;--cx:830px;--cy:815px;background-image:url(images/s02.jpg)"></span></div><div class="ft1-t"><span class="ft1-n" aria-hidden="true">2</span><div><h3>다양한 화면으로 한눈에</h3><p>입력한 내용을 종합현황 · 대시보드 · 간트차트 · 달력으로 원하는 화면으로 골라 볼 수 있습니다.</p></div></div></article><article class="ft1-c"><div class="ft1-v" aria-hidden="true"><img src="images/s03.jpg" alt=""><span class="ft1-lens" style="right:28px;bottom:24px;--cx:895px;--cy:362px;background-image:url(images/s03.jpg)"></span></div><div class="ft1-t"><span class="ft1-n" aria-hidden="true">3</span><div><h3>인쇄 · 복사 · 내려받기까지</h3><p>인쇄는 물론, 이미지로 바로 복사해 메신저에 붙여 넣고 워드 · 엑셀 · 한글 파일로도 받을 수 있습니다.</p></div></div></article><article class="ft1-c"><div class="ft1-v" aria-hidden="true"><img src="images/s04.jpg" alt=""><span class="ft1-lens" style="right:40px;bottom:24px;--cx:1000px;--cy:68px;background-image:url(images/s04.jpg)"></span></div><div class="ft1-t"><span class="ft1-n" aria-hidden="true">4</span><div><h3>차곡차곡 쌓고, 파일 하나로 보관</h3><p>등록한 내용은 목록에 쌓이고, [저장] 한 번이면 내 PC에 파일 하나로 남습니다. [불러오기]로 이어 쓰면 됩니다.</p></div></div></article></div>
+
+<!-- [특별한 기능] 워크툴에만 있는 특별한 기능 카드 5장 -->
+<div class="sec__gap sp">
+<div class="sp-l"><h3>워크툴에만 있는 특별한 기능</h3><p>자동 계산과 정리 말고도 워크툴마다<br>업무에 도움이 되는 특별한 기능을 담았습니다.</p></div>
+<ul class="sp-r"><li><div><div class="sp-t"><h4>이미지로 복사</h4><span class="sp-w">모든 워크툴</span></div><p>화면을 이미지로 복사해 메신저에 바로 붙여 넣을 수 있습니다.</p></div></li><li><div><div class="sp-t"><h4>서식 편집</h4><span class="sp-w">문서형 워크툴</span></div><p>문서 양식의 문구와 항목을 내 업무에 맞게 고칠 수 있습니다.</p></div></li><li><div><div class="sp-t"><h4>도장 · 서명 자동 만들기</h4><span class="sp-w">견적서 · 거래명세서 등</span></div><p>이름만 넣으면 도장과 서명을 만들어 문서에 넣어 줍니다.</p></div></li><li><div><div class="sp-t"><h4>영수증 인식</h4><span class="sp-w">법인카드 관리대장</span></div><p>영수증 사진을 올리면 내용을 읽어 입력을 도와줍니다.</p></div></li><li><div><div class="sp-t"><h4>구글 지도 연동</h4><span class="sp-w">여행 계획 · 경비 관리</span></div><p>장소를 검색하면 지도에서 위치를 바로 확인할 수 있습니다.</p></div></li></ul>
+</div>
+
+</div>
+</section>
+
+<!-- [띠배너] (임시 문구) 핵심 기능을 본 뒤 응모 영역 바로 앞에서 한 번 더 재촉 -->
+<aside class="wtb" aria-label="응모 안내"><p class="wtb__in"><img class="wtb__ic" src="images/ic-warn.svg" alt=""><span class="wtb__tx">반복 업무 자동화하고 싶다면? 지금 빨리 응모하세요!</span><img class="wtb__ic" src="images/ic-warn.svg" alt=""></p></aside>
+<!-- [응모하기] -->
+<section id="apply" class="sec sec--stack">
+<div style="background: rgb(19, 35, 90); color: rgb(255, 255, 255); border-radius: 10px; padding: 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between;">
+<div style="flex: 1 1 480px; min-width: 0">
+
+<p class="ap-sub" style="margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #4F7BFF">프리미엄 멤버십 가입하고</p>
+<h2 style="margin: 0 0 12px; font-size: 30px; line-height: 1.35; font-weight: 800; letter-spacing: -0.02em">맞춤 워크툴 이벤트에 응모하세요!</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px"><span style="border: 1px solid #3A4C8C; border-radius: 10px; padding: 6px 14px"><b>응모</b> 1.11(월) ~ 2.5(금)</span><span style="border: 1px solid #3A4C8C; border-radius: 10px; padding: 6px 14px"><b>발표</b> 2.15(월)</span></div>
+</div>
+
+<button type="button" data-act="openModal" style="flex: none; height: 60px; padding: 0 48px; border: 0; border-radius: 10px; background: linear-gradient(90deg,#4F7BFF 0%,#2557D6 100%); color: #FFFFFF; font-size: 18px; font-weight: 800; font-family: inherit; cursor: pointer">응모하기</button>
+</div>
+</section>
+
+<!-- [자주 묻는 질문] -->
+<section id="faq" class="sec sec--stack">
+<h2 style="margin: 0px 0px 24px; font-size: 26px; font-weight: 800; text-align: center;">자주 묻는 질문</h2>
+<div style="background: rgb(255, 255, 255); border: 1px solid rgb(229, 231, 235); border-radius: 10px; padding: 4px 28px;">
+<details style="padding: 20px 0; border-bottom: 1px solid #E5E7EB"><summary style="font-size: 17px; font-weight: 700; cursor: pointer">워크툴은 무엇인가요?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #4B5563">워크툴은 내려받아 브라우저에서 바로 여는 업무용 파일(HTML)입니다. 사이트처럼 보기 편한 화면에서 입력하면 계산과 정리가 자동으로 이루어집니다.</p></details>
+<details style="padding: 20px 0; border-bottom: 1px solid #E5E7EB"><summary style="font-size: 17px; font-weight: 700; cursor: pointer">별도 프로그램 없이도 사용할 수 있나요?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #4B5563">네. 오피스 프로그램 없이 크롬·엣지 등 브라우저만 있으면 사용할 수 있고, 인터넷이 연결되지 않아도 됩니다(지도 · 영수증 인식 등 일부 기능 제외). 다만 입력한 내용은 자동으로 저장되지 않으니 다 쓴 뒤 내 PC에 저장해 주시기 바랍니다.</p></details>
+<details style="padding: 20px 0; border-bottom: 1px solid #E5E7EB"><summary style="font-size: 17px; font-weight: 700; cursor: pointer">예스폼 멤버십이 없어도 참여할 수 있나요?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #4B5563">본 이벤트는 응모 시점에 프리미엄·기업 멤버십을 이용 중인 회원만 참여할 수 있습니다. 멤버십이 없으신 경우 프리미엄 멤버십에 가입하신 뒤 응모해 주시기 바랍니다.</p></details>
+<details style="padding: 20px 0; border-bottom: 1px solid #E5E7EB"><summary style="font-size: 17px; font-weight: 700; cursor: pointer">워크툴을 써 본 적이 없는데, 응모할 때 무엇을 적어야 하나요?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #4B5563">지금 반복하고 있는 업무를 평소 말하듯 적어 주시면 됩니다. 예를 들어 '매달 거래처별 미수금을 정리하고 남은 금액을 확인한다'처럼 적어 주시면 충분합니다. 세부 내용은 선정 후 상담에서 함께 정합니다.</p></details>
+<details style="padding: 20px 0"><summary style="font-size: 17px; font-weight: 700; cursor: pointer">선정되면 다른 사람에게 양도할 수 있나요?</summary><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #4B5563">아니요. 선정 혜택은 타인에게 양도하거나 다른 상품·현금으로 교환할 수 없습니다.</p></details>
+</div>
+</section>
+
+<!-- [유의사항] -->
+<section id="notice" class="sec">
+<div style="background: rgb(236, 238, 241); border-radius: 10px; padding: 40px; display: flex; flex-direction: column; gap: 28px;">
+<h2 style="margin: 0; font-size: 20px; font-weight: 800">유의사항</h2>
+<div><h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 800; color: #111827">이벤트 진행 일정 및 유의사항</h3><ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: #4B5563"><li><b style="color: #111827">이벤트 진행 일정:</b> 2027.1.11 (월) 10:00 ~ 2027.2.5 (금) 23:59</li><li><b style="color: #111827">선정자 발표:</b> 2027.2.15 (월)</li><li>본 이벤트는 당사 사정에 따라 사전 고지 없이 변경되거나 종료될 수 있습니다.</li><li>이벤트 관련 문의는 고객센터(1588-2390)로 해 주시기 바랍니다.</li></ul></div>
+<div><h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 800; color: #111827">응모 관련</h3><ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: #4B5563"><li>본 이벤트는 응모 시점에 프리미엄·기업 멤버십을 이용 중인 회원만 참여할 수 있으며, 계정당 1회 응모할 수 있습니다.</li><li>응모 내용은 응모 마감일(2월 5일)까지 수정할 수 있으며, 마감 이후에는 수정할 수 없습니다.</li><li>선정자 발표일(2월 15일)까지 멤버십을 유지해야 하며, 환불 또는 중도 해지 시 응모가 취소됩니다.</li><li>동일인이 여러 계정으로 응모하거나 부정한 방법으로 참여한 사실이 확인되면 응모 및 선정이 취소될 수 있습니다.</li></ul></div>
+<div><h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 800; color: #111827">선정 및 안내 관련</h3><ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: #4B5563"><li>선정자는 응모 내용을 바탕으로 당사 내부 기준에 따라 결정합니다.</li><li>선정 결과는 응모 시 입력한 휴대폰 번호로 개별 안내드립니다.</li><li>선정 안내 후 7일 이내 회신이 없으면 선정이 자동 취소되며, 예비 선정자에게 기회가 넘어갑니다.</li><li>선정자 본인 확인을 위해 실명 확인을 요청드릴 수 있습니다.</li><li>응모 시 입력한 휴대폰 번호가 정확하지 않으면 안내를 받지 못해 선정이 취소될 수 있으니, 꼭 확인해 주시기 바랍니다.</li><li>선정 혜택은 타인에게 양도하거나 다른 상품·현금으로 교환할 수 없습니다.</li></ul></div>
+<div><h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 800; color: #111827">워크툴 제작 관련</h3><ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: #4B5563"><li>맞춤 워크툴은 선정자와의 상담을 통해 요구사항을 확정한 뒤 제작하며, 확정 후 [최대 4주] 안에 전달합니다.</li><li>수정은 최대 3회까지 제공하며, 초기 확정 범위와 다른 경우 수정이 제한될 수 있습니다.</li><li>워크툴로 구현하기 어려운 기능(외부 프로그램 연동, 자동 저장 등)은 제작 범위에서 제외됩니다.</li><li>상담 시 참고 자료를 전달할 경우 민감한 정보는 제거 후 전달해 주시기 바랍니다. 제출 자료에 포함된 정보에 대한 책임은 예스폼에서 지지 않습니다.</li><li>결과물 전달 후 선정자가 동의한 경우에 한해 제작 사례를 콘텐츠로 소개할 수 있습니다.</li></ul></div>
+<div><h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 800; color: #111827">개인정보 관련</h3><ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: #4B5563"><li>응모 시 수집한 개인정보는 이벤트 운영 목적으로만 이용하며, 미선정자는 발표 후 1개월, 선정자는 결과물 전달·후기 완료 후 파기합니다.</li><li>마케팅 정보 수신에 동의하지 않아도 응모할 수 있습니다.</li></ul></div>
+</div>
+</section>
+
+<!-- [아래 떠 있는 바] 마감까지 남은 시간 · 바탕이 30초 동안 왼쪽부터 차오르는 효과 (참고: 대성마이맥 D-day 바) -->
+<div class="wtf-space" aria-hidden="true"></div>
+<div class="wtf" role="region" aria-label="응모 마감 안내">
+<div class="wtf__in">
+<p class="wtf__copy">프리미엄 회원 전용 이벤트</p>
+<p class="wtf__goal">2/5(금) 응모 마감</p>
+<div class="wtf__count" role="timer" aria-label="응모 마감 2027년 2월 5일 23시 59분" data-deadline="2027-02-05T23:59:59+09:00" data-fmt="digits"></div>
+<button type="button" data-act="openModal" class="wtf__btn"><span class="wtf__btn-l">워크툴 맞춤 이벤트 </span>응모하기</button>
+</div>
+</div>
+
+<!-- [응모 모달] 1 내 정보 → 2 관심분야·업종 → 3 필요한 워크툴 → 완료 -->
+<div data-if="modalOpen" hidden="" style="display:contents">
+<div class="ovl" style="position: fixed; inset: 0; z-index: 50; background: rgba(17,24,39,0.55); display: flex; align-items: center; justify-content: center; padding: 24px">
+<div data-if="isStep1" style="display:contents">
+<div role="dialog" aria-modal="true" aria-labelledby="apply-title-1" style="width: min(680px, 100%); max-height: calc(100vh - 48px); background: #FFFFFF; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(17,24,39,0.25)">
+<div style="flex: none; padding: 24px 28px 20px; border-bottom: 1px solid #E5E7EB">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+<div><h2 id="apply-title-1" style="margin: 0; font-size: 22px; font-weight: 800">내 정보를 확인해 주세요</h2></div>
+<button type="button" aria-label="닫기" data-act="closeModal" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: #F3F4F6; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+</div>
+<ol aria-label="응모 단계" style="list-style: none; margin: 16px 0 0; padding: 0; display: flex; align-items: center; gap: 10px"><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: #111827" aria-current="step"><span style="width: 26px; height: 26px; border-radius: 50%; background: #2557D6; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">1</span>내 정보</li><li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #E5E7EB"></li><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #6B7280"><span style="width: 26px; height: 26px; border-radius: 50%; background: #E5E7EB; color: #6B7280; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span>관심분야·업종</li><li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #E5E7EB"></li><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #6B7280"><span style="width: 26px; height: 26px; border-radius: 50%; background: #E5E7EB; color: #6B7280; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span>필요한 워크툴</li></ol>
+</div>
+<form style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px"><legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">내 정보</legend><p style="margin: 0; font-size: 14px; color: #2557D6">회원 정보를 자동으로 불러왔습니다. 이름과 연락처는 수정할 수 있습니다.</p>
+<div style="display: grid; grid-template-columns: 1fr; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">이름<input value="홍길동" style="height: 48px; border: 1px solid #D1D5DB; border-radius: 10px; padding: 0 14px; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">휴대폰번호<input value="010-0000-0000" style="height: 48px; border: 1px solid #D1D5DB; border-radius: 10px; padding: 0 14px; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">이메일<input value="name@example.com" style="height: 48px; border: 1px solid #D1D5DB; border-radius: 10px; padding: 0 14px; font-size: 16px"></label>
+</div></fieldset>
+</form>
+<div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 28px; border-top: 1px solid #E5E7EB; background: #FFFFFF">
+<button type="button" data-act="closeModal" style="height: 50px; padding: 0 24px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer">취소</button><button type="button" data-act="nextStep" style="height: 50px; padding: 0 36px; border: 0; border-radius: 10px; background: #2557D6; color: #FFFFFF; font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer">다음 단계</button>
+</div>
+</div>
+</div>
+<div data-if="isStep2" hidden="" style="display:contents">
+<div role="dialog" aria-modal="true" aria-labelledby="apply-title-2" style="width: min(680px, 100%); max-height: calc(100vh - 48px); background: #FFFFFF; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(17,24,39,0.25)">
+<div style="flex: none; padding: 24px 28px 20px; border-bottom: 1px solid #E5E7EB">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+<div><h2 id="apply-title-2" style="margin: 0; font-size: 22px; font-weight: 800">관심분야와 업종을 골라 주세요</h2></div>
+<button type="button" aria-label="닫기" data-act="closeModal" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: #F3F4F6; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+</div>
+<ol aria-label="응모 단계" style="list-style: none; margin: 16px 0 0; padding: 0; display: flex; align-items: center; gap: 10px"><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #2557D6"><span style="width: 26px; height: 26px; border-radius: 50%; background: #2557D6; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">✓</span>내 정보</li><li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #2557D6"></li><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: #111827" aria-current="step"><span style="width: 26px; height: 26px; border-radius: 50%; background: #2557D6; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span>관심분야·업종</li><li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #E5E7EB"></li><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #6B7280"><span style="width: 26px; height: 26px; border-radius: 50%; background: #E5E7EB; color: #6B7280; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span>필요한 워크툴</li></ol>
+</div>
+<form style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px"><legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">관심분야와 업종</legend><p style="margin: 0; font-size: 14px; color: #2557D6">회원 정보에 저장된 값이 있으면 미리 선택되어 있습니다.</p>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700">관심분야 <span style="font-weight: 400; color: #6B7280">(복수 선택 가능)</span><span style="font-size: 12px; font-weight: 700; color: #1A43AA; background: #EAF0FF; padding: 2px 8px; border-radius: 10px">필수</span></div><div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">HR 관리·채용</button>
+<button type="button" aria-pressed="true" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1.5px solid #2557D6; background: #EAF0FF; color: #1A43AA; font-size: 15px; font-weight: 700; font-family: inherit">회계·경리·재무 실무</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">현장·공사·부동산 관리</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">법무·계약·지식재산</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">공공행정·생활·서비스</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">총무·경영지원·일반사무</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">AI·IT</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">생산·구매·자재·SCM 관리</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">영업·마케팅·사업기획</button>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700">업종 <span style="font-weight: 400; color: #6B7280">(복수 선택 가능)</span><span style="font-size: 12px; font-weight: 700; color: #1A43AA; background: #EAF0FF; padding: 2px 8px; border-radius: 10px">필수</span></div><div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">IT·SW·정보통신</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">제조·화학·에너지</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">법률·회계·노무</button>
+<button type="button" aria-pressed="true" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1.5px solid #2557D6; background: #EAF0FF; color: #1A43AA; font-size: 15px; font-weight: 700; font-family: inherit">유통·무역·소매</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">건설·시공</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">부동산·중개·임대</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">의료·바이오·헬스케어</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">금융·보험·증권</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">교육·학교·학원</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">광고·홍보·미디어</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">문화·예술·종교</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">생활·여가</button>
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">공공·행정·비영리</button>
+</div></div></fieldset>
+</form>
+<div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 28px; border-top: 1px solid #E5E7EB; background: #FFFFFF">
+<button type="button" data-act="prevStep" style="height: 50px; padding: 0 24px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer">이전</button><button type="button" data-act="nextStep" style="height: 50px; padding: 0 36px; border: 0; border-radius: 10px; background: #2557D6; color: #FFFFFF; font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer">다음 단계</button>
+</div>
+</div>
+</div>
+<div data-if="isStep3" hidden="" style="display:contents">
+<div role="dialog" aria-modal="true" aria-labelledby="apply-title-3" style="width: min(680px, 100%); max-height: calc(100vh - 48px); background: #FFFFFF; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(17,24,39,0.25)">
+<div style="flex: none; padding: 24px 28px 20px; border-bottom: 1px solid #E5E7EB">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+<div><h2 id="apply-title-3" style="margin: 0; font-size: 22px; font-weight: 800">어떤 워크툴이 필요하신가요?</h2></div>
+<button type="button" aria-label="닫기" data-act="closeModal" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: #F3F4F6; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+</div>
+<ol aria-label="응모 단계" style="list-style: none; margin: 16px 0 0; padding: 0; display: flex; align-items: center; gap: 10px"><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #2557D6"><span style="width: 26px; height: 26px; border-radius: 50%; background: #2557D6; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">✓</span>내 정보</li><li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #2557D6"></li><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #2557D6"><span style="width: 26px; height: 26px; border-radius: 50%; background: #2557D6; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">✓</span>관심분야·업종</li><li aria-hidden="true" style="flex: 1 1 24px; height: 2px; background: #2557D6"></li><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: #111827" aria-current="step"><span style="width: 26px; height: 26px; border-radius: 50%; background: #2557D6; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span>필요한 워크툴</li></ol>
+</div>
+<form style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px">
+<legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">나에게 필요한 워크툴</legend>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 700"><span style="display: flex; align-items: center; gap: 8px">1. 어떤 업무에 쓰실 워크툴인가요?<span style="font-size: 12px; font-weight: 700; color: #1A43AA; background: #EAF0FF; padding: 2px 8px; border-radius: 10px">필수</span></span><input placeholder="예) 매달 거래처 미수금 정리" style="height: 48px; border: 1px solid #D1D5DB; border-radius: 10px; padding: 0 14px; font-size: 16px; font-weight: 400"></label>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; font-weight: 700">2. 지금은 어떻게 작업하고 계신가요? <span style="font-size: 12px; font-weight: 700; color: #1A43AA; background: #EAF0FF; padding: 2px 8px; border-radius: 10px">필수</span></div><!-- 12-22 신규 기획안: 여러 개 고르는 버튼 → 하나만 고르는 드롭다운 -->
+<div class="msel"><button type="button" class="msel-b" aria-haspopup="true" aria-expanded="false" aria-controls="mselHow" aria-label="지금 작업하는 방식 선택"><span class="msel-v ph">선택해 주세요</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div class="msel-p" id="mselHow" role="group" aria-label="지금 작업하는 방식" hidden=""><label class="msel-o"><input type="radio" name="howNow" value="엑셀">엑셀</label><label class="msel-o"><input type="radio" name="howNow" value="한글·워드">한글·워드</label><label class="msel-o"><input type="radio" name="howNow" value="종이·수기">종이·수기</label><label class="msel-o"><input type="radio" name="howNow" value="다른 프로그램">다른 프로그램</label><label class="msel-o"><input type="radio" name="howNow" value="따로 관리하지 않음">따로 관리하지 않음</label></div></div></div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 700"><span style="display: flex; align-items: center; gap: 8px">3. 매번 입력하는 내용은 무엇인가요?<span style="font-size: 12px; font-weight: 700; color: #4B5563; background: #F3F4F6; padding: 2px 8px; border-radius: 10px">선택</span></span><input placeholder="예) 날짜, 금액, 단가 등" style="height: 48px; border: 1px solid #D1D5DB; border-radius: 10px; padding: 0 14px; font-size: 16px; font-weight: 400"></label>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; font-weight: 700">4. 입력한 내용이 어떤 모습으로 정리되면 좋을까요? <span style="font-weight: 400; color: #6B7280">(복수 선택 가능)</span><span style="font-size: 12px; font-weight: 700; color: #4B5563; background: #F3F4F6; padding: 2px 8px; border-radius: 10px">선택</span></div><div role="group" aria-label="정리되면 좋을 모습" style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">표·목록</button><button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">합계 요약</button><button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">그래프·대시보드</button><button type="button" aria-pressed="false" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 15px; font-family: inherit">인쇄용 문서</button></div></div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 700"><span style="display: flex; align-items: center; gap: 8px">5. 꼭 필요한 기능이나 조건을 적어 주세요.<span style="font-size: 12px; font-weight: 700; color: #1A43AA; background: #EAF0FF; padding: 2px 8px; border-radius: 10px">필수</span></span><textarea placeholder="예) 미입금 거래처 표시, 월말 합계 인쇄" style="height: 88px; border: 1px solid #D1D5DB; border-radius: 10px; padding: 12px 14px; font-size: 16px; font-weight: 400; resize: vertical"></textarea></label>
+</fieldset>
+<fieldset style="border: 0; border-top: 1px solid #E5E7EB; margin: 0; padding: 24px 0 0; display: flex; flex-direction: column; gap: 12px">
+<legend style="font-size: 17px; font-weight: 800; padding: 0; float: left; width: 100%; margin-bottom: 4px">약관 동의</legend>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 16px; font-weight: 700; padding-bottom: 12px; border-bottom: 1px solid #F3F4F6"><input type="checkbox" style="width: 20px; height: 20px">전체 동의</label>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox" style="width: 20px; height: 20px">[필수] 이벤트 참여를 위한 개인정보 수집·이용</label><a href="#" style="font-size: 14px; color: #4B5563">내용 보기</a></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><label style="display: flex; gap: 10px; align-items: center; font-size: 15px"><input type="checkbox" style="width: 20px; height: 20px">[선택] 마케팅 정보 수신 </label><a href="#" style="font-size: 14px; color: #4B5563">내용 보기</a></div>
+
+</fieldset>
+</form>
+<div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 28px; border-top: 1px solid #E5E7EB; background: #FFFFFF">
+<button type="button" data-act="prevStep" style="height: 50px; padding: 0 24px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer">이전</button><button type="button" data-act="submitApply" style="height: 50px; padding: 0 36px; border: 0; border-radius: 10px; background: #2557D6; color: #FFFFFF; font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer">응모하기</button>
+</div>
+</div>
+</div>
+<div data-if="isDone" hidden="" style="display:contents">
+<div role="dialog" aria-modal="true" aria-labelledby="apply-done-title" style="width: min(560px, 100%); max-height: calc(100vh - 48px); background: #FFFFFF; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(17,24,39,0.25)">
+<div style="flex: none; display: flex; justify-content: flex-end; padding: 16px 16px 0">
+<button type="button" aria-label="닫기" data-act="closeModal" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 10px; background: #F3F4F6; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+</div>
+<div style="flex: 1 1 auto; min-height: 0; padding: 4px 40px 32px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #EAF0FF; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2557D6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7.5"></polyline></svg></div>
+<h2 id="apply-done-title" style="margin: 20px 0 0; font-size: 24px; font-weight: 800; line-height: 1.4">응모가 완료되었습니다</h2>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: #4B5563">응모 내용은 응모 마감 전까지 수정 가능합니다.<br>[응모하기]를 다시 누르면 입력한 내용을 확인하고 고칠 수 있습니다.</p>
+<dl style="margin: 28px 0 0; width: 100%; border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; text-align: left; font-size: 15px">
+<div style="display: flex; border-bottom: 1px solid #E5E7EB"><dt style="flex: none; width: 128px; padding: 14px 16px; background: #F6F8FC; color: #1A43AA; font-weight: 700">응모 일시</dt><dd style="margin: 0; padding: 14px 16px; font-weight: 500">2027년 1월 18일 (월) 14:32</dd></div>
+<div style="display: flex; border-bottom: 1px solid #E5E7EB"><dt style="flex: none; width: 128px; padding: 14px 16px; background: #F6F8FC; color: #1A43AA; font-weight: 700">선정자 발표</dt><dd style="margin: 0; padding: 14px 16px; font-weight: 500">2027년 2월 15일 (월)</dd></div>
+<div style="display: flex"><dt style="flex: none; width: 128px; padding: 14px 16px; background: #F6F8FC; color: #1A43AA; font-weight: 700">안내 방법</dt><dd style="margin: 0; padding: 14px 16px; font-weight: 500">응모 시 입력한 휴대폰 번호로 개별 연락</dd></div>
+</dl>
+</div>
+<div style="flex: none; display: flex; gap: 12px; padding: 8px 40px 32px">
+<a href="#tools" data-act="closeModal" style="flex: 1 1 0; height: 50px; border-radius: 10px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box">워크툴 둘러보기</a><button type="button" data-act="closeModal" style="flex: 1 1 0; height: 50px; border: 0; border-radius: 10px; background: #2557D6; color: #FFFFFF; font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer">확인</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- [체험판 모달] -->
+<div id="dm" role="dialog" aria-modal="true" aria-labelledby="dmt" hidden=""><div class="dmbox"><button type="button" class="dmx2" data-dm="close" aria-label="체험판 닫기"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button><div class="dmbar"><span class="dmbadge">체험판</span><span class="dmtitle" id="dmt"></span><span class="dmnote">체험판은 입력한 내용이 별도로 저장되지 않습니다.</span><button type="button" class="dmcta" data-dm="apply">워크툴 맞춤 제작 이벤트 응모하기</button><button type="button" class="dmx" data-dm="close" aria-label="체험판 닫기"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button></div><div class="dmstage" id="dms"></div><div class="dmfoot"><span class="dmfoot-note">마음에 드셨다면 예스폼에서 바로 받아 쓸 수 있습니다.</span><a class="dmgo" id="dmgo" href="#" target="_blank" rel="noopener"><span id="dmgot"></span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><line x1="20" y1="4" x2="11" y2="13"></line><path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"></path></svg></a><button type="button" class="dmapply2" data-dm="apply">워크툴 맞춤 제작 이벤트 응모하기</button></div><a class="dmfab" id="dmfab" href="#" target="_blank" rel="noopener"><span class="dmfab-th"><img src="images/thumb_sample.png" alt=""></span><span class="dmfab-tx">예스폼에서 <b id="dmfabt"></b> 상세보기<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></span></a></div></div>
+</div>
+
+<script src="js/event.js"></script>
+<script src="js/edit.js"></script>   <!-- 문구 편집 도구 (작업용) · 이 줄을 지우면 빠짐 -->
+
+</body></html>

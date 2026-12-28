@@ -43,6 +43,22 @@
               "href": "archive/20261228-102441-2-261222/index.html"
             }
           ]
+        },
+        {
+          "id": "20261228-102703-01-261224",
+          "label": "v3",
+          "title": "[예스폼] 워크툴 이벤트 페이지",
+          "desc": "",
+          "created": "2026.12.28",
+          "folder": "archive/20261228-102703-01-261224",
+          "preview": "archive/20261228-102703-01-261224/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261228-102703-01-261224/index.html"
+            }
+          ]
         }
       ]
     },
