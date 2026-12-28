@@ -59,6 +59,22 @@
               "href": "archive/20261228-151332-membership-flow-v3/index.html"
             }
           ]
+        },
+        {
+          "id": "20261228-152242-membership-flow-v4",
+          "label": "v4",
+          "title": "[예스폼] 이용요금 변경 후 화면 흐름",
+          "desc": "결제 화면 시안 01, 결제 완료 시안 2 확정 반영, 확인 필요 6건으로 갱신 (유영경)",
+          "created": "2026.12.28",
+          "folder": "archive/20261228-152242-membership-flow-v4",
+          "preview": "archive/20261228-152242-membership-flow-v4/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "한 화면 보기",
+              "href": "archive/20261228-152242-membership-flow-v4/index.html"
+            }
+          ]
         }
       ]
     },
