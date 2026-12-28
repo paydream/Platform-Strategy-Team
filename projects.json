@@ -2,6 +2,35 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261228-143122-yesform-farm",
+      "title": "[예스폼] 메타버스 오피스 예스팜 (가칭)",
+      "team": "planning",
+      "category": "웹 메인",
+      "desc": "농장 마을에서 구성원별 업무 단계와 AI 작업물, 수요일 브라운백 참여를 보여 주는 화면",
+      "created": "2026.12.28",
+      "updated": "2026.12.28",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261228-143122-yesform-farm",
+          "label": "v1",
+          "title": "[예스폼] 메타버스 오피스 예스팜 (가칭)",
+          "desc": "예스팜 첫 등록, 비밀번호 적용 (유영경)",
+          "created": "2026.12.28",
+          "folder": "archive/20261228-143122-yesform-farm",
+          "preview": "archive/20261228-143122-yesform-farm/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "예스팜",
+              "href": "archive/20261228-143122-yesform-farm/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261228-141554-membership-flow",
       "title": "[예스폼] 이용요금 변경 후 화면 흐름",
       "team": "planning",
