@@ -2,6 +2,51 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261228-141554-membership-flow",
+      "title": "[예스폼] 이용요금 변경 후 화면 흐름",
+      "team": "planning",
+      "category": "멤버십 개편",
+      "desc": "12월 31일 이용요금 변경 후 가입 유입 · 결제 화면 · 해지 과정을 한 화면에 정리. 시행 전 확인 필요 6건 포함",
+      "created": "2026.12.28",
+      "updated": "2026.12.28",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261228-141554-membership-flow",
+          "label": "v1",
+          "title": "[예스폼] 이용요금 변경 후 화면 흐름",
+          "desc": "가입 유입 · 결제 · 해지 화면 흐름 첫 등록 (유영경)",
+          "created": "2026.12.28",
+          "folder": "archive/20261228-141554-membership-flow",
+          "preview": "archive/20261228-141554-membership-flow/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "한 화면 보기",
+              "href": "archive/20261228-141554-membership-flow/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261228-150238-membership-flow-v2",
+          "label": "v2",
+          "title": "[예스폼] 이용요금 변경 후 화면 흐름",
+          "desc": "해지 과정에 정기결제 최종본(v3) 반영, 해지 예정 단계 추가, 확인 필요 7건으로 갱신 (유영경)",
+          "created": "2026.12.28",
+          "folder": "archive/20261228-150238-membership-flow-v2",
+          "preview": "archive/20261228-150238-membership-flow-v2/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "한 화면 보기",
+              "href": "archive/20261228-150238-membership-flow-v2/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261214-170829-261214",
       "title": "[예스폼] 마이페이지 - 정기결제",
       "team": "design",
@@ -105,35 +150,6 @@
             {
               "label": "예스팜",
               "href": "archive/20261228-145100-yesform-farm-v2/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261228-141554-membership-flow",
-      "title": "[예스폼] 이용요금 변경 후 화면 흐름",
-      "team": "planning",
-      "category": "멤버십 개편",
-      "desc": "12월 31일 이용요금 변경 후 가입 유입 · 결제 화면 · 해지 과정을 한 화면에 정리. 시행 전 확인 필요 6건 포함",
-      "created": "2026.12.28",
-      "updated": "2026.12.28",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261228-141554-membership-flow",
-          "label": "v1",
-          "title": "[예스폼] 이용요금 변경 후 화면 흐름",
-          "desc": "가입 유입 · 결제 · 해지 화면 흐름 첫 등록 (유영경)",
-          "created": "2026.12.28",
-          "folder": "archive/20261228-141554-membership-flow",
-          "preview": "archive/20261228-141554-membership-flow/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "한 화면 보기",
-              "href": "archive/20261228-141554-membership-flow/index.html"
             }
           ]
         }
