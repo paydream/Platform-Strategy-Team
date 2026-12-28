@@ -2,6 +2,67 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261228-141554-membership-flow",
+      "title": "[예스폼] 이용요금 변경 후 화면 흐름",
+      "team": "planning",
+      "category": "멤버십 개편",
+      "desc": "12월 31일 이용요금 변경 후 가입 유입 · 결제 화면 · 해지 과정을 한 화면에 정리. 시행 전 확인 필요 7건 포함",
+      "created": "2026.12.28",
+      "updated": "2026.12.28",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261228-141554-membership-flow",
+          "label": "v1",
+          "title": "[예스폼] 이용요금 변경 후 화면 흐름",
+          "desc": "가입 유입 · 결제 · 해지 화면 흐름 첫 등록 (유영경)",
+          "created": "2026.12.28",
+          "folder": "archive/20261228-141554-membership-flow",
+          "preview": "archive/20261228-141554-membership-flow/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "한 화면 보기",
+              "href": "archive/20261228-141554-membership-flow/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261228-150238-membership-flow-v2",
+          "label": "v2",
+          "title": "[예스폼] 이용요금 변경 후 화면 흐름",
+          "desc": "해지 과정에 정기결제 최종본(v3) 반영, 해지 예정 단계 추가, 확인 필요 7건으로 갱신 (유영경)",
+          "created": "2026.12.28",
+          "folder": "archive/20261228-150238-membership-flow-v2",
+          "preview": "archive/20261228-150238-membership-flow-v2/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "한 화면 보기",
+              "href": "archive/20261228-150238-membership-flow-v2/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261228-151332-membership-flow-v3",
+          "label": "v3",
+          "title": "[예스폼] 이용요금 변경 후 화면 흐름",
+          "desc": "가입 유입 프로세스에서 유입 단계 삭제, 4단계로 정리 (유영경)",
+          "created": "2026.12.28",
+          "folder": "archive/20261228-151332-membership-flow-v3",
+          "preview": "archive/20261228-151332-membership-flow-v3/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "한 화면 보기",
+              "href": "archive/20261228-151332-membership-flow-v3/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261123-173640-design",
       "title": "[예스폼] 이용요금 디자인 시안",
       "team": "design",
@@ -418,51 +479,6 @@
             }
           ],
           "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
-        }
-      ]
-    },
-    {
-      "id": "20261228-141554-membership-flow",
-      "title": "[예스폼] 이용요금 변경 후 화면 흐름",
-      "team": "planning",
-      "category": "멤버십 개편",
-      "desc": "12월 31일 이용요금 변경 후 가입 유입 · 결제 화면 · 해지 과정을 한 화면에 정리. 시행 전 확인 필요 7건 포함",
-      "created": "2026.12.28",
-      "updated": "2026.12.28",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261228-141554-membership-flow",
-          "label": "v1",
-          "title": "[예스폼] 이용요금 변경 후 화면 흐름",
-          "desc": "가입 유입 · 결제 · 해지 화면 흐름 첫 등록 (유영경)",
-          "created": "2026.12.28",
-          "folder": "archive/20261228-141554-membership-flow",
-          "preview": "archive/20261228-141554-membership-flow/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "한 화면 보기",
-              "href": "archive/20261228-141554-membership-flow/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261228-150238-membership-flow-v2",
-          "label": "v2",
-          "title": "[예스폼] 이용요금 변경 후 화면 흐름",
-          "desc": "해지 과정에 정기결제 최종본(v3) 반영, 해지 예정 단계 추가, 확인 필요 7건으로 갱신 (유영경)",
-          "created": "2026.12.28",
-          "folder": "archive/20261228-150238-membership-flow-v2",
-          "preview": "archive/20261228-150238-membership-flow-v2/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "한 화면 보기",
-              "href": "archive/20261228-150238-membership-flow-v2/index.html"
-            }
-          ]
         }
       ]
     },
