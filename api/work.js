@@ -6,6 +6,7 @@ const L = require('./_lib');
 const FILE = 'data/work.json';
 
 module.exports = async (req, res) => {
+  if (req.query && req.query.app === 'farm') return require('./_farm')(req, res); // 예스팜 로그인·저장 (함수 12개 한도 때문에 여기로)
   res.setHeader('Cache-Control', 'no-store');
   if (!L.configured()) return res.status(503).json({ error: '저장 기능이 아직 설정되지 않았습니다.' });
   try {
