@@ -2,6 +2,99 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261228-143122-yesform-farm",
+      "title": "[예스폼] 메타버스 오피스 예스팜 (가칭)",
+      "team": "planning",
+      "category": "웹 메인",
+      "desc": "농장 마을에서 구성원별 업무 단계와 AI 작업물, 수요일 브라운백 참여를 보여 주는 화면",
+      "created": "2026.12.28",
+      "updated": "2026.12.29",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261228-143122-yesform-farm",
+          "label": "v1",
+          "title": "[예스폼] 메타버스 오피스 예스팜 (가칭)",
+          "desc": "예스팜 첫 등록, 비밀번호 적용 (유영경)",
+          "created": "2026.12.28",
+          "folder": "archive/20261228-143122-yesform-farm",
+          "preview": "archive/20261228-143122-yesform-farm/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "예스팜",
+              "href": "archive/20261228-143122-yesform-farm/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261228-145100-yesform-farm-v2",
+          "label": "v2",
+          "title": "[예스폼] 메타버스 오피스 예스팜 (가칭)",
+          "desc": "마을 전체 일러스트 적용, 지도 확대·축소 추가 (유영경)",
+          "created": "2026.12.28",
+          "folder": "archive/20261228-145100-yesform-farm-v2",
+          "preview": "archive/20261228-145100-yesform-farm-v2/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "예스팜",
+              "href": "archive/20261228-145100-yesform-farm-v2/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261228-164337-yesform-farm-v3",
+          "label": "v3",
+          "title": "[예스폼] 메타버스 오피스 예스팜 (가칭)",
+          "desc": "꾸미기·내 밭 탭, 인사, 물 주기, 수확 기록, 날씨와 시간 추가 (유영경)",
+          "created": "2026.12.28",
+          "folder": "archive/20261228-164337-yesform-farm-v3",
+          "preview": "archive/20261228-164337-yesform-farm-v3/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "예스팜",
+              "href": "archive/20261228-164337-yesform-farm-v3/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261228-174200-yesform-farm-v4",
+          "label": "v4",
+          "title": "[예스폼] 메타버스 오피스 예스팜 (가칭)",
+          "desc": "내 카드 열기·비우기·쓰던 글 유지 오류 수정, 탭과 닫기 버튼 가림 해결 (유영경)",
+          "created": "2026.12.28",
+          "folder": "archive/20261228-174200-yesform-farm-v4",
+          "preview": "archive/20261228-174200-yesform-farm-v4/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "예스팜",
+              "href": "archive/20261228-174200-yesform-farm-v4/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261229-062840-yesform-farm-v5",
+          "label": "v5",
+          "title": "[예스폼] 메타버스 오피스 예스팜 (가칭)",
+          "desc": "이메일 로그인, 본인 카드만 수정, 저장 내용 함께 보기 (유영경)",
+          "created": "2026.12.29",
+          "folder": "archive/20261229-062840-yesform-farm-v5",
+          "preview": "archive/20261229-062840-yesform-farm-v5/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "예스팜",
+              "href": "archive/20261229-062840-yesform-farm-v5/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "20261222-125000-sign-resource-open",
       "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
       "team": "design",
@@ -241,83 +334,6 @@
             {
               "label": "시안 2 · 실제 계약 수요",
               "href": "archive/20261229-053725-sign-resource-open-v13/sian2/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261228-143122-yesform-farm",
-      "title": "[예스폼] 메타버스 오피스 예스팜 (가칭)",
-      "team": "planning",
-      "category": "웹 메인",
-      "desc": "농장 마을에서 구성원별 업무 단계와 AI 작업물, 수요일 브라운백 참여를 보여 주는 화면",
-      "created": "2026.12.28",
-      "updated": "2026.12.28",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261228-143122-yesform-farm",
-          "label": "v1",
-          "title": "[예스폼] 메타버스 오피스 예스팜 (가칭)",
-          "desc": "예스팜 첫 등록, 비밀번호 적용 (유영경)",
-          "created": "2026.12.28",
-          "folder": "archive/20261228-143122-yesform-farm",
-          "preview": "archive/20261228-143122-yesform-farm/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "예스팜",
-              "href": "archive/20261228-143122-yesform-farm/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261228-145100-yesform-farm-v2",
-          "label": "v2",
-          "title": "[예스폼] 메타버스 오피스 예스팜 (가칭)",
-          "desc": "마을 전체 일러스트 적용, 지도 확대·축소 추가 (유영경)",
-          "created": "2026.12.28",
-          "folder": "archive/20261228-145100-yesform-farm-v2",
-          "preview": "archive/20261228-145100-yesform-farm-v2/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "예스팜",
-              "href": "archive/20261228-145100-yesform-farm-v2/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261228-164337-yesform-farm-v3",
-          "label": "v3",
-          "title": "[예스폼] 메타버스 오피스 예스팜 (가칭)",
-          "desc": "꾸미기·내 밭 탭, 인사, 물 주기, 수확 기록, 날씨와 시간 추가 (유영경)",
-          "created": "2026.12.28",
-          "folder": "archive/20261228-164337-yesform-farm-v3",
-          "preview": "archive/20261228-164337-yesform-farm-v3/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "예스팜",
-              "href": "archive/20261228-164337-yesform-farm-v3/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261228-174200-yesform-farm-v4",
-          "label": "v4",
-          "title": "[예스폼] 메타버스 오피스 예스팜 (가칭)",
-          "desc": "내 카드 열기·비우기·쓰던 글 유지 오류 수정, 탭과 닫기 버튼 가림 해결 (유영경)",
-          "created": "2026.12.28",
-          "folder": "archive/20261228-174200-yesform-farm-v4",
-          "preview": "archive/20261228-174200-yesform-farm-v4/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "예스팜",
-              "href": "archive/20261228-174200-yesform-farm-v4/index.html"
             }
           ]
         }
