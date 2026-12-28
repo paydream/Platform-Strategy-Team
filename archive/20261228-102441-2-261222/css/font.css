@@ -1,0 +1,6 @@
+/* Pretendard (OFL-1.1) — 아티팩트 확인용: 인터넷 글꼴 CSS 대신 폴더 안 글꼴 파일을 씀 */
+@font-face{font-family:'Pretendard Variable';font-weight:45 920;font-style:normal;font-display:swap;src:url(../fonts/PretendardVariable.woff2) format('woff2-variations'),url(../fonts/PretendardVariable.woff2) format('woff2')}
+@font-face{font-family:Pretendard;font-weight:45 920;font-style:normal;font-display:swap;src:url(../fonts/PretendardVariable.woff2) format('woff2-variations'),url(../fonts/PretendardVariable.woff2) format('woff2')}
+/* 12-21 원스토어 모바일 고딕 제목체 (ONESTORE · 눈누 font_page/678 · 상업용 가능 · 글꼴 파일 수정 · 판매 · 재배포 불가) — 시안01 히어로 제목에만 씀 */
+@font-face{font-family:'OneStoreMobileGothicTitleFont';font-weight:normal;font-style:normal;font-display:swap;src:url(../fonts/ONE-Mobile-Title.woff) format('woff')}
+
