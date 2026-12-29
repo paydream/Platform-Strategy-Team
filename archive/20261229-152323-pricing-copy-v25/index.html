@@ -1,0 +1,926 @@
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="grp-head">/* 12-29 요청: 묶음 제목(콘텐츠 · 업무 도구 · 고객 지원)을 "핵심 혜택" 라벨과 같은 위계로 */
+.grps--bx .bx__ttl{font-size:13px;line-height:18px;font-weight:500;color:#4A5563;letter-spacing:normal}</style><style id="tags-tidy">/* 12-29 요청: 키워드 태그 정돈 · 항목 이름 시작점에 맞춰 24 들여쓰기 · 보조 글과 8 간격 · 항목당 2~3개 · 한 줄 */
+.grps--bx .bx__tags{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0 24px}
+.grps--bx .bx__tags i{font-style:normal;box-sizing:border-box;height:24px;padding:0 8px;border:1px solid #E1E6ED;border-radius:5px;background:#fff;font-size:13px;line-height:22px;font-weight:500;color:#4A5563;white-space:nowrap}</style><style id="sign-wrap">/* 12-29: 예스폼싸인 보조 글 2줄(휴대폰으로 간편한 / 비대면 전자계약) · 행 높이는 내용에 맞춤(최소 40) · 이름과 값 사이 최소 6 */
+.pc .core .core__row{gap:6px;height:auto;min-height:40px}.pc .core .core__name{min-width:0}.pc .core .core__name span{word-break:keep-all}</style><style id="new-badge">/* 12-29 요청: EVENT 배지(워크툴 행사 중)를 핵심 혜택 워크툴 이름 옆에 · 알약형 · 이름과 상하 가운데 정렬 · 높이 18 · 좌우 7 · 모서리 999 · 파랑 #0472E3 바탕 흰 글자 11 Bold · 이름과 6 간격 */
+.core__name strong.core__nm--ev{display:flex;align-items:center;gap:6px}
+.bx__new{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:18px;padding:1px 7px 0;border-radius:999px;background:#0472E3;color:#fff;font-style:normal;font-size:11px;line-height:1;font-weight:700;letter-spacing:.02em}</style><style id="cycle-2026">/* 12-29 요청: 연 결제 토글을 멤버십 이용요금 2026(개발 전달본, yesform-membership_2026.css .plan-cycle) 디자인으로
+   · 바깥 높이 36 · 안쪽 2 · 테두리 #EAEAEA · 모서리 7 · 바탕 #F3F3F3 · 버튼 72x30 · 모서리 5 · 흰 바 미끄러짐 .3s
+   · 글자 14/20 Medium · 선택 #000 · 비선택 #666 60% · 칩 높이 20 · 좌우 6 · 모서리 4 · #E3F5EA 바탕 #12804A 12 Medium · 월 결제 선택 시 칩 숨김 */
+.pc .pc__opt--seg{display:flex;align-items:center;gap:8px}
+.pc .pc__opt--seg .seg{position:relative;display:inline-flex;align-items:center;width:auto;height:36px;padding:2px;box-sizing:border-box;border:1px solid #EAEAEA;border-radius:7px;background:#F3F3F3;box-shadow:none!important;gap:0;grid-template-columns:none}
+.pc .pc__opt--seg .seg__thumb{position:absolute;top:2px;left:2px;width:72px;height:30px;border-radius:5px;background:#fff;box-shadow:none;transition:transform .3s ease;transform:none;translate:none!important}
+.pc .pc__opt--seg .seg[data-on="year"] .seg__thumb{transform:translateX(72px)}
+.pc .pc__opt--seg .seg button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:72px;height:30px;padding:0;border:0;border-radius:5px;background:none;font-size:14px;line-height:20px;font-weight:500;color:#666;opacity:.6;cursor:pointer;transition:color .3s ease,opacity .3s ease}
+.pc .pc__opt--seg .seg button[aria-pressed="true"]{color:#000;opacity:1;cursor:default}
+.pc .pc__opt--seg .seg__chip,.pc .pc__opt--seg .seg__sub{display:none}
+.pc .pc__opt--seg .seg__lbl{display:inline;color:inherit;font:inherit}
+.pc .pc__opt--seg .seg__save{display:inline-flex;align-items:center;height:20px;padding:2px 6px;box-sizing:border-box;border-radius:4px;background:#E3F5EA;font-size:12px;line-height:12px;font-weight:500;color:#12804A;white-space:nowrap;transition:opacity .3s ease,transform .3s ease,visibility .3s}
+.pc .pc__opt--seg .seg[data-on="month"] ~ .seg__save{visibility:hidden;opacity:0;transform:translateX(-6px)}
+.pc .pc__opt--seg .tgsw{display:none}
+@media (prefers-reduced-motion:reduce){.pc .pc__opt--seg .seg__thumb,.pc .pc__opt--seg .seg button,.pc .pc__opt--seg .seg__save{transition:none}}</style></head><body>
+<!-- 예스폼 이용요금 261228 · v22 채택_시안01 레이아웃에 문구만 재구성 · 작업 유영경 -->
+<meta name="color-scheme" content="light">
+<title>예스폼 · 이용요금 · 문구 재구성안</title>
+<style>/* Pretendard (OFL-1.1) — 아티팩트 확인용: 인터넷 글꼴 CSS 대신 폴더 안 글꼴 파일을 씀 */
+@font-face{font-family:'Pretendard Variable';font-weight:45 920;font-style:normal;font-display:swap;src:url("fonts/PretendardVariable.woff2") format('woff2-variations'),url("fonts/PretendardVariable.woff2") format('woff2')}
+@font-face{font-family:Pretendard;font-weight:45 920;font-style:normal;font-display:swap;src:url("fonts/PretendardVariable.woff2") format('woff2-variations'),url("fonts/PretendardVariable.woff2") format('woff2')}
+</style>
+<style>/* ==========================================================================
+   예스폼 공용 — 기본 · 헤더 · 푸터 (2026-12-04)
+   · 헤더(header-main · sub_mypage · PC · logout) · 푸터(footer · pc · sub) 는 시안이 바뀌어도 같은 고정 부품
+   · 다른 화면에서 쓸 때는 이 파일 + images/logo-yesform.svg · ic-join · ic-charge · ic-call · ic-login 을 같이 복사
+   ========================================================================== */
+*{box-sizing:border-box}
+html{scroll-padding-top:110px}                     /* 고정 헤더 높이만큼 */
+html,body{margin:0;background:#fff;color:#000}
+body{min-width:1300px;padding-top:110px;font-family:Pretendard,'Pretendard Variable','Noto Sans KR',-apple-system,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,li{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+button,input,output{font:inherit;color:inherit}
+img{display:block}
+em{font-style:normal}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid #7DB5F2;outline-offset:2px}
+
+/* ---------- 헤더 (header-main · sub_mypage) — 110 · 흰색 · 아래 선 1 #EAEAEA · 안쪽 1280 ---------- */
+.hd{position:fixed;top:0;left:0;right:0;z-index:50;height:110px;padding:0 20px;background:#fff;box-shadow:inset 0 -1px 0 #EAEAEA}
+.hd__inner{display:flex;align-items:center;gap:100px;max-width:1280px;height:110px;margin:0 auto}
+.hd__left{flex:1 1 auto;display:flex;align-items:center;min-width:0}
+.hd__h1{display:flex;align-items:center;gap:15px;padding-right:30px;min-width:0}
+.hd__logo{flex:none;font-size:0}
+.hd__logo img{width:78px;height:34px}
+.hd__cat{flex:none;font-size:20px;line-height:28px;font-weight:600;white-space:nowrap}
+/* 오른쪽 메뉴 — 아이콘 24 + 5 + 13 / 18 · 사이 25 · 글자는 한 줄 그대로 */
+.hd__right{flex:none;display:flex;align-items:center;gap:25px}
+.hd__right a{display:flex;flex-direction:column;align-items:center;gap:5px;width:45px;font-size:13px;line-height:18px;font-weight:500;white-space:nowrap}
+.hd__right a:nth-child(2){width:46px}               /* Figma 칸 폭 45 · 46 · 45 · 45 */
+.hd__right img{width:24px;height:24px}
+
+/* ---------- 푸터 (footer · pc) — 138 · 위 선 1 #EAEAEA ---------- */
+.ft{display:flex;align-items:center;justify-content:center;height:138px;border-top:1px solid #EAEAEA;font-size:15px;line-height:22px;font-weight:500;color:#666}
+.ft__copy{padding-right:46px;white-space:nowrap}
+.ft__links{display:flex;align-items:center}
+.ft__links a{display:inline-flex;align-items:center;white-space:nowrap}
+.ft__links a + a::before{content:"";flex:none;width:1px;height:15px;margin:0 9px;background:#C2C2C2}   /* 구분 1 × 15 #C2C2C2 · 좌우 9 */
+</style>
+<style>/* ==========================================================================
+   예스폼 · 이용요금 (2026-12-07) — Figma 디자인가이드_2025 › 시안 5 (6615:17829 · 1920 × 4843)
+   흰 바탕(라이트 모드) · 여백은 Figma 값 그대로 · 본문 폭 1260
+   ========================================================================== */
+
+/* ---------- 버튼 (button) — large 50 · medium 40 · 모서리 5 · 좌우 20 · 15 SemiBold · 행간 100% (12-08 요청: 버튼 글자는 행간 100% · 위아래 가운데 — Figma 22) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 20px;border:1px solid transparent;border-radius:5px;background:transparent;
+  font-size:15px;line-height:1;font-weight:600;white-space:nowrap;cursor:pointer}
+.btn--l{height:50px}
+.btn--m{height:40px}
+.btn img{width:20px;height:20px}
+.btn--tertiary{border-color:#EAEAEA;background:#fff;color:#666}
+.btn--tertiary:hover{background:#EAEAEA}            /* State=hover */
+.btn--secondary{border-color:#0472E3;background:#fff;color:#0472E3}
+.btn--secondary:hover{background:#F3F3F3}           /* State=hover */
+.btn--primary{border:0;background:#0472E3;color:#fff}
+.btn--primary:hover{background:#005CBF}             /* State=hover */
+
+/* 공통 — 섹션 제목 30 / 42 · 설명 16 / 24 #666 */
+.sec-title{font-size:30px;line-height:42px;font-weight:600;text-align:center}
+.sec-desc{margin-top:8px;font-size:16px;line-height:24px;font-weight:500;color:#666;text-align:center}
+.slash{font-style:normal;color:#D9D9D9}
+.dot{flex:none;display:inline-block;width:9px;height:9px;background:url("images/ic-dot-9.svg") center/9px 9px no-repeat}
+
+/* ---------- 시안별로 보이는 구역 — <html data-sian="1|2"> (없으면 시안01) · 고른 시안 것만 보임 ---------- */
+html:not([data-sian]) .sv--2,
+html[data-sian="1"] .sv--2,
+html[data-sian="2"] .sv--1{display:none !important}
+
+/* ---------- 제목 — 위 60 · 아래 24 (시안02: 아래 32 · 12-07 구역 탭 뺌) · 제목 ↔ 설명 4 ---------- */
+.ptitle{display:flex;flex-direction:column;align-items:center;gap:24px;padding:60px 0 24px}
+html[data-sian="2"] .ptitle{padding-bottom:32px}
+.ptitle__txt{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ptitle__h{font-size:30px;line-height:42px;font-weight:600}
+.ptitle__desc{font-size:16px;line-height:26px;font-weight:500;color:#444}
+
+/* ---------- 01 · 요금제 — 1260 · 토글 → 12 → 카드 상자 → 12 → 안내 · 아래 60 ---------- */
+.plans{display:flex;flex-direction:column;gap:12px;width:1260px;margin:0 auto;padding-bottom:60px}
+
+/* 연 / 월 결제 토글 — 높이 50 · #F8F8F8 · 선 #EAEAEA · 모서리 7 · 안쪽 4 · 단추 40 (최소 85 · 글자만큼) 모서리 5 */
+.cyc-row{display:flex;justify-content:flex-end}
+.cyc{display:flex;height:50px;padding:4px;background:#F8F8F8;border:1px solid #EAEAEA;border-radius:7px}
+.cyc button{flex:none;display:flex;align-items:center;justify-content:center;gap:4px;min-width:85px;height:40px;margin:0;padding:8px 12px;border:0;border-radius:5px;background:transparent;font-size:15px;line-height:1;font-weight:600;color:#929292;white-space:nowrap;cursor:pointer}
+.cyc__save{font-style:normal;font-size:13px;line-height:1;font-weight:600;color:#0472E3}   /* 12-07 요청: [연 결제] 옆 "31% 할인" (예시처럼 파란 글자 · 고르지 않았을 때도 파랑) — 단추 폭은 글자만큼 늘어남 */
+.cyc button[aria-pressed="true"]{background:#fff;color:#0472E3;box-shadow:0 1px 4px rgba(0,0,0,.06)}   /* 켜짐 — 12-07 요청: 그림자를 회색 바탕(#F8F8F8)에 어울리는 무채색으로 (Figma 는 #1D426D 8% 푸른 그림자) */
+
+/* 카드 상자 — 흰색 · 선 #EAEAEA · 모서리 10 · 4칸 (칸 사이 선 #EAEAEA) */
+.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid #EAEAEA;border-radius:10px;overflow:hidden}
+.pc{position:relative;display:flex;flex-direction:column;min-width:0;padding-top:48px}
+.pc:not(:last-child){border-right:1px solid #EAEAEA}
+.pc--pick{background:rgba(4,114,227,.05)}
+html[data-sian="2"] .pc{padding:49px 0 1px}   /* 시안02 Figma: 카드 상자 1216 · 위 칸 1px 아래에서 시작 */
+/* 시안02 프리미엄 강조 (Figma 6625:16231 · 12-07 처음 만들 때 놓쳐서 고침)
+   · 프리미엄 칸 둘레 1 #0472E3 (안쪽 · 리본까지 감쌈) · 옆 베이직 칸 오른쪽 선은 없앰 (선이 두 겹으로 보이지 않게)
+   · 프리미엄 핵심 혜택 상자 바깥 3 #0472E3 10% 링 */
+html[data-sian="2"] .pc--pick{z-index:1;outline:1px solid #0472E3;outline-offset:-1px}
+html[data-sian="2"] .pc--basic{border-right-color:transparent}
+html[data-sian="2"] .core--pick{box-shadow:0 0 0 3px rgba(4,114,227,.1)}
+.pc__ribbon{position:absolute;top:0;left:0;right:0;height:28px;background:linear-gradient(90deg,#0472E3,#8B5CF6);font-size:14px;line-height:28px;font-weight:600;color:#fff;text-align:center}
+
+/* 위 칸 — 308 · 여백 0 24 24 · 이름 34 → 8 → 금액 78 → 8 → 설명 34 · 버튼은 맨 아래 */
+.pc__top{display:flex;flex-direction:column;height:308px;padding:0 24px 24px}
+.pc__name{font-size:24px;line-height:34px;font-weight:600}
+.pc__row{display:flex;align-items:flex-end;margin-top:8px;height:56px;white-space:nowrap}
+.pc__num{font-size:40px;line-height:56px;font-weight:600}
+.pc__won{margin-left:2px;font-size:34px;line-height:56px;font-weight:600}
+.pc__per{margin-left:4px;padding-bottom:10px;font-size:15px;line-height:22px;font-weight:600;color:#666}
+.pc__note{display:flex;align-items:center;gap:2px;height:20px;margin-top:2px;padding:0 1px;font-size:14px;line-height:20px;font-weight:500;color:#929292;white-space:nowrap}
+.pc__desc{margin-top:8px;padding-top:8px;font-size:16px;line-height:26px;font-weight:500;color:#444;white-space:nowrap}
+/* 프리미엄 · 비즈니스 추가 줄 — 72 (위 24 · 아래 12) */
+.pc__opt{display:flex;align-items:center;justify-content:space-between;height:72px;padding:24px 0 12px}
+.pc__opt--save{font-size:15px;line-height:22px;font-weight:500;color:#0472E3}
+.pc__opt-label{font-size:15px;line-height:22px;font-weight:500;color:#000}
+/* 시안02 프리미엄 결제 주기 (Figma 6625:16511 · 12-07) — [월 결제][연 결제] 알약 버튼 + "최대 31% 할인"
+   · 묶음 150 × 36 · 바탕 흰색 · 테두리 1 #EAEAEA · 그림자 0 2 8 검정 8% + 0 1 2 검정 4% (12-07 요청 제안 2 · Figma 는 바탕 #F3F3F3 · 그림자 없음) · 안쪽 2 · 버튼 높이 30 · 좌우 16 · 14 / 20 Medium
+   · 고른 쪽: 검정 #000 채움 (12-07 요청 · 전 파랑) · 글자 흰색 SemiBold / 나머지: 글자 #666 Medium · 묶음 ↔ 할인 글자 6 · 할인 13 / 18 Medium #0472E3 (12-07 요청: 월 결제일 때는 숨김) · 마우스 올림 효과 없음
+   · 12-07 요청 (figma.com/ko-kr/pricing 월간 · 연간 토글처럼): 검정 칸(.seg__thumb)이 고른 쪽으로 0.3초 미끄러져 감 · 글자색도 0.3초에 바뀜
+     — 두 버튼 폭은 같게(반반) · 움직임 줄이기 설정이면 바로 바뀜 */
+.pc__opt--seg{justify-content:flex-start;gap:6px}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;height:36px;padding:2px;background:#fff;border:1px solid #EAEAEA;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04)}   /* 12-07 요청 (제안 2): 흰 바탕 · 테두리 회색 #EAEAEA · 그림자로 떠 보이게 (검정 8% · 4%) — 이용 인원 칸(회색 · 그림자 없음)과 구분 */
+/* 고른 칸 이동 — 0.3초 부드럽게 (12-07 요청: "쫀득한" 효과는 넣었다가 뺌) · 고른 칸 검정 #000 (12-07 요청: 파랑 → 검정) */
+.seg__thumb{position:absolute;top:2px;left:2px;width:calc(50% - 2px);height:30px;border-radius:99px;background:#000;transition:translate .3s cubic-bezier(.33,1,.68,1)}
+.seg[data-on="year"] .seg__thumb{translate:100% 0}
+.seg button{position:relative;display:flex;align-items:center;justify-content:center;height:30px;margin:0;padding:0 16px;border:0;border-radius:99px;background:transparent;font:inherit;font-size:14px;line-height:1;font-weight:500;color:#666;white-space:nowrap;cursor:pointer;transition:color .3s ease}
+.seg button[aria-pressed="true"]{color:#fff;font-weight:600;cursor:default}   /* 고른 쪽: 검정 채움 칸 위 흰 글자 SemiBold */
+.seg__save{font-size:13px;line-height:18px;font-weight:500;color:#0472E3;white-space:nowrap;transition:opacity .3s ease,visibility .3s,transform .7s cubic-bezier(.22,1,.36,1)}
+.seg[data-on="month"] + .seg__save{opacity:0;visibility:hidden}   /* 12-07 요청: 월 결제일 때 "최대 31% 할인" 숨김 (0.3초에 흐려짐) */
+/* 시안02 들어올 때 한 번 (12-07 요청 · js/main.js segIntro)
+   ① 토글 줄 전체가 아래(20px)에 숨어 있다가 0.7초 동안 위로 올라오며 나타남
+   ② 시작은 월 결제 값 → 0.4초 쉬고 [연 결제]로 바뀜 — 파랑 칸이 0.5초 동안 부드럽게 출발 · 도착 (12-07 요청: 쉼 0.6 → 0.4 · 쫀득한 효과는 뺌)
+      · 금액 · 옵션 · 비교 표는 바로 연 결제 값 (시안01 처럼 굴리지 않음 · 12-07 요청) · "최대 31% 할인" 0.5초에 나타남
+   · 12-07 요청 (제안 A): 전보다 천천히 — 직접 누를 때는 0.3초
+   · 움직임 줄이기 설정이면 효과 없이 바로 보임 */
+.seg__chip{display:none}   /* 토글 D 에서만 보임 */
+/* ---------- 시안02 (채택_시안01 복제) 토글 디자인 D~G — <html data-copy data-tg="d~g"> (12-08 A·B·C 뺌) · 맨 위 바에서 고름 (12-08 · 시안에 없어 새로 정함) ---------- */
+/* 바탕 모양은 위 기본 규칙 (채택_시안01 과 같음) — D · F 는 이 위에 더함 */
+/* D 버튼 안 배지 — [연 결제 -31%] · 옆 할인 글자 없음 */
+html[data-copy][data-tg="d"] .seg__save{display:none}
+/* D · H 일 때 추천 띠 (12-08 요청 · 레퍼런스: 흐린 도형을 겹친 자연스러운 그라데이션 · H 도 D 와 같게 12-08 요청)
+   · 띠 바탕은 없음 · 프리미엄 카드 윗부분에 하늘색 빛 번짐 3겹 — 가운데 진한 하늘색 타원 + 왼쪽 밝은 하늘색 + 오른쪽 조금 진한 파랑
+   · 둥근 타원 끝이 흐리게 퍼지며 카드 바탕(#0472E3 5%)으로 이어짐 · 가격 위쪽(약 200)까지 */
+html[data-copy][data-tg="d"] .pc__ribbon,
+html[data-copy][data-tg="h"] .pc__ribbon{top:22px;left:24px;right:24px;height:18px;background:none;font-size:14px;line-height:18px;font-weight:700;color:#1A8CFF;text-align:left}
+html[data-copy][data-tg="d"] .pc__ribbon{font-weight:500;color:#000}   /* D 만: 추천 문구 Bold → Medium · 밝은 하늘색 → 검정 (12-08 요청) */
+/* G — 프리미엄 칸이 카드 상자 위로 튀어나옴 (12-08 요청 · Zoom 요금제 레퍼런스 "인기 항목")
+   · 추천 띠를 카드 상자 위로 올림 — 높이 28 만큼 위로 · 위 모서리 10 · 단색 파랑 #0472E3 (보라 그라데이션 뺌)
+   · 띠가 카드 상자 위 선(1px)까지 덮어 프리미엄 칸 파란 둘레와 이어짐 (29 = 28 + 선 1)
+   · 카드 상자를 28 내려 이용요금 설명 ↔ 띠 사이 32 그대로 (전: 설명 ↔ 카드 상자 32) */
+html[data-copy][data-tg="g"] .pcards{overflow:visible;margin-top:28px}
+html[data-copy][data-tg="g"] .pc__ribbon{top:-29px;right:-1px;height:29px;border-radius:10px 10px 0 0;background:#0472E3;line-height:29px}
+/* ↑ 띠 바탕 없음 · 글자 밝은 하늘색 #1A8CFF Bold (12-08 비교 중 고름)
+     · 가운데 → 왼쪽 정렬 · "프리미엄" 글자와 시작점 맞춤 (왼쪽 24) · 위 여백도 내림 (카드 위 0 → 24 → 12-08 요청으로 2 올려 22 · "프리미엄" 제목 49 는 그대로라 옆 카드와 줄 안 어긋남) (12-08 요청) */
+/* D 카드 바탕 (12-08 요청 · 레퍼런스: 단순한 세로 그라데이션) — 위 맑은 하늘색 #6EC3FF 투명도 22% → 240 에서 아주 흐린 파랑 #FAFDFF (원래 카드 바탕 #F2F8FE · #F7FBFF 보다 옅게) (그 아래는 그대로) · 빛 번짐 · 하이라이트 없음 */
+html[data-copy][data-tg="d"] .pc--pick{background:linear-gradient(180deg,rgba(77,168,255,.32) 0,rgba(77,168,255,.18) 80px,rgba(77,168,255,.07) 160px,rgba(77,168,255,0) 240px),#fff}   /* 12-08 요청: 그라데이션이 0 이 되는 바탕 #FAFDFF → 흰색 (위 칸 pc__top) · 12-08 요청 "파란색 좀 더 진하게": 하늘색 #6EC3FF 22% → 더 파란 #4DA8FF 28% (16 · 6 · 0%) · 12-08 요청 "아주 조금 더": 32% (18 · 7 · 0%) */
+html[data-copy][data-tg="d"] .pc--pick .pc__body{background:rgba(4,114,227,.03)}   /* 12-08 요청: 아래 칸(혜택 목록) 바탕 파랑 3% */
+/* H 카드 바탕 — 레퍼런스(휴대폰 화면) 색 빛 번짐 (아래) */
+html[data-copy][data-tg="h"] .pc--pick{background:
+  radial-gradient(220px 96px at 58% 78px,rgba(255,255,255,.55) 0%,rgba(255,255,255,.18) 55%,rgba(255,255,255,0) 100%),
+  radial-gradient(170px 80px at 16% 92px,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 100%),
+  radial-gradient(200px 110px at 18% 28px,rgba(255,255,255,.6) 0%,rgba(255,255,255,.22) 55%,rgba(255,255,255,0) 100%),
+  radial-gradient(120px 70px at 30% 0,rgba(255,238,184,.14) 0%,rgba(255,238,184,0) 100%),
+  radial-gradient(130px 90px at 44% 36px,rgba(196,178,232,.24) 0%,rgba(196,178,232,.08) 55%,rgba(196,178,232,0) 100%),
+  radial-gradient(220px 140px at 68% 30px,rgba(120,180,245,.36) 0%,rgba(140,192,248,.16) 50%,rgba(140,192,248,0) 100%),
+  radial-gradient(200px 130px at 0 0,rgba(222,236,255,.35) 0%,rgba(222,236,255,0) 100%),
+  radial-gradient(220px 100px at -14% 150px,rgba(242,228,246,.45) 0%,rgba(242,228,246,0) 100%),
+  radial-gradient(160px 120px at 100% 20px,rgba(208,228,250,.40) 0%,rgba(208,228,250,0) 100%),
+  rgba(4,114,227,.05)}
+/* ↑ 12-08 레퍼런스(휴대폰 화면 위) 색을 뽑아 맞춤 — 은은하게:
+     · 오른쪽 가운데 하늘색이 가장 진함 (#C3DDF9 쯤) · 가운데 위 연보라 · 왼쪽 위 아주 연한 라벤더 · 왼쪽 아래 분홍빛 흰색 · 오른쪽 끝 옅은 하늘
+     · 12-08 요청으로 흰색 번짐 2겹 · 왼쪽 위 연노랑 #FFEEB8 다시 섞음 — 흰색 하이라이트는 해 본 뒤 이 번짐으로 되돌림
+     · 12-08 요청 "왼쪽 위가 어두워 보임" — 노랑 · 연보라가 섞여 회색빛이 돌던 곳: 왼쪽 위 흰빛 추가 · 노랑 30 → 14% (작게 · 위로) · 가운데 연보라 34 → 24% · 왼쪽 라벤더 → 맑은 하늘빛 #DEECFF
+     · 12-08 요청 "가격 아래 왼쪽 연보라가 부자연스러움" — 왼쪽 아래 분홍빛 번짐을 왼쪽으로 이동 (8% → -14% · 카드 왼쪽 끝에만 살짝 걸침)
+     · 아래로 갈수록 바탕으로 사라짐 (가격 줄쯤) */
+/* 흰색 하이라이트 (12-08 요청 · 그려 주신 선처럼): 카드 오른쪽 위에서 왼쪽 아래(가격 아래 줄쯤)로 비스듬히 지나가는 은은한 빛 한 줄기
+   · 길이 480 × 폭 110 타원 (12-08 요청: 300 × 56 → 400 × 90 · 위로 40 → 다시 480 × 110 · 위로 20 더 올림) · 왼쪽 아래 ↗ 오른쪽 위 42도 · 가운데 흰색 55% → 가장자리 0 · 글자 · 버튼 아래에 깔림 (카드 안 z-index -1)
+   · 카드 밖으로 나가는 빛은 잘라서 옆 카드에 번지지 않게 (overflow hidden) */
+html[data-copy][data-tg="h"] .pc--pick{overflow:hidden}
+html[data-copy][data-tg="h"] .pc--pick::before{content:"";position:absolute;left:-50px;top:-20px;z-index:-1;width:480px;height:110px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55) 0%,rgba(255,255,255,.3) 45%,rgba(255,255,255,.08) 80%,rgba(255,255,255,0) 100%);transform:rotate(-42deg);pointer-events:none}
+html[data-copy][data-tg="d"] .seg__chip{display:inline-block;margin-left:4px;font-size:14px;line-height:1;font-weight:inherit;font-style:normal;color:inherit}   /* 12-08 요청: 알약 바탕 뺌 · 흰 칸 위(월 결제일 때) 파랑 #0472E3 → "연 결제"와 같은 회색 #666 · 굵기도 "연 결제"와 같게 Medium (12-08 요청) · 12-08 요청: "-31% 할인" · 글자 크기 11 → 14 ("연 결제"와 같게) */
+html[data-copy][data-tg="d"] .seg button[aria-pressed="true"] .seg__chip{font-weight:700;color:#FFE07A}   /* 12-08 요청: 검정 칸 위 글자 — 하늘색 → 노랑 → 흰색 → 크림 노랑 → 흰·하늘 그라데이션 → 흰색 → 부드러운 노랑 #FFE07A (비교 이미지 ③ · #FFD43B 보다 덜 강하고 #FFE9A3 보다 잘 보임) */
+/* D 폭 (12-08 요청 재확인): 두 칸 같은 폭(115 + 115 = 237)이라 [월 결제] 칸이 남아 보임 → 글자 폭에 맞춰 72 · 116 (안쪽 여백 16 그대로 · 전체 194) · 검정 칸도 고른 칸 폭으로 바뀌며 이동 */
+html[data-copy][data-tg="d"] .seg{grid-template-columns:72px 140px}   /* 12-08: 배지 알약을 빼서 연 결제 칸 116 → 104 · 12-08 요청 "-31% 할인" 14 로 키워 104 → 140 (월 · 연 칸 좌우 여백 16 쯤으로 같게) */
+html[data-copy][data-tg="d"] .seg__thumb{width:72px;transition:translate .3s cubic-bezier(.33,1,.68,1),width .3s cubic-bezier(.33,1,.68,1)}
+html[data-copy][data-tg="d"] .seg[data-on="year"] .seg__thumb{width:140px;translate:72px 0}
+/* E 사각 세그먼트 — 둥근 사각 회색 바탕 · 흰 칸 · 초록 할인 배지 */
+html[data-copy][data-tg="e"] .seg{padding:3px;border:0;border-radius:10px;background:#F1F3F5;box-shadow:none}
+html[data-copy][data-tg="e"] .seg__thumb{top:3px;left:3px;width:calc(50% - 3px);border-radius:7px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.06)}
+html[data-copy][data-tg="e"] .seg button{border-radius:7px}
+html[data-copy][data-tg="e"] .seg button[aria-pressed="true"]{color:#000}
+html[data-copy][data-tg="e"] .seg__save{padding:2px 8px;border-radius:6px;background:#E3F5EA;font-size:12px;line-height:16px;font-weight:700;color:#12804A}
+/* F 스위치 — Figma 6663:15796 (12-08 디자이너 수정본) · 회색 막대 #D9D9D9 + 검정 동그라미 · 사이 6 · 오른쪽 "최대 31% 할인" 13 / 18 (Figma 주황 #FF5D22 → 초록 #0C9467)
+   · 12-08 요청: 크기 막대 50 × 13 · 동그라미 25 → 막대 34 × 14 · 동그라미 20 (너무 크고 비율이 안 맞아서 · 동그라미 : 막대 높이 1.4 배) · 글자 Medium → Bold
+   · 켜짐(연 결제) = 동그라미 오른쪽 — Figma 그대로 / 꺼짐(월 결제) = 동그라미 왼쪽 · 흰색 + 그림자 · 할인 글자 회색 — Figma 에 없어 새로 정함 */
+html[data-copy][data-tg="f"] .seg{display:none}
+html[data-copy][data-tg="f"] .tgsw{order:1;display:inline-flex;align-items:center;height:20px;margin:0;padding:0;border:0;background:none;cursor:pointer}
+html[data-copy][data-tg="f"] .tgsw__track,
+html[data-copy][data-tg="f"] .tgsw[aria-checked="false"] .tgsw__track{width:34px;height:20px;border-radius:0;background:none}
+html[data-copy][data-tg="f"] .tgsw__track::before{content:"";position:absolute;left:0;right:0;top:3px;height:14px;border-radius:99px;background:#D9D9D9}
+html[data-copy][data-tg="f"] .tgsw__knob{top:0;left:0;width:20px;height:20px;background:#000;box-shadow:none;transition:translate .2s ease,background .2s ease}
+html[data-copy][data-tg="f"] .tgsw[aria-checked="true"] .tgsw__knob{translate:14px 0}
+html[data-copy][data-tg="f"] .tgsw[aria-checked="false"] .tgsw__knob{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+/* G 스위치 — 검정 스위치 + "연 결제" 글자 (켜짐 = 연 결제 · 꺼짐 = 월 결제) · 12-08 요청 예시 */
+.tgsw{display:none}
+html[data-copy][data-tg="g"] .seg{display:none}
+html[data-copy][data-tg="g"] .tgsw{order:1;display:inline-flex;align-items:center;gap:8px;height:36px;margin:0;padding:0;border:0;background:none;font:inherit;cursor:pointer}
+/* F · G 공통 글자 — "연 결제로 최대 31% 할인" 한 문장 (12-08 요청 제안 B) · 꺼지면(월 결제) 0.3초에 흐려지며 사라짐 · 옆 "최대 31% 할인"(.seg__save)은 안 씀 */
+html[data-copy][data-tg="f"] .seg__save,
+html[data-copy][data-tg="g"] .seg__save{display:none}
+.tgsw__label{font-size:14px;line-height:1;font-weight:500;color:#000;white-space:nowrap;transition:opacity .3s ease,color .3s ease}
+.tgsw__label b{font-weight:700;color:#0472E3;transition:color .3s ease}
+html[data-copy][data-tg="f"] .tgsw{gap:6px}
+html[data-copy][data-tg="f"] .tgsw__label b{color:#0C9467}   /* F 할인 글자 초록 (12-08) */
+.tgsw[aria-checked="false"] .tgsw__label{opacity:0}   /* 읽기 프로그램은 그대로 읽음 (스위치 이름) */
+html[data-copy][data-tg="f"] .tgsw[aria-checked="false"] .tgsw__label{opacity:1}   /* F 는 꺼져도 글자 그대로 · 회색 (12-08 요청) */
+html[data-copy][data-tg="f"] .tgsw[aria-checked="false"] .tgsw__label,
+html[data-copy][data-tg="f"] .tgsw[aria-checked="false"] .tgsw__label b{color:#929292}
+.tgsw__track{position:relative;flex:none;width:40px;height:24px;border-radius:999px;background:#000;transition:background .2s ease}   /* 켜짐 바탕 파랑 → 검정 (12-08 요청) */
+.tgsw__knob{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:translate .2s ease}
+.tgsw[aria-checked="true"] .tgsw__knob{translate:16px 0}
+.tgsw[aria-checked="false"] .tgsw__track{background:#C9CDD2}
+/* 기본: 토글 H 전용 요소는 숨김 */
+.seg__sub,.pc__cta-y,.pc__cta-m{display:none}
+.seg__lbl{display:contents}
+/* H 두 줄 세그먼트 — 레퍼런스(12-08): 연회색 알약 바탕 · 고른 쪽 흰 칸 + 그림자 · 연 결제 아래 파랑 "31% 할인" · 아래 큰 채움 버튼에 금액
+   · 카드 폭 가득(266) · 높이 52 · 버튼 글자 "100,000원 / 년 시작하기" ↔ "12,000원 / 월 시작하기" (시안에 없어 새로 정함) */
+html[data-copy][data-tg="h"] .pc__opt--seg{height:auto;padding:20px 0 12px}   /* 토글 52 높이에 맞춰 위 여백 8 → 20 (12-08 요청) · 줄 높이 84 */
+html[data-copy][data-tg="h"] .pc__top{height:320px}   /* H 에서만 카드 윗부분 308 → 320 (늘어난 12 만큼) — 네 카드 모두 같이 늘려 버튼 줄 · 아래 혜택 칸 줄이 그대로 맞음 */
+html[data-copy][data-tg="h"] .seg{width:100%;height:52px;padding:3px;border:0;background:#E3ECF8;box-shadow:none}   /* 바탕 연회색 #F1F3F5 → 쿨그레이 #DFE5ED → 연한 파랑 #E3ECF8 (12-08 요청 · 제안 4) · 이용 인원 바탕 #F3F3F3 은 그대로 */
+html[data-copy][data-tg="h"] .seg__thumb{top:3px;left:3px;width:calc(50% - 3px);height:46px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06)}
+html[data-copy][data-tg="h"] .seg button{flex-direction:column;gap:4px;height:46px;padding:0 8px;font-size:15px;line-height:1;font-weight:500;color:#7F7F7F}
+html[data-copy][data-tg="h"] .seg button[aria-pressed="true"]{color:#000;font-weight:600}   /* 12-08 요청: 버튼 글자 행간 100% — 두 줄 사이 4 (전: 행간 20 · 16 의 여백과 같은 간격) */
+html[data-copy][data-tg="h"] .seg__lbl{display:block}
+html[data-copy][data-tg="h"] .seg__sub{display:block;font-size:12px;line-height:1;font-weight:500;color:#0472E3}
+html[data-copy][data-tg="h"] .seg button[aria-pressed="false"] .seg__sub{color:#7FB2EA}
+html[data-copy][data-tg="h"] .seg__save{display:none}
+html[data-copy][data-tg="h"] .pc--premium .pc__cta-def{display:none}
+html[data-copy][data-tg="h"] .pc--premium:not([data-on="month"]) .pc__cta-y,
+html[data-copy][data-tg="h"] .pc--premium[data-on="month"] .pc__cta-m{display:inline}
+.pc__opt--seg > .seg{transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.seg.is-slow .seg__thumb{transition-duration:.5s;transition-timing-function:cubic-bezier(.65,0,.35,1)}
+.seg.is-slow button,.seg.is-slow + .seg__save{transition-duration:.5s}
+.pc__opt--seg.is-hide > *{opacity:0;transform:translateY(20px)}
+.pc__opt--seg.no-tr,.pc__opt--seg.no-tr *{transition:none !important}
+@media (prefers-reduced-motion:reduce){.seg__thumb,.seg button,.seg__save,.pc__opt--seg > .seg{transition:none}}
+.pc__cta{width:100%;margin-top:auto}
+/* 시안02 (복제 · <html data-copy>) — 카드 버튼은 프리미엄만 채움 · 무료 · 베이직 · 비즈니스는 선(LINE) 버튼 = .btn--secondary 와 같은 모양 (12-08 요청) · 토글 H 에서는 모두 채움 (12-08 요청) */
+html[data-copy]:not([data-tg="h"]) .pc:not(.pc--premium) .pc__cta{border:1px solid #0472E3;background:#fff;color:#0472E3}
+html[data-copy]:not([data-tg="h"]) .pc:not(.pc--premium) .pc__cta:hover{background:#F3F3F3}   /* State=hover — secondary 그대로 */
+
+/* 이용 인원 스테퍼 — 114 × 36 · #F3F3F3 · 선 #EAEAEA · 모서리 7 · 단추 30 흰색 모서리 5 · 아이콘 20 #888F95 */
+.stepper{display:flex;align-items:center;width:114px;height:36px;padding:0 2px;background:#F3F3F3;border:1px solid #EAEAEA;border-radius:7px}
+.stepper button{flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0;padding:0;border:0;border-radius:5px;background:#fff;cursor:pointer}
+.stepper button img{width:20px;height:20px}
+.stepper button:disabled{cursor:default}
+.stepper button:disabled img{opacity:.4}             /* 시안에 없어 새로 정함 — 더 못 바꿀 때 흐리게 */
+.stepper output{flex:1 1 auto;font-size:14px;line-height:24px;font-weight:600;color:#000;text-align:center}
+
+/* 아래 칸 — 위 선 #EAEAEA · 여백 24 · 묶음 사이 36 */
+.pc__body{flex:1 1 auto;display:flex;flex-direction:column;gap:36px;padding:23px 24px 24px;border-top:1px solid #EAEAEA}
+
+/* 핵심 혜택 — 모서리 10 · 여백 16 · 사이 16 · 줄 40 */
+.core{display:flex;flex-direction:column;gap:16px;padding:15px;background:rgba(4,114,227,.03);border:1px solid rgba(4,114,227,.05);border-radius:10px}
+.core--pick{background:#fff;border-color:#0472E3}
+/* 시안01 프리미엄 핵심 혜택 상자 — 라인 효과 (12-07 요청 · 이용요금 261204 시안01 프리미엄 카드 라인 효과 그대로)
+   · 연회색 선(#EBEDEF) 위로 파란 빛이 2.4초에 한 바퀴씩 계속 돎 · 파란 빛 길이 한 바퀴의 72% · 선 1.2 · 상자 둘레 옅은 파란 빛 그림자
+   · 파란 고정 선 대신 씀 — 선 자리 1 은 안쪽 여백(15 → 16)으로 바꿔서 상자 안 위치는 그대로
+   · 선은 SVG 로 그려 소수점 두께(1.2)가 보이게 함 (stroke 2.4 의 안쪽 절반) · 시안02 는 그대로 */
+@property --line-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes line-spin{to{--line-a:360deg}}
+html:not([data-sian="2"]) .core--pick{position:relative;padding:16px;border:0;filter:drop-shadow(0 0 6px rgba(16,219,255,.2)) drop-shadow(0 0 20px rgba(4,114,227,.1))}
+html:not([data-sian="2"]) .core--pick::before{content:"";position:absolute;inset:0;z-index:10;border-radius:10px;pointer-events:none;
+  background:conic-gradient(from var(--line-a),#EBEDEF 0%,#EBEDEF 14%,#8FC8FF 26%,#2D8CF0 38%,#0472E3 50%,#2D8CF0 62%,#8FC8FF 74%,#EBEDEF 86%,#EBEDEF 100%);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='10' ry='10' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='10' ry='10' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+  animation:line-spin 2.4s linear infinite}
+@media (prefers-reduced-motion:reduce){html:not([data-sian="2"]) .core--pick::before{animation:none}}   /* '움직임 줄이기'를 켠 사람은 빛이 돌지 않음 */
+.core__label{font-size:13px;line-height:18px;font-weight:500;color:#0472E3}
+.core__row{display:flex;align-items:center;justify-content:space-between;height:40px}
+.core__name{display:flex;flex-direction:column}
+.core__name strong{font-size:15px;line-height:22px;font-weight:600;color:#000}
+.core__name span{font-size:13px;line-height:18px;font-weight:500;color:#666}
+.core__val{font-size:16px;line-height:26px;font-weight:600;color:#0472E3;white-space:nowrap}
+.core__val.is-none{font-size:13px;line-height:18px;font-weight:500;color:#A0A6AD}
+.core__line{height:0;margin:0 0 -1px;border:0;border-top:1px solid #EAEAEA}
+
+/* 혜택 묶음 — 제목 16 / 26 → 12 → 항목 (체크 14 · 20 칸 + 4 + 글 14 / 20) 사이 12 · 묶음 사이 24 */
+.grps{flex:1 1 auto;display:flex;flex-direction:column;gap:24px}
+.grp{display:flex;flex-direction:column;gap:12px}
+.grp__ttl{margin:0;font-size:16px;line-height:26px;font-weight:600}   /* h4 기본 여백 없앰 */
+.grp__list{display:flex;flex-direction:column;gap:12px}
+.grp__list li{display:flex;gap:4px}
+.grp__list li::before{content:"";flex:none;width:20px;height:20px;background:url("images/ic-check-14.svg") center/14px 14px no-repeat}
+.grp__txt{display:flex;flex-direction:column;font-size:14px;line-height:20px}
+.grp__txt span{font-weight:500;color:#666}
+.grp__txt b{font-weight:600;color:#444}
+
+/* 이용 가능한 도구 — 160 · 제목 14 / 20 #666 → 8 → 아이콘 32 + 4 + 13 / 18 · 줄 사이 16 */
+.avail{flex:none;display:flex;flex-direction:column;gap:8px;height:160px}
+.avail__ttl{font-size:14px;line-height:20px;font-weight:500;color:#666}
+.avail__list{display:flex;flex-wrap:wrap;align-content:flex-start;row-gap:16px;width:250px;padding:6px 0 2px}
+.avail__list li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 12px}
+.avail__list img{width:32px;height:32px}
+.avail__list span{font-size:13px;line-height:18px;font-weight:500;color:#666;white-space:nowrap}
+
+/* 안내 — 점 9 + 13 / 18 #929292 (줄 사이 2) · 오른쪽 [견적서 다운로드] 160 × 40 */
+.pnotes{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-height:58px}
+.pnotes__list{display:flex;flex-direction:column;gap:2px}
+.pnotes__list li{display:flex;align-items:center;gap:2px;font-size:13px;line-height:18px;font-weight:500;color:#929292}
+.pnotes__list li::before{content:"";flex:none;width:9px;height:9px;background:url("images/ic-dot-9.svg") center/9px 9px no-repeat}
+
+/* ---------- 02 · 요금제별 혜택 비교 — 위아래 60 · 제목 → 24 → 표 (라벨 200 + 260 × 4) ---------- */
+.cmp{display:flex;flex-direction:column;gap:24px;width:1260px;margin:0 auto;padding:60px 0}
+.cmp__ttl{padding:0 10px;font-size:30px;line-height:42px;font-weight:600;text-align:center}   /* 12-07 요청: 가운데 정렬 (Figma 는 왼쪽) */
+.ctable{position:relative;margin:0 10px}
+.ctable__hl{position:absolute;top:0;bottom:0;left:720px;width:260px;background:rgba(4,114,227,.05);pointer-events:none}   /* 프리미엄 열 */
+.chead,.crow{position:relative;display:grid;grid-template-columns:200px repeat(4,260px)}
+/* 머리 줄 (무료 · 베이직 · 프리미엄 · 비즈니스) — 스크롤해서 위에 닿으면 고정 (sticky · 12-07 요청)
+   · top 109: 머리 줄 위 선이 고정 헤더 아래 선(110 의 마지막 1px)과 겹쳐 선이 두 겹으로 보이지 않게
+   · 흰 바탕을 깔아 아래 줄이 비치지 않게 · 프리미엄 칸만 옅은 파랑을 다시 칠함 · 표 끝에 닿으면 표와 같이 올라감 */
+.chead{position:sticky;top:109px;z-index:2;height:108px;background:#fff;border-top:1px solid #EAEAEA;border-bottom:1px solid #EAEAEA}
+.chead__cell:nth-child(4){background:rgba(4,114,227,.05)}
+html[data-sian] .chead{top:149px}   /* 맨 위 시안 바(40)가 있으면 헤더가 40 내려가서 고정 위치도 40 내림 (12-07: 이름 줄이 헤더에 가려지던 것 고침) — 바를 빼면 109 그대로 */
+.chead__cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px}
+.chead__name{font-size:18px;line-height:28px;font-weight:600}
+.chead__cell .btn{width:180px}
+.cbody{display:flex;flex-direction:column;gap:24px}
+.cbody__line{height:1px;margin:0;border:0;background:#EAEAEA}
+.cgrp{display:flex;flex-direction:column;gap:8px}
+.cgrp--pt{padding-top:20px}
+.cgrp__ttl{position:relative;display:flex;align-items:center;gap:4px;height:28px;font-size:20px;line-height:28px;font-weight:600}
+.cgrp--core .cgrp__ttl{color:#0472E3}
+html[data-sian="2"] .cgrp--core .cgrp__ttl{margin-top:24px}   /* 시안02: 핵심 혜택 제목 위 24 더 (Figma 그대로) */
+.cgrp__link{display:flex}
+.cgrp__link img{width:18px;height:18px}
+.crow{height:60px;font-size:16px;line-height:26px;font-weight:500;color:#000}
+html:not([data-sian="2"]) .crow{height:48px}   /* 시안01: 비교 표 줄 높이 60 → 48 일괄 (12-07 요청 · 시안02 는 60 그대로) */
+.crow > div{display:flex;align-items:center;justify-content:center;padding:8px 12px;white-space:nowrap}
+.crow > .crow__label{justify-content:flex-start;gap:4px;padding:8px 0;color:#666}
+.crow__link{display:flex}
+.crow__link img{width:16px;height:16px}   /* 시안02 패밀리 사이트 줄마다 바로가기 16 */
+.cgrp--core .crow__label{font-weight:600;color:#000}
+.ok{display:block;width:24px;height:24px;background:url("images/ic-check-24.svg") center/24px 24px no-repeat}
+.no{font-style:normal;font-weight:600;color:#B4B4B4}
+
+/* ---------- 파트너 — Figma nw-footer-partners 6642:18056 (12-07) · 화면 폭 · 높이 433 · 바탕 #F7F9FC
+   · 제목 32 / 42 SemiBold · 설명 16 / 22 Regular #383B3E (제목 ↔ 설명 8) · 설명 ↔ 칸 36 · 위 60 (Figma 61) · 아래 60
+   · 칸 147 × 96 · 흰색 · 테두리 1 #E5EAF1 · 둥글기 9 · 8열 × 2줄 · 사이 12 · 로고는 칸 가운데 · 마우스 올림 효과 없음 ---------- */
+.partners{padding:60px 0;background:#F7F9FC}
+.partners__ttl{font-size:32px;line-height:42px;font-weight:600;color:#000;text-align:center}
+.partners__desc{margin-top:8px;font-size:16px;line-height:22px;font-weight:400;color:#383B3E;text-align:center}
+.partners__grid{display:grid;grid-template-columns:repeat(8,147px);grid-auto-rows:96px;gap:12px;width:1260px;margin:36px auto 0;padding:0;list-style:none}
+.partners__grid li{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #E5EAF1;border-radius:9px}
+.partners__grid img{height:auto}
+
+/* ---------- 자주 묻는 질문 — 위아래 60 · 목록 1160 · 질문 16 / 22 · 답 15 / 22 #444 (바탕 #F8F8F8 · 여백 20) ---------- */
+.faq{padding:60px 20px}
+.faq__list{width:1160px;margin:36px auto 0}
+.faq__item{padding:24px 0;border-bottom:1px solid #EAEAEA}
+.faq__q{display:flex;align-items:center;gap:16px;width:100%;height:24px;margin:0;padding:0;border:0;background:none;text-align:left;font-size:16px;line-height:22px;font-weight:600;color:#000;cursor:pointer}
+.faq__q img{flex:none;width:24px;height:24px;margin-left:auto}
+.faq__a{margin-top:16px;padding:20px 20px 19px;background:#F8F8F8;border-radius:5px}   /* 답 바탕 #F8F8F8 · 모서리 5 (Figma faq__a — 12-07 처음엔 놓쳐서 고침) */
+.faq__a p{font-size:15px;line-height:22px;font-weight:500;color:#444;word-break:keep-all}
+
+/* ---------- 글자 굴려 바꾸기 (시안01 연/월 결제 — 금액 · 예스폼싸인 건수) — 위아래만 잘라 보임 · 옆으로는 안 잘림 ---------- */
+.roll{position:relative;display:inline-block;vertical-align:top;white-space:nowrap;clip-path:inset(0 -400px)}
+.roll__v{display:inline-block}
+.roll__v.is-out{position:absolute;top:0;left:0}
+.roll--stack{display:inline-grid}                                   /* 건수: 옛 글자 · 새 글자를 한 칸에 겹침 */
+.roll--stack > .roll__v,.roll--stack > .roll__v.is-out{position:static;grid-area:1 / 1}
+.roll--end{justify-items:end}
+.roll--center{justify-items:center}
+
+
+
+/* ---------- 12-29 요청: 카드 혜택 묶음 — 누적형 (무료로 쓸 수 있는 것 · 무료 혜택에 더해 · 베이직 혜택에 더해 · 프리미엄 혜택에 더해) (시안에 없어 새로 정함)
+   · 위 핵심 혜택 상자는 네 카드 같은 줄로 비교 · 아래 묶음은 윗 요금제에서 새로 생기거나 늘어나는 것만
+   · 묶음 제목 13 / 18 SemiBold #0472E3 · 항목: 이름 15 / 22 SemiBold #000 · 보조 13 / 18 #7A8089 · 값 오른쪽 15 / 22 SemiBold
+   · 값 색: 늘어나는 숫자 · 등급만 파랑 #0472E3 · "이용 가능" "포함" 같은 값은 #222 (.is-plain)
+   · 키워드 알약: 항목 폭 전체 · 높이 24 · 좌우 7 · 사이 4 · 모서리 999 · 바탕 #EEF3F9 · 13 Medium #4A5563 · 테두리 없음 ---------- */
+.grps--bx{gap:0}
+.bx{display:flex;flex-direction:column}
+.bx__ttl{margin-bottom:2px;font-size:13px;line-height:18px;font-weight:600;color:#0472E3}
+.bx__item{padding:12px 0}
+.bx__row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.bx__name{font-size:15px;line-height:22px;font-weight:600;color:#000;word-break:keep-all}
+.bx__sub{margin-top:2px;font-size:13px;line-height:18px;font-weight:500;color:#7A8089}
+.bx__val{flex:none;font-size:15px;line-height:22px;font-weight:600;color:#0472E3;white-space:nowrap}
+.bx__val.is-plain{color:#222}
+.bx__line{height:0;margin:0;border:0;border-top:1px solid #EAEAEA}
+.bx__tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.bx__tags i{font-style:normal;height:24px;padding:0 7px;border-radius:999px;background:#EEF3F9;font-size:13px;line-height:24px;font-weight:500;color:#4A5563;white-space:nowrap}
+
+/* 12-29 요청: 묶음 제목은 분류 이름(업무 도구 · 콘텐츠 · 비즈니스 인사이트 · 고객 지원 · 팀 이용)으로 · 검정 16 / 26 SemiBold (원래 묶음 제목과 같은 크기) · 묶음 사이 24
+   · 항목 이름 앞 체크 아이콘 다시 사용 (원래 목록과 같은 20 칸 + 14 아이콘 + 사이 4) · 보조 글 · 알약은 이름 시작점에 맞춰 24 들여씀 */
+.bx__ttl{margin-bottom:0;font-size:16px;line-height:26px;font-weight:600;color:#000}
+.grps--bx .bx + .bx{margin-top:24px}
+.bx__l{position:relative;padding-left:24px}
+.bx__l::before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;background:url("images/ic-check-14.svg") center/14px 14px no-repeat}
+.bx__tags{margin-left:24px}
+
+/* 12-29 요청: 묶음 사이 눈에 보이는 간격 24 (묶음 마지막 항목 아래 여백 0) · 제목과 첫 항목 사이 8 */
+.grps--bx .bx__item:last-child{padding-bottom:0}
+.grps--bx .bx__ttl + .bx__item{padding-top:8px}
+.grps--bx{gap:24px}
+.grps--bx .bx + .bx{margin-top:0}
+
+/* 수정안 보완 시안: 반복 숫자 칩 (콘텐츠 · 온라인 도장), 네 카드 같은 높이 */
+.chips{display:flex;gap:6px}.chips span{flex:1;display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 12px;border-radius:5px;background:#EEF3F9;font-size:14px;line-height:20px;font-weight:600;color:#4A5563}.chips b{color:#0472E3;font-size:15px;font-weight:700}
+</style>
+<script>/* 시안 확인용 상단 바 (디자인에 포함되지 않음) · 이 파일을 불러오는 줄을 지우면 바가 빠짐 */
+(function () {
+  var TABS = [['index.html', '문구 재구성안'], ['before.html', '기존 문구 (v22)'], ['changes.html', '변경 내역']];
+  var root = document.documentElement, here = decodeURIComponent(location.pathname.split('/').pop() || 'index.html');
+  if (!TABS.some(function (t) { return t[0] === here; })) here = 'index.html';
+  root.setAttribute('data-sian', '2');
+  var css = document.createElement('style');
+  css.textContent = 'html[data-sian] body{padding-top:150px}html[data-sian]{scroll-padding-top:150px}html[data-sian] .hd{top:40px}' +
+    '.sian-bar{position:fixed;left:0;right:0;top:0;z-index:1000;display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;background:#1D1F20}' +
+    '.sian-bar span{margin-right:6px;font-size:12px;font-weight:600;color:#A5AAB0}' +
+    '.sian-bar a{height:28px;padding:0 12px;border-radius:5px;font-size:13px;line-height:28px;font-weight:600;color:#C9CDD1;text-decoration:none}' +
+    '.sian-bar a:hover{background:#2E3134;color:#fff}.sian-bar a[aria-current]{background:#2D62FA;color:#fff}';
+  document.head.appendChild(css);
+  function build() {
+    var bar = document.createElement('nav');
+    bar.className = 'sian-bar'; bar.setAttribute('aria-label', '시안 선택');
+    bar.innerHTML = '<span>이용요금</span>' + TABS.map(function (t) { return '<a href="' + t[0] + '"' + (t[0] === here ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('');
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
+</script><!-- 맨 위 시안 탭 바 (확인용 · 전달할 때 이 줄만 지우면 시안01 만 보임) -->
+<!-- 헤더 (header-main · sub_mypage · PC · logout) — 높이 110 · 화면 위에 고정 · 안쪽 1280 -->
+<header class="hd">
+  <div class="hd__inner">
+    <div class="hd__left">
+      <div class="hd__h1">
+        <h1 class="hd__logo"><a href="#"><img src="images/logo-yesform.svg" width="78" height="34" alt="예스폼"></a></h1>
+        <a class="hd__cat" href="#">MEMBERSHIP</a>
+      </div>
+    </div>
+    <nav class="hd__right" aria-label="회원 메뉴">
+      <a href="#"><img src="images/ic-join-24.svg" width="24" height="24" alt="">회원가입</a>
+      <a href="#" aria-current="page"><img src="images/ic-charge-24.svg" width="24" height="24" alt="">이용요금</a>
+      <a href="#"><img src="images/ic-call-24.svg" width="24" height="24" alt="">고객센터</a>
+      <a href="#"><img src="images/ic-login-24.svg" width="24" height="24" alt="">로그인</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 01 · 요금제 — 제목 · 연/월 결제 토글 · 카드 4장(한 상자) · 안내 -->
+  <section class="ptitle">
+    <div class="ptitle__txt">
+      <h2 class="ptitle__h">일하는 방식은 바뀌어도, 업무의 기준은 예스폼</h2>
+      <p class="ptitle__desc">AI 초안 작성부터 웹 편집, 전자계약까지 필요한 업무를 한곳에서 끝낼 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="plans" id="sec-plans" aria-label="요금제">
+    <div class="cyc-row sv sv--1">
+      <div class="cyc" role="group" aria-label="결제 주기" data-cycle>
+        <button type="button" aria-pressed="true" data-v="year">연 결제<em class="cyc__save">31% 할인</em></button>
+        <button type="button" aria-pressed="false" data-v="month">월 결제</button>
+      </div>
+    </div>
+
+    <div class="pcards">
+      <article class="pc pc--free" aria-labelledby="pc-free">
+        <div class="pc__top">
+          <h3 class="pc__name" id="pc-free">무료</h3>
+          <p class="pc__row"><strong class="pc__num">0</strong><span class="pc__won">원</span></p>
+          <p class="pc__note">회원가입 후 무료 이용</p>
+          <p class="pc__desc">예스폼을 먼저 경험해보고 싶을 때</p>
+          <a class="btn btn--l btn--secondary pc__cta" href="#">무료 시작하기</a>
+        </div>
+        <div class="pc__body">
+          <div class="core">
+            <p class="core__label">핵심 혜택</p>
+            <div class="core__row"><p class="core__name"><strong>예스폼 에디터</strong><span>쉽고 빠른 AI 초안 작성</span></p><b class="core__val">일 3회</b></div>
+            <hr class="core__line">
+            <div class="core__row"><p class="core__name"><strong class="core__nm--ev">워크툴<em class="bx__new">EVENT</em></strong><span>웹에서 바로 쓰는 업무 도구</span></p><b class="core__val is-none">프리미엄부터</b></div>
+            <hr class="core__line">
+            <div class="core__row"><p class="core__name"><strong>예스폼싸인</strong><span>간편한 비대면 전자계약</span></p><b class="core__val is-none">프리미엄부터</b></div>
+            <hr class="core__line">
+            <div class="core__row"><p class="core__name"><strong>온라인 도장</strong><span>개인 · 결재 · 서명용 특허 제작</span></p><b class="core__val">3개</b></div>
+          </div>
+          <div class="grps grps--bx"><section class="bx"><p class="bx__ttl">콘텐츠</p><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">무료 실무 콘텐츠</p><p class="bx__sub">전 분야 기본 콘텐츠 5만 건</p></div></div></div></section></div>
+          <div class="avail"><p class="avail__ttl">이용 가능한 형식</p><ul class="avail__list">
+            <li><img src="images/fmt-hwp.svg" width="32" height="32" alt=""><span>한글</span></li>
+            <li><img src="images/fmt-word.svg" width="32" height="32" alt=""><span>워드</span></li>
+            <li><img src="images/fmt-excel.svg" width="32" height="32" alt=""><span>엑셀</span></li>
+            <li><img src="images/fmt-ppt.svg" width="32" height="32" alt=""><span>PPT</span></li>
+          </ul></div>
+        </div>
+      </article>
+      <article class="pc pc--basic" aria-labelledby="pc-basic">
+        <div class="pc__top">
+          <h3 class="pc__name" id="pc-basic">베이직</h3>
+          <p class="pc__row"><strong class="pc__num">9,000</strong><span class="pc__won">원</span><span class="pc__per"><i class="slash">/</i>7일</span></p>
+          <p class="pc__note">1회 결제<i class="dot"></i>자동결제 없음</p>
+          <p class="pc__desc">7일 동안 필요한 업무를 챙길 때</p>
+          <a class="btn btn--l btn--secondary pc__cta" href="#">베이직 시작하기</a>
+        </div>
+        <div class="pc__body">
+          <div class="core">
+            <p class="core__label">핵심 혜택</p>
+            <div class="core__row"><p class="core__name"><strong>예스폼 에디터</strong><span>쉽고 빠른 AI 초안 작성</span></p><b class="core__val">일 5회</b></div>
+            <hr class="core__line">
+            <div class="core__row"><p class="core__name"><strong class="core__nm--ev">워크툴<em class="bx__new">EVENT</em></strong><span>웹에서 바로 쓰는 업무 도구</span></p><b class="core__val is-none">프리미엄부터</b></div>
+            <hr class="core__line">
+            <div class="core__row"><p class="core__name"><strong>예스폼싸인</strong><span>간편한 비대면 전자계약</span></p><b class="core__val is-none">프리미엄부터</b></div>
+            <hr class="core__line">
+            <div class="core__row"><p class="core__name"><strong>온라인 도장</strong><span>개인 · 결재 · 서명용 특허 제작</span></p><b class="core__val">7개</b></div>
+          </div>
+          <div class="grps grps--bx"><section class="bx"><p class="bx__ttl">콘텐츠</p><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">무료 + 베이직 실무 콘텐츠</p><p class="bx__sub">전 분야 기본 콘텐츠 75만 건</p></div></div><p class="bx__tags"><i>근로계약서</i><i>급여대장</i><i>품의서</i></p></div><hr class="bx__line"><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">엑셀 템플릿</p><p class="bx__sub">업종 · 업무별 맞춤 엑셀 콘텐츠</p></div></div><p class="bx__tags"><i>근태 관리</i><i>거래명세서</i></p></div><hr class="bx__line"><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">PPT 템플릿</p><p class="bx__sub">보고 · 발표용 디자인</p></div></div><p class="bx__tags"><i>업무 보고</i><i>회의 자료</i></p></div></section></div>
+          <div class="avail"><p class="avail__ttl">이용 가능한 형식</p><ul class="avail__list">
+            <li><img src="images/fmt-hwp.svg" width="32" height="32" alt=""><span>한글</span></li>
+            <li><img src="images/fmt-word.svg" width="32" height="32" alt=""><span>워드</span></li>
+            <li><img src="images/fmt-excel.svg" width="32" height="32" alt=""><span>엑셀</span></li>
+            <li><img src="images/fmt-ppt.svg" width="32" height="32" alt=""><span>PPT</span></li>
+          </ul></div>
+        </div>
+      </article>
+      <article class="pc pc--premium pc--pick" data-premium aria-labelledby="pc-premium">
+        <p class="pc__ribbon">실무자를 위한 추천 멤버십</p>
+        <div class="pc__top">
+          <h3 class="pc__name" id="pc-premium">프리미엄</h3>
+          <p class="pc__row"><strong class="pc__num" data-p-num>100,000</strong><span class="pc__won">원</span><span class="pc__per" data-p-per><i class="slash">/</i>년</span></p>
+          <p class="pc__note" data-p-note>월 약 8,300원<i class="dot"></i>매년 자동 갱신</p>
+          <p class="pc__desc">1년 업무를 한 번에 알뜰하게 챙길 때</p>
+          <p class="pc__opt pc__opt--save sv sv--1" data-p-save>연 결제 31% 할인</p>
+          <div class="pc__opt pc__opt--seg sv sv--2"><div class="seg" role="group" aria-label="결제 주기" data-p-seg data-on="year">
+            <span class="seg__thumb" aria-hidden="true"></span><button type="button" aria-pressed="false" data-v="month">월 결제</button><button type="button" aria-pressed="true" data-v="year"><span class="seg__lbl">연 결제<em class="seg__chip">-31% 할인</em></span><small class="seg__sub">최대 31% 할인</small></button></div>
+            <span class="seg__save">최대 31% 할인</span>
+            <button type="button" class="tgsw" role="switch" aria-checked="true" data-p-sw><span class="tgsw__track" aria-hidden="true"><span class="tgsw__knob"></span></span><span class="tgsw__label">연 결제로 <b>최대 31% 할인</b></span></button></div>
+          <a class="btn btn--l btn--primary pc__cta" href="#"><span class="pc__cta-def">프리미엄 시작하기</span><span class="pc__cta-y">100,000원 / 년 시작하기</span><span class="pc__cta-m">12,000원 / 월 시작하기</span></a>
+        </div>
+        <div class="pc__body">
+          <div class="core core--pick">
+            <p class="core__label">핵심 혜택</p>
+            <div class="core__row"><p class="core__name"><strong>예스폼 에디터</strong><span>쉽고 빠른 AI 초안 작성</span></p><b class="core__val">무제한</b></div>
+            <hr class="core__line">
+            <div class="core__row"><p class="core__name"><strong class="core__nm--ev">워크툴<em class="bx__new">EVENT</em></strong><span>웹에서 바로 쓰는 업무 도구</span></p><b class="core__val">무제한</b></div>
+            <hr class="core__line">
+            <div class="core__row"><p class="core__name"><strong>예스폼싸인</strong><span>간편한 비대면 전자계약</span></p><b class="core__val">연 100건</b></div>
+            <hr class="core__line">
+            <div class="core__row"><p class="core__name"><strong>온라인 도장</strong><span>회사 직인 · 법인 인감 포함</span></p><b class="core__val">15개</b></div>
+          </div>
+          <div class="grps grps--bx"><section class="bx"><p class="bx__ttl">콘텐츠</p><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">모든 등급의 실무 콘텐츠 무제한</p><p class="bx__sub">전문가 제작 · 최신 법령 개정 반영</p></div></div><p class="bx__tags"><i>변호사 검수 계약서</i><i>표준 사규집</i></p></div><hr class="bx__line"><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">신규 콘텐츠 정기 업데이트</p><p class="bx__sub">시즌별 필수 콘텐츠 제작</p></div></div></div><hr class="bx__line"><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">엑셀 자동화 프로그램</p><p class="bx__sub">급여 · 연차 · 재고 관리 자동화</p></div></div><p class="bx__tags"><i>최저시급 반영 급여</i><i>연차 계산</i></p></div><hr class="bx__line"><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">전문가 PPT 템플릿</p><p class="bx__sub">실무 보고 · 발표용 디자인</p></div></div><p class="bx__tags"><i>사업계획서</i><i>회사 소개서</i></p></div></section><section class="bx"><p class="bx__ttl">고객 지원</p><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">맞춤 콘텐츠 제작</p><p class="bx__sub">원하는 파일 형식으로 1:1 맞춤 제작</p></div></div></div><hr class="bx__line"><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">전문가 엑셀 상담</p><p class="bx__sub">엑셀 수식 · 오류 상담</p></div></div></div></section></div>
+          <div class="avail"><p class="avail__ttl">이용 가능한 형식</p><ul class="avail__list">
+            <li><img src="images/fmt-worktool.svg" width="32" height="32" alt=""><span>워크툴</span></li>
+            <li><img src="images/fmt-hwp.svg" width="32" height="32" alt=""><span>한글</span></li>
+            <li><img src="images/fmt-word.svg" width="32" height="32" alt=""><span>워드</span></li>
+            <li><img src="images/fmt-excel.svg" width="32" height="32" alt=""><span>엑셀</span></li>
+            <li><img src="images/fmt-ppt.svg" width="32" height="32" alt=""><span>PPT</span></li>
+            <li><img src="images/fmt-notion.svg" width="32" height="32" alt=""><span>노션</span></li>
+          </ul></div>
+        </div>
+      </article>
+      <article class="pc pc--business" data-biz aria-labelledby="pc-business">
+        <div class="pc__top">
+          <h3 class="pc__name" id="pc-business">비즈니스</h3>
+          <p class="pc__row"><strong class="pc__num" data-b-num>12,000</strong><span class="pc__won">원</span><span class="pc__per"><i class="slash">/</i>월</span></p>
+          <p class="pc__note">3인 기준<i class="dot"></i>1인 추가 시 월 4,000원</p>
+          <p class="pc__desc">한 멤버십으로 팀 업무를 함께 챙길 때</p>
+          <div class="pc__opt"><span class="pc__opt-label" id="biz-seats">이용 인원</span>
+            <div class="stepper" role="group" aria-labelledby="biz-seats">
+              <button type="button" aria-label="인원 줄이기" data-b-minus><img src="images/ic-minus-20.svg" width="20" height="20" alt=""></button>
+              <output data-b-count>3명</output>
+              <button type="button" aria-label="인원 늘리기" data-b-plus><img src="images/ic-plus-20.svg" width="20" height="20" alt=""></button>
+            </div>
+          </div>
+          <a class="btn btn--l btn--secondary pc__cta" href="#">비즈니스 시작하기</a>
+        </div>
+        <div class="pc__body">
+          <div class="core">
+            <p class="core__label">핵심 혜택</p>
+            <div class="core__row"><p class="core__name"><strong>예스폼 에디터</strong><span>쉽고 빠른 AI 초안 작성</span></p><b class="core__val">무제한</b></div>
+            <hr class="core__line">
+            <div class="core__row"><p class="core__name"><strong class="core__nm--ev">워크툴<em class="bx__new">EVENT</em></strong><span>웹에서 바로 쓰는 업무 도구</span></p><b class="core__val">무제한</b></div>
+            <hr class="core__line">
+            <div class="core__row"><p class="core__name"><strong>예스폼싸인</strong><span>간편한 비대면 전자계약</span></p><b class="core__val">월 20건</b></div>
+            <hr class="core__line">
+            <div class="core__row"><p class="core__name"><strong>온라인 도장</strong><span>회사 직인 · 법인 인감 포함</span></p><b class="core__val">15개</b></div>
+          </div>
+          <div class="grps grps--bx"><section class="bx"><p class="bx__ttl">콘텐츠</p><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">모든 등급의 실무 콘텐츠 무제한</p><p class="bx__sub">전문가 제작 · 최신 법령 개정 반영</p></div></div><p class="bx__tags"><i>변호사 검수 계약서</i><i>표준 사규집</i></p></div><hr class="bx__line"><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">신규 콘텐츠 정기 업데이트</p><p class="bx__sub">시즌별 필수 콘텐츠 제작</p></div></div></div><hr class="bx__line"><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">엑셀 자동화 프로그램</p><p class="bx__sub">급여 · 연차 · 재고 관리 자동화</p></div></div><p class="bx__tags"><i>최저시급 반영 급여</i><i>연차 계산</i></p></div><hr class="bx__line"><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">전문가 PPT 템플릿</p><p class="bx__sub">실무 보고 · 발표용 디자인</p></div></div><p class="bx__tags"><i>사업계획서</i><i>회사 소개서</i></p></div></section><section class="bx"><p class="bx__ttl">고객 지원</p><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">맞춤 콘텐츠 제작</p><p class="bx__sub">원하는 파일 형식으로 1:1 맞춤 제작</p></div></div></div><hr class="bx__line"><div class="bx__item"><div class="bx__row"><div class="bx__l"><p class="bx__name">전문가 엑셀 상담</p><p class="bx__sub">엑셀 수식 · 오류 상담</p></div></div></div></section></div>
+          <div class="avail"><p class="avail__ttl">이용 가능한 형식</p><ul class="avail__list">
+            <li><img src="images/fmt-worktool.svg" width="32" height="32" alt=""><span>워크툴</span></li>
+            <li><img src="images/fmt-hwp.svg" width="32" height="32" alt=""><span>한글</span></li>
+            <li><img src="images/fmt-word.svg" width="32" height="32" alt=""><span>워드</span></li>
+            <li><img src="images/fmt-excel.svg" width="32" height="32" alt=""><span>엑셀</span></li>
+            <li><img src="images/fmt-ppt.svg" width="32" height="32" alt=""><span>PPT</span></li>
+            <li><img src="images/fmt-notion.svg" width="32" height="32" alt=""><span>노션</span></li>
+          </ul></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="pnotes">
+      <ul class="pnotes__list">
+        <li>표시 금액은 부가가치세(VAT) 별도입니다. VAT 포함 결제 금액은 베이직 9,900원, 프리미엄 연 110,000원 · 월 13,200원, 비즈니스 월 13,200원(3인 기준)입니다.</li>
+        <li>프리미엄 월 결제와 비즈니스는 12개월 약정 상품입니다.</li>
+        <li>결제 전 견적서가 필요하면 금액별 견적서를 내려받을 수 있습니다.</li>
+      </ul>
+      <a class="btn btn--m btn--tertiary" href="#"><img src="images/ic-download-20.svg" width="20" height="20" alt="">견적서 다운로드</a>
+    </div>
+  </section>
+
+  <!-- 02 · 요금제별 혜택 비교 — 프리미엄 열 옅은 파랑 -->
+  <section class="cmp" id="sec-cmp" aria-labelledby="cmp-ttl">
+    <h2 class="cmp__ttl" id="cmp-ttl">요금제별 혜택 비교</h2>
+    <div class="ctable">
+      <div class="ctable__hl" aria-hidden="true"></div>
+      <div class="chead">
+        <div></div>
+        <div class="chead__cell"><p class="chead__name">무료</p><a class="btn btn--m btn--secondary" href="#">무료 시작하기</a></div>
+        <div class="chead__cell"><p class="chead__name">베이직</p><a class="btn btn--m btn--secondary" href="#">베이직 시작하기</a></div>
+        <div class="chead__cell"><p class="chead__name" data-p-head>프리미엄 연결제</p><a class="btn btn--m btn--primary" href="#">프리미엄 시작하기</a></div>
+        <div class="chead__cell"><p class="chead__name">비즈니스</p><a class="btn btn--m btn--secondary" href="#">비즈니스 시작하기</a></div>
+      </div>
+      <div class="cbody">
+        <div class="cgrp cgrp--core cgrp--pt">
+          <h3 class="cgrp__ttl">핵심 혜택</h3>
+          <div class="crows">
+            <div class="crow"><div class="crow__label">예스폼 에디터 AI 초안</div><div>일 3회</div><div>일 5회</div><div>무제한</div><div>무제한</div></div>
+            <div class="crow"><div class="crow__label">예스폼싸인 전자계약<a class="crow__link" href="https://www.yesformsign.com/" target="_blank" rel="noopener noreferrer" aria-label="예스폼싸인 전자계약 새 창으로 열기"><img src="images/ic-alink-16.svg" width="16" height="16" alt=""></a></div><div><i class="no">-</i></div><div><i class="no">-</i></div><div><span data-p-sign data-month="월 10건">연 100건</span></div><div>월 20건</div></div>
+            <div class="crow"><div class="crow__label">워크툴 업무 자동화</div><div><i class="no">-</i></div><div><i class="no">-</i></div><div>무제한</div><div>무제한</div></div>
+          </div>
+        </div>
+        <hr class="cbody__line">
+        <div class="cgrp cgrp--pt">
+          <h3 class="cgrp__ttl">업무 도구</h3>
+          <div class="crows">
+            <div class="crow"><div class="crow__label">엑셀</div><div><i class="no">-</i></div><div>템플릿</div><div>2027 최신 자동화 프로그램</div><div>2027 최신 자동화 프로그램</div></div>
+            <div class="crow"><div class="crow__label">PPT</div><div><i class="no">-</i></div><div>템플릿</div><div>전문가 제작 프리미엄 템플릿</div><div>전문가 제작 프리미엄 템플릿</div></div>
+            <div class="crow"><div class="crow__label">개인 · 법인 온라인 도장</div><div>개인 3개</div><div>개인 7개</div><div>개인 · 법인 15개</div><div>개인 · 법인 15개</div></div>
+          </div>
+        </div>
+        <hr class="cbody__line">
+        <div class="cgrp">
+          <h3 class="cgrp__ttl">콘텐츠</h3>
+          <div class="crows">
+            <div class="crow"><div class="crow__label">이용 가능한 콘텐츠</div><div>5만 건</div><div>75만 건</div><div>100만 건</div><div>100만 건</div></div>
+            <div class="crow"><div class="crow__label">무료 콘텐츠 5만 건</div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div></div>
+            <div class="crow"><div class="crow__label">베이직 콘텐츠 75만 건</div><div><i class="no">-</i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div></div>
+            <div class="crow"><div class="crow__label">프리미엄 전용 20만 건</div><div><i class="no">-</i></div><div><i class="no">-</i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div></div>
+          </div>
+        </div>
+        <hr class="cbody__line">
+        <div class="cgrp">
+          <h3 class="cgrp__ttl">비즈니스 인사이트</h3>
+          <div class="crows">
+            <div class="crow"><div class="crow__label">예스폼 블로그</div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div></div>
+            <div class="crow"><div class="crow__label">정기 메일(월 2회)</div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div></div>
+            <div class="crow"><div class="crow__label">신설 법인 주소록 (매주)</div><div><i class="no">-</i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div></div>
+            <div class="crow"><div class="crow__label">법률 동영상 강의</div><div><i class="no">-</i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div></div>
+          </div>
+        </div>
+        <hr class="cbody__line">
+        <div class="cgrp">
+          <h3 class="cgrp__ttl">팀 이용 · 고객 지원</h3>
+          <div class="crows">
+            <div class="crow"><div class="crow__label">동시 접속</div><div><i class="no">-</i></div><div><i class="no">-</i></div><div><i class="no">-</i></div><div>3인 기준</div></div>
+            <div class="crow"><div class="crow__label">서식상담실</div><div><i class="no">-</i></div><div><i class="no">-</i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div></div>
+          </div>
+        </div>
+        <hr class="cbody__line">
+        <div class="cgrp">
+          <h3 class="cgrp__ttl">패밀리 사이트</h3>
+          <div class="crows">
+            <div class="crow"><div class="crow__label">급여관리 페이존<a class="crow__link" href="https://www.payzon.co.kr/?vsite=yesform" target="_blank" rel="noopener noreferrer" aria-label="급여관리 페이존 새 창으로 열기"><img src="images/ic-alink-16.svg" width="16" height="16" alt=""></a></div><div>1개월</div><div>3개월</div><div>6개월</div><div>6개월</div></div>
+            <div class="crow"><div class="crow__label">유아동 학습지 참잘했어요<a class="crow__link" href="https://www.chamjal.com/" target="_blank" rel="noopener noreferrer" aria-label="유아동 학습지 참잘했어요 새 창으로 열기"><img src="images/ic-alink-16.svg" width="16" height="16" alt=""></a></div><div><i class="no">-</i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div><div><i class="ok" aria-label="제공"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 파트너 — Figma nw-footer-partners 6642:18056 (12-07) · 화면 폭 바탕 #F7F9FC · 흰 칸 147 × 96 · 8열 × 2줄 · 두 시안 모두 (12-07 요청: 시안02 에도 추가) -->
+  <section class="partners">
+    <h2 class="partners__ttl">예스폼과 함께하는 파트너</h2>
+    <p class="partners__desc">대기업부터 중소기업, 스타트업까지 다양한 기업이 함께하고 있습니다.</p>
+    <ul class="partners__grid">
+    <li><img src="images/partners-logo-10.png" width="116" alt=""></li>
+    <li><img src="images/partners-logo-11.png" width="93" alt=""></li>
+    <li><img src="images/partners-logo-12.png" width="104" alt=""></li>
+    <li><img src="images/partners-logo-13.png" width="119" alt=""></li>
+    <li><img src="images/partners-logo-14.png" width="62" alt=""></li>
+    <li><img src="images/partners-logo-15.png" width="94" alt=""></li>
+    <li><img src="images/partners-logo-16.png" width="119" alt=""></li>
+    <li><img src="images/partners-logo-01.png" width="119" alt=""></li>
+    <li><img src="images/partners-logo-02.png" width="119" alt=""></li>
+    <li><img src="images/partners-logo-03.png" width="89" alt=""></li>
+    <li><img src="images/partners-logo-04.png" width="119" alt=""></li>
+    <li><img src="images/partners-logo-05.png" width="99" alt=""></li>
+    <li><img src="images/partners-logo-06.png" width="119" alt=""></li>
+    <li><img src="images/partners-logo-07.png" width="119" alt=""></li>
+    <li><img src="images/partners-logo-08.png" width="119" alt=""></li>
+    <li><img src="images/partners-logo-09.png" width="113" alt=""></li>
+    </ul>
+  </section>
+
+  <!-- 자주 묻는 질문 — 처음엔 첫 질문이 열려 있음 -->
+  <section class="faq" id="sec-faq">
+    <h2 class="sec-title">자주 묻는 질문</h2>
+    <ul class="faq__list" data-faq>
+      <li class="faq__item is-open">
+        <button class="faq__q" type="button" aria-expanded="true" aria-controls="faq1">기존 월정액 회원의 요금도 인상됩니까?<img src="images/ic-arrow-up-24.svg" width="24" height="24" alt=""></button>
+        <div class="faq__a" id="faq1"><p>아닙니다. 월 9,000원으로 이용 중인 회원은 구독을 유지하는 동안 같은 요금이 적용됩니다. 해지하거나 만료된 뒤 12월 31일부터 다시 결제하면 월 12,000원이 적용됩니다. (VAT 별도)</p></div>
+      </li>
+      <li class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq2">유료 회원과 기업 회원은 어떻게 변경됩니까?<img src="images/ic-arrow-down-24.svg" width="24" height="24" alt=""></button>
+        <div class="faq__a" id="faq2" hidden><p>멤버십 명칭이 유료는 베이직, 기업은 비즈니스로 변경됩니다. 남은 이용 기간과 서비스는 그대로 유지되며, 12개월권과 24개월권도 만료일까지 이용할 수 있습니다.</p></div>
+      </li>
+      <li class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq3">프리미엄 연 결제와 월 결제는 무엇이 다릅니까?<img src="images/ic-arrow-down-24.svg" width="24" height="24" alt=""></button>
+        <div class="faq__a" id="faq3" hidden><p>결제 방식과 전자계약 건수가 다릅니다. 연 결제는 1년에 100,000원이며 전자계약 연 100건을 제공합니다. 월 결제는 12개월 약정으로 월 12,000원이며 전자계약 월 10건을 제공합니다. (VAT 별도)</p></div>
+      </li>
+      <li class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq4">베이직은 자동으로 결제됩니까?<img src="images/ic-arrow-down-24.svg" width="24" height="24" alt=""></button>
+        <div class="faq__a" id="faq4" hidden><p>아닙니다. 한 번만 결제되고 7일이 지나면 자동으로 종료됩니다. 계속 이용하려면 프리미엄을 선택할 수 있습니다.</p></div>
+      </li>
+      <li class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq5">하루에 다운로드할 수 있는 건수가 정해져 있습니까?<img src="images/ic-arrow-down-24.svg" width="24" height="24" alt=""></button>
+        <div class="faq__a" id="faq5" hidden><p>베이직은 하루 30건까지, 프리미엄과 비즈니스는 건수 제한 없이 이용할 수 있습니다. 다만 자동화 프로그램을 이용한 대량 다운로드 등 비정상적인 이용이 확인되면 다운로드가 제한될 수 있습니다.</p></div>
+      </li>
+      <li class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq6">여러 명이 함께 이용할 수 있습니까?<img src="images/ic-arrow-down-24.svg" width="24" height="24" alt=""></button>
+        <div class="faq__a" id="faq6" hidden><p>프리미엄은 1인 이용 요금제입니다. 여러 명이 동시에 이용하려면 비즈니스가 적합합니다. 3인 기준 월 12,000원이며, 1인을 추가할 때마다 월 4,000원이 더해집니다. (VAT 별도)</p></div>
+      </li>
+      <li class="faq__item">
+        <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq7">이용 중에 해지할 수 있습니까?<img src="images/ic-arrow-down-24.svg" width="24" height="24" alt=""></button>
+        <div class="faq__a" id="faq7" hidden><p>약정이 끝난 월 결제와 연 결제의 다음 갱신은 마이페이지에서 해지할 수 있으며, 결제한 기간까지 이용할 수 있습니다. 약정 기간 중 해지는 고객센터에서 진행하며, 이용 내역에 따라 정산 금액이 발생할 수 있습니다.</p></div>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<!-- 푸터 (footer · pc · sub) -->
+<footer class="ft">
+  <p class="ft__copy">&nbsp;&nbsp;© yesform All rights reserved.</p>
+  <nav class="ft__links" aria-label="약관">
+    <a href="#">이용약관</a>
+    <a href="#">개인정보 처리방침</a>
+    <a href="#">고객센터</a>
+  </nav>
+</footer>
+
+<script>/* 예스폼 · 이용요금 261207 — 동작 (시안에 없는 동작은 "새로 정함"이라고 적어 둠) */
+
+/* ---------- 링크 자리(#)는 눌러도 화면이 맨 위로 튀지 않게 ---------- */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href="#"]');
+  if (a) e.preventDefault();
+});
+
+/* ---------- 연 결제 / 월 결제 — 시안01: 맨 위 [연 결제][월 결제] · 시안02: 프리미엄 카드 안 [월 결제][연 결제] (12-07 Figma 6625:16511 · 두 시안 같은 값 · 서로 맞춰짐)
+   · 연 결제: Figma 그대로 — 프리미엄 100,000원 /년 · 월 약 8,300원 · 매년 자동 갱신 · 31% 할인
+   · 월 결제: 프리미엄 12,000원 /월 · 12개월 약정 · 매달 결제 · 할인 줄(시안01) · "최대 31% 할인"(시안02) 숨김 · 예스폼싸인 연 100건 → 월 10건 · 비교 표 "프리미엄 월결제"
+     — 월 결제 화면은 시안에 없어 새로 정함 (261204 프리미엄 토글과 같은 값) · 무료 · 베이직 · 비즈니스 카드는 그대로
+   · 시안01 만 (12-07 요청 · chatbase.co/pricing 가격 효과): 바뀌는 숫자 "100,000 ↔ 12,000" · "연 100건 ↔ 월 10건" 이 위아래로 굴러 바뀜
+     — 월 결제로: 원래 글자는 위로 빠지고 새 글자는 아래에서 올라옴 / 연 결제로: 반대 방향 · 0.3초 · 사라지는 쪽은 흐려짐 · 글자 폭도 0.3초 동안 맞춰짐
+     — 움직임 줄이기 설정을 켠 사람에게는 효과 없이 바로 바뀜 ---------- */
+/* 글자 굴려 바꾸기 — el 안 글자를 text 로 · dir 1 = 위로 빠짐(새 글자는 아래에서) · -1 = 아래로 빠짐(새 글자는 위에서)
+   · 금액(왼쪽 정렬): 글자 폭을 0.3초 동안 맞춤 → 뒤의 "원"이 부드럽게 따라옴
+   · 건수(data-roll="end" 오른쪽 정렬 · "center" 가운데): 옛 글자와 새 글자를 같은 자리에 겹쳐 놓고 같은 쪽 끝에 맞춤
+     → "연 100건 ↔ 월 10건"처럼 폭이 달라도 옆으로 밀리지 않고 위아래로만 움직임 (12-07 요청) */
+function rollText(el, text, dir) {
+  var cur = el.querySelector(':scope > .roll');
+  var now = cur ? cur.getAttribute('data-v') : el.textContent;
+  if (now === text) return;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || !el.animate) { el.textContent = text; return; }
+  var mk = function (c, t) { var n = document.createElement('span'); n.className = c; if (t != null) n.textContent = t; return n; };
+  var side = el.getAttribute('data-roll');
+  if (!cur) { cur = mk('roll' + (side ? ' roll--stack roll--' + side : '')); cur.appendChild(mk('roll__v', now)); el.textContent = ''; el.appendChild(cur); }
+  [].forEach.call(cur.querySelectorAll('.roll__v.is-out'), function (n) { n.remove(); });
+  var old = cur.querySelector('.roll__v'), w0 = cur.getBoundingClientRect().width;
+  old.classList.add('is-out');
+  var nv = mk('roll__v', text); cur.appendChild(nv); cur.setAttribute('data-v', text);
+  var w1 = nv.getBoundingClientRect().width;
+  var opt = { duration: 300, easing: 'cubic-bezier(.33,1,.68,1)' };
+  if (!side) cur.animate([{ width: w0 + 'px' }, { width: w1 + 'px' }], opt);
+  old.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(' + (-dir * 100) + '%)', opacity: 0 }], opt).onfinish = function () { old.remove(); };
+  nv.animate([{ transform: 'translateY(' + (dir * 100) + '%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], opt);
+}
+(function () {
+  var box = document.querySelector('[data-cycle]');
+  var card = document.querySelector('[data-premium]');
+  if (!card) return;
+  var btns = [].slice.call(document.querySelectorAll('[data-cycle] button, [data-p-seg] button'));   /* 시안01 맨 위 토글 + 시안02 카드 안 [월 결제][연 결제] (12-07 Figma 6625:16511) */
+  var num = card.querySelector('[data-p-num]'), per = card.querySelector('[data-p-per]');
+  var note = card.querySelector('[data-p-note]'), save = card.querySelector('[data-p-save]');
+  var head = document.querySelector('[data-p-head]');
+  var signs = [].slice.call(document.querySelectorAll('[data-p-sign]'));
+  signs.forEach(function (el) { el.setAttribute('data-year', el.textContent); el.setAttribute('data-roll', el.closest('.crow') ? 'center' : 'end'); });
+  var YEAR = { num: num.textContent, per: per.innerHTML, note: note.innerHTML, head: head ? head.textContent : '' };
+  var MONTH = { num: '12,000', per: '<i class="slash">/</i>월', note: '12개월 약정<i class="dot"></i>매달 결제', head: '프리미엄 월결제' };
+  function set(v) {
+    var year = v === 'year', d = year ? YEAR : MONTH;
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); });
+    [].forEach.call(document.querySelectorAll('[data-p-seg]'), function (g) { g.setAttribute('data-on', v); });   /* 시안02 흰 바탕이 고른 쪽으로 미끄러짐 */
+    card.setAttribute('data-on', v);   /* 12-08 토글 H: 버튼 글자(연 · 월 금액)를 고른 쪽으로 */
+    [].forEach.call(document.querySelectorAll('[data-p-sw]'), function (w) { w.setAttribute('aria-checked', year ? 'true' : 'false'); });   /* 12-08 토글 G 스위치 (켜짐 = 연 결제) */
+    var fx = document.documentElement.getAttribute('data-sian') !== '2', dir = year ? -1 : 1;   /* 효과는 시안01 만 */
+    var put = function (el, t) { if (fx) rollText(el, t, dir); else el.textContent = t; };
+    put(num, d.num); per.innerHTML = d.per; note.innerHTML = d.note;
+    if (save) save.style.visibility = year ? '' : 'hidden';     /* 줄 높이는 그대로 두어 버튼 위치가 네 카드 같게 */
+    if (head) head.textContent = d.head;
+    signs.forEach(function (el) { put(el, year ? el.getAttribute('data-year') : el.getAttribute('data-month')); });
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-v')); }); });
+  [].forEach.call(document.querySelectorAll('[data-p-sw]'), function (w) { w.addEventListener('click', function () { set(w.getAttribute('aria-checked') === 'true' ? 'month' : 'year'); }); });
+})();
+
+/* ---------- 채택_시안01(예전 시안02) 들어올 때 결제 주기 토글 보여 주기 (12-07 요청 · 처음 열 때 + 맨 위 바에서 채택_시안01 로 바꿀 때마다 한 번)
+   · 시작: 월 결제 상태 (금액 12,000 /월 · 12개월 약정 · 예스폼싸인 월 10건 · 비교 표 프리미엄 월결제 — 화면 전체가 월 결제 값)
+   · 토글 줄이 아래에서 올라옴 (0.7초) → 0.4초 쉼 → [연 결제]를 누른 것처럼 바뀜: 검정 칸 0.5초 부드럽게 이동 · 금액 · 옵션 · 비교 표는 바로 연 결제 값 · "최대 31% 할인" 나타남
+     (12-07 요청 제안 A — 전보다 천천히 · 금액 · 건수는 굴리지 않음)
+   · 이미 월 결제를 골라 둔 상태면 올라오기만 함 · 움직임 줄이기 설정이면 하지 않음 ---------- */
+(function () {
+  var row = document.querySelector('.pc__opt--seg'), root = document.documentElement;
+  if (!row) return;
+  var seg = row.querySelector('.seg'), t1 = 0, t2 = 0, t3 = 0;
+  var pick = function (v) { var b = seg.querySelector('[data-v="' + v + '"]'); if (b) b.click(); };
+  function intro() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); seg.classList.remove('is-slow');
+    var slide = seg.getAttribute('data-on') === 'year';
+    row.classList.add('no-tr', 'is-hide');
+    if (slide) pick('month');                               /* 시작은 월 결제 (효과 없이 바로) */
+    void row.offsetWidth;
+    row.classList.remove('no-tr');
+    t1 = setTimeout(function () { row.classList.remove('is-hide'); }, 60);
+    if (slide) t2 = setTimeout(function () {
+      seg.classList.add('is-slow'); pick('year');                 /* 이때만 0.5초로 천천히 */
+      t3 = setTimeout(function () { seg.classList.remove('is-slow'); }, 600);
+    }, 60 + 700 + 400);
+  }
+  /* 12-08: 시안02 (채택_시안01 복제 · <html data-copy>) 는 등장 효과 없음 — 연 결제 상태 그대로 보여 줌 */
+  function still() {
+    clearTimeout(t1); clearTimeout(t2); clearTimeout(t3);
+    row.classList.add('no-tr'); row.classList.remove('is-hide'); seg.classList.remove('is-slow');
+    if (seg.getAttribute('data-on') !== 'year') pick('year');
+    void row.offsetWidth;
+    row.classList.remove('no-tr');
+  }
+  function mode() { return root.getAttribute('data-sian') !== '2' ? 'other' : root.hasAttribute('data-copy') ? 'copy' : 'main'; }
+  var last = mode();
+  if (last === 'main') intro();
+  new MutationObserver(function () {
+    var now = mode();
+    if (now === last) return;
+    last = now;
+    if (now === 'main') intro(); else if (now === 'copy') still();
+  }).observe(root, { attributes: true, attributeFilter: ['data-sian', 'data-copy'] });
+})();
+
+/* ---------- 비즈니스 이용 인원 −/+ (처음 3명 · 2명 ~ 99명)
+   · 3명까지 12,000원 · 1명 늘 때마다 월 4,000원 더함 — 계산 방식은 시안에 없어 새로 정함 (261204 와 같음) ---------- */
+[].forEach.call(document.querySelectorAll('[data-biz]'), function (card) {
+  var minus = card.querySelector('[data-b-minus]'), plus = card.querySelector('[data-b-plus]');
+  var out = card.querySelector('[data-b-count]'), num = card.querySelector('[data-b-num]');
+  if (!minus) return;
+  var MIN = 2, MAX = 99, BASE = 12000, INCL = 3, ADD = 4000;
+  var n = parseInt(out.textContent, 10) || INCL;
+  function draw() {
+    out.textContent = n + '명';
+    num.textContent = (BASE + Math.max(0, n - INCL) * ADD).toLocaleString('ko-KR');
+    minus.disabled = n <= MIN; plus.disabled = n >= MAX;
+  }
+  minus.addEventListener('click', function () { if (n > MIN) { n--; draw(); } });
+  plus.addEventListener('click', function () { if (n < MAX) { n++; draw(); } });
+  draw();
+});
+
+/* ---------- 자주 묻는 질문 (열림 / 닫힘)
+   · 누른 질문만 펼침 · 다시 누르면 닫힘 · 화살표는 위(열림) / 아래(닫힘) ---------- */
+(function () {
+  var list = document.querySelector('[data-faq]');
+  if (!list) return;
+  var items = [].slice.call(list.querySelectorAll('.faq__item'));
+  function set(it, open) {
+    var q = it.querySelector('.faq__q');
+    it.classList.toggle('is-open', open);
+    q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    q.querySelector('img').src = open ? 'images/ic-arrow-up-24.svg' : 'images/ic-arrow-down-24.svg';
+    it.querySelector('.faq__a').hidden = !open;
+  }
+  items.forEach(function (it) {
+    it.querySelector('.faq__q').addEventListener('click', function () {
+      var open = !it.classList.contains('is-open');
+      items.forEach(function (x) { set(x, x === it ? open : false); });
+    });
+  });
+})();
+</script>
+
+</body></html>
