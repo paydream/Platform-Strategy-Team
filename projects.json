@@ -10,7 +10,10 @@
       "created": "2026.12.22",
       "updated": "2026.12.29",
       "hidden": false,
-      "final": null,
+      "final": {
+        "version": "20261229-140052-sign-resource-open-v15",
+        "href": "archive/20261229-140052-sign-resource-open-v15/index.html"
+      },
       "versions": [
         {
           "id": "20261222-125000-sign-resource-open",
