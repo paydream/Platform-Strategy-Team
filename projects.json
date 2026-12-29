@@ -298,6 +298,22 @@
               "href": "archive/20261229-204529-sign-resource-open-v16/index.html"
             }
           ]
+        },
+        {
+          "id": "20261229-210359-sign-resource-open-v17",
+          "label": "v17",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "서식 상세에서 「같은 분류의 다른 서식」 제거. 관련 태그는 주요 항목 아래(모바일은 다운로드 버튼 아래)에 표시. 나머지는 v16과 같음. 계약서 문구는 노무사 검토 전. 작업: 유영경",
+          "created": "2026.12.29",
+          "folder": "archive/20261229-210359-sign-resource-open-v17",
+          "preview": "archive/20261229-210359-sign-resource-open-v17/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "확정안 · 실제 계약 수요",
+              "href": "archive/20261229-210359-sign-resource-open-v17/index.html"
+            }
+          ]
         }
       ]
     },
