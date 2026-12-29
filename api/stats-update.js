@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const L = require('./_lib');
 const F = require('./_statsfile');
 
-const IDS = ['marketing', 'perf', 'clarity', 'membership-notice', 'copy-guide']; // 자동 갱신을 받는 통계 (perf = 성과 측정, clarity = 예스폼 오류 모니터링 1시간마다, copy-guide = 화면별 문구 가이드 조회수·오류 목록)
+const IDS = ['marketing', 'perf', 'clarity', 'membership-notice', 'copy-guide', 'compet-google']; // 자동 갱신을 받는 통계 (perf = 성과 측정, clarity = 예스폼 오류 모니터링 1시간마다, copy-guide = 화면별 문구 가이드 조회수·오류 목록, compet-google = 경쟁사 대응 구글 키워드 노출)
 function same(given, secret) {
   if (!secret || typeof given !== 'string') return false;
   const a = crypto.createHash('sha256').update(given).digest();
@@ -33,6 +33,7 @@ module.exports = async (req, res) => {
       && /^\d{4}-\d{2}-\d{2}T/.test(d.updatedAt || '') && Number.isFinite(Date.parse(d.updatedAt))
       && d.range?.start === '2026-12-10'
       && ['events', 'daily', 'src', 'cta', 'via', 'days', 'buy', 'grade', 'device'].every(k => Array.isArray(d[k]))
+    : id === 'compet-google' ? d && d.v === 1 && Array.isArray(d.kws) && d.kws.length
     : id === 'copy-guide' ? d && Array.isArray(d.usage?.groups) && Array.isArray(d.issues)
     : id === 'perf' ? d && Array.isArray(d.events) : id === 'clarity' ? d && Array.isArray(d.runs) : d && Array.isArray(d.months) && d.months.length;
   if (!d || typeof d !== 'object' || !okShape || !d.range || !/^\d{4}-\d{2}-\d{2}$/.test(d.range.end || ''))

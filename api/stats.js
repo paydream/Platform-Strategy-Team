@@ -20,6 +20,7 @@ function perfOk(req) {
 // 메인 오른쪽 사이드바 "통계 데이터" 목록. 새 통계를 올리면 맨 앞에 추가하고, 데이터는 env에 넣는다.
 const LIST = [
   { id: 'membership-notice', file: true, sidebar: false },
+  { id: 'compet-google', file: true, sidebar: false }, // 경쟁사 대응 화면의 구글 키워드 노출 (2026-12-29)
   { id: 'copy-guide', file: true, sidebar: false }, // 화면별 문구 가이드(copy-guide.html)의 조회수·오류 목록
   {
     id: 'clarity',
