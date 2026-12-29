@@ -259,7 +259,7 @@ function render() {
         [[`직전 ${H}시간 세션`, fmt(t.now)], ['지난주 같은 시간', fmt(t.lastWeek)], ['높음 기준', `${Math.round((C.trafficHigh || .5) * 100)}% 미만`]],
         t.start ? { href: impUrl(si.proj, t.start, t.end, si.scope), label: `이 시간대 녹화 보기 ↗`, off: lv(r => /traffic$/.test(r.key)) === '정상' } : null) +
       card('사이트 오류', lv(r => /site-errors|site-rate|new:all:/.test(r.key)), pc(r3.rate), '', '최근 3시간 오류 난 세션 비율',
-        [['최근 3시간 세션', fmt(r3.sessions)], ['오늘 오류 난 세션', pc((day.all || {}).rate)], ['높음 기준', `${pc(si.rateHigh || C.siteRate3hHigh || 8)} 이상`]],
+        [['최근 3시간 세션', fmt(r3.sessions)], ['오늘 오류 난 세션', pc((day.all || {}).rate)], ...((D.ignore || []).some(x => (x.sites || []).includes(si.id)) ? [['예외 오류(제외)', `${fmt((r3.ignored || []).reduce((a, x) => a + x.sessions, 0))}세션`]] : []), ['높음 기준', `${pc(si.rateHigh || C.siteRate3hHigh || 8)} 이상`]],
         { href: impUrl(si.proj, Date.parse(L.at) - 3 * 3600e3, Date.parse(L.at), si.scope, true), label: '최근 3시간 오류 녹화 보기 ↗', off: lv(r => /site-errors|site-rate|new:all:/.test(r.key)) === '정상' }) +
       (si.pages || []).map(pageCard).join('') + '</div>';
   }
@@ -279,6 +279,7 @@ function render() {
     <tr><td><span class="badge r-높음">높음</span></td><td>접속이 지난주 같은 시간의 ${Math.round((C.trafficHigh || .5) * 100)}% 미만(예스폼 직전 1시간 · 쇼핑몰 6시간 · 싸인 3시간) · 최근 3시간 오류 난 세션 ${pc(C.siteRate3hHigh)} 이상(쇼핑몰 25%) · 핵심 페이지(예스폼 멤버십 결제·멤버십 안내·가입, 쇼핑몰 결제·상품, 싸인 계약 작성·서명·결제·가입) 안에서 버튼 클릭 직후 오류가 난 세션이 기준 이상(쇼핑몰 결제·싸인 결제 1세션, 나머지 2세션) · 페이지 안 오류 세션 ${pc(C.pageRateHigh)} 이상(세션 ${C.pageMin}개 이상) · 예스폼 최근 3시간 멤버십 결제 페이지 접속 0</td></tr>
     <tr><td><span class="badge r-중간">중간</span></td><td>접속 ${Math.round((C.trafficMid || .7) * 100)}% 미만 · 사이트 오늘 오류 난 세션 ${pc(C.siteRateTodayMid)} 이상 · 핵심 페이지에서 버튼 클릭 직후 오류가 났지만 높음 기준 미만 (페이지가 열릴 때 난 오류처럼 진행을 막지 않는 오류는 표시 안 함)</td></tr>
     <tr><td><span class="badge r-낮음">낮음</span></td><td>사이트 다른 곳의 새 오류</td></tr>
+    ${(D.ignore || []).map(x => `<tr><td><span class="badge r-실패">예외</span></td><td><b>${esc(x.sites.map(s => (SL.find(y => y.id === s) || {}).name || s).join(' · '))}</b> 「${esc(x.msg)}」 오류만 난 세션은 오류율에서 제외 · ${esc(x.why)} · 같은 세션에 다른 오류가 있거나 버튼 클릭 직후에 나면 그대로 집계 (${esc(x.since.slice(2).replace(/-/g, '.'))}부터)</td></tr>`).join('')}
     <tr><td><span class="badge r-정상">녹화 확인</span></td><td>높음·중간이 생기면 그 오류가 난 녹화(최대 3개)를 열어 판정해요. 다음 단계(결제 완료·가입 완료 등)까지 갔으면 <b>정상 진행</b>, 버튼을 눌러 오류가 반복되거나 계속 눌러도 다음 단계 없이 끝나면 <b>막힘</b>. 하나라도 막힘이면 <b>실제 문제</b>, 모두 정상이면 <b>문제 없음</b>(알림 메일 안 보냄).</td></tr>
     <tr><td></td><td style="color:var(--faint)">핵심 페이지 수치는 녹화의 이벤트 기록을 열어 오류가 그 페이지에서 났을 때만 셉니다(다른 페이지에서 난 오류는 제외).</td></tr></table></div>`;
 
