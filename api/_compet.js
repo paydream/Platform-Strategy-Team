@@ -1,4 +1,4 @@
-// 예스폼싸인 경쟁사 대응 체크리스트 → 네이버 검색광고 즉시 반영 (2026-12-23)
+// 예스폼싸인 경쟁사 대응 체크리스트 → 네이버 검색광고·구글애즈 즉시 반영 (2026-12-23, 구글 2026-12-29)
 // Vercel Hobby 서버 함수 12개 제한 때문에 api/stats.js 가 ?notes=compet 요청을 이 파일로 넘긴다.
 // GET  /api/stats?notes=compet            → { week, items: { 키: { st:'hold'|'busy'|'done'|'fail', t, at } } }
 // POST /api/stats?notes=compet { key, v } → v: 'apply'(광고 저장) | 'undo'(직전 값으로 되돌림) | 'hold'(유지) | 'clear'(선택 해제)
@@ -7,6 +7,7 @@
 const crypto = require('crypto');
 const L = require('./_lib');
 const F = require('./_statsfile');
+const G = require('./_gads'); // 구글 항목(o.ch === 'google')
 const ID = 'compet-apply', PROJECT = '20261223-150416-sign-compet-response', MAX_BID = 5000, MAX_PCT = 30;
 const GRP = { '전자서명관련': '예스폼싸인_전자서명관련', '주요키워드': '예스폼싸인_전자서명관련_주요키워드' };
 const nsp = s => String(s || '').replace(/\s/g, '');
@@ -93,13 +94,18 @@ async function put(p) {
   if (!has(k, p.set)) throw er || no('저장 뒤 값이 다릅니다. 네이버 광고에서 확인해 주세요.');
   return k;
 }
-const view = (d, week) => ({ week, items: d.weeks[week] || {} });
+// 구글 항목은 구글애즈의 지금 상태를 함께 본다. off = 이번 주 체크리스트 밖에서 이미 꺼진 키워드
+async function view(d, of) {
+  const items = { ...(d.weeks[of.week] || {}) }, L = of.items.filter(o => o.ch === 'google'), now_ = L.length ? await G.off(L) : {};
+  for (const [k, is] of Object.entries(now_)) { const c = items[k]; if (is === true && !(c && (c.st === 'done' || c.st === 'busy'))) items[k] = { st: 'off' }; if (is === false && c && c.st === 'done') delete items[k]; }
+  return { week: of.week, items };
+}
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (!L.siteOk(req)) return res.status(401).json({ error: '사이트 비밀번호가 필요합니다.' });
   try {
-    if (req.method === 'GET') { const o = await offers(); return res.status(200).json(view(await state(), o.week)); }
+    if (req.method === 'GET') { const o = await offers(); return res.status(200).json(await view(await state(), o)); }
     if (req.method !== 'POST') return res.status(405).json({ error: '허용되지 않는 요청입니다.' });
     if (!/^application\/json/.test(req.headers['content-type'] || '') || (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host)) return res.status(403).json({ error: '허용되지 않는 요청입니다.' });
     const b = L.body(req), key = String(b.key || ''), v = String(b.v || ''), of = await offers(), o = of.items.find(x => x.key === key), W = of.week;
@@ -108,28 +114,30 @@ module.exports = async (req, res) => {
     const id = crypto.randomUUID();
     if (v === 'hold' || v === 'clear') {
       const d = await state(s => { const w = s.weeks[W] = s.weeks[W] || {}, c = w[key]; if (c && (c.st === 'done' || (c.st === 'busy' && Date.now() - c.ms < 60000))) throw no('이미 반영했거나 반영 중인 항목입니다.'); if (v === 'hold') w[key] = { st: 'hold', at: now() }; else delete w[key]; return s; });
-      return res.status(200).json(view(d, W));
+      return res.status(200).json(await view(d, of));
     }
-    await auth();
+    const g = o.ch === 'google';
+    await (g ? G.auth() : auth());
     // 1) 같은 항목이 두 번 저장되지 않게 먼저 표시한다
     let prev = null, last = null;
-    await state(s => { const w = s.weeks[W] = s.weeks[W] || {}, c = w[key]; prev = c || null; if (c && c.st === 'busy' && Date.now() - c.ms < 60000) throw no('반영 중인 항목입니다.'); if (v === 'apply' && c && c.st === 'done') throw no('이미 반영한 항목입니다.'); if (v === 'undo' && !(c && c.st === 'done')) throw no('되돌릴 내용이 없습니다.'); last = s.log.filter(x => x.week === W && x.key === key).pop() || null; w[key] = { st: 'busy', id, ms: Date.now(), at: now() }; });
+    await state(s => { const w = s.weeks[W] = s.weeks[W] || {}, c = w[key]; prev = c || null; if (c && c.st === 'busy' && Date.now() - c.ms < 60000) throw no('반영 중인 항목입니다.'); if (v === 'apply' && !g && c && c.st === 'done') throw no('이미 반영한 항목입니다.'); if (v === 'undo' && !g && !(c && c.st === 'done')) throw no('되돌릴 내용이 없습니다.'); last = s.log.filter(x => x.week === W && x.key === key).pop() || null; w[key] = { st: 'busy', id, ms: Date.now(), at: now() }; });
     let r, entry = { id, week: W, key, v, time: new Date().toISOString() };
     try {
       let p;
-      if (v === 'apply') p = await plan(o, of.at, last);
+      if (g) p = v === 'apply' ? await G.plan(o) : await G.undo(o);
+      else if (v === 'apply') p = await plan(o, of.at, last);
       else {
         if (!last || !last.ok || last.v !== 'apply') throw no('되돌릴 기록이 없습니다.');
         const k = await get(last.kid), set = last.field === 'userLock' ? { userLock: last.before.userLock } : { bidAmt: last.before.bidAmt, useGroupBidAmt: last.before.useGroupBidAmt };
         if (k.editTm !== last.after.editTm) throw no('반영 뒤에 다시 수정된 키워드라 되돌리지 않았습니다.');
         p = { k, field: last.field, set };
       }
-      Object.assign(entry, { kid: p.k.nccKeywordId, field: p.field, before: snap(p.k) });
-      const k2 = await put(p); Object.assign(entry, { ok: true, after: snap(k2) });
+      Object.assign(entry, { kid: g ? G.idOf(p.k) : p.k.nccKeywordId, field: p.field, before: g ? G.snap(p.k) : snap(p.k) });
+      const k2 = await (g ? G : { put }).put(p); Object.assign(entry, { ok: true, after: g ? G.snap(k2) : snap(k2) });
       r = v === 'apply' ? { st: 'done', t: p.t, at: now() } : null;
-    } catch (e) { const t = e.say || '네이버에 연결하지 못했습니다.'; Object.assign(entry, { ok: false, t }); r = v === 'undo' ? { ...prev, er: t } : { st: 'fail', t, at: now() }; }
+    } catch (e) { const t = e.say || (g ? '구글애즈에 연결하지 못했습니다.' : '네이버에 연결하지 못했습니다.'); Object.assign(entry, { ok: false, t }); r = v === 'undo' ? (prev ? { ...prev, er: t } : { st: 'fail', t, at: now() }) : { st: 'fail', t, at: now() }; }
     // 2) 결과와 이전 값을 기록한다
     const d = await state(s => { const w = s.weeks[W] = s.weeks[W] || {}; if (r) w[key] = r; else delete w[key]; s.log.push(entry); return s; });
-    return res.status(200).json({ ok: entry.ok, ...view(d, W) });
+    return res.status(200).json({ ok: entry.ok, ...(await view(d, of)) });
   } catch (e) { return res.status(e.say ? 409 : 500).json({ error: e.say || L.ghError(e) }); }
 };
