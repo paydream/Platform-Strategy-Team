@@ -1,0 +1,75 @@
+/* 근로계약서 바로 만들기 (2026-12-29) */
+/* 메뉴 — 서식 분류와 따로 둠 */
+.mk{display:flex;align-items:center;gap:6px;height:48px;margin-bottom:16px;padding:0 10px 0 12px;border:1px solid var(--blue);border-radius:8px;background:#fff;font-size:14px;line-height:20px;font-weight:600;letter-spacing:-.2px;color:var(--blue);white-space:nowrap;transition:background-color .15s}
+.mk:hover{background:var(--blue-bg-lt)}
+.mk .ic{flex:none;width:18px;height:18px}.mk span{flex:1}.mk .ic:last-child{width:12px;height:12px}
+@media (max-width:1023px){.mk{margin:12px 0 4px;padding:0 16px;font-size:15px}}
+.is-write{overflow:hidden}
+.wr{position:fixed;inset:var(--proto) 0 0;z-index:60;display:flex;flex-direction:column;background:var(--bg)}
+.wr__name{font-size:16px;line-height:22px;font-weight:600;white-space:nowrap}
+.wr__tab{display:none}
+.wr__bd{flex:1;min-height:0;display:grid;grid-template-columns:minmax(400px,520px) minmax(0,1fr)}
+.wr__form{min-height:0;padding:24px;overflow-y:auto;background:#fff;box-shadow:inset -1px 0 0 var(--line)}
+.wr__view{min-height:0;padding:32px 24px;overflow-y:auto;outline-offset:-2px}
+.ws{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:10px;background:var(--line-light)}
+.ws button{height:44px;border:0;border-radius:8px;background:none;font-size:15px;line-height:20px;font-weight:600;color:var(--text-3)}
+.ws small{margin-left:6px;font-size:13px;font-weight:500}
+.ws .is-on{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(29,31,32,.12)}
+.wr fieldset{min-width:0;margin:28px 0 0;padding:0;border:0}
+.wr legend{padding:0;font-size:17px;line-height:24px;font-weight:700}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:12px}
+.wg>*{grid-column:1/-1;min-width:0}.wg>.wf--half{grid-column:auto}
+.wf>span:first-child{display:block;margin-bottom:6px;font-size:14px;line-height:20px;font-weight:500;color:var(--text-2)}
+.wf em{font-size:12px;font-style:normal;font-weight:400;color:var(--text-3)}
+.wf__box{position:relative;display:block}
+.wf__box i{position:absolute;right:12px;top:12px;font-size:14px;line-height:20px;font-style:normal;color:var(--text-3)}
+.wf__box i~*,.wf__box:has(i) input{padding-right:32px}
+.wr input:not([type=checkbox]),.wr select{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font:500 15px/20px Pretendard,'Pretendard Variable',sans-serif;color:var(--text)}
+.wr select{padding-right:32px;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236D7379' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 6 4.5 4.5L12.500 6'/%3E%3C/svg%3E") no-repeat right 12px center}
+.wr input::placeholder{color:var(--text-ph)}
+.wr input:not([type=checkbox]):focus,.wr select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.wr input:disabled{background:var(--bg);color:var(--text-ph)}
+.is-err input:not([type=checkbox]),.is-err select{border-color:#E5353D!important}.is-err .wc button{box-shadow:inset 0 0 0 1px #E5353D}
+.wt{display:flex;align-items:center;gap:8px}.wt i{font-style:normal;color:var(--text-3)}.wt b{flex:none;width:20px;font-size:15px;font-weight:600}
+.we{display:grid;gap:8px;padding:12px;border-radius:8px;background:var(--bg)}
+.wc{display:flex;flex-wrap:wrap;gap:6px}
+.wc button{flex:1 0 auto;min-width:44px;height:44px;padding:0 10px;border:0;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;line-height:15px;font-weight:500}
+.wc .is-on{background:var(--blue-bg);box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue);font-weight:600}
+.wk{display:flex;align-items:center;gap:8px;margin-top:-4px;font-size:14px;line-height:20px;cursor:pointer}
+.wk input{width:18px;height:18px;margin:0;accent-color:var(--blue)}
+.wn{font-size:13px;line-height:18px;color:var(--text-3)}
+.wn.is-low{padding:10px 12px;border-radius:8px;background:#FFF1F1;color:#C9252D}
+.wr__ft{align-items:center;justify-content:flex-end;padding:12px 24px}
+.wr__left{margin-right:auto;font-size:14px;line-height:20px;font-weight:500;color:var(--text-3)}.wr__left.is-done{color:var(--blue);font-weight:600}
+/* 계약서: 종이 폭(794)에 비례해 글자 크기가 함께 바뀜 */
+.wr__view{container-type:inline-size}
+.paper{--u:min(1px,calc(100cqw/794));max-width:794px;min-height:calc(var(--u)*1123);margin:0 auto;padding:calc(var(--u)*48) calc(var(--u)*64);background:#fff;box-shadow:0 2px 12px rgba(29,31,32,.12);font-size:calc(var(--u)*13.5);line-height:1.52;color:#1D1F20}
+.paper h3{margin:0 0 1em;font-size:1.75em;line-height:1.4;font-weight:700;text-align:center}.paper h3 small{display:block;font-size:.55em;font-weight:500}
+.ck{position:relative;display:inline-block;width:1em;height:1em;margin:0 .15em;border:1px solid #6D7379;border-radius:2px;vertical-align:-.12em}.ck.is-on{border-color:var(--blue);background:var(--blue)}.ck.is-on::after{content:"";position:absolute;left:.28em;top:.06em;width:.26em;height:.52em;border:solid #fff;border-width:0 .13em .13em 0;transform:rotate(45deg)}
+.paper h4{margin:.62em 0 .1em;font-size:1em;font-weight:700}
+.paper section>p,.paper ol{padding-left:1.2em}.paper ol{list-style:none;counter-reset:a}.paper ol li::before{counter-increment:a;content:counter(a)'. '}
+.paper b{font-weight:600;color:var(--blue)}.paper .bl{display:inline-block;height:1em;border-bottom:1px solid #8B9197;vertical-align:baseline}
+.paper table{width:calc(100% - 1.2em);margin:.3em 0 .3em 1.2em;border-collapse:collapse;table-layout:fixed;font-size:.88em;text-align:center}.paper th,.paper td{height:2em;padding:.15em;border:1px solid #A0A6AC;font-weight:500}.paper th{background:#F6F8FA}.paper td{color:var(--blue)}
+.paper .day{margin:1.4em 0 1em;text-align:center}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:1.5em}.sg dl,.sg dd{margin:0}.sg dt{margin-bottom:.2em;font-weight:700}.sg dd{padding:.1em 0}
+.zone{display:inline-flex;align-items:center;justify-content:center;min-width:5.5em;height:2em;margin-left:.6em;padding:0 .6em;white-space:nowrap;border:1px dashed var(--blue);border-radius:4px;background:var(--blue-bg-lt);font-size:.86em;line-height:1;font-weight:600;color:var(--blue);vertical-align:middle}.zone--in{height:1.7em;margin-left:0;font-weight:500}
+/* 내려받는 PDF: 입력값은 검정, 서명 · 근로자 입력 자리는 빈칸 */
+.pdf{position:fixed;left:-9999px;top:0;width:794px}.pdf .paper{--u:1px;width:794px;box-shadow:none}
+body>div>img{display:inline!important} /* PDF 변환 도구가 글자 높이를 잴 때 쓰는 이미지. 없으면 글자가 아래로 밀림 */
+.pdf .paper b,.pdf .paper td{color:#1D1F20}.pdf .ck.is-on{border-color:#1D1F20;background:#1D1F20}
+.pdf .zone{border-color:transparent;background:none;color:#1D1F20;font-weight:500}.pdf .zone::before{content:'('}.pdf .zone::after{content:')'}
+.pdf .zone--in{width:15em;border:0;border-bottom:1px solid #8B9197;border-radius:0;color:transparent}.pdf .zone--in::before,.pdf .zone--in::after{content:none}
+.wn-dim{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(29,31,32,.5)}
+.wx{width:100%;max-width:400px;padding:28px 24px 24px;border-radius:16px;background:#fff}.wx h2{font-size:20px;line-height:28px;font-weight:700;text-align:center}
+.wx dl{margin:20px 0 0;padding:16px;border-radius:10px;background:var(--bg)}.wx dl div{display:flex;gap:12px;font-size:14px;line-height:20px}.wx dl div+div{margin-top:10px}.wx dt{flex:none;width:76px;color:var(--text-3)}.wx dd{margin:0;min-width:0;font-weight:500;overflow-wrap:anywhere}
+.wx__b{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:20px}.wx__b .btn{height:46px;font-size:15px}
+@media (max-width:1023px){
+  .wr__hd{grid-template-columns:auto 1fr auto}.wr__tab{display:flex;gap:2px;padding:3px;border-radius:8px;background:var(--line-light)}.wr__tab button{height:32px;padding:0 12px;border:0;border-radius:6px;background:none;font-size:14px;line-height:14px;font-weight:500;color:var(--text-3)}.wr__tab .is-on{background:#fff;color:var(--text);font-weight:600}
+  .wr__bd{display:block;overflow:hidden}.wr__form,.wr__view{height:100%}.wr__form{box-shadow:none}
+  .wr[data-tab=form] .wr__view,.wr[data-tab=paper] .wr__form{display:none}
+}
+@media (max-width:767px){
+  .wr__hd{display:grid;height:56px;padding:0 12px 0 6px}.wr__name{overflow:hidden;font-size:15px;text-overflow:ellipsis}
+  .wr__form{padding:16px 16px 28px}.wr__view{padding:16px}.wr input:not([type=checkbox]),.wr select{font-size:16px}.ws button{height:52px}.ws small{display:block;margin:0;line-height:16px}
+  .wr__ft{flex-wrap:wrap;padding:10px 16px}.wr__left{flex:1 0 100%;font-size:13px}
+}
