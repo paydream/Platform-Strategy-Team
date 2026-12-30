@@ -2,6 +2,72 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261021-091111-assets",
+      "title": "에디터 프리미엄 등급 안내 모달",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.10.21",
+      "updated": "2026.12.30",
+      "hidden": false,
+      "final": {
+        "version": "20261021-172807-assets-2",
+        "href": "archive/20261021-172807-assets-2/index.html"
+      },
+      "versions": [
+        {
+          "id": "20261021-091111-assets",
+          "label": "v1",
+          "title": "에디터 프리미엄 등급 안내 모달",
+          "desc": "",
+          "created": "2026.10.21",
+          "folder": "archive/20261021-091111-assets",
+          "preview": "archive/20261021-091111-assets/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261021-091111-assets/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261021-172807-assets-2",
+          "label": "v2",
+          "title": "에디터 프리미엄 등급 안내 모달",
+          "desc": "시안 3번 추가 및 폰트 사이즈 변경",
+          "created": "2026.10.21",
+          "folder": "archive/20261021-172807-assets-2",
+          "preview": "archive/20261021-172807-assets-2/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261021-172807-assets-2/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261230-153433-premium-download-modal-copy-v3",
+          "label": "v3",
+          "title": "에디터 프리미엄 등급 안내 모달",
+          "desc": "가격 정책 변경에 따른 프리미엄 콘텐츠 다운로드 모달 문구 수정안 A·B·C안 (탭: A안 / B안 / C안 / 전체 비교) (심현지)",
+          "created": "2026.12.30",
+          "folder": "archive/20261230-153433-premium-download-modal-copy-v3",
+          "preview": "archive/20261230-153433-premium-download-modal-copy-v3/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "문구 수정안 A·B·C",
+              "href": "archive/20261230-153433-premium-download-modal-copy-v3/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/UEFYzhh4vwD96r3A0J9TwH/?node-id=7255-46936"
+        }
+      ],
+      "figma": "https://www.figma.com/design/UEFYzhh4vwD96r3A0J9TwH/?node-id=6657-32964"
+    },
+    {
       "id": "20261222-125000-sign-resource-open",
       "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
       "team": "design",
@@ -6532,55 +6598,6 @@
         }
       ],
       "figma": "https://www.figma.com/design/UEFYzhh4vwD96r3A0J9TwH/?node-id=6790-48743"
-    },
-    {
-      "id": "20261021-091111-assets",
-      "title": "에디터 프리미엄 등급 안내 모달",
-      "team": "design",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.10.21",
-      "updated": "2026.10.29",
-      "hidden": false,
-      "final": {
-        "version": "20261021-172807-assets-2",
-        "href": "archive/20261021-172807-assets-2/index.html"
-      },
-      "versions": [
-        {
-          "id": "20261021-091111-assets",
-          "label": "v1",
-          "title": "에디터 프리미엄 등급 안내 모달",
-          "desc": "",
-          "created": "2026.10.21",
-          "folder": "archive/20261021-091111-assets",
-          "preview": "archive/20261021-091111-assets/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261021-091111-assets/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261021-172807-assets-2",
-          "label": "v2",
-          "title": "에디터 프리미엄 등급 안내 모달",
-          "desc": "시안 3번 추가 및 폰트 사이즈 변경",
-          "created": "2026.10.21",
-          "folder": "archive/20261021-172807-assets-2",
-          "preview": "archive/20261021-172807-assets-2/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261021-172807-assets-2/index.html"
-            }
-          ]
-        }
-      ],
-      "figma": "https://www.figma.com/design/UEFYzhh4vwD96r3A0J9TwH/?node-id=6657-32964"
     },
     {
       "id": "20261019-220534-blog-230-redesign",
