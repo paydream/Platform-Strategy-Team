@@ -2,395 +2,13 @@
   "version": 2,
   "projects": [
     {
-      "id": "20261021-091111-assets",
-      "title": "에디터 프리미엄 등급 안내 모달",
-      "team": "design",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.10.21",
-      "updated": "2026.12.30",
-      "hidden": false,
-      "final": {
-        "version": "20261021-172807-assets-2",
-        "href": "archive/20261021-172807-assets-2/index.html"
-      },
-      "versions": [
-        {
-          "id": "20261021-091111-assets",
-          "label": "v1",
-          "title": "에디터 프리미엄 등급 안내 모달",
-          "desc": "",
-          "created": "2026.10.21",
-          "folder": "archive/20261021-091111-assets",
-          "preview": "archive/20261021-091111-assets/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261021-091111-assets/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261021-172807-assets-2",
-          "label": "v2",
-          "title": "에디터 프리미엄 등급 안내 모달",
-          "desc": "시안 3번 추가 및 폰트 사이즈 변경",
-          "created": "2026.10.21",
-          "folder": "archive/20261021-172807-assets-2",
-          "preview": "archive/20261021-172807-assets-2/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261021-172807-assets-2/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261230-153433-premium-download-modal-copy-v3",
-          "label": "v3",
-          "title": "에디터 프리미엄 등급 안내 모달",
-          "desc": "가격 정책 변경에 따른 프리미엄 콘텐츠 다운로드 모달 문구 수정안 A·B·C안 (탭: A안 / B안 / C안 / 전체 비교) (심현지)",
-          "created": "2026.12.30",
-          "folder": "archive/20261230-153433-premium-download-modal-copy-v3",
-          "preview": "archive/20261230-153433-premium-download-modal-copy-v3/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "문구 수정안 A·B·C",
-              "href": "archive/20261230-153433-premium-download-modal-copy-v3/index.html"
-            }
-          ],
-          "figma": "https://www.figma.com/design/UEFYzhh4vwD96r3A0J9TwH/?node-id=7255-46936"
-        }
-      ],
-      "figma": "https://www.figma.com/design/UEFYzhh4vwD96r3A0J9TwH/?node-id=6657-32964"
-    },
-    {
-      "id": "20261222-125000-sign-resource-open",
-      "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-      "team": "design",
-      "category": "웹 메인",
-      "desc": "문서/계약 자료실을 로그인 없이 볼 수 있는 개방형으로 전환. PDF는 비로그인 다운로드, 한글·독스는 로그인 후 다운로드",
-      "created": "2026.12.22",
-      "updated": "2026.12.29",
-      "hidden": false,
-      "final": {
-        "version": "20261229-210359-sign-resource-open-v17",
-        "href": "archive/20261229-210359-sign-resource-open-v17/index.html"
-      },
-      "versions": [
-        {
-          "id": "20261222-125000-sign-resource-open",
-          "label": "v1",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "목록·상세·로그인 팝업·검색 결과 없음 화면, PC·모바일. 예스폼싸인 디자인 시스템 적용, 실제 서식 282종 반영. 작업: 유영경",
-          "created": "2026.12.22",
-          "folder": "archive/20261222-125000-sign-resource-open",
-          "preview": "archive/20261222-125000-sign-resource-open/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261222-125000-sign-resource-open/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261222-133142-sign-resource-open-v2",
-          "label": "v2",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "기존 싸인 로그인 팝업 적용, PDF·HWP·DOCX 표기, 기존 자료실 분류로 변경, 분류 아래 30일 무료 체험 배너 추가, 하단 배너 삭제",
-          "created": "2026.12.22",
-          "folder": "archive/20261222-133142-sign-resource-open-v2",
-          "preview": "archive/20261222-133142-sign-resource-open-v2/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261222-133142-sign-resource-open-v2/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261222-134842-sign-resource-open-v3",
-          "label": "v3",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "새 화면을 비로그인 목록 1개로 축소. 상세 페이지 삭제 후 기존 미리보기 모달 사용, 로그인 후는 기존 자료실 그대로, 정렬·분류별 개수 삭제",
-          "created": "2026.12.22",
-          "folder": "archive/20261222-134842-sign-resource-open-v3",
-          "preview": "archive/20261222-134842-sign-resource-open-v3/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261222-134842-sign-resource-open-v3/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261222-164138-sign-resource-open-v4",
-          "label": "v4",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "제목을 「문서/계약 자료실」로, 설명을 「전자계약에 필요한 콘텐츠를 무료로 제공합니다.」로 변경. 상단 메뉴에서 서비스가이드·전자서명 만들기·이용요금·고객센터 현재 운영 화면을 비교할 수 있도록 추가.",
-          "created": "2026.12.22",
-          "folder": "archive/20261222-164138-sign-resource-open-v4",
-          "preview": "archive/20261222-164138-sign-resource-open-v4/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261222-164138-sign-resource-open-v4/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261222-165633-sign-resource-open-v5",
-          "label": "v5",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "서비스가이드·전자서명 만들기·이용요금·고객센터 화면을 스크린샷 이미지로 교체. 문서/계약 자료실 화면은 v4와 동일.",
-          "created": "2026.12.22",
-          "folder": "archive/20261222-165633-sign-resource-open-v5",
-          "preview": "archive/20261222-165633-sign-resource-open-v5/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261222-165633-sign-resource-open-v5/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261222-172520-sign-resource-open-v6",
-          "label": "v6",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "문서/계약 자료실 화면만 남기고 다른 메뉴 화면은 제거. 왼쪽 30일 무료 체험 배너의 도장 이미지를 빨간 바탕에 흰 글씨 도장으로 교체.",
-          "created": "2026.12.22",
-          "folder": "archive/20261222-172520-sign-resource-open-v6",
-          "preview": "archive/20261222-172520-sign-resource-open-v6/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261222-172520-sign-resource-open-v6/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261223-193635-sign-resource-open-v7",
-          "label": "v7",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "서식을 누르면 미리보기 모달 대신 목록 위에 상세 카드가 펼쳐지고 주소가 서식별로 변경. HWP·DOCX 버튼의 자물쇠를 빼고, 비로그인으로 누르면 회원가입 안내 모달(닫기/로그인) 노출.",
-          "created": "2026.12.23",
-          "folder": "archive/20261223-193635-sign-resource-open-v7",
-          "preview": "archive/20261223-193635-sign-resource-open-v7/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 01",
-              "href": "archive/20261223-193635-sign-resource-open-v7/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261224-132732-sign-resource-open-v8",
-          "label": "v8",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "분류 개편 시안 2개. A안은 대분류 9개와 소분류 38개, B안은 1단계 분류 12개. 상단 메뉴는 문서/계약 자료실만 동작. 미리보기 이미지를 줄여 용량 축소. 작업: 유영경",
-          "created": "2026.12.24",
-          "folder": "archive/20261224-132732-sign-resource-open-v8",
-          "preview": "archive/20261224-132732-sign-resource-open-v8/a/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "A안 · 대분류+소분류",
-              "href": "archive/20261224-132732-sign-resource-open-v8/a/index.html"
-            },
-            {
-              "label": "B안 · 1단계 분류",
-              "href": "archive/20261224-132732-sign-resource-open-v8/b/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261224-165204-sign-resource-open-v9",
-          "label": "v9",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "분류 개편 시안 2개. 시안 1은 경쟁사(글로싸인·모두싸인·이폼사인) 분류 이름과 순서를 참고한 대분류 8개와 소분류, 시안 2는 싸인 완료 계약의 회원 수 순으로 정한 1단계 분류 11개. 작업: 유영경",
-          "created": "2026.12.24",
-          "folder": "archive/20261224-165204-sign-resource-open-v9",
-          "preview": "archive/20261224-165204-sign-resource-open-v9/sian1/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 1 · 경쟁사 분류 참고",
-              "href": "archive/20261224-165204-sign-resource-open-v9/sian1/index.html"
-            },
-            {
-              "label": "시안 2 · 실제 계약 수요",
-              "href": "archive/20261224-165204-sign-resource-open-v9/sian2/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261224-173158-sign-resource-open-v10",
-          "label": "v10",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "시안 1 분류를 트리 메뉴로 변경(이폼사인 참고). 시안 1·2 모두 서식을 누르면 그 자리에서 상세가 펼쳐지고, 크게 보기 화면 추가(글로싸인 참고). 작업: 유영경",
-          "created": "2026.12.24",
-          "folder": "archive/20261224-173158-sign-resource-open-v10",
-          "preview": "archive/20261224-173158-sign-resource-open-v10/sian1/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 1 · 경쟁사 분류 참고",
-              "href": "archive/20261224-173158-sign-resource-open-v10/sian1/index.html"
-            },
-            {
-              "label": "시안 2 · 실제 계약 수요",
-              "href": "archive/20261224-173158-sign-resource-open-v10/sian2/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261224-205247-sign-resource-open-v11",
-          "label": "v11",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "시안 1·2 분류 이름 옆에 포함된 서식 개수 표시. 작업: 유영경",
-          "created": "2026.12.24",
-          "folder": "archive/20261224-205247-sign-resource-open-v11",
-          "preview": "archive/20261224-205247-sign-resource-open-v11/sian1/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 1 · 경쟁사 분류 참고",
-              "href": "archive/20261224-205247-sign-resource-open-v11/sian1/index.html"
-            },
-            {
-              "label": "시안 2 · 실제 계약 수요",
-              "href": "archive/20261224-205247-sign-resource-open-v11/sian2/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261224-210735-sign-resource-open-v12",
-          "label": "v12",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "분류 메뉴를 안쪽 스크롤 없이 항상 전부 표시. 펼친 만큼 화면이 길어지고 아래 배너 크기는 그대로 유지. 작업: 유영경",
-          "created": "2026.12.24",
-          "folder": "archive/20261224-210735-sign-resource-open-v12",
-          "preview": "archive/20261224-210735-sign-resource-open-v12/sian1/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 1 · 경쟁사 분류 참고",
-              "href": "archive/20261224-210735-sign-resource-open-v12/sian1/index.html"
-            },
-            {
-              "label": "시안 2 · 실제 계약 수요",
-              "href": "archive/20261224-210735-sign-resource-open-v12/sian2/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261229-053725-sign-resource-open-v13",
-          "label": "v13",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "시안 2 분류를 전체 포함 8개로 축소(기존 12개). 순서는 싸인 완료 계약의 회원 수 순. 시안 1은 v12와 같음. 작업: 유영경",
-          "created": "2026.12.29",
-          "folder": "archive/20261229-053725-sign-resource-open-v13",
-          "preview": "archive/20261229-053725-sign-resource-open-v13/sian1/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 1 · 경쟁사 분류 참고",
-              "href": "archive/20261229-053725-sign-resource-open-v13/sian1/index.html"
-            },
-            {
-              "label": "시안 2 · 실제 계약 수요",
-              "href": "archive/20261229-053725-sign-resource-open-v13/sian2/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261229-104302-sign-resource-open-v14",
-          "label": "v14",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "근로계약서 4종에 「바로 작성」 추가. 조건 입력, 계약서 미리보기, 최저임금 미달 경고, PDF 저장·서명 요청으로 연결. 분류는 v13과 같음. 계약서 문구는 노무사 검토 전. 작업: 유영경",
-          "created": "2026.12.29",
-          "folder": "archive/20261229-104302-sign-resource-open-v14",
-          "preview": "archive/20261229-104302-sign-resource-open-v14/sian1/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "시안 1 · 경쟁사 분류 참고",
-              "href": "archive/20261229-104302-sign-resource-open-v14/sian1/index.html"
-            },
-            {
-              "label": "시안 2 · 실제 계약 수요",
-              "href": "archive/20261229-104302-sign-resource-open-v14/sian2/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261229-140052-sign-resource-open-v15",
-          "label": "v15",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "시안 2로 확정, 시안 1 제거. 서식 카드의 「바로 작성」 버튼을 빼고 「근로계약서 바로 만들기」를 별도 메뉴로 추가. 분류와 서식 목록은 v13 시안 2와 같음. 계약서 문구는 노무사 검토 전. 작업: 유영경",
-          "created": "2026.12.29",
-          "folder": "archive/20261229-140052-sign-resource-open-v15",
-          "preview": "archive/20261229-140052-sign-resource-open-v15/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "확정안 · 실제 계약 수요",
-              "href": "archive/20261229-140052-sign-resource-open-v15/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261229-204529-sign-resource-open-v16",
-          "label": "v16",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "근로계약서 바로 만들기: 「서명 요청」을 「이 계약서로 전자계약 시작하기」로 변경, 누르면 계약서 PDF 자동 다운로드 후 로그인 모달. 서식 상세: 크게 보기·링크 복사 제거, 관련 태그 추가(문서명 기준 98개). 계약서 문구는 노무사 검토 전. 작업: 유영경",
-          "created": "2026.12.29",
-          "folder": "archive/20261229-204529-sign-resource-open-v16",
-          "preview": "archive/20261229-204529-sign-resource-open-v16/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "확정안 · 실제 계약 수요",
-              "href": "archive/20261229-204529-sign-resource-open-v16/index.html"
-            }
-          ]
-        },
-        {
-          "id": "20261229-210359-sign-resource-open-v17",
-          "label": "v17",
-          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
-          "desc": "서식 상세에서 「같은 분류의 다른 서식」 제거. 관련 태그는 주요 항목 아래(모바일은 다운로드 버튼 아래)에 표시. 나머지는 v16과 같음. 계약서 문구는 노무사 검토 전. 작업: 유영경",
-          "created": "2026.12.29",
-          "folder": "archive/20261229-210359-sign-resource-open-v17",
-          "preview": "archive/20261229-210359-sign-resource-open-v17/index.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "확정안 · 실제 계약 수요",
-              "href": "archive/20261229-210359-sign-resource-open-v17/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "20261123-173640-design",
       "title": "[예스폼] 이용요금 디자인 시안",
       "team": "design",
       "category": "웹 메인",
       "desc": "",
       "created": "2026.11.23",
-      "updated": "2026.12.29",
+      "updated": "2026.12.30",
       "hidden": false,
       "final": null,
       "versions": [
@@ -834,6 +452,405 @@
             }
           ],
           "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        },
+        {
+          "id": "20261230-154918-pricing-copy-v26",
+          "label": "v26",
+          "title": "[예스폼] 이용요금 디자인 시안",
+          "desc": "v25 기준. 제목 「업무의 기준 예스폼 멤버십」 · 설명 「AI 초안부터 전자계약까지 한곳에서 끝내세요.」, 카드 한 줄 설명 삭제 후 상단 높이 정리. 핵심 혜택에 「전문가 검증 콘텐츠」 줄 추가(5만 · 75만 · 100만 · 100만 건, 등급별 보조 글, 「변호사 검수 계약서」 #0F4C9C 강조). 아래 목록 태그 교체(베이직 재직증명서 · 사직서 · 회의록 / 프리미엄 · 비즈니스 비밀유지계약서 · 용역계약서). 단독 파일 index.html (심현지)",
+          "created": "2026.12.30",
+          "folder": "archive/20261230-154918-pricing-copy-v26",
+          "preview": "archive/20261230-154918-pricing-copy-v26/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "문구 재구성안",
+              "href": "archive/20261230-154918-pricing-copy-v26/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/96hcuYN4rMyCJwdr9a8mys/%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C_2025?node-id=6514-20037"
+        }
+      ]
+    },
+    {
+      "id": "20261021-091111-assets",
+      "title": "에디터 프리미엄 등급 안내 모달",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.10.21",
+      "updated": "2026.12.30",
+      "hidden": false,
+      "final": {
+        "version": "20261021-172807-assets-2",
+        "href": "archive/20261021-172807-assets-2/index.html"
+      },
+      "versions": [
+        {
+          "id": "20261021-091111-assets",
+          "label": "v1",
+          "title": "에디터 프리미엄 등급 안내 모달",
+          "desc": "",
+          "created": "2026.10.21",
+          "folder": "archive/20261021-091111-assets",
+          "preview": "archive/20261021-091111-assets/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261021-091111-assets/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261021-172807-assets-2",
+          "label": "v2",
+          "title": "에디터 프리미엄 등급 안내 모달",
+          "desc": "시안 3번 추가 및 폰트 사이즈 변경",
+          "created": "2026.10.21",
+          "folder": "archive/20261021-172807-assets-2",
+          "preview": "archive/20261021-172807-assets-2/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261021-172807-assets-2/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261230-153433-premium-download-modal-copy-v3",
+          "label": "v3",
+          "title": "에디터 프리미엄 등급 안내 모달",
+          "desc": "가격 정책 변경에 따른 프리미엄 콘텐츠 다운로드 모달 문구 수정안 A·B·C안 (탭: A안 / B안 / C안 / 전체 비교) (심현지)",
+          "created": "2026.12.30",
+          "folder": "archive/20261230-153433-premium-download-modal-copy-v3",
+          "preview": "archive/20261230-153433-premium-download-modal-copy-v3/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "문구 수정안 A·B·C",
+              "href": "archive/20261230-153433-premium-download-modal-copy-v3/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/UEFYzhh4vwD96r3A0J9TwH/?node-id=7255-46936"
+        }
+      ],
+      "figma": "https://www.figma.com/design/UEFYzhh4vwD96r3A0J9TwH/?node-id=6657-32964"
+    },
+    {
+      "id": "20261222-125000-sign-resource-open",
+      "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "문서/계약 자료실을 로그인 없이 볼 수 있는 개방형으로 전환. PDF는 비로그인 다운로드, 한글·독스는 로그인 후 다운로드",
+      "created": "2026.12.22",
+      "updated": "2026.12.29",
+      "hidden": false,
+      "final": {
+        "version": "20261229-210359-sign-resource-open-v17",
+        "href": "archive/20261229-210359-sign-resource-open-v17/index.html"
+      },
+      "versions": [
+        {
+          "id": "20261222-125000-sign-resource-open",
+          "label": "v1",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "목록·상세·로그인 팝업·검색 결과 없음 화면, PC·모바일. 예스폼싸인 디자인 시스템 적용, 실제 서식 282종 반영. 작업: 유영경",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-125000-sign-resource-open",
+          "preview": "archive/20261222-125000-sign-resource-open/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261222-125000-sign-resource-open/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261222-133142-sign-resource-open-v2",
+          "label": "v2",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "기존 싸인 로그인 팝업 적용, PDF·HWP·DOCX 표기, 기존 자료실 분류로 변경, 분류 아래 30일 무료 체험 배너 추가, 하단 배너 삭제",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-133142-sign-resource-open-v2",
+          "preview": "archive/20261222-133142-sign-resource-open-v2/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261222-133142-sign-resource-open-v2/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261222-134842-sign-resource-open-v3",
+          "label": "v3",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "새 화면을 비로그인 목록 1개로 축소. 상세 페이지 삭제 후 기존 미리보기 모달 사용, 로그인 후는 기존 자료실 그대로, 정렬·분류별 개수 삭제",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-134842-sign-resource-open-v3",
+          "preview": "archive/20261222-134842-sign-resource-open-v3/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261222-134842-sign-resource-open-v3/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261222-164138-sign-resource-open-v4",
+          "label": "v4",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "제목을 「문서/계약 자료실」로, 설명을 「전자계약에 필요한 콘텐츠를 무료로 제공합니다.」로 변경. 상단 메뉴에서 서비스가이드·전자서명 만들기·이용요금·고객센터 현재 운영 화면을 비교할 수 있도록 추가.",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-164138-sign-resource-open-v4",
+          "preview": "archive/20261222-164138-sign-resource-open-v4/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261222-164138-sign-resource-open-v4/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261222-165633-sign-resource-open-v5",
+          "label": "v5",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "서비스가이드·전자서명 만들기·이용요금·고객센터 화면을 스크린샷 이미지로 교체. 문서/계약 자료실 화면은 v4와 동일.",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-165633-sign-resource-open-v5",
+          "preview": "archive/20261222-165633-sign-resource-open-v5/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261222-165633-sign-resource-open-v5/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261222-172520-sign-resource-open-v6",
+          "label": "v6",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "문서/계약 자료실 화면만 남기고 다른 메뉴 화면은 제거. 왼쪽 30일 무료 체험 배너의 도장 이미지를 빨간 바탕에 흰 글씨 도장으로 교체.",
+          "created": "2026.12.22",
+          "folder": "archive/20261222-172520-sign-resource-open-v6",
+          "preview": "archive/20261222-172520-sign-resource-open-v6/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261222-172520-sign-resource-open-v6/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261223-193635-sign-resource-open-v7",
+          "label": "v7",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "서식을 누르면 미리보기 모달 대신 목록 위에 상세 카드가 펼쳐지고 주소가 서식별로 변경. HWP·DOCX 버튼의 자물쇠를 빼고, 비로그인으로 누르면 회원가입 안내 모달(닫기/로그인) 노출.",
+          "created": "2026.12.23",
+          "folder": "archive/20261223-193635-sign-resource-open-v7",
+          "preview": "archive/20261223-193635-sign-resource-open-v7/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 01",
+              "href": "archive/20261223-193635-sign-resource-open-v7/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261224-132732-sign-resource-open-v8",
+          "label": "v8",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "분류 개편 시안 2개. A안은 대분류 9개와 소분류 38개, B안은 1단계 분류 12개. 상단 메뉴는 문서/계약 자료실만 동작. 미리보기 이미지를 줄여 용량 축소. 작업: 유영경",
+          "created": "2026.12.24",
+          "folder": "archive/20261224-132732-sign-resource-open-v8",
+          "preview": "archive/20261224-132732-sign-resource-open-v8/a/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "A안 · 대분류+소분류",
+              "href": "archive/20261224-132732-sign-resource-open-v8/a/index.html"
+            },
+            {
+              "label": "B안 · 1단계 분류",
+              "href": "archive/20261224-132732-sign-resource-open-v8/b/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261224-165204-sign-resource-open-v9",
+          "label": "v9",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "분류 개편 시안 2개. 시안 1은 경쟁사(글로싸인·모두싸인·이폼사인) 분류 이름과 순서를 참고한 대분류 8개와 소분류, 시안 2는 싸인 완료 계약의 회원 수 순으로 정한 1단계 분류 11개. 작업: 유영경",
+          "created": "2026.12.24",
+          "folder": "archive/20261224-165204-sign-resource-open-v9",
+          "preview": "archive/20261224-165204-sign-resource-open-v9/sian1/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 1 · 경쟁사 분류 참고",
+              "href": "archive/20261224-165204-sign-resource-open-v9/sian1/index.html"
+            },
+            {
+              "label": "시안 2 · 실제 계약 수요",
+              "href": "archive/20261224-165204-sign-resource-open-v9/sian2/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261224-173158-sign-resource-open-v10",
+          "label": "v10",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "시안 1 분류를 트리 메뉴로 변경(이폼사인 참고). 시안 1·2 모두 서식을 누르면 그 자리에서 상세가 펼쳐지고, 크게 보기 화면 추가(글로싸인 참고). 작업: 유영경",
+          "created": "2026.12.24",
+          "folder": "archive/20261224-173158-sign-resource-open-v10",
+          "preview": "archive/20261224-173158-sign-resource-open-v10/sian1/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 1 · 경쟁사 분류 참고",
+              "href": "archive/20261224-173158-sign-resource-open-v10/sian1/index.html"
+            },
+            {
+              "label": "시안 2 · 실제 계약 수요",
+              "href": "archive/20261224-173158-sign-resource-open-v10/sian2/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261224-205247-sign-resource-open-v11",
+          "label": "v11",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "시안 1·2 분류 이름 옆에 포함된 서식 개수 표시. 작업: 유영경",
+          "created": "2026.12.24",
+          "folder": "archive/20261224-205247-sign-resource-open-v11",
+          "preview": "archive/20261224-205247-sign-resource-open-v11/sian1/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 1 · 경쟁사 분류 참고",
+              "href": "archive/20261224-205247-sign-resource-open-v11/sian1/index.html"
+            },
+            {
+              "label": "시안 2 · 실제 계약 수요",
+              "href": "archive/20261224-205247-sign-resource-open-v11/sian2/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261224-210735-sign-resource-open-v12",
+          "label": "v12",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "분류 메뉴를 안쪽 스크롤 없이 항상 전부 표시. 펼친 만큼 화면이 길어지고 아래 배너 크기는 그대로 유지. 작업: 유영경",
+          "created": "2026.12.24",
+          "folder": "archive/20261224-210735-sign-resource-open-v12",
+          "preview": "archive/20261224-210735-sign-resource-open-v12/sian1/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 1 · 경쟁사 분류 참고",
+              "href": "archive/20261224-210735-sign-resource-open-v12/sian1/index.html"
+            },
+            {
+              "label": "시안 2 · 실제 계약 수요",
+              "href": "archive/20261224-210735-sign-resource-open-v12/sian2/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261229-053725-sign-resource-open-v13",
+          "label": "v13",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "시안 2 분류를 전체 포함 8개로 축소(기존 12개). 순서는 싸인 완료 계약의 회원 수 순. 시안 1은 v12와 같음. 작업: 유영경",
+          "created": "2026.12.29",
+          "folder": "archive/20261229-053725-sign-resource-open-v13",
+          "preview": "archive/20261229-053725-sign-resource-open-v13/sian1/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 1 · 경쟁사 분류 참고",
+              "href": "archive/20261229-053725-sign-resource-open-v13/sian1/index.html"
+            },
+            {
+              "label": "시안 2 · 실제 계약 수요",
+              "href": "archive/20261229-053725-sign-resource-open-v13/sian2/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261229-104302-sign-resource-open-v14",
+          "label": "v14",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "근로계약서 4종에 「바로 작성」 추가. 조건 입력, 계약서 미리보기, 최저임금 미달 경고, PDF 저장·서명 요청으로 연결. 분류는 v13과 같음. 계약서 문구는 노무사 검토 전. 작업: 유영경",
+          "created": "2026.12.29",
+          "folder": "archive/20261229-104302-sign-resource-open-v14",
+          "preview": "archive/20261229-104302-sign-resource-open-v14/sian1/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 1 · 경쟁사 분류 참고",
+              "href": "archive/20261229-104302-sign-resource-open-v14/sian1/index.html"
+            },
+            {
+              "label": "시안 2 · 실제 계약 수요",
+              "href": "archive/20261229-104302-sign-resource-open-v14/sian2/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261229-140052-sign-resource-open-v15",
+          "label": "v15",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "시안 2로 확정, 시안 1 제거. 서식 카드의 「바로 작성」 버튼을 빼고 「근로계약서 바로 만들기」를 별도 메뉴로 추가. 분류와 서식 목록은 v13 시안 2와 같음. 계약서 문구는 노무사 검토 전. 작업: 유영경",
+          "created": "2026.12.29",
+          "folder": "archive/20261229-140052-sign-resource-open-v15",
+          "preview": "archive/20261229-140052-sign-resource-open-v15/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "확정안 · 실제 계약 수요",
+              "href": "archive/20261229-140052-sign-resource-open-v15/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261229-204529-sign-resource-open-v16",
+          "label": "v16",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "근로계약서 바로 만들기: 「서명 요청」을 「이 계약서로 전자계약 시작하기」로 변경, 누르면 계약서 PDF 자동 다운로드 후 로그인 모달. 서식 상세: 크게 보기·링크 복사 제거, 관련 태그 추가(문서명 기준 98개). 계약서 문구는 노무사 검토 전. 작업: 유영경",
+          "created": "2026.12.29",
+          "folder": "archive/20261229-204529-sign-resource-open-v16",
+          "preview": "archive/20261229-204529-sign-resource-open-v16/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "확정안 · 실제 계약 수요",
+              "href": "archive/20261229-204529-sign-resource-open-v16/index.html"
+            }
+          ]
+        },
+        {
+          "id": "20261229-210359-sign-resource-open-v17",
+          "label": "v17",
+          "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
+          "desc": "서식 상세에서 「같은 분류의 다른 서식」 제거. 관련 태그는 주요 항목 아래(모바일은 다운로드 버튼 아래)에 표시. 나머지는 v16과 같음. 계약서 문구는 노무사 검토 전. 작업: 유영경",
+          "created": "2026.12.29",
+          "folder": "archive/20261229-210359-sign-resource-open-v17",
+          "preview": "archive/20261229-210359-sign-resource-open-v17/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "확정안 · 실제 계약 수요",
+              "href": "archive/20261229-210359-sign-resource-open-v17/index.html"
+            }
+          ]
         }
       ]
     },
