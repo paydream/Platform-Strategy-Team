@@ -2,6 +2,68 @@
   "version": 2,
   "projects": [
     {
+      "id": "20261224-173232-v4-01-02",
+      "title": "[예스폼] 제휴사 페이지",
+      "team": "design",
+      "category": "웹 메인",
+      "desc": "",
+      "created": "2026.12.24",
+      "updated": "2026.12.31",
+      "hidden": false,
+      "final": null,
+      "versions": [
+        {
+          "id": "20261224-173232-v4-01-02",
+          "label": "v1",
+          "title": "[예스폼] 제휴사 페이지",
+          "desc": "",
+          "created": "2026.12.24",
+          "folder": "archive/20261224-173232-v4-01-02",
+          "preview": "archive/20261224-173232-v4-01-02/프리미엄혜택_v4_혜택섹션_시안01-02.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "프리미엄혜택_v4_혜택섹션_시안01-02",
+              "href": "archive/20261224-173232-v4-01-02/프리미엄혜택_v4_혜택섹션_시안01-02.html"
+            }
+          ]
+        },
+        {
+          "id": "20261228-172611-v4-01-03-1228",
+          "label": "v2",
+          "title": "[예스폼] 제휴사 페이지",
+          "desc": "",
+          "created": "2026.12.28",
+          "folder": "archive/20261228-172611-v4-01-03-1228",
+          "preview": "archive/20261228-172611-v4-01-03-1228/프리미엄혜택_v4_혜택섹션_시안01-02.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "프리미엄혜택_v4_혜택섹션_시안01-02",
+              "href": "archive/20261228-172611-v4-01-03-1228/프리미엄혜택_v4_혜택섹션_시안01-02.html"
+            }
+          ]
+        },
+        {
+          "id": "20261231-150712-premium-partner-s02-v3",
+          "label": "v3",
+          "title": "[예스폼] 제휴사 페이지",
+          "desc": "시안02 Figma(261231) 기준으로 다시 만듦: 흰 바탕 전환, 혜택 1·2 실제 화면, 레코드 구간(인물 비교 · 후기 롤링 · 9칸), 12월 업무 달력, FAQ, 마무리 구간 위계 정리, 2560 화면 배경 전체 폭 (심현지)",
+          "created": "2026.12.31",
+          "folder": "archive/20261231-150712-premium-partner-s02-v3",
+          "preview": "archive/20261231-150712-premium-partner-s02-v3/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 02",
+              "href": "archive/20261231-150712-premium-partner-s02-v3/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/ZFvjST614KnxAWap1R7xmQ/%EC%8B%AC%ED%98%84%EC%A7%80?node-id=154-5559"
+        }
+      ]
+    },
+    {
       "id": "20261222-125000-sign-resource-open",
       "title": "[예스폼싸인] 문서/계약 자료실 개방형 전환",
       "team": "design",
@@ -990,51 +1052,6 @@
             {
               "label": "예스팜",
               "href": "archive/20261229-085419-yesform-farm-v7/index.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "20261224-173232-v4-01-02",
-      "title": "[예스폼] 제휴사 페이지",
-      "team": "design",
-      "category": "웹 메인",
-      "desc": "",
-      "created": "2026.12.24",
-      "updated": "2026.12.28",
-      "hidden": false,
-      "final": null,
-      "versions": [
-        {
-          "id": "20261224-173232-v4-01-02",
-          "label": "v1",
-          "title": "[예스폼] 제휴사 페이지",
-          "desc": "",
-          "created": "2026.12.24",
-          "folder": "archive/20261224-173232-v4-01-02",
-          "preview": "archive/20261224-173232-v4-01-02/프리미엄혜택_v4_혜택섹션_시안01-02.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "프리미엄혜택_v4_혜택섹션_시안01-02",
-              "href": "archive/20261224-173232-v4-01-02/프리미엄혜택_v4_혜택섹션_시안01-02.html"
-            }
-          ]
-        },
-        {
-          "id": "20261228-172611-v4-01-03-1228",
-          "label": "v2",
-          "title": "[예스폼] 제휴사 페이지",
-          "desc": "",
-          "created": "2026.12.28",
-          "folder": "archive/20261228-172611-v4-01-03-1228",
-          "preview": "archive/20261228-172611-v4-01-03-1228/프리미엄혜택_v4_혜택섹션_시안01-02.html",
-          "hidden": false,
-          "items": [
-            {
-              "label": "프리미엄혜택_v4_혜택섹션_시안01-02",
-              "href": "archive/20261228-172611-v4-01-03-1228/프리미엄혜택_v4_혜택섹션_시안01-02.html"
             }
           ]
         }
