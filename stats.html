@@ -474,7 +474,7 @@ const TIP = {
   '전자계약 실사용자': '관리자 이용 통계에서 전자계약을 실제로 쓴 사용자 수예요. 데일리·주간은 일별 값의 합계, 월간은 관리자 월간 값이라 업데이트 당일이 일부 들어갈 수 있어요.',
   '에디터 경유 실사용자': '전자계약 실사용자 중 예스폼 에디터를 거쳐 온 사용자예요.',
   '가입률 (활성 사용자 대비)': '신규 가입 ÷ 활성 사용자예요.',
-  '결제 출처': "결제 1건마다 들어온 경로예요. ① 관리자 유입 결제 통계(등록된 유입 링크)에 잡힌 결제면 그 지면 이름(같은 날짜·금액으로 맞춤), ② 아니면 결제 목록의 주문번호와 GA4 결제(purchase) 이벤트를 맞춰 그 방문의 유입 경로(소스/매체·캠페인·첫 페이지)로 정했어요. 건별 목록의 회색 글씨가 근거예요. GA4 경로가 없으면 '출처 미상', 10/6 이전 일부 결제는 '출처 기록 없음'이에요. 네이버 광고 태그(NaPm)가 붙은 방문은 네이버 검색광고로 분류해요.",
+  '결제 출처': "결제 1건마다 들어온 경로예요. ① 관리자 유입 결제 통계(등록된 유입 링크)에 잡힌 결제면 그 지면 이름(같은 날짜·금액으로 맞춤), ② 아니면 결제 목록의 주문번호와 GA4 결제(purchase) 이벤트를 맞춰 그 방문의 유입 경로(소스/매체·캠페인·첫 페이지)로 정했어요. 건별 목록의 회색 글씨가 근거예요. GA4 경로가 없으면 '출처 미상', 10/6 이전 일부 결제는 '출처 기록 없음'이에요. 네이버 광고 태그(NaPm)가 붙은 방문은 네이버 검색광고로 분류해요. 블로그 글이라도 파워콘텐츠로 나간 글에서 들어온 결제는 '네이버 파워콘텐츠'로 표기해요(링크 이름이 파워콘텐츠이거나, 결제자가 들어온 글에 그날 파워콘텐츠 광고 클릭이 있을 때).",
   '지면·캠페인별 성과': '관리자 유입 결제 통계예요. 유입 URL로 등록된 경로만 잡혀서, 직접 방문이나 일반 검색 유입은 이 표에 없어요. 네이버 검색광고(파워링크)·구글 검색광고는 광고센터·구글 애즈 클릭을 방문으로, 관리자 결제 출처의 결제를 결제로 더했어요.',
   '지면 그룹': '등록된 유입 경로를 지면 성격별로 묶은 그룹이에요.',
   '전환율': '결제 ÷ 방문이에요.',
@@ -851,7 +851,11 @@ function editorView({ m, pm, cd, pd, mk, pmk, label }) {
 
 /* ---------- 싸인 ---------- */
 /* ---------- 싸인 결제 출처 (결제 1건마다: 관리자 결제 목록 × GA4 결제 이벤트) ---------- */
-const paysIn = (s, e) => (D.payments || []).filter(p => p[0].slice(0, 10) >= s && p[0].slice(0, 10) <= e);
+// 파워콘텐츠로 나간 블로그 글의 결제는 링크 이름과 무관하게 한 이름으로 (2026-12-31, 수집기 PC_LABEL과 같은 값)
+const PC_LABEL = '네이버 파워콘텐츠 (블로그)';
+const paysIn = (s, e) => (D.payments || []).filter(p => p[0].slice(0, 10) >= s && p[0].slice(0, 10) <= e).map(p => /파워콘텐츠/.test(p[3] || '') && p[3] !== PC_LABEL ? [...p.slice(0, 3), PC_LABEL, ...p.slice(4)] : p);
+// 관리자 유입 통계에는 싸인 블로그 공통 링크로 잡혔지만 파워콘텐츠로 확인된 결제: [관리자 링크 이름, 금액]
+const pcMoved = (s, e) => paysIn(s, e).filter(p => p[3] === PC_LABEL).map(p => [(String(p[4] || '').match(/^관리자 유입 링크: (.+?) · GA4/) || [])[1], p[2]]).filter(x => x[0] && !/파워콘텐츠/.test(x[0]));
 const srcGroup = list => { const o = {}; list.forEach(p => { const x = (o[p[3]] = o[p[3]] || [0, 0]); x[0]++; x[1] += p[2]; }); return Object.entries(o).sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1]); };
 const srcLine = (list, sep = ' / ') => srcGroup(list).map(([k, [n]]) => `${esc(k)} ${n}건`).join(sep);
 const prodName = c => /^SIGN\d+$/.test(c) ? `${+c.slice(4)}건 이용권` : c;
@@ -964,7 +968,7 @@ function signView({ m, pm, cd, pd, mk, pmk, label }) {
   // 결제 출처는 핵심 3~4개만 짧은 이름으로 (2026-11-27 사용자 요청)
   if (pList.length) { const gg = srcGroup(pList), k = gg.length > 3 && gg[3][1][0] >= 2 ? 4 : 3, rest = gg.slice(k).reduce((a, x) => a + x[1][0], 0);
     bullets.push(`결제 출처: <b>${gg.slice(0, k).map(([nm, [n]]) => `${esc(shortSrc(nm))} ${n}건`).join(' · ')}</b>${rest ? ` 외 ${rest}건` : ''}`); }
-  if (payTop && payTop[2] > 0) bullets.push(`결제가 가장 많이 나온 곳은 <b>${esc(payTop[0])}</b> (${fmt(payTop[2])}건 · ${won(payTop[3])})`);
+  if (payTop && payTop[2] > 0) bullets.push(`결제가 가장 많이 나온 곳은 <b>${esc(GNAME[payTop[0]] || payTop[0])}</b> (${fmt(payTop[2])}건 · ${won(payTop[3])})`);
   if (ch.length) bullets.push(`많이 들어온 채널은 <b>${esc(ch[0][0])}</b> (${fmt(ch[0][1])}명, ${pctTxt(pct(ch[0][1], chTot))})`);
   const NK = REP ? noteKey() : null, NT = NK && NOTES ? (NOTES.months[NK] || {}) : {};
   const hasIns = !!(NT.insight && NT.insight.trim());
@@ -1194,7 +1198,8 @@ function mktBrief({ m, pm, cd, pd, mk, pmk, label }) {
 // 유입 출처 (지면·캠페인별 성과 + 유입 채널별 사용자): 예스폼싸인 탭과 싸인 마케팅 탭 모두에서 사용 (2026-11-19)
 // 블로그 지면 그룹 (2026-12-11 「블로그 운영」을 블로그별로 구분, 수집기 plGroup과 같은 규칙)
 const blogGroup = n => /광고|대행사|파워콘텐츠/.test(n) ? '블로그 광고' : /티스토리/.test(n) ? '예스폼 티스토리' : /예스폼싸인|싸인 ?공식|내부 블로그/.test(n) ? '싸인 공식 블로그' : /네이버 공식 블로그|예스폼 ?공식 ?블로그/.test(n) ? '예스폼 네이버 블로그' : '기타 블로그';
-const BLOG_HINT = { '예스폼 네이버 블로그': 'blog.naver.com/yesformstory', '싸인 공식 블로그': 'blog.naver.com/yesform2', '예스폼 티스토리': 'blog.yesform.com', '기타 블로그': '체험단·개인 블로그', '블로그 광고': '파워콘텐츠' };
+const BLOG_HINT = { '예스폼 네이버 블로그': 'blog.naver.com/yesformstory', '싸인 공식 블로그': 'blog.naver.com/yesform2', '예스폼 티스토리': 'blog.yesform.com', '기타 블로그': '체험단·개인 블로그', '블로그 광고': '블로그 글 광고' };
+const GNAME = { '블로그 광고': '네이버 파워콘텐츠' }; // 화면 표시 이름 (데이터의 그룹 이름은 그대로)
 // 결제 출처 이름 → 지면 그룹 (관리자 plGroup과 같은 규칙). 지면이 아닌 출처(검색·직접 유입 등)는 null
 const payPlace = n => /씽크존|^thinkzon/i.test(n) ? '씽크존' : /서식사전/.test(n) ? '서식사전' : /^메일링/.test(n) ? '메일링' : /네이버 카페/.test(n) ? '네이버 카페'
   : /블로그/.test(n) && /^(네이버 (공식 )?블로그|티스토리|내부 블로그|기타블로그|개인블로그)|블로그 광고|파워콘텐츠/.test(n) ? blogGroup(n) : n === '온라인도장 바로가기' ? n : /온라인도장/.test(n) ? '온라인도장' : /^예스폼/.test(n) ? '예스폼 사이트 지면' : null;
@@ -1213,6 +1218,9 @@ function srcSections({ m, pm, cd, pd, mk, pmk, label }, rep, mid = '') {
   if (D.payments) for (const p of paysIn(SEL.s, SEL.e)) { if (!/^GA4:/.test(p[4] || '')) continue; const g = payPlace(p[3]); if (!g) continue; (gx[g] = gx[g] || [0, 0])[0]++; gx[g][1] += p[2]; gxN++; }
   const pl = mk.place.map(r => { const x = gx[r[0]]; return x ? [r[0], r[1], r[2] + x[0], r[3] + x[1], x[0]] : [...r.slice(0, 4), 0]; });
   for (const [g, x] of Object.entries(gx)) if (!pl.some(r => r[0] === g)) pl.push([g, 0, x[0], x[1], x[0]]);
+  // 공통 링크로 들어온 파워콘텐츠 결제는 블로그 그룹에서 빼서 파워콘텐츠로 옮긴다 (합계는 그대로, 2026-12-31)
+  const moved = pcMoved(SEL.s, SEL.e), mvTop = {};
+  for (const [n, a] of moved) { const from = pl.find(r => r[0] === blogGroup(n)); if (!from || from[2] < 1) continue; let to = pl.find(r => r[0] === '블로그 광고'); if (!to) pl.push(to = ['블로그 광고', 0, 0, 0, 0]); from[2]--; from[3] -= a; to[2]++; to[3] += a; mvTop[n] = (mvTop[n] || 0) + 1; }
   for (const g of ['싸인 공식 블로그', '예스폼 네이버 블로그', '예스폼 티스토리']) if (!pl.some(r => r[0] === g)) pl.push([g, 0, 0, 0, 0]); // 블로그 3곳은 0이어도 항상 표시 (2026-12-11)
   if (!pl.some(r => r[0] === '온라인도장 바로가기')) pl.push(['온라인도장 바로가기', 0, 0, 0, 0]); // 온라인도장 다운로드 exe 바로가기 링크(utm_campaign=Update_ver1&utm_page=stamp), 0이어도 표시 (2026-12-22)
   const prevPl = Object.fromEntries((pmk ? pmk.place : []).map(r => [r[0], r]));
@@ -1225,7 +1233,7 @@ function srcSections({ m, pm, cd, pd, mk, pmk, label }, rep, mid = '') {
   const prevCh = Object.fromEntries((pmk ? pmk.ch : []).map(r => [r[0], r]));
   // 유형별 묶음 (2026-12-11): 자사 / 콘텐츠 / 유료 광고 타이틀 아래 지면별 행 (소계 행 없음)
   const PTYPE = n => /검색광고|블로그 광고/.test(n) ? '유료 광고' : /블로그|티스토리|카페/.test(n) ? '콘텐츠' : '자사';
-  const pRow = (nm, r, p, tot) => `<tr class="pch"><td class="name">${esc(nm)}${!tot && (BLOG_HINT[nm] || AD_HINT[nm]) ? ` <small class="muted">${BLOG_HINT[nm] || AD_HINT[nm]}</small>` : ''}</td><td>${fmt(r[1])}</td><td>${shareCell(r[1], plTot[0], plMax)}</td><td>${pm ? dtxt(diff(r[1], p, cd, pd)) : '-'}</td><td class="${r[2] ? 'best' : 'muted'}">${fmt(r[2])}</td><td>${r[3] ? won(r[3]) : '<span class="muted">-</span>'}</td><td>${pctTxt(pct(r[2], r[1]))}</td></tr>`;
+  const pRow = (nm, r, p, tot) => `<tr class="pch"><td class="name">${esc(GNAME[nm] || nm)}${!tot && (BLOG_HINT[nm] || AD_HINT[nm]) ? ` <small class="muted">${BLOG_HINT[nm] || AD_HINT[nm]}</small>` : ''}</td><td>${fmt(r[1])}</td><td>${shareCell(r[1], plTot[0], plMax)}</td><td>${pm ? dtxt(diff(r[1], p, cd, pd)) : '-'}</td><td class="${r[2] ? 'best' : 'muted'}">${fmt(r[2])}</td><td>${r[3] ? won(r[3]) : '<span class="muted">-</span>'}</td><td>${pctTxt(pct(r[2], r[1]))}</td></tr>`;
   const plBody = ['자사', '콘텐츠', '유료 광고'].map(t => { const L = pl.filter(r => PTYPE(r[0]) === t).sort((a, b) => b[1] - a[1] || b[2] - a[2]); if (!L.length) return '';
     return `<tr class="pgrp"><td colspan="7">${t}</td></tr>` + L.map(r => pRow(r[0], r, (prevPl[r[0]] || [])[1])).join(''); }).join('');
   return `
@@ -1236,7 +1244,7 @@ function srcSections({ m, pm, cd, pd, mk, pmk, label }, rep, mid = '') {
         <tbody>${plBody}</tbody>
       </table></div></div>
       <div class="card"><div class="hd"><b>상위 지면</b></div>
-        <ol class="toplist">${mk.top.slice(0, 8).map((r, k) => `<li><em>${k + 1}</em><div class="nm"><b>${esc(r[0])}</b><small>${esc(r[1])}</small></div>
+        <ol class="toplist">${mk.top.slice(0, 8).map((r, k) => `<li><em>${k + 1}</em><div class="nm"><b>${esc(r[0])}</b><small>${esc(GNAME[r[1]] || r[1])}${mvTop[r[0]] ? ` · 결제 중 파워콘텐츠 ${mvTop[r[0]]}건` : ''}</small></div>
           <div class="nv"><span class="${r[3] ? 'best' : 'muted'}">결제 ${fmt(r[3])}건</span><small>${r[4] ? won(r[4]) + ' · ' : ''}방문 ${fmt(r[2])}</small></div></li>`).join('')}</ol></div>
     </div></section>
 ${mid}
