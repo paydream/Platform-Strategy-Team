@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-27",
+  "updated": "2026-12-31",
   "items": [
     {
       "id": "sign-q1",
@@ -27,18 +27,19 @@
       "dash": "perf"
     },
     {
-      "id": "autopay-cancel",
-      "title": "월 자동정액 해지요청",
-      "desc": "마이페이지 월 자동정액 관리 · 해지 모달 확인 → 요금 인상 보고 중단 / 해지 끝까지 진행 (사용자 기준)",
+      "id": "cancel-modal",
+      "title": "마이페이지 해지모달",
+      "desc": "이전 요금·새 요금, 이용량별 회원이 어느 단계에서 멈췄고 왜 해지했나",
       "product": "예스폼",
       "status": "측정 중",
-      "start": "2026-12-03",
-      "events": 6,
-      "gtm": "GTM 버전 52",
-      "thumb": "assets/perf/autopay-cancel-v2.jpg",
+      "start": "2026-12-31",
+      "events": 10,
+      "gtm": "GTM 버전 63",
+      "thumb": "assets/perf/cancel-modal.jpg",
+      "archive": "project.html?id=20261214-111150-261214",
       "explore": "https://analytics.google.com/analytics/web/?authuser=0#/analysis/a55667387p255821535/edit/TsHxbghVT1KIyzWSvRStPA",
       "dash": "perf",
-      "kind": "autopay"
+      "kind": "cmodal"
     },
     {
       "id": "myresource",
@@ -110,6 +111,21 @@
       "kind": "header",
       "url": "https://www.yesform.com/",
       "urlLabel": "메인 보기"
+    },
+    {
+      "id": "autopay-cancel",
+      "title": "월 자동정액 해지요청 (이전 해지모달)",
+      "desc": "마이페이지 월 자동정액 관리 · 해지 모달 확인 → 요금 인상 보고 중단 / 해지 끝까지 진행 (사용자 기준)",
+      "product": "예스폼",
+      "status": "집계 종료",
+      "start": "2026-12-03",
+      "events": 6,
+      "gtm": "GTM 버전 52",
+      "thumb": "assets/perf/autopay-cancel-v2.jpg",
+      "explore": "https://analytics.google.com/analytics/web/?authuser=0#/analysis/a55667387p255821535/edit/TsHxbghVT1KIyzWSvRStPA",
+      "dash": "perf",
+      "kind": "autopay",
+      "end": "2026-12-18"
     }
   ]
 }
