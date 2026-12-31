@@ -263,6 +263,59 @@
   .nr-ga-ref{color:#8b95a1;font-size:10.5px;line-height:1.35}
   .nr-total b{color:var(--nr-blue)}
 
+  /* 해지모달 회원 유형별 대시보드 (2026-12-31) */
+  .dash.cmx{background:none;border:0;border-radius:0;overflow:visible}
+  .dash.cmx .db{padding:0;display:grid;gap:14px}
+  .cmx .cbar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+  .cmx .cbar .lk{margin-left:auto;display:flex;gap:8px}
+  .cmx .cf{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
+  .cmx .cs{display:flex;background:#e9ecf0;border-radius:10px;padding:3px}
+  .cmx .cs button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--sub);padding:6px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+  .cmx .cs button.on{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(20,30,50,.12)}
+  .cmx .cc{background:#fff;border-radius:18px;padding:22px 24px;min-width:0;box-shadow:0 1px 2px rgba(20,30,50,.05)}
+  .cmx .cc>h3{font-size:16px;letter-spacing:-.01em;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .cmx .cc>h3 span{font-size:12px;font-weight:400;color:var(--faint)}
+  .cmx .ch{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:center}
+  .cmx .cn small{font-size:13px;color:var(--sub);display:block}
+  .cmx .cn>b{font-size:56px;line-height:1.1;letter-spacing:-.03em;font-weight:800;display:block;margin:2px 0 12px;font-variant-numeric:tabular-nums}
+  .cmx .cg{position:relative;height:10px;border-radius:5px;background:#e9ecf0;margin-bottom:26px}
+  .cmx .cg i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--accent)}
+  .cmx .cg em{position:absolute;top:-4px;height:18px;width:2px;background:var(--text)}
+  .cmx .cg em span{position:absolute;top:20px;left:0;transform:translateX(-50%);font-size:11px;font-style:normal;color:var(--sub);white-space:nowrap}
+  .cmx .fl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end}
+  .cmx .fl>div{min-width:0}
+  .cmx .fl .col{height:120px;display:flex;align-items:flex-end}
+  .cmx .fl .col i{display:block;width:100%;border-radius:10px 10px 4px 4px;background:#cfdcfb;min-height:3px}
+  .cmx .fl>div:last-child .col i{background:#f3b48d}
+  .cmx .fl b{font-size:20px;display:block;margin-top:8px;font-variant-numeric:tabular-nums}
+  .cmx .fl b small{font-size:12px;color:var(--sub);font-weight:600;margin-left:4px}
+  .cmx .fl p{font-size:13px;color:var(--sub)}
+  .cmx .fl .dn{font-size:12px;color:var(--c);min-height:18px}
+  .cmx .mxw{overflow-x:auto;margin:0 -4px;padding:0 4px}
+  .cmx .mx{display:grid;grid-template-columns:104px repeat(4,minmax(128px,1fr)) minmax(118px,.9fr);gap:8px;min-width:780px}
+  .cmx .mx .hd{font-size:13px;font-weight:600;color:var(--text);padding:2px 4px}
+  .cmx .mx .hd small{display:block;font-size:12px;font-weight:400;color:var(--faint)}
+  .cmx .mx .hd.r{align-self:center}
+  .cmx .mx button{border:2px solid transparent;border-radius:14px;padding:12px 14px;text-align:left;font:inherit;cursor:pointer;color:var(--text);min-height:98px;display:block;width:100%}
+  .cmx .mx button:hover{border-color:#a9c1fb}
+  .cmx .mx button.on{border-color:var(--accent)}
+  .cmx .mx button.dim{opacity:.42}
+  .cmx .mx button b{font-size:24px;letter-spacing:-.02em;display:block;line-height:1.25;font-variant-numeric:tabular-nums}
+  .cmx .mx button span{display:block;font-size:12px;color:#465063}
+  .cmx .mx button span+span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cmx .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .cmx .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .cmx .rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:13.5px;padding:8px 0}
+  .cmx .rw>em{font-style:normal;color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cmx .rw>em b{color:var(--text)}
+  .cmx .rw .tr{grid-column:1/-1;height:8px;border-radius:4px;background:#eef0f3;overflow:hidden;display:flex}
+  .cmx .rw .tr i{display:block;height:100%;background:var(--accent)}
+  .cmx .rw .tr i.o{background:#f3b48d}.cmx .rw .tr i.g{background:#b4bcc8}
+  .cmx .key2{display:flex;gap:14px;font-size:12px;color:var(--sub);margin-bottom:4px;flex-wrap:wrap}
+  .cmx .key2 i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+  .cmx .cno{color:var(--faint);font-size:13px}
+  @media (max-width:900px){.cmx .ch{grid-template-columns:1fr;gap:24px}.cmx .g2,.cmx .g3{grid-template-columns:1fr}.cmx .cbar .lk{margin-left:0}}
+  @media (max-width:560px){.cmx .cc{padding:18px 16px;border-radius:16px}.cmx .fl{gap:6px}.cmx .fl b{font-size:16px}.cmx .fl b small{display:block;margin:0}.cmx .cf{flex-direction:column;align-items:flex-start;gap:4px;max-width:100%}.cmx .cs{max-width:100%;overflow-x:auto}.cmx .cs button{padding:6px 10px}}
 </style>
 </head>
 <body>
@@ -329,6 +382,7 @@ function headline(it, d) {
   if (it.kind === 'detail') { const k = dtPick(d.detail), n = k.exits; return `상세 진입 <b>${fmt(k.view.u)}</b>명 · 다운로드로 끝남 <b>${n ? pc1(k.oc('download'), n) : '-'}</b> · 헛클릭 <b>${fmt(k.dead.u)}</b>명`; }
   if (it.kind === 'header') { const k = hdPick(d.header), v = k.view.u; const dt = d.header && d.header.detail && !d.header.detail.error ? hdPick(d.header.detail) : null; return `메인 헤더 클릭 <b>${v ? pct(k.click.u, v) : '-'}</b> · 메뉴 열고 이동 <b>${k.closes ? pc1(k.mc('navigate'), k.closes) : '-'}</b>` + (dt ? ` · 상세 헤더 클릭 <b>${dt.view.u ? pct(dt.click.u, dt.view.u) : '-'}</b> · 상세 검색 <b>${fmt(dt.g('header_search').u)}</b>명` : ''); }
   if (it.kind === 'notice') { const rc = d.notice && d.notice.reach && d.notice.reach.total ? `배너 노출 <b>${pct(d.notice.reach.exposed, d.notice.reach.total)}</b> (활성 ${fmt(d.notice.reach.total)}명 중) · ` : ''; const k = ntBtn(d.notice), b = d.notice && d.notice.banner && !d.notice.banner.error ? ntFlow(d.notice.banner.events, ['mbn_click', 'mbn_pricing_view', 'mbn_settle_view', 'mbn_purchase']) : null; return rc + `공지 버튼 클릭 <b>${fmt(k.click.u)}</b>명 · 결제 <b>${fmt(k.buy.u)}</b>명` + (b ? ` · 직행 배너 클릭 <b>${fmt(b.in.u)}</b>명 · 결제 <b>${fmt(b.buy.u)}</b>명` : ''); }
+  if (it.kind === 'cmodal') { const k = cmPick(d.cmodal); return `모달 열림 <b>${fmt(k.open)}</b>명 · 해지 완료 <b>${fmt(k.done)}</b>명 · 방어율 <b>${k.open ? pct(k.saved, k.open) : '-'}</b>`; }
   if (it.kind === 'autopay') { const a = d.autopay || {}; const pu = k => { const r = (a.events || []).find(x => x[0] === k); return r ? r[1] : 0; }; const sn = pu('autopay_cancel_request'); return `해지 모달 확인 <b>${fmt(sn)}</b>명 · 요금 인상 보고 중단 <b>${fmt(Math.max(sn - pu('autopay_cancel_next'), 0))}</b>명 · 해지 완료 <b>${fmt(pu('autopay_cancel_result'))}</b>명`; }
   return `노출 <b>${fmt(pick(d.events, 'brief_modal_view'))}</b>명 · 서식 클릭 <b>${fmt(pick(d.events, 'brief_modal_form_click'))}</b>명 · 블로그 <b>${fmt(pick(d.events, 'brief_modal_blog_click'))}</b>명`;
 }
@@ -338,7 +392,7 @@ function renderAlbum(d) {
       <div class="th">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy">` : ''}<em class="${it.status === '측정 중' ? '' : 'ready'}">${esc(it.status || '')}</em></div>
       <div class="cb"><span class="pd">${esc(it.product || '')}</span><b>${esc(it.title)}</b><p>${esc(it.desc || '')}</p>
         ${d && it.dash ? `<div class="hl2">${headline(it, d)}</div>` : ''}
-        <div class="mt"><span>측정 시작 ${esc(D0(it.start))}</span>${it.events ? `<span>이벤트 ${esc(it.events)}종</span>` : ''}${it.gtm ? `<span>${esc(it.gtm)}</span>` : ''}</div></div></a>`).join('')
+        <div class="mt"><span>${it.end ? `측정 ${esc(D0(it.start))} ~ ${esc(D0(it.end))}` : `측정 시작 ${esc(D0(it.start))}`}</span>${it.events ? `<span>이벤트 ${esc(it.events)}종</span>` : ''}${it.gtm ? `<span>${esc(it.gtm)}</span>` : ''}</div></div></a>`).join('')
     : '<p class="nod">아직 등록된 측정이 없어요.</p>';
 }
 function setUpd(d, cadence = '매일 오후 5시 자동 갱신') {
@@ -359,15 +413,16 @@ async function select(id) {
     setUpd(notice, '2시간마다 자동 갱신');
     return;
   }
-  const head = `<div class="dh big">${it.thumb ? `<a class="shot" href="${esc(it.thumb)}" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="${esc(it.thumb)}" alt="${esc(it.title)} 화면"></a>` : ''}<div class="info"><small>${esc(it.status || '')}</small><p>${it.gtm ? esc(it.gtm) + ' · ' : ''}측정 시작 ${esc(D0(it.start))}${it.events ? ' · 이벤트 ' + esc(it.events) + '종' : ''}</p>
+  $('#dash').classList.toggle('cmx', it.kind === 'cmodal');
+  const head = it.kind === 'cmodal' ? '' : `<div class="dh big">${it.thumb ? `<a class="shot" href="${esc(it.thumb)}" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="${esc(it.thumb)}" alt="${esc(it.title)} 화면"></a>` : ''}<div class="info"><small>${esc(it.status || '')}</small><p>${it.gtm ? esc(it.gtm) + ' · ' : ''}${it.end ? `측정 ${esc(D0(it.start))} ~ ${esc(D0(it.end))}` : `측정 시작 ${esc(D0(it.start))}`}${it.events ? ' · 이벤트 ' + esc(it.events) + '종' : ''}</p>
     <div class="acts">${it.archive ? `<a class="btn" href="${esc(it.archive)}">디자인 시안</a>` : ''}${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.urlLabel || '공지 보기')}</a>` : ''}</div>${it.thumb ? '<p class="hint">화면 이미지를 누르면 원본 크기로 열려요</p>' : ''}</div></div>`;
   $('#dash').innerHTML = head + '<div class="db"><p class="nod">불러오는 중…</p></div>';
   if (!it.dash) { $('#dash').innerHTML = head + '<div class="db"><div class="empty">이 항목은 아직 대시보드가 없어요.</div></div>'; $('#upd').innerHTML = ''; return; }
   const d = await getData(it.dash);
   window.__series = null;
   await loadNotes();
-  $('#dash').innerHTML = head + weekly(it, d) + `<div class="db">${it.kind === 'autopay' ? dashAutopay(d && d.autopay, it) : it.kind === 'myresource' ? dashMyres(d && d.myresource, it) : it.kind === 'detail' ? dashDetail(d && d.detail, it) : it.kind === 'header' ? dashHeader(d && d.header, it) : it.kind === 'wfkw' ? dashWfkw(d && d.wfkw, it) : dashBody(d, it)}</div>`;
-  setUpd(d);
+  $('#dash').innerHTML = head + weekly(it, d) + `<div class="db">${it.kind === 'cmodal' ? dashCmodal(d && d.cmodal, it) : it.kind === 'autopay' ? dashAutopay(d && d.autopay, it) : it.kind === 'myresource' ? dashMyres(d && d.myresource, it) : it.kind === 'detail' ? dashDetail(d && d.detail, it) : it.kind === 'header' ? dashHeader(d && d.header, it) : it.kind === 'wfkw' ? dashWfkw(d && d.wfkw, it) : dashBody(d, it)}</div>`;
+  if (it.end) $('#upd').innerHTML = `${D0(it.end)} 집계 종료`; else setUpd(d);
   drawLine();
 }
 
@@ -383,7 +438,7 @@ const mdLine = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const toText = h => String(h).replace(/<b>(.*?)<\/b>/g, '**$1**').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 function weekly(it, d) {
   try {
-    const W = it.kind === 'autopay' || it.kind === 'notice' ? null : it.kind === 'myresource' ? wkMyres(d && d.myresource) : it.kind === 'detail' ? wkDetail(d && d.detail) : it.kind === 'header' ? wkHeader(d && d.header) : it.kind === 'wfkw' ? wkWfkw(d && d.wfkw) : (it.dash === 'perf' && !it.kind) ? wkBrief(d) : null;
+    const W = it.kind === 'cmodal' || it.kind === 'autopay' || it.kind === 'notice' ? null : it.kind === 'myresource' ? wkMyres(d && d.myresource) : it.kind === 'detail' ? wkDetail(d && d.detail) : it.kind === 'header' ? wkHeader(d && d.header) : it.kind === 'wfkw' ? wkWfkw(d && d.wfkw) : (it.dash === 'perf' && !it.kind) ? wkBrief(d) : null;
     if (!W) return '';
     const end = it.kind === 'autopay' ? d.autopay.range.end : it.kind === 'myresource' ? d.myresource.range.end : it.kind === 'detail' ? d.detail.range.end : it.kind === 'header' ? hdData(d.header).range.end : it.kind === 'wfkw' ? d.wfkw.range.end : d.range.end;
     const key = it.id + '|' + monOf(end), N = (NOTES || {})[key] || {};
@@ -1127,6 +1182,78 @@ document.addEventListener('click', e => {
   modal.showModal();
 });
 
+// 새 해지모달 (2026-12-31, GTM 버전 63 cmodal_*): 회원 유형(요금 × 이용량)별 방어율·사유·이탈 지점
+const CM_GOAL = 0.15;   // 해지 방어율 월 목표 (스쿼드 A 1분기 지표)
+const CM_P = ['이전 요금', '새 요금'], CM_U = [['미이용', '0건'], ['적음 1-4건', '1~4건'], ['보통 5-19건', '5~19건'], ['많음 20건+', '20건 이상']];
+const cmUName = u => u.split(' ')[0];
+const CM_STEP = [['step1', '이용 안내'], ['reason', '해지 사유'], ['final', '최종 확인'], ['done', '해지 완료']];
+const CM_WHY = { no_content: '원하는 콘텐츠가 없습니다', price: '가격이 부담됩니다', not_using: '멤버십을 이용하지 않습니다', no_need: '더 이상 콘텐츠가 필요하지 않습니다', other_service: '다른 서비스를 이용할 예정입니다', etc: '기타' };
+const CM_WHYS = { no_content: '콘텐츠 없음', price: '가격 부담', not_using: '이용 안 함', no_need: '필요 없음', other_service: '다른 서비스', etc: '기타' };
+let CMS = { p: '', u: '' }, CMV = null;
+function cmPick(m) {
+  const g = k => { const r = ((m && m.events) || []).find(x => x[0] === 'cmodal_' + k); return r ? r[1] : 0; };
+  const open = g('open'), done = g('done');
+  return { open, done, saved: Math.max(open - done, 0) };
+}
+function dashCmodal(m, it) {
+  CMV = { m, it };
+  const X = m || {}, on = CMS.p || CMS.u, R = k => X[k] || [];
+  const hit = (t, p = CMS.p, u = CMS.u) => { const [a, b] = String(t).split('|'); return (!p || a === p) && (!u || b === u); };
+  const add = (rows, f, i) => rows.reduce((a, r) => a + (f(r) ? Number(r[i]) || 0 : 0), 0);
+  const ev = (k, p, u) => (p === undefined ? !on : !p && !u) ? add(R('events'), r => r[0] === 'cmodal_' + k, 1) : add(R('types'), r => r[1] === 'cmodal_' + k && hit(r[0], p, u), 2);
+  const rate = (o, d) => o ? Math.max(o - d, 0) / o : 0, P = (o, d) => o ? pct(Math.max(o - d, 0), o) : '-';
+  const open = ev('open'), done = ev('done'), saved = Math.max(open - done, 0);
+  const none = '<p class="cno">아직 데이터 없음</p>', card = (h, s, b) => `<section class="cc"><h3>${h}${s ? `<span>${s}</span>` : ''}</h3>${b}</section>`;
+  // 필터
+  const segs = (k, list) => `<div class="cs">${[['', '전체'], ...list].map(([v, l]) => `<button type="button" data-cm="${k}" data-v="${esc(v)}" class="${CMS[k] === v ? 'on' : ''}" aria-pressed="${CMS[k] === v}">${l}</button>`).join('')}</div>`;
+  const bar = `<div class="cbar"><div class="cf">요금${segs('p', CM_P.map(x => [x, x]))}</div><div class="cf">이용량${segs('u', CM_U.map(x => [x[0], cmUName(x[0])]))}</div><div class="lk"><a class="btn" href="${esc(it.archive)}">디자인 시안</a><a class="btn" href="${esc(it.explore)}" target="_blank" rel="noopener">GA4 탐색 분석</a></div></div>`;
+  // 방어율 + 흐름
+  const st = CM_STEP.map(([c, l], i) => [l, i === 0 ? open : c === 'done' ? done : add(R('steps'), r => r[1] === c && hit(r[0]), 3)]);
+  const flow = st.map(([l, v], i) => { const pv = i ? st[i - 1][1] : v, drop = Math.max(pv - v, 0); return `<div><div class="dn">${i && drop ? '-' + fmt(drop) + '명' : ''}</div><div class="col"><i style="height:${open ? Math.min(100, v / open * 100).toFixed(1) : 0}%"></i></div><b>${fmt(v)}<small>${pct(v, open)}</small></b><p>${l}</p></div>`; }).join('');
+  const rt = rate(open, done), sc = v => Math.min(100, v / Math.max(.5, Math.ceil(rt * 10) / 10) * 100).toFixed(1);
+  const who = on ? [CMS.p, CMS.u && cmUName(CMS.u)].filter(Boolean).join(' · ') + ' 회원' : '전체 회원';
+  const hero = `<section class="cc ch"><div class="cn"><small>해지 방어율 · ${esc(who)}</small><b>${P(open, done)}</b><div class="cg"><i style="width:${sc(rt)}%"></i><em style="left:${sc(CM_GOAL)}%"><span>목표 ${CM_GOAL * 100}%</span></em></div><small>해지모달을 연 ${fmt(open)}명 중 ${fmt(saved)}명이 해지하지 않음</small></div><div class="fl">${flow}</div></section>`;
+  // 해지 사유 단계에서 사유를 고른 뒤 유지·닫기로 끝낸 기록 (「해지 계속」을 누르지 않아 cmodal_reason에는 없음)
+  const stopWhy = r => /_(keep|close)$/.test(r[0]) && r[2] === 'reason' && CM_WHY[r[4]];
+  // 회원 유형 표
+  const topWhy = (p, u) => { const o = {}; R('reasons').forEach(r => { if (hit(r[0], p, u)) o[r[1]] = (o[r[1]] || 0) + r[5]; }); R('stops').forEach(r => { if (stopWhy(r) && hit(r[1], p, u)) o[r[4]] = (o[r[4]] || 0) + r[6]; }); const t = Object.entries(o).sort((a, b) => b[1] - a[1])[0]; return t ? (CM_WHYS[t[0]] || esc(t[0])) : ''; };
+  const cell = (p, u) => { const o = ev('open', p, u), d = ev('done', p, u), q = rate(o, d), sel = CMS.p === p && CMS.u === u, w = topWhy(p, u); return `<button type="button" data-cm="cell" data-p="${esc(p)}" data-u="${esc(u)}" class="${on && sel ? 'on' : on && !sel ? 'dim' : ''}" style="background:${o ? `rgba(47,107,255,${(0.05 + Math.min(q, .6) * .5).toFixed(3)})` : '#f6f7f9'}"><b>${P(o, d)}</b><span>${o ? `${fmt(o)}명 중 ${fmt(Math.max(o - d, 0))}명 방어` : '해당 회원 없음'}</span>${w ? `<span>주 사유 ${w}</span>` : o && o < 10 ? '<span>표본 적음</span>' : ''}</button>`; };
+  const hd = (a, b, c = '') => `<div class="hd ${c}">${a}${b ? `<small>${b}</small>` : ''}</div>`;
+  const mx = `<div class="mxw"><div class="mx">${hd('')}${CM_U.map(u => hd(cmUName(u[0]), '다운로드 ' + u[1])).join('')}${hd('합계')}${CM_P.map(p => hd(p, p === '이전 요금' ? '기존 회원' : '신규 요금 회원', 'r') + CM_U.map(u => cell(p, u[0])).join('') + cell(p, '')).join('')}${hd('합계', '', 'r')}${CM_U.map(u => cell('', u[0])).join('')}${cell('', '')}</div></div>`;
+  const un = add(R('types'), r => r[1] === 'cmodal_open' && !(CM_P.includes(String(r[0]).split('|')[0]) && CM_U.some(u => u[0] === String(r[0]).split('|')[1])), 2);
+  // 사유
+  const whyN = c => add(R('reasons'), r => r[1] === c && hit(r[0]), 5) + add(R('stops'), r => stopWhy(r) && r[4] === c && hit(r[1]), 6), whyD = c => add(R('done'), r => r[1] === c && hit(r[0]), 4);
+  const wa = Object.keys(CM_WHY).map(c => [c, whyN(c), whyD(c)]).sort((a, b) => b[1] - a[1]), wt = wa.reduce((a, x) => a + x[1], 0), wm = Math.max(1, ...wa.map(x => x[1]));
+  const why = wt ? wa.map(([c, n, d]) => `<div class="rw"><span>${CM_WHY[c]}</span><em><b>${fmt(n)}회</b> ${pct(n, wt)} · 해지 ${fmt(d)}회</em><div class="tr"><i class="o" style="width:${(Math.min(d, n) / wm * 100).toFixed(1)}%"></i><i style="width:${(Math.max(n - d, 0) / wm * 100).toFixed(1)}%"></i></div></div>`).join('') : none;
+  // 멈춘 지점
+  const sp = (e, c, h) => add(R('stops'), r => r[0] === 'cmodal_' + e && r[2] === c && hit(r[1]) && (!h || h(r[3])), 6);
+  const sa = CM_STEP.slice(0, 3).map(([c, l]) => [l, sp('keep', c), sp('close', c, h => h !== 'leave'), sp('close', c, h => h === 'leave')]), sm = Math.max(1, ...sa.map(x => x[1] + x[2] + x[3]));
+  const W = v => (v / sm * 100).toFixed(1), kp = add(R('stops'), r => r[0] === 'cmodal_keep' && r[3] === 'keep_price' && hit(r[1]), 6), lk = add(R('stops'), r => r[0] === 'cmodal_link' && hit(r[1]), 6);
+  const stop = sa.some(x => x[1] + x[2] + x[3]) ? '<div class="key2"><span><i style="background:var(--accent)"></i>유지 버튼</span><span><i style="background:#f3b48d"></i>닫기</span><span><i style="background:#b4bcc8"></i>화면 이탈</span></div>' + sa.map(([l, a, b, c]) => `<div class="rw"><span>${l}</span><em><b>${fmt(a)}</b> · ${fmt(b)} · ${fmt(c)}회</em><div class="tr"><i style="width:${W(a)}%"></i><i class="o" style="width:${W(b)}%"></i><i class="g" style="width:${W(c)}%"></i></div></div>`).join('') + `<div class="rw"><span>「이전 요금으로 유지하기」 클릭</span><em><b>${fmt(kp)}회</b></em></div><div class="rw"><span>맞춤 콘텐츠 제작 요청 클릭</span><em><b>${fmt(lk)}회</b></em></div>` : none;
+  // 구간별 방어율
+  const by = (rows, key, order) => { const o = {}; rows.forEach(r => { if (!hit(r[0])) return; const k = key(r); if (!k || k === 'na' || k === 'dl_na') return; o[k] = o[k] || [0, 0]; o[k][r[2] === 'cmodal_open' ? 0 : 1] += r[3]; }); const es = order ? order.map(([k, l]) => [l, o[k] || [0, 0]]) : Object.entries(o).sort((a, b) => b[1][0] - a[1][0]); return Object.keys(o).length ? es.map(([l, [a, b]]) => `<div class="rw"><span>${esc(l)}</span><em><b>${P(a, b)}</b> · ${fmt(a)}명</em><div class="tr"><i style="width:${(rate(a, b) * 100).toFixed(1)}%"></i></div></div>`).join('') : none; };
+  const dt = i => r => String(r[1]).split('|')[i];
+  const T = by(R('detail'), dt(1), [['0-3m', '3개월 미만'], ['3-12m', '3개월~1년'], ['1-3y', '1~3년'], ['3y+', '3년 이상']]);
+  const DL = by(R('detail'), dt(0), [['dl_0', '0건'], ['dl_1-4', '1~4건'], ['dl_5-9', '5~9건'], ['dl_10-19', '10~19건'], ['dl_20-49', '20~49건'], ['dl_50-99', '50~99건'], ['dl_100+', '100건 이상']]);
+  const PL = by(R('plan'), r => r[1]), DV = by(R('device'), r => ({ desktop: 'PC', mobile: '모바일', tablet: '태블릿' })[r[1]] || r[1]);
+  // 일별
+  const dd = {}; R('daily').forEach(r => { if (hit(r[1])) { const k = r[0] + '|' + r[2]; dd[k] = (dd[k] || 0) + r[3]; } });
+  window.__line = Object.entries(dd).map(([k, v]) => [...k.split('|'), v]); window.__series = [[/^cmodal_open$/, '#98a1ad'], [/^cmodal_done$/, '#e8590c'], [/^cmodal_keep$/, '#2f6bff']];
+  const bad = add(R('events'), r => /_(blocked|error)$/.test(r[0]), 2);
+  const rg = X.range ? `${D0(X.range.start)} ~ ${D0(X.range.end)}` : `${D0(it.start)} ~`;
+  return bar + hero + card('회원 유형별 방어율', '칸을 누르면 화면 전체가 그 회원 기준으로 바뀜', mx + (un ? `<p class="cno" style="margin-top:10px">유형 구분 전 기록 ${fmt(un)}명은 합계에만 포함</p>` : '')) +
+    '<div class="g2">' + card('해지 사유', '<i style="font-style:normal;color:var(--c)">해지</i> · <i style="font-style:normal;color:var(--accent)">방어</i>', why) + card('어디서 멈췄나', '횟수', stop) + '</div>' +
+    '<div class="g3">' + card('이용 기간별 방어율', '', T) + card('다운로드 건수별 방어율', '', DL) + card('상품 · 기기별 방어율', '', PL + (DV === none ? '' : DV)) + '</div>' +
+    `<section class="cc"><h3>일별 추이<span>사용자</span></h3><div class="lg"><span><i style="background:#98a1ad"></i>모달 열림</span><span><i style="background:#e8590c"></i>해지 완료</span><span><i style="background:#2f6bff"></i>유지 버튼</span></div><svg class="ln" id="ln"></svg></section>` +
+    `<p class="cno">${rg} · GTM 버전 63 · 이용량은 모달에 표시된 다운로드 건수${bad ? ` · 모달 미표시·오류 ${fmt(bad)}회` : ''}</p>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-cm]'); if (!b || !CMV) return;
+  const k = b.dataset.cm;
+  if (k === 'cell') { const s = CMS.p === b.dataset.p && CMS.u === b.dataset.u; CMS = s ? { p: '', u: '' } : { p: b.dataset.p, u: b.dataset.u }; } else CMS[k] = b.dataset.v;
+  const x = $('.cmx .mxw') ? $('.cmx .mxw').scrollLeft : 0;
+  $('#dash .db').innerHTML = dashCmodal(CMV.m, CMV.it); if ($('.cmx .mxw')) $('.cmx .mxw').scrollLeft = x; drawLine();
+});
 function drawLine() {
   const svg = $('#ln'); if (!svg) return;
   const rows = window.__line || [];
