@@ -94,6 +94,23 @@
             }
           ],
           "figma": "https://www.figma.com/design/ZFvjST614KnxAWap1R7xmQ/%EC%8B%AC%ED%98%84%EC%A7%80?node-id=154-5559"
+        },
+        {
+          "id": "20261231-161419-premium-partner-s02-v6",
+          "label": "v6",
+          "title": "[예스폼] 제휴사 페이지",
+          "desc": "9칸 실무 콘텐츠 계단형 + 파란 PPT, 씽크존 문서 3장, 단독 썸네일 위치 AI 초안 기준 통일, 히어로 배경 아이콘 디자인가이드 포맷 18종 + AI 로고 5종(ChatGPT · Gemini · Claude · Perplexity · Copilot), 혜택 2 체크 아이콘 통일 (심현지)",
+          "created": "2026.12.31",
+          "folder": "archive/20261231-161419-premium-partner-s02-v6",
+          "preview": "archive/20261231-161419-premium-partner-s02-v6/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 02",
+              "href": "archive/20261231-161419-premium-partner-s02-v6/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/ZFvjST614KnxAWap1R7xmQ/%EC%8B%AC%ED%98%84%EC%A7%80?node-id=154-5559"
         }
       ]
     },
