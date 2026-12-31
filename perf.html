@@ -262,6 +262,9 @@
   .nr-adm-sum{color:#4e5968}
   .nr-ga-ref{color:#8b95a1;font-size:10.5px;line-height:1.35}
   .nr-total b{color:var(--nr-blue)}
+  .grid2.one{grid-template-columns:minmax(0,1fr)}
+  .msw{overflow-x:auto}.msw th,.msw td{white-space:nowrap}
+  @media(max-width:640px){.msw .bar{display:none}}
 
   /* 해지모달 회원 유형별 대시보드 (2026-12-31) */
   .dash.cmx{background:none;border:0;border-radius:0;overflow:visible}
@@ -381,6 +384,7 @@ function headline(it, d) {
   if (it.kind === 'wfkw') { const C = kwCount(d.wfkw); return `구글 검색어 <b>${fmt(C.g)}</b>개 · 네이버 검색어 <b>${fmt(C.n)}</b>개`; }
   if (it.kind === 'detail') { const k = dtPick(d.detail), n = k.exits; return `상세 진입 <b>${fmt(k.view.u)}</b>명 · 다운로드로 끝남 <b>${n ? pc1(k.oc('download'), n) : '-'}</b> · 헛클릭 <b>${fmt(k.dead.u)}</b>명`; }
   if (it.kind === 'header') { const k = hdPick(d.header), v = k.view.u; const dt = d.header && d.header.detail && !d.header.detail.error ? hdPick(d.header.detail) : null; return `메인 헤더 클릭 <b>${v ? pct(k.click.u, v) : '-'}</b> · 메뉴 열고 이동 <b>${k.closes ? pc1(k.mc('navigate'), k.closes) : '-'}</b>` + (dt ? ` · 상세 헤더 클릭 <b>${dt.view.u ? pct(dt.click.u, dt.view.u) : '-'}</b> · 상세 검색 <b>${fmt(dt.g('header_search').u)}</b>명` : ''); }
+  if (it.kind === 'mship') { const k = msPick(d.mship); return `요금 화면 <b>${fmt(k.g('view').u)}</b>명 · 요금제 선택 <b>${fmt(k.g('plan_click').u)}</b>명 · 결제 <b>${fmt(k.g('purchase').c)}</b>건`; }
   if (it.kind === 'notice') { const rc = d.notice && d.notice.reach && d.notice.reach.total ? `배너 노출 <b>${pct(d.notice.reach.exposed, d.notice.reach.total)}</b> (활성 ${fmt(d.notice.reach.total)}명 중) · ` : ''; const k = ntBtn(d.notice), b = d.notice && d.notice.banner && !d.notice.banner.error ? ntFlow(d.notice.banner.events, ['mbn_click', 'mbn_pricing_view', 'mbn_settle_view', 'mbn_purchase']) : null; return rc + `공지 버튼 클릭 <b>${fmt(k.click.u)}</b>명 · 결제 <b>${fmt(k.buy.u)}</b>명` + (b ? ` · 직행 배너 클릭 <b>${fmt(b.in.u)}</b>명 · 결제 <b>${fmt(b.buy.u)}</b>명` : ''); }
   if (it.kind === 'cmodal') { const k = cmPick(d.cmodal); return `모달 열림 <b>${fmt(k.open)}</b>명 · 해지 완료 <b>${fmt(k.done)}</b>명 · 방어율 <b>${k.open ? pct(k.saved, k.open) : '-'}</b>`; }
   if (it.kind === 'autopay') { const a = d.autopay || {}; const pu = k => { const r = (a.events || []).find(x => x[0] === k); return r ? r[1] : 0; }; const sn = pu('autopay_cancel_request'); return `해지 모달 확인 <b>${fmt(sn)}</b>명 · 요금 인상 보고 중단 <b>${fmt(Math.max(sn - pu('autopay_cancel_next'), 0))}</b>명 · 해지 완료 <b>${fmt(pu('autopay_cancel_result'))}</b>명`; }
@@ -415,13 +419,13 @@ async function select(id) {
   }
   $('#dash').classList.toggle('cmx', it.kind === 'cmodal');
   const head = it.kind === 'cmodal' ? '' : `<div class="dh big">${it.thumb ? `<a class="shot" href="${esc(it.thumb)}" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="${esc(it.thumb)}" alt="${esc(it.title)} 화면"></a>` : ''}<div class="info"><small>${esc(it.status || '')}</small><p>${it.gtm ? esc(it.gtm) + ' · ' : ''}${it.end ? `측정 ${esc(D0(it.start))} ~ ${esc(D0(it.end))}` : `측정 시작 ${esc(D0(it.start))}`}${it.events ? ' · 이벤트 ' + esc(it.events) + '종' : ''}</p>
-    <div class="acts">${it.archive ? `<a class="btn" href="${esc(it.archive)}">디자인 시안</a>` : ''}${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.urlLabel || '공지 보기')}</a>` : ''}</div>${it.thumb ? '<p class="hint">화면 이미지를 누르면 원본 크기로 열려요</p>' : ''}</div></div>`;
+    <div class="acts">${it.archive ? `<a class="btn" href="${esc(it.archive)}">디자인 시안</a>` : ''}${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.urlLabel || '공지 보기')}</a>` : ''}${it.explore && it.kind === 'mship' ? `<a class="btn" href="${esc(it.explore)}" target="_blank" rel="noopener">GA4 탐색 분석</a>` : ''}</div>${it.thumb ? '<p class="hint">화면 이미지를 누르면 원본 크기로 열려요</p>' : ''}</div></div>`;
   $('#dash').innerHTML = head + '<div class="db"><p class="nod">불러오는 중…</p></div>';
   if (!it.dash) { $('#dash').innerHTML = head + '<div class="db"><div class="empty">이 항목은 아직 대시보드가 없어요.</div></div>'; $('#upd').innerHTML = ''; return; }
   const d = await getData(it.dash);
   window.__series = null;
   await loadNotes();
-  $('#dash').innerHTML = head + weekly(it, d) + `<div class="db">${it.kind === 'cmodal' ? dashCmodal(d && d.cmodal, it) : it.kind === 'autopay' ? dashAutopay(d && d.autopay, it) : it.kind === 'myresource' ? dashMyres(d && d.myresource, it) : it.kind === 'detail' ? dashDetail(d && d.detail, it) : it.kind === 'header' ? dashHeader(d && d.header, it) : it.kind === 'wfkw' ? dashWfkw(d && d.wfkw, it) : dashBody(d, it)}</div>`;
+  $('#dash').innerHTML = head + weekly(it, d) + `<div class="db">${it.kind === 'cmodal' ? dashCmodal(d && d.cmodal, it) : it.kind === 'autopay' ? dashAutopay(d && d.autopay, it) : it.kind === 'myresource' ? dashMyres(d && d.myresource, it) : it.kind === 'detail' ? dashDetail(d && d.detail, it) : it.kind === 'header' ? dashHeader(d && d.header, it) : it.kind === 'wfkw' ? dashWfkw(d && d.wfkw, it) : it.kind === 'mship' ? dashMship(d && d.mship, it) : dashBody(d, it)}</div>`;
   if (it.end) $('#upd').innerHTML = `${D0(it.end)} 집계 종료`; else setUpd(d);
   drawLine();
 }
@@ -438,7 +442,7 @@ const mdLine = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const toText = h => String(h).replace(/<b>(.*?)<\/b>/g, '**$1**').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 function weekly(it, d) {
   try {
-    const W = it.kind === 'cmodal' || it.kind === 'autopay' || it.kind === 'notice' ? null : it.kind === 'myresource' ? wkMyres(d && d.myresource) : it.kind === 'detail' ? wkDetail(d && d.detail) : it.kind === 'header' ? wkHeader(d && d.header) : it.kind === 'wfkw' ? wkWfkw(d && d.wfkw) : (it.dash === 'perf' && !it.kind) ? wkBrief(d) : null;
+    const W = it.kind === 'cmodal' || it.kind === 'autopay' || it.kind === 'notice' || it.kind === 'mship' ? null : it.kind === 'myresource' ? wkMyres(d && d.myresource) : it.kind === 'detail' ? wkDetail(d && d.detail) : it.kind === 'header' ? wkHeader(d && d.header) : it.kind === 'wfkw' ? wkWfkw(d && d.wfkw) : (it.dash === 'perf' && !it.kind) ? wkBrief(d) : null;
     if (!W) return '';
     const end = it.kind === 'autopay' ? d.autopay.range.end : it.kind === 'myresource' ? d.myresource.range.end : it.kind === 'detail' ? d.detail.range.end : it.kind === 'header' ? hdData(d.header).range.end : it.kind === 'wfkw' ? d.wfkw.range.end : d.range.end;
     const key = it.id + '|' + monOf(end), N = (NOTES || {})[key] || {};
@@ -1182,6 +1186,66 @@ document.addEventListener('click', e => {
   modal.showModal();
 });
 
+// 개편 요금제 (2026-12-31, GTM 버전 61 mship_*): 요금 화면 → 요금제 선택 → 결제 화면 → 결제하기 → 결제 완료, 요금제별
+const MS_PLAN = [['free', '무료'], ['basic', '베이직'], ['premium_year', '프리미엄 연 결제'], ['premium_month', '프리미엄 월 결제'], ['business', '비즈니스'], ['legacy', '이전 상품'], ['other', '기타']];
+const msPlan = c => (MS_PLAN.find(x => x[0] === c) || [c, unset(c)])[1];
+function msPick(m) {
+  const ev = Object.fromEntries(((m && m.events) || []).map(r => [r[0].replace(/^mship_/, ''), { u: r[1], c: r[2] }]));
+  const st = {}; ((m && m.steps) || []).forEach(r => { st[r[0].replace(/^mship_/, '') + '|' + r[1]] = { u: r[2], c: r[3] }; });
+  return { g: k => ev[k] || { u: 0, c: 0 }, s: (k, p) => st[k + '|' + p] || { u: 0, c: 0 } };
+}
+function dashMship(m, it) {
+  const range = m && m.range ? `${D0(m.range.start)} ~ ${D0(m.range.end)}` : `${D0(it.start)} ~`;
+  const k = msPick(m), v = k.g('view').u, X = m || {};
+  const card = (l, a, unit, s, hl) => `<div class="kpi${hl ? ' hl' : ''}"><div class="l">${l}</div><div class="v">${fmt(a)}<small>${unit}</small></div><div class="s">${s}</div></div>`;
+  const stage = (l, key, prev, name) => card(l, k.g(key).u, '명', `${name} 대비 ${pct(k.g(key).u, k.g(prev).u)}`);
+  const kpis = '<div class="kpis">' + card('요금 화면 조회', v, '명', fmt(k.g('view').c) + '회') + stage('요금제 선택', 'plan_click', 'view', '조회') + stage('결제 화면', 'settle_view', 'plan_click', '선택') + stage('결제하기 클릭', 'pay_click', 'settle_view', '결제 화면') + card('결제 완료', k.g('purchase').c, '건', '결제하기 대비 ' + pct(k.g('purchase').u, k.g('pay_click').u), 1) + '</div>';
+  const tb = (cols, rows, no = '아직 데이터 없음') => rows.length ? `<table><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>` : `<p class="nod">${no}</p>`;
+  const box = (h, sub, body, key) => `<div class="box${key ? ' key' : ''}"><h3>${h}${sub ? ` <span>${sub}</span>` : ''}</h3>${body}</div>`;
+  const one = x => '<div class="grid2 one">' + x + '</div>';
+  const bar = (a, mx) => `<span class="bar" style="width:${mx ? Math.max(a ? 4 : 0, Math.round(a / mx * 70)) : 0}px"></span>${fmt(a)}`;
+  const agg = (rows, key, u, c) => { const o = {}; (rows || []).forEach(r => { const n = key(r); if (n == null) return; o[n] = o[n] || [0, 0]; o[n][0] += r[u] || 0; o[n][1] += r[c] || 0; }); return Object.entries(o).sort((a, b) => b[1][1] - a[1][1]); };
+  const share = (es, name) => { const t = es.reduce((a, e) => a + e[1][1], 0); return es.map(([n, x]) => [esc(name ? name(n) : n), fmt(x[1]), pct(x[1], t)]); };
+  // 요금제별 단계
+  const buyC = p => k.s('purchase', p).c, plans = MS_PLAN.filter(([p], i) => i < 5 || k.s('settle_view', p).u || buyC(p));
+  const mx = Math.max(0, ...plans.map(([p]) => k.s('plan_click', p).u));
+  const planT = tb(['요금제', '선택', '결제 화면', '결제하기', '결제 완료', '선택 대비 결제'], plans.map(([p, n]) => { const f = p === 'free'; return ['<b>' + n + '</b>', bar(k.s('plan_click', p).u, mx), f ? '-' : fmt(k.s('settle_view', p).u), f ? '-' : fmt(k.s('pay_click', p).u), f ? '-' : '<b>' + fmt(buyC(p)) + '</b>건', f ? '-' : pct(k.s('purchase', p).u, k.s('plan_click', p).u)]; }));
+  // 프리미엄 월·연
+  const yC = k.s('plan_click', 'premium_year'), mC = k.s('plan_click', 'premium_month'), yB = buyC('premium_year'), mB = buyC('premium_month');
+  const opt = (c, l) => { const r = (X.option || []).find(x => x[0] === c && x[1] === l); return r ? r[3] : 0; };
+  const cycT = tb(['프리미엄', '선택', '선택 비중', '결제 완료', '결제 비중'], [['연 결제 <small>기본값</small>', fmt(yC.c), pct(yC.c, yC.c + mC.c), fmt(yB), pct(yB, yB + mB)], ['월 결제', fmt(mC.c), pct(mC.c, yC.c + mC.c), fmt(mB), pct(mB, yB + mB)]]) + `<p class="nod">요금 화면 전환: 월로 ${fmt(opt('cycle', '1MP'))}회 · 연으로 ${fmt(opt('cycle', '1YP'))}회</p>`;
+  const LOC = { card: '요금제 카드', compare: '혜택 비교표' }, RES = { settle: '결제 화면으로 이동', login: '로그인 창 (비로그인)', blocked: '이용 중 멤버십 안내로 막힘', home: '무료 시작 (메인 이동)' };
+  const locT = tb(['누른 위치', '클릭', '비중'], share(agg(X.clicks, r => r[2], 4, 5), n => LOC[n] || unset(n)));
+  const resT = tb(['누른 뒤', '클릭', '비중'], share(agg(X.clicks, r => r[3], 4, 5), n => RES[n] || unset(n)));
+  const pplT = tb(['인원', '선택 클릭', '비중'], share(agg((X.clicks || []).filter(r => r[0] === 'business'), r => (String(r[1]).split('_')[1] || '3') + '명', 4, 5)));
+  // 결제 화면
+  const PAY = { credit: '신용카드', naverpay: '네이버페이', kakaopay: '카카오페이', mobile: '휴대폰', vbank: '가상계좌', atrans: '계좌이체' };
+  const sv = (X.settle || []).map(r => [r[0].replace(/^mship_/, ''), ...r.slice(1)]);
+  const payT = tb(['결제수단', '결제하기 클릭', '비중'], share(agg(sv.filter(r => r[0] === 'pay_click'), r => r[2], 4, 5), n => PAY[n] || unset(n)));
+  const mo = t => sv.filter(r => r[0] === 'modal' && /약정/.test(r[3]) && r[2] === t).reduce((a, r) => a + r[5], 0), chT = p => sv.filter(r => r[0] === 'settle_change' && r[1] === p).reduce((a, r) => a + r[5], 0);
+  const setT = tb(['행동', '횟수', '비중'], [['12개월 약정 안내창 열림', fmt(mo('open')), ''], ['└ 확인하고 결제', fmt(mo('confirm')), pct(mo('confirm'), mo('open'))], ['└ 취소', fmt(mo('cancel')), pct(mo('cancel'), mo('open'))], ['월 → 연으로 변경', fmt(chT('premium_year')), ''], ['연 → 월로 변경', fmt(chT('premium_month')), '']]);
+  // 요금 화면
+  const SEC = [['plans', '요금제 카드'], ['compare', '혜택 비교표'], ['partners', '파트너'], ['faq', '자주 묻는 질문']];
+  const oth = X.other || [], secT = tb(['영역', '본 사람', '조회 대비'], SEC.map(([c, n]) => { const r = oth.find(x => x[0] === 'mship_section_view' && x[1] === c); return [n, fmt(r ? r[3] : 0), pct(r ? r[3] : 0, v)]; }));
+  const OC = { faq: 'FAQ 열기', compare_tab: '비교표 탭', quote: '견적서', link: '링크' };
+  const clkT = tb(['항목', '사용자', '클릭'], oth.filter(r => r[0] === 'mship_click').sort((a, b) => b[4] - a[4]).slice(0, 12).map(r => [esc(unset(r[2])) + '<small>' + esc(OC[r[1]] || r[1]) + '</small>', fmt(r[3]), fmt(r[4])]));
+  const ENT = { gnb_menu: '상단 메뉴', main: '메인', main_modal: '메인 모달', header_banner: '헤더 배너', detail_price_btn: '상세페이지 요금 버튼', detail_grade_badge: '상세페이지 등급 배지', modal_LoginModal: '로그인 창 배너', ccenter: '고객센터', mypage: '마이페이지', notice: '공지사항', footer: '푸터', settle_change: '결제 화면 「변경하기」', reload: '요금 화면 다시 열기', direct: '직접 접속', naver: '네이버', google: '구글', daum: '다음', external: '외부 사이트', www_other: '예스폼 기타 화면', excel: '엑셀', plan: '사업계획서', contract: '계약서', resume: '자기소개서', speech: '인사말', powerpoint: '파워포인트', english: '영문서식' };
+  const entT = tb(['들어온 곳', '사용자', '조회'], (X.entry || []).slice().sort((a, b) => b[1] - a[1]).slice(0, 12).map(r => [esc(ENT[r[0]] || unset(r[0])), fmt(r[1]), fmt(r[2])]));
+  // 결제 상세 · 기기 · 회원 등급
+  const VIA = { card: '요금제 카드', compare: '혜택 비교표', viewed: '요금 화면만 봄', other: '요금 화면 안 거침' };
+  const buyT = tb(['요금제', '결제', '금액', '고른 위치', '처음 고른 요금제'], (X.buy || []).slice().sort((a, b) => b[5] - a[5]).map(r => { const n = String(r[1]).split('_')[1], f = String(r[3]).match(/^from_(\w+)/), CODE = { '1WB': '베이직', '1YP': '프리미엄 연', '1MP': '프리미엄 월', '1ME': '비즈니스' }; return [msPlan(r[0]) + (n ? ' ' + esc(n) + '명' : r[0] === 'legacy' ? ' <small>' + esc(r[1]) + '</small>' : ''), fmt(r[5]) + '건', fmt(r[6]) + '원', VIA[r[2]] || esc(unset(r[2])), f ? (CODE[f[1]] || esc(f[1])) + '에서 바꿈' : r[3] === 'same_plan' ? '같음' : '-']; }), '아직 결제가 없어요');
+  const piv = (rows, names) => { const o = {}; (rows || []).forEach(r => { const [a, e] = /^mship_/.test(r[0]) ? [r[1], r[0]] : [r[0], r[1]]; (o[a] = o[a] || {})[e.replace(/^mship_/, '')] = [r[2], r[3]]; }); return Object.entries(o).map(([a, x]) => [a, x]).sort((a, b) => ((b[1].view || [0])[0]) - ((a[1].view || [0])[0])).map(([a, x]) => { const g = e => (x[e] || [0, 0]); return [esc(names[a] || unset(a)), fmt(g('view')[0]), fmt(g('plan_click')[0]), pct(g('plan_click')[0], g('view')[0]), fmt(g('purchase')[1])]; }); };
+  const PC = ['조회', '선택', '선택률', '결제'];
+  const devT = tb(['기기', ...PC], piv(X.device, { desktop: 'PC', mobile: '모바일', tablet: '태블릿' })), grT = tb(['회원 등급', ...PC], piv(X.grade, { guest: '비로그인', free: '무료', paid: '유료', premium: '프리미엄', company: '기업', naver: '네이버' }));
+  window.__line = X.daily || []; window.__series = [[/^mship_view$/, '#98a1ad'], [/^mship_plan_click$/, '#2f6bff'], [/^mship_purchase$/, '#e8590c']];
+  const none = (X.events || []).length ? '' : '<div class="empty">집계 전이에요. GA4 처리가 끝나면 10시 · 15시 · 17시 갱신 때 숫자가 들어와요.</div>';
+  return `<p class="upd" style="margin-bottom:10px">기간 ${range} · 사용자는 기간 안 순 사용자</p>` + kpis + none +
+    one(box('요금제별 성과', '사용자 수 · 결제는 건수', '<div class="msw">' + planT + '</div>', 1)) +
+    '<div class="grid2">' + box('프리미엄 월 · 연 결제', '선택 클릭 · 결제 건수', cycT) + box('비즈니스 이용 인원', '', pplT) + box('어디서 눌렀나', '요금제 시작하기 버튼', locT) + box('누른 뒤 어떻게 됐나', '', resT) + '</div>' +
+    '<div class="chart"><h3>일별 추이 <span>사용자</span></h3><div class="lg"><span><i style="background:#98a1ad"></i>요금 화면 조회</span><span><i style="background:#2f6bff"></i>요금제 선택</span><span><i style="background:#e8590c"></i>결제 완료</span></div><svg class="ln" id="ln"></svg></div>' +
+    one(box('결제 완료 상세', 'GA4 기준 · 부가세 포함', '<div class="msw">' + buyT + '</div>')) +
+    '<div class="grid2">' + box('결제 화면 행동', '', setT) + box('결제수단', '', payT) + box('어디까지 봤나', '요금 화면 영역 도달', secT) + box('FAQ · 비교표 탭 · 견적서', '많이 누른 순', clkT) + box('어디서 들어왔나', '', entT) + box('기기 · 회원 등급별', '', devT + grT) + '</div>';
+}
 // 새 해지모달 (2026-12-31, GTM 버전 63 cmodal_*): 회원 유형(요금 × 이용량)별 방어율·사유·이탈 지점
 const CM_GOAL = 0.15;   // 해지 방어율 월 목표 (스쿼드 A 1분기 지표)
 const CM_P = ['이전 요금', '새 요금'], CM_U = [['미이용', '0건'], ['적음 1-4건', '1~4건'], ['보통 5-19건', '5~19건'], ['많음 20건+', '20건 이상']];
