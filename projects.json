@@ -77,6 +77,23 @@
             }
           ],
           "figma": "https://www.figma.com/design/ZFvjST614KnxAWap1R7xmQ/%EC%8B%AC%ED%98%84%EC%A7%80?node-id=154-5559"
+        },
+        {
+          "id": "20261231-153731-premium-partner-s02-v5",
+          "label": "v5",
+          "title": "[예스폼] 제휴사 페이지",
+          "desc": "히어로 배경 아이콘 2줄을 이용권 카드 세로 중앙에 맞춤 (심현지)",
+          "created": "2026.12.31",
+          "folder": "archive/20261231-153731-premium-partner-s02-v5",
+          "preview": "archive/20261231-153731-premium-partner-s02-v5/index.html",
+          "hidden": false,
+          "items": [
+            {
+              "label": "시안 02",
+              "href": "archive/20261231-153731-premium-partner-s02-v5/index.html"
+            }
+          ],
+          "figma": "https://www.figma.com/design/ZFvjST614KnxAWap1R7xmQ/%EC%8B%AC%ED%98%84%EC%A7%80?node-id=154-5559"
         }
       ]
     },
