@@ -312,6 +312,20 @@
   .cmx .dy .cl i{display:block;width:100%}
   .cmx .dx{display:flex;gap:clamp(3px,1vw,18px);margin-top:6px}
   .cmx .dx span{flex:1 1 0;min-width:0;max-width:72px;text-align:center;font-size:12px;color:var(--sub);white-space:nowrap}
+  .cmx .ms5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .cmx .ms5>div{padding:2px 20px;border-left:1px solid var(--line)}
+  .cmx .ms5>div:first-child{border-left:0;padding-left:0}
+  .cmx .ms5 span{font-size:13px;color:var(--sub);display:block}
+  .cmx .ms5 b{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.3;font-variant-numeric:tabular-nums}
+  .cmx .ms5 b small{font-size:13px;font-weight:600;color:var(--sub);margin-left:2px;letter-spacing:0}
+  .cmx .ms5 em{font-style:normal;font-size:12.5px;color:var(--sub);display:block}
+  .cmx .pt{width:100%;border-collapse:collapse;font-size:14px}
+  .cmx .pt th,.cmx .pt td{text-align:right;padding:11px 8px;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums}
+  .cmx .pt th{font-size:12.5px;font-weight:600;color:var(--sub)}
+  .cmx .pt th:first-child,.cmx .pt td:first-child{text-align:left;padding-left:0}
+  .cmx .pt tr:last-child td{border-bottom:0}
+  .cmx .pt .z{color:#a3abb7}
+  @media (max-width:760px){.cmx .ms5{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0}.cmx .ms5>div:nth-child(odd){border-left:0;padding-left:0}.cmx .pt th,.cmx .pt td{padding:10px 3px;font-size:12.5px}.cmx .pt th{font-size:11.5px}}
   .cmx details.cc summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--sub)}
   .cmx details .wh{margin-top:16px}
   .cmx details table{width:100%;border-collapse:collapse;font-size:13px}
@@ -385,7 +399,7 @@ function headline(it, d) {
   if (it.kind === 'wfkw') { const C = kwCount(d.wfkw); return `구글 검색어 <b>${fmt(C.g)}</b>개 · 네이버 검색어 <b>${fmt(C.n)}</b>개`; }
   if (it.kind === 'detail') { const k = dtPick(d.detail), n = k.exits; return `상세 진입 <b>${fmt(k.view.u)}</b>명 · 다운로드로 끝남 <b>${n ? pc1(k.oc('download'), n) : '-'}</b> · 헛클릭 <b>${fmt(k.dead.u)}</b>명`; }
   if (it.kind === 'header') { const k = hdPick(d.header), v = k.view.u; const dt = d.header && d.header.detail && !d.header.detail.error ? hdPick(d.header.detail) : null; return `메인 헤더 클릭 <b>${v ? pct(k.click.u, v) : '-'}</b> · 메뉴 열고 이동 <b>${k.closes ? pc1(k.mc('navigate'), k.closes) : '-'}</b>` + (dt ? ` · 상세 헤더 클릭 <b>${dt.view.u ? pct(dt.click.u, dt.view.u) : '-'}</b> · 상세 검색 <b>${fmt(dt.g('header_search').u)}</b>명` : ''); }
-  if (it.kind === 'mship') { const k = msPick(d.mship); return `요금 화면 <b>${fmt(k.g('view').u)}</b>명 · 요금제 선택 <b>${fmt(k.g('plan_click').u)}</b>명 · 결제 <b>${fmt(k.g('purchase').c)}</b>건`; }
+  if (it.kind === 'mship') { const k = msPick(d.mship); return `요금 화면 <b>${fmt(k.g('view').u)}</b>명 · 요금제 선택 <b>${fmt(k.g('plan_click').u)}</b>명 · 결제 <b>${fmt(k.g('purchase').c)}</b>건` + (d.mship && d.mship.payer ? ` (신규 <b>${fmt(d.mship.payer.new.users)}</b>명 · 기존 <b>${fmt(d.mship.payer.old.users)}</b>명)` : ''); }
   if (it.kind === 'notice') { const rc = d.notice && d.notice.reach && d.notice.reach.total ? `배너 노출 <b>${pct(d.notice.reach.exposed, d.notice.reach.total)}</b> (활성 ${fmt(d.notice.reach.total)}명 중) · ` : ''; const k = ntBtn(d.notice), b = d.notice && d.notice.banner && !d.notice.banner.error ? ntFlow(d.notice.banner.events, ['mbn_click', 'mbn_pricing_view', 'mbn_settle_view', 'mbn_purchase']) : null; return rc + `공지 버튼 클릭 <b>${fmt(k.click.u)}</b>명 · 결제 <b>${fmt(k.buy.u)}</b>명` + (b ? ` · 직행 배너 클릭 <b>${fmt(b.in.u)}</b>명 · 결제 <b>${fmt(b.buy.u)}</b>명` : ''); }
   if (it.kind === 'cmodal') { const k = cmPick(d.cmodal); return `모달 열림 <b>${fmt(k.open)}</b>명 · 해지 완료 <b>${fmt(k.done)}</b>명 · 방어율 <b>${k.open ? pct(k.saved, k.open) : '-'}</b>`; }
   if (it.kind === 'autopay') { const a = d.autopay || {}; const pu = k => { const r = (a.events || []).find(x => x[0] === k); return r ? r[1] : 0; }; const sn = pu('autopay_cancel_request'); return `해지 모달 확인 <b>${fmt(sn)}</b>명 · 요금 인상 보고 중단 <b>${fmt(Math.max(sn - pu('autopay_cancel_next'), 0))}</b>명 · 해지 완료 <b>${fmt(pu('autopay_cancel_result'))}</b>명`; }
@@ -418,8 +432,8 @@ async function select(id) {
     setUpd(notice, '2시간마다 자동 갱신');
     return;
   }
-  $('#dash').classList.toggle('cmx', it.kind === 'cmodal');
-  const head = it.kind === 'cmodal' ? '' : `<div class="dh big">${it.thumb ? `<a class="shot" href="${esc(it.thumb)}" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="${esc(it.thumb)}" alt="${esc(it.title)} 화면"></a>` : ''}<div class="info"><small>${esc(it.status || '')}</small><p>${it.gtm ? esc(it.gtm) + ' · ' : ''}${it.end ? `측정 ${esc(D0(it.start))} ~ ${esc(D0(it.end))}` : `측정 시작 ${esc(D0(it.start))}`}${it.events ? ' · 이벤트 ' + esc(it.events) + '종' : ''}</p>
+  $('#dash').classList.toggle('cmx', it.kind === 'cmodal' || it.kind === 'mship');
+  const head = it.kind === 'cmodal' || it.kind === 'mship' ? '' : `<div class="dh big">${it.thumb ? `<a class="shot" href="${esc(it.thumb)}" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="${esc(it.thumb)}" alt="${esc(it.title)} 화면"></a>` : ''}<div class="info"><small>${esc(it.status || '')}</small><p>${it.gtm ? esc(it.gtm) + ' · ' : ''}${it.end ? `측정 ${esc(D0(it.start))} ~ ${esc(D0(it.end))}` : `측정 시작 ${esc(D0(it.start))}`}${it.events ? ' · 이벤트 ' + esc(it.events) + '종' : ''}</p>
     <div class="acts">${it.archive ? `<a class="btn" href="${esc(it.archive)}">디자인 시안</a>` : ''}${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.urlLabel || '공지 보기')}</a>` : ''}${it.explore && it.kind === 'mship' ? `<a class="btn" href="${esc(it.explore)}" target="_blank" rel="noopener">GA4 탐색 분석</a>` : ''}</div>${it.thumb ? '<p class="hint">화면 이미지를 누르면 원본 크기로 열려요</p>' : ''}</div></div>`;
   $('#dash').innerHTML = head + '<div class="db"><p class="nod">불러오는 중…</p></div>';
   if (!it.dash) { $('#dash').innerHTML = head + '<div class="db"><div class="empty">이 항목은 아직 대시보드가 없어요.</div></div>'; $('#upd').innerHTML = ''; return; }
@@ -1198,11 +1212,8 @@ function msPick(m) {
 function dashMship(m, it) {
   const range = m && m.range ? `${D0(m.range.start)} ~ ${D0(m.range.end)}` : `${D0(it.start)} ~`;
   const k = msPick(m), v = k.g('view').u, X = m || {};
-  const card = (l, a, unit, s, hl) => `<div class="kpi${hl ? ' hl' : ''}"><div class="l">${l}</div><div class="v">${fmt(a)}<small>${unit}</small></div><div class="s">${s}</div></div>`;
-  const stage = (l, key, prev, name) => card(l, k.g(key).u, '명', `${name} 대비 ${pct(k.g(key).u, k.g(prev).u)}`);
   // 결제 화면은 요금 화면을 거치지 않고도 들어오므로, 비율은 유료 요금제를 고른 사람 중 이동한 사람으로만 낸다
   const pk = X.pick && X.pick.plan && X.pick.plan.length && X.pick.settle ? X.pick : null;
-  const kpis = '<div class="kpis">' + card('요금 화면 조회', v, '명', fmt(k.g('view').c) + '회') + stage('요금제 선택', 'plan_click', 'view', '조회') + card('결제 화면', k.g('settle_view').u, '명', pk ? `유료 선택 ${fmt(pk.plan[0])}명 중 ${fmt(pk.settle[0])}명 (${pct(pk.settle[0], pk.plan[0])})` : fmt(k.g('settle_view').c) + '회') + stage('결제하기 클릭', 'pay_click', 'settle_view', '결제 화면') + card('결제 완료', k.g('purchase').c, '건', '결제하기 대비 ' + pct(k.g('purchase').u, k.g('pay_click').u), 1) + '</div>';
   const tb = (cols, rows, no = '아직 데이터 없음') => rows.length ? `<table><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>` : `<p class="nod">${no}</p>`;
   const box = (h, sub, body, key) => `<div class="box${key ? ' key' : ''}"><h3>${h}${sub ? ` <span>${sub}</span>` : ''}</h3>${body}</div>`;
   const one = x => '<div class="grid2 one">' + x + '</div>';
@@ -1211,12 +1222,13 @@ function dashMship(m, it) {
   const share = (es, name) => { const t = es.reduce((a, e) => a + e[1][1], 0); return es.map(([n, x]) => [esc(name ? name(n) : n), fmt(x[1]), pct(x[1], t)]); };
   // 요금제별 단계
   const buyC = p => k.s('purchase', p).c, plans = MS_PLAN.filter(([p], i) => i < 5 || k.s('settle_view', p).u || buyC(p));
-  const mx = Math.max(0, ...plans.map(([p]) => k.s('plan_click', p).u));
   // 선택 대비 결제: 요금 화면에서 그 요금제를 고른 사람 중 결제한 사람만 (고르지 않고 결제한 건은 분자에서 뺌)
   const CODEP = { '1WB': 'basic', '1YP': 'premium_year', '1MP': 'premium_month', '1ME': 'business' };
   const pickOf = r => r[3] === 'same_plan' ? r[0] : CODEP[(String(r[3]).match(/^from_(\w+)/) || [])[1]] || null;
-  const pickBuy = p => (X.buy || []).filter(r => pickOf(r) === p).reduce((a, r) => a + r[4], 0), noPick = p => (X.buy || []).filter(r => r[0] === p && !pickOf(r)).reduce((a, r) => a + r[5], 0);
-  const planT = tb(['요금제', '선택', '선택 후 결제', '선택 대비 결제', '결제 화면', '결제하기', '결제 완료'], plans.map(([p, n]) => { const f = p === 'free', s = k.s('plan_click', p).u, b = pickBuy(p), no = noPick(p); return ['<b>' + n + '</b>', bar(s, mx), f ? '-' : fmt(b), f || !s ? '-' : pct(b, s), f ? '-' : fmt(k.s('settle_view', p).u), f ? '-' : fmt(k.s('pay_click', p).u), f ? '-' : (no ? '<small>선택 없이 ' + fmt(no) + '건</small> ' : '') + '<b>' + fmt(buyC(p)) + '</b>건']; }));
+  const pickBuy = p => (X.buy || []).filter(r => pickOf(r) === p).reduce((a, r) => a + r[4], 0);
+  // 결제 회원 신규·기존 (2027-01-02): 결제하기를 누를 때 무료 등급이면 신규, 이미 유료·프리미엄이면 기존 (수집기 mship.payer)
+  const py = X.payer || null, pn = (p, t) => { const n = py && py.plans[p] ? py.plans[p][t] || 0 : 0; return !py ? '-' : n ? fmt(n) : '<span class="z">0</span>'; };
+  const planT = '<div class="msw"><table class="pt"><thead><tr><th>요금제</th><th>선택</th><th>선택 대비 결제</th><th>결제 완료</th><th>신규</th><th>기존</th></tr></thead><tbody>' + plans.map(([p, n]) => { const f = p === 'free', s = k.s('plan_click', p).u, c = buyC(p); return `<tr><td><b>${n}</b></td><td>${fmt(s)}명</td>` + (f ? '<td class="z">-</td>'.repeat(4) : `<td>${s ? pct(pickBuy(p), s) : '-'}</td><td><b>${fmt(c)}건</b></td><td>${pn(p, 'new')}</td><td>${pn(p, 'old')}</td>`) + '</tr>'; }).join('') + '</tbody></table></div>';
   // 프리미엄 월·연
   const yC = k.s('plan_click', 'premium_year'), mC = k.s('plan_click', 'premium_month'), yB = buyC('premium_year'), mB = buyC('premium_month');
   const opt = (c, l) => { const r = (X.option || []).find(x => x[0] === c && x[1] === l); return r ? r[3] : 0; };
@@ -1244,14 +1256,16 @@ function dashMship(m, it) {
   const piv = (rows, names) => { const o = {}; (rows || []).forEach(r => { const [a, e] = /^mship_/.test(r[0]) ? [r[1], r[0]] : [r[0], r[1]]; (o[a] = o[a] || {})[e.replace(/^mship_/, '')] = [r[2], r[3]]; }); return Object.entries(o).map(([a, x]) => [a, x]).sort((a, b) => ((b[1].view || [0])[0]) - ((a[1].view || [0])[0])).map(([a, x]) => { const g = e => (x[e] || [0, 0]); return [esc(names[a] || unset(a)), fmt(g('view')[0]), fmt(g('plan_click')[0]), pct(g('plan_click')[0], g('view')[0]), fmt(g('purchase')[1])]; }); };
   const PC = ['조회', '선택', '선택률', '결제'];
   const devT = tb(['기기', ...PC], piv(X.device, { desktop: 'PC', mobile: '모바일', tablet: '태블릿' })), grT = tb(['회원 등급', ...PC], piv(X.grade, { guest: '비로그인', free: '무료', paid: '유료', premium: '프리미엄', company: '기업', naver: '네이버' }));
-  window.__line = X.daily || []; window.__series = [[/^mship_view$/, '#98a1ad'], [/^mship_plan_click$/, '#2f6bff'], [/^mship_purchase$/, '#e8590c']];
-  const none = (X.events || []).length ? '' : '<div class="empty">집계 전이에요. GA4 처리가 끝나면 10시 · 15시 · 17시 갱신 때 숫자가 들어와요.</div>';
-  return `<p class="upd" style="margin-bottom:10px">기간 ${range} · 사용자는 기간 안 순 사용자</p>` + kpis + none +
-    one(box('요금제별 성과', '사용자 수 · 결제 완료는 전체 건수', '<div class="msw">' + planT + '</div>', 1)) +
-    '<div class="grid2">' + box('프리미엄 월 · 연 결제', '선택 클릭 · 결제 건수', cycT) + box('비즈니스 이용 인원', '', pplT) + box('어디서 눌렀나', '요금제 시작하기 버튼', locT) + box('누른 뒤 어떻게 됐나', '', resT) + '</div>' +
-    '<div class="chart"><h3>일별 추이 <span>사용자</span></h3><div class="lg"><span><i style="background:#98a1ad"></i>요금 화면 조회</span><span><i style="background:#2f6bff"></i>요금제 선택</span><span><i style="background:#e8590c"></i>결제 완료</span></div><svg class="ln" id="ln"></svg></div>' +
-    one(box('결제 완료 상세', 'GA4 기준 · 부가세 포함', '<div class="msw">' + buyT + '</div>')) +
-    '<div class="grid2">' + box('결제 화면 행동', '', setT) + box('결제수단', '', payT) + box('어디까지 봤나', '요금 화면 영역 도달', secT) + box('FAQ · 비교표 탭 · 견적서', '많이 누른 순', clkT) + box('어디서 들어왔나', '', entT) + box('기기 · 회원 등급별', '', devT + grT) + '</div>';
+  // 핵심 지표(결제 완료에 신규·기존 표시) → 요금제별. 나머지는 「세부 지표」에 접어 둔다 (일별 추이 없음)
+  const who = !py || !py.users ? '' : `<em>신규 ${fmt(py.new.users)}명 · 기존 ${fmt(py.old.users)}명${py.unk.users ? ` · 확인 안 됨 ${fmt(py.unk.users)}명` : ''}</em>`;
+  const st5 = (l, a, unit, s, x = '') => `<div><span>${l}</span><b>${fmt(a)}<small>${unit}</small></b><em>${s}</em>${x}</div>`;
+  const flow = '<div class="ms5">' + st5('요금 화면 조회', v, '명', fmt(k.g('view').c) + '회') + st5('요금제 선택', k.g('plan_click').u, '명', '조회 대비 ' + pct(k.g('plan_click').u, v)) + st5('결제 화면', k.g('settle_view').u, '명', pk ? '유료 선택자 중 ' + pct(pk.settle[0], pk.plan[0]) : fmt(k.g('settle_view').c) + '회') + st5('결제하기 클릭', k.g('pay_click').u, '명', '결제 화면 대비 ' + pct(k.g('pay_click').u, k.g('settle_view').u)) + st5('결제 완료', k.g('purchase').u, '명', '결제하기 대비 ' + pct(k.g('purchase').u, k.g('pay_click').u), who) + '</div>';
+  const none = (X.events || []).length ? '' : '<div class="empty">집계 전입니다. GA4 처리가 끝나면 다음 갱신 때 숫자가 들어옵니다.</div>';
+  return `<div class="cbar"><span class="upd">기간 ${range} · GA4 기준</span><span class="lk">${it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.urlLabel || '요금 화면 보기')}</a>` : ''}${it.explore ? `<a class="btn" href="${esc(it.explore)}" target="_blank" rel="noopener">GA4 탐색 분석</a>` : ''}</span></div>` + none +
+    '<section class="cc"><h3>핵심 지표</h3>' + flow + '</section>' +
+    '<section class="cc"><h3>요금제별 결제 <span>신규: 무료 회원이 결제 · 기존: 유료 회원이 결제</span></h3>' + planT + '</section>' +
+    '<details class="cc"><summary>세부 지표 보기</summary>' + one(box('결제 완료 상세', '', '<div class="msw">' + buyT + '</div>')) +
+    '<div class="grid2">' + box('프리미엄 월 · 연 결제', '선택 클릭 · 결제 건수', cycT) + box('비즈니스 이용 인원', '', pplT) + box('어디서 눌렀나', '요금제 시작하기 버튼', locT) + box('누른 뒤 어떻게 됐나', '', resT) + box('결제 화면 행동', '', setT) + box('결제수단', '', payT) + box('어디까지 봤나', '요금 화면 영역 도달', secT) + box('FAQ · 비교표 탭 · 견적서', '많이 누른 순', clkT) + box('어디서 들어왔나', '', entT) + box('기기 · 회원 등급별', '등급은 그 시점 기준', devT + grT) + '</div></details>';
 }
 // 새 해지모달 (2026-12-31, GTM 버전 63 cmodal_*): 회원 유형(요금 × 이용량)별 방어율·사유·이탈 지점
 const CM_GOAL = 0.15;   // 해지 방어율 월 목표 (스쿼드 A 1분기 지표)
