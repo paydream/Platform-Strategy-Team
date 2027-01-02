@@ -928,15 +928,17 @@ function payMethodSection(pm) {
       <div class="pmc">${keys.map(row).join('')}</div></div></section>`;
 }
 // 결제 출처 도넛 그래프 (싸인 월보고서, 2026-11-27): 상위 6개 + 나머지 「그 외」
+// 예스폼 사이트에서 들어온 결제(배너·모달·메뉴 등)는 「예스폼 사이트」 하나로 합침. 온라인도장·씽크존·블로그는 따로 (2027-01-01 사용자 요청)
+const donutSrc = p => payPlace(p[3]) === '예스폼 사이트 지면' ? [...p.slice(0, 3), '예스폼 사이트', ...p.slice(4)] : p;
 function payDonut() {
-  const list = paysIn(SEL.s, SEL.e), g = srcGroup(list), tot = list.length, amt = list.reduce((a, p) => a + p[2], 0);
+  const list = paysIn(SEL.s, SEL.e).map(donutSrc), g = srcGroup(list), tot = list.length, amt = list.reduce((a, p) => a + p[2], 0);
   if (!tot) return `<section class="blk"><h2>결제 출처${ti('결제 출처')}</h2><div class="card"><p class="pempty">이 기간에는 결제가 없어요.</p></div></section>`;
   const COL = ['#12a150', '#2f6bff', '#f59f00', '#e5484d', '#8b5cf6', '#0ea5e9', '#c9ced6'];
   const TPON = PAY_TRIAL && !!(D.trial && D.trial.tp), tnOf = keys => trialN(list.filter(p => keys.includes(p[3])));
   const top = g.slice(0, 6).map(([k, [n, a]]) => [k, n, a, tnOf([k])]);
   if (g.length > 6) { const rest = g.slice(6); top.push([`그 외 ${rest.length}곳`, rest.reduce((x, r) => x + r[1][0], 0), rest.reduce((x, r) => x + r[1][1], 0), tnOf(rest.map(r => r[0]))]); }
   const R = 80, C = 2 * Math.PI * R; let off = 0;
-  const arcs = top.map(([, n], k) => { const len = n / tot * C; const el = `<circle r="${R}" cx="100" cy="100" fill="none" stroke="${COL[k]}" stroke-width="34" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 100 100)"></circle>`; off += len; return el; }).join('');
+  const arcs = top.map(([, n], k) => { const len = n / tot * C; const el = `<circle r="${R}" cx="100" cy="100" fill="none" stroke="${COL[k]}" stroke-width="34" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 100 100)"></circle>`; off += len; return el; }).join('');
   return `<section class="blk"><h2>결제 출처${ti('결제 출처')} <small>관리자 결제 · 경로는 GA4</small></h2>
     <div class="card"><div class="hd"><b>출처별 결제 건수</b><span>${fmt(tot)}건 · ${won(amt)}${TPON ? ` · 무료체험 회원 결제 <b style="color:var(--c)">${fmt(trialN(list))}건</b>${ti('무료체험 회원 결제')}` : ''}</span></div>
       <div class="donut"><svg viewBox="0 0 200 200" role="img" aria-label="결제 출처 비중">${arcs}<text x="100" y="96" text-anchor="middle" font-size="26" font-weight="700" fill="#191f28">${fmt(tot)}건</text><text x="100" y="120" text-anchor="middle" font-size="12" fill="#6b7684">결제</text></svg>
