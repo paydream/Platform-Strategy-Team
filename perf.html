@@ -1199,7 +1199,9 @@ function dashMship(m, it) {
   const k = msPick(m), v = k.g('view').u, X = m || {};
   const card = (l, a, unit, s, hl) => `<div class="kpi${hl ? ' hl' : ''}"><div class="l">${l}</div><div class="v">${fmt(a)}<small>${unit}</small></div><div class="s">${s}</div></div>`;
   const stage = (l, key, prev, name) => card(l, k.g(key).u, '명', `${name} 대비 ${pct(k.g(key).u, k.g(prev).u)}`);
-  const kpis = '<div class="kpis">' + card('요금 화면 조회', v, '명', fmt(k.g('view').c) + '회') + stage('요금제 선택', 'plan_click', 'view', '조회') + stage('결제 화면', 'settle_view', 'plan_click', '선택') + stage('결제하기 클릭', 'pay_click', 'settle_view', '결제 화면') + card('결제 완료', k.g('purchase').c, '건', '결제하기 대비 ' + pct(k.g('purchase').u, k.g('pay_click').u), 1) + '</div>';
+  // 결제 화면은 요금 화면을 거치지 않고도 들어오므로, 비율은 유료 요금제를 고른 사람 중 이동한 사람으로만 낸다
+  const pk = X.pick && X.pick.plan && X.pick.plan.length && X.pick.settle ? X.pick : null;
+  const kpis = '<div class="kpis">' + card('요금 화면 조회', v, '명', fmt(k.g('view').c) + '회') + stage('요금제 선택', 'plan_click', 'view', '조회') + card('결제 화면', k.g('settle_view').u, '명', pk ? `유료 선택 ${fmt(pk.plan[0])}명 중 ${fmt(pk.settle[0])}명 (${pct(pk.settle[0], pk.plan[0])})` : fmt(k.g('settle_view').c) + '회') + stage('결제하기 클릭', 'pay_click', 'settle_view', '결제 화면') + card('결제 완료', k.g('purchase').c, '건', '결제하기 대비 ' + pct(k.g('purchase').u, k.g('pay_click').u), 1) + '</div>';
   const tb = (cols, rows, no = '아직 데이터 없음') => rows.length ? `<table><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>` : `<p class="nod">${no}</p>`;
   const box = (h, sub, body, key) => `<div class="box${key ? ' key' : ''}"><h3>${h}${sub ? ` <span>${sub}</span>` : ''}</h3>${body}</div>`;
   const one = x => '<div class="grid2 one">' + x + '</div>';
@@ -1209,7 +1211,11 @@ function dashMship(m, it) {
   // 요금제별 단계
   const buyC = p => k.s('purchase', p).c, plans = MS_PLAN.filter(([p], i) => i < 5 || k.s('settle_view', p).u || buyC(p));
   const mx = Math.max(0, ...plans.map(([p]) => k.s('plan_click', p).u));
-  const planT = tb(['요금제', '선택', '결제 화면', '결제하기', '결제 완료', '선택 대비 결제'], plans.map(([p, n]) => { const f = p === 'free'; return ['<b>' + n + '</b>', bar(k.s('plan_click', p).u, mx), f ? '-' : fmt(k.s('settle_view', p).u), f ? '-' : fmt(k.s('pay_click', p).u), f ? '-' : '<b>' + fmt(buyC(p)) + '</b>건', f ? '-' : pct(k.s('purchase', p).u, k.s('plan_click', p).u)]; }));
+  // 선택 대비 결제: 요금 화면에서 그 요금제를 고른 사람 중 결제한 사람만 (고르지 않고 결제한 건은 분자에서 뺌)
+  const CODEP = { '1WB': 'basic', '1YP': 'premium_year', '1MP': 'premium_month', '1ME': 'business' };
+  const pickOf = r => r[3] === 'same_plan' ? r[0] : CODEP[(String(r[3]).match(/^from_(\w+)/) || [])[1]] || null;
+  const pickBuy = p => (X.buy || []).filter(r => pickOf(r) === p).reduce((a, r) => a + r[4], 0), noPick = p => (X.buy || []).filter(r => r[0] === p && !pickOf(r)).reduce((a, r) => a + r[5], 0);
+  const planT = tb(['요금제', '선택', '선택 후 결제', '선택 대비 결제', '결제 화면', '결제하기', '결제 완료'], plans.map(([p, n]) => { const f = p === 'free', s = k.s('plan_click', p).u, b = pickBuy(p), no = noPick(p); return ['<b>' + n + '</b>', bar(s, mx), f ? '-' : fmt(b), f || !s ? '-' : pct(b, s), f ? '-' : fmt(k.s('settle_view', p).u), f ? '-' : fmt(k.s('pay_click', p).u), f ? '-' : (no ? '<small>선택 없이 ' + fmt(no) + '건</small> ' : '') + '<b>' + fmt(buyC(p)) + '</b>건']; }));
   // 프리미엄 월·연
   const yC = k.s('plan_click', 'premium_year'), mC = k.s('plan_click', 'premium_month'), yB = buyC('premium_year'), mB = buyC('premium_month');
   const opt = (c, l) => { const r = (X.option || []).find(x => x[0] === c && x[1] === l); return r ? r[3] : 0; };
@@ -1240,7 +1246,7 @@ function dashMship(m, it) {
   window.__line = X.daily || []; window.__series = [[/^mship_view$/, '#98a1ad'], [/^mship_plan_click$/, '#2f6bff'], [/^mship_purchase$/, '#e8590c']];
   const none = (X.events || []).length ? '' : '<div class="empty">집계 전이에요. GA4 처리가 끝나면 10시 · 15시 · 17시 갱신 때 숫자가 들어와요.</div>';
   return `<p class="upd" style="margin-bottom:10px">기간 ${range} · 사용자는 기간 안 순 사용자</p>` + kpis + none +
-    one(box('요금제별 성과', '사용자 수 · 결제는 건수', '<div class="msw">' + planT + '</div>', 1)) +
+    one(box('요금제별 성과', '사용자 수 · 결제 완료는 전체 건수', '<div class="msw">' + planT + '</div>', 1)) +
     '<div class="grid2">' + box('프리미엄 월 · 연 결제', '선택 클릭 · 결제 건수', cycT) + box('비즈니스 이용 인원', '', pplT) + box('어디서 눌렀나', '요금제 시작하기 버튼', locT) + box('누른 뒤 어떻게 됐나', '', resT) + '</div>' +
     '<div class="chart"><h3>일별 추이 <span>사용자</span></h3><div class="lg"><span><i style="background:#98a1ad"></i>요금 화면 조회</span><span><i style="background:#2f6bff"></i>요금제 선택</span><span><i style="background:#e8590c"></i>결제 완료</span></div><svg class="ln" id="ln"></svg></div>' +
     one(box('결제 완료 상세', 'GA4 기준 · 부가세 포함', '<div class="msw">' + buyT + '</div>')) +
