@@ -325,6 +325,9 @@
   .cmx .pt th:first-child,.cmx .pt td:first-child{text-align:left;padding-left:0}
   .cmx .pt tr:last-child td{border-bottom:0}
   .cmx .pt .z{color:#a3abb7}
+  .cmx .pt .sh{display:inline-block;width:90px;height:8px;border-radius:4px;background:#eef0f3;overflow:hidden;margin-right:10px;vertical-align:middle}.cmx .pt .sh i{display:block;height:100%;background:var(--accent)}
+  .cmx .pt .sp{display:inline-block;min-width:48px}
+  @media (max-width:760px){.cmx .pt .sh{display:none}.cmx .pt .sp{min-width:0}}
   @media (max-width:760px){.cmx .ms5{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0}.cmx .ms5>div:nth-child(odd){border-left:0;padding-left:0}.cmx .pt th,.cmx .pt td{padding:10px 3px;font-size:12.5px}.cmx .pt th{font-size:11.5px}}
   .cmx details.cc summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--sub)}
   .cmx details .wh{margin-top:16px}
@@ -1222,13 +1225,12 @@ function dashMship(m, it) {
   const share = (es, name) => { const t = es.reduce((a, e) => a + e[1][1], 0); return es.map(([n, x]) => [esc(name ? name(n) : n), fmt(x[1]), pct(x[1], t)]); };
   // 요금제별 단계
   const buyC = p => k.s('purchase', p).c, plans = MS_PLAN.filter(([p], i) => i < 5 || k.s('settle_view', p).u || buyC(p));
-  // 선택 대비 결제: 요금 화면에서 그 요금제를 고른 사람 중 결제한 사람만 (고르지 않고 결제한 건은 분자에서 뺌)
-  const CODEP = { '1WB': 'basic', '1YP': 'premium_year', '1MP': 'premium_month', '1ME': 'business' };
-  const pickOf = r => r[3] === 'same_plan' ? r[0] : CODEP[(String(r[3]).match(/^from_(\w+)/) || [])[1]] || null;
-  const pickBuy = p => (X.buy || []).filter(r => pickOf(r) === p).reduce((a, r) => a + r[4], 0);
+  // 결제 비중: 전체 결제 건수 중 그 요금제가 차지하는 비율 (2027-01-02, 「선택 대비 결제」 대신)
+  const buyAll = plans.reduce((a, [p]) => a + buyC(p), 0), buyTop = Math.max(0, ...plans.map(([p]) => buyC(p)));
+  const shr = c => !buyAll ? '-' : `<span class="sh"><i style="width:${Math.round(c / buyAll * 100)}%"></i></span><span class="sp">${c && c === buyTop ? '<b>' + pct(c, buyAll) + '</b>' : pct(c, buyAll)}</span>`;
   // 결제 회원 신규·기존 (2027-01-02): 결제하기를 누를 때 무료 등급이면 신규, 이미 유료·프리미엄이면 기존 (수집기 mship.payer)
   const py = X.payer || null, pn = (p, t) => { const n = py && py.plans[p] ? py.plans[p][t] || 0 : 0; return !py ? '-' : n ? fmt(n) : '<span class="z">0</span>'; };
-  const planT = '<div class="msw"><table class="pt"><thead><tr><th>요금제</th><th>선택</th><th>선택 대비 결제</th><th>결제 완료</th><th>신규</th><th>기존</th></tr></thead><tbody>' + plans.map(([p, n]) => { const f = p === 'free', s = k.s('plan_click', p).u, c = buyC(p); return `<tr><td><b>${n}</b></td><td>${fmt(s)}명</td>` + (f ? '<td class="z">-</td>'.repeat(4) : `<td>${s ? pct(pickBuy(p), s) : '-'}</td><td><b>${fmt(c)}건</b></td><td>${pn(p, 'new')}</td><td>${pn(p, 'old')}</td>`) + '</tr>'; }).join('') + '</tbody></table></div>';
+  const planT = '<div class="msw"><table class="pt"><thead><tr><th>요금제</th><th>선택</th><th>결제 완료</th><th>결제 비중</th><th>신규</th><th>기존</th></tr></thead><tbody>' + plans.map(([p, n]) => { const f = p === 'free', s = k.s('plan_click', p).u, c = buyC(p); return `<tr><td><b>${n}</b></td><td>${fmt(s)}명</td>` + (f ? '<td class="z">-</td>'.repeat(4) : `<td><b>${fmt(c)}건</b></td><td>${shr(c)}</td><td>${pn(p, 'new')}</td><td>${pn(p, 'old')}</td>`) + '</tr>'; }).join('') + '</tbody></table></div>';
   // 프리미엄 월·연
   const yC = k.s('plan_click', 'premium_year'), mC = k.s('plan_click', 'premium_month'), yB = buyC('premium_year'), mB = buyC('premium_month');
   const opt = (c, l) => { const r = (X.option || []).find(x => x[0] === c && x[1] === l); return r ? r[3] : 0; };
